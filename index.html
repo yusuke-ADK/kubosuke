@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja" data-app="latte">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>くぼすけアプリ</title>
+<meta name="theme-color" content="#f3e9dc">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="くぼすけアプリ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* くぼすけアプリ 本番版
+   テーマ：latte（カフェ・ラテ）/ nordic（北欧）/ night（ダーク） */
+:root{--bg:#f3e9dc;--sf:#fffaf3;--ink:#3b2a20;--sub:#8a6f5c;--ac:#a0613a;--ac2:#6f4e37;--line:#e6d6c3;--st:#d9822b;--soft:#efe0cd;--y:#4a78b0;--u:#d0607a;--onac:#fff;color-scheme:light}
+[data-app=nordic]{--bg:#f4f6f2;--sf:#ffffff;--ink:#22302a;--sub:#66756d;--ac:#5f8a68;--ac2:#3f6448;--line:#dde4dd;--st:#cf9a12;--soft:#e7eee6}
+[data-app=night]{--bg:#16171c;--sf:#212329;--ink:#eeebe5;--sub:#a29e95;--ac:#d9a66a;--ac2:#f0c58e;--line:#30323b;--st:#f2b544;--soft:#2a2c33;--y:#7fa8dd;--u:#ee8fa5;--onac:#1b1408;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.app{max-width:560px;margin:0 auto;min-height:100%;position:relative}
+.note{font-size:13px;color:var(--sub);margin:0}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:900;flex:none}
+.av.y{background:var(--y)}.av.u{background:var(--u)}
+.btn{border:1px solid var(--line);background:var(--sf);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;font-size:14px}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.btn.warn{color:#c0392b}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;padding:7px 12px;min-height:38px;font-size:14px;font-weight:700;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd h1{flex:1;margin:0;font-size:20px;font-weight:900;letter-spacing:-.01em}
+.back{border:0;background:none;padding:8px 6px;font-weight:700;color:var(--ac);min-height:44px}
+.who{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.view{padding:16px 16px 150px}
+
+/* menu / login */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 20px}
+.hero img{width:min(180px,48vw);height:auto;border-radius:28%;box-shadow:0 6px 0 var(--line)}
+.hero h2{margin:14px 0 2px;font-size:34px;font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:118px}
+.tile b{font-size:19px}
+.tile span{font-size:13px;color:var(--sub)}
+.tile .big{font-size:30px;font-weight:900;color:var(--ac);line-height:1}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
+.tile.wide b{flex:1}
+.tile[disabled]{opacity:.55;cursor:default}
+.sec{margin:26px 0 10px;font-size:15px;font-weight:700;color:var(--sub)}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sw{display:flex;gap:8px}
+.sw button{width:44px;height:44px;border-radius:12px;border:2px solid transparent;padding:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.sw i{display:block}
+.login{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:40px 24px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;margin:24px auto 0;min-height:52px;font-size:16px}
+.err{color:#c0392b;font-size:14px;text-align:center;margin:14px 0 0;overflow-wrap:anywhere}
+
+/* shop */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--ac);background:transparent;color:var(--ac2);border-radius:999px;padding:6px 14px;min-height:38px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip.pin{background:var(--ac);color:var(--onac)}
+.chip small{font-weight:500;opacity:.75;margin-left:4px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 6px;flex-wrap:wrap}
+.cnt{font-size:14px;color:var(--sub)}
+.cnt b{font-size:22px;color:var(--ink)}
+.sync{font-size:13px;color:var(--sub);margin:4px 0 0}
+.grp{margin-top:14px}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding:0 4px;font-size:14px;font-weight:700;color:var(--ac2)}
+.gh span{color:var(--sub);font-weight:500}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.it{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 6px;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.ck{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.ck i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ac);display:grid;place-items:center;color:var(--onac);font-style:normal;font-size:14px;font-weight:900}
+.done .ck i{background:var(--ac);border-color:var(--ac)}
+.nm{flex:1;border:0;background:none;text-align:left;padding:4px 0;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.nm .t{font-size:17px;font-weight:700;line-height:1.3}
+.nm .q{font-size:14px;font-weight:700;color:var(--ac);margin-left:6px;white-space:nowrap}
+.nm .m{font-size:13px;color:var(--sub);line-height:1.3}
+.done{opacity:.45}
+.done .t{text-decoration:line-through}
+.by{width:24px;height:24px;font-size:12px}
+.star{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--line);padding:0}
+.star.on{color:var(--st)}
+.it.imp{background:color-mix(in srgb,var(--st) 10%,var(--sf))}
+.empty{text-align:center;padding:40px 10px;color:var(--sub)}
+.add{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.add form{display:flex;gap:8px}
+.add input{flex:1;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:48px}
+.add input:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.add .btn{min-height:48px;padding:0 18px}
+.mic{width:48px;padding:0!important;display:grid;place-items:center}
+.mic svg{width:22px;height:22px}
+.mic.on{background:#c0392b;border-color:#c0392b;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.add .note{margin-top:6px}
+
+/* echo help */
+.say{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.say p{margin:0}
+.say b{color:var(--ac)}
+
+/* sheet & toast */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(20,14,10,.45);display:flex;align-items:flex-end;justify-content:center}
+.sh{width:min(560px,100%);max-height:88%;overflow:auto;background:var(--sf);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+.sh h3{margin:0;font-size:20px}
+.sh label{display:grid;gap:4px;font-size:13px;color:var(--sub);font-weight:700}
+.sh input,.sh select{font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tg{display:flex!important;align-items:center;justify-content:space-between;gap:10px;font-size:15px!important;color:var(--ink)!important;min-height:44px}
+.tg input{width:24px;height:24px;min-height:0;accent-color:var(--ac)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{flex:1}
+.ord{display:grid;gap:6px}
+.ord div{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:4px 6px 4px 14px}
+.ord span{flex:1;font-weight:700}
+.ord button{width:44px;height:40px;border:1px solid var(--line);background:var(--sf);border-radius:10px}
+.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);z-index:30;width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;font-size:14px}
+.toast span{flex:1}
+.toast button{border:0;background:none;color:var(--bg);font-weight:900;text-decoration:underline;min-height:40px;padding:0 8px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- 読み込み中 -->
+<section class="login" id="vLoad"><div class="hero"><img src="icon-512.png" alt=""><h2>くぼすけアプリ</h2><p class="note">読み込み中…</p></div></section>
+
+<!-- ログイン -->
+<section class="login" id="vLogin" hidden>
+  <div class="hero"><img src="icon-512.png" alt="くぼすけアプリのアイコン"><h2>くぼすけアプリ</h2><p class="note">佑介とうららの、なんでもアプリ</p></div>
+  <button class="btn pri gbtn" id="loginBtn">Googleでログイン</button>
+  <p class="err" id="loginErr"></p>
+</section>
+
+<!-- 登録外のアカウント -->
+<section class="login" id="vDenied" hidden>
+  <div class="hero"><img src="icon-512.png" alt=""><h2>このアカウントでは使えません</h2>
+  <p class="note" id="deniedMsg"></p></div>
+  <button class="btn gbtn" id="deniedOut">別のアカウントでログインし直す</button>
+</section>
+
+<div id="vMain" hidden>
+<header class="hd">
+  <button class="back" id="back" hidden>‹ メニュー</button>
+  <h1 id="ttl">くぼすけアプリ</h1>
+  <span class="who"><span class="av y" id="whoAv">佑</span><span id="whoNm">佑介</span></span>
+</header>
+
+<section class="view" id="vMenu">
+  <div class="hero"><img src="icon-512.png" alt="くぼすけアプリのアイコン"><h2>くぼすけアプリ</h2><p class="note">佑介とうららの、なんでもアプリ</p></div>
+  <div class="tiles">
+    <button class="tile" data-go="shop"><b>買い物メモ</b><span class="big" id="mCount">0</span><span>まだ買っていないもの</span></button>
+    <button class="tile" data-go="echo"><b>エコーの話し方</b><span>アレクサへの話しかけ方</span></button>
+    <button class="tile wide" disabled><b>リマインドメモ</b><span>そのうち追加</span></button>
+  </div>
+  <p class="sec">このスマホの設定</p>
+  <div class="panel">
+    <div class="row"><span>テーマ</span>
+      <div class="sw" id="themes">
+        <button data-t="latte" aria-label="カフェ・ラテ"><i style="background:#f3e9dc"></i><i style="background:#a0613a"></i></button>
+        <button data-t="nordic" aria-label="北欧ナチュラル"><i style="background:#ffffff"></i><i style="background:#5f8a68"></i></button>
+        <button data-t="night" aria-label="ナイト・ダーク"><i style="background:#212329"></i><i style="background:#d9a66a"></i></button>
+      </div></div>
+    <div class="row"><span id="acct"></span><button class="btn" id="logout">ログアウト</button></div>
+  </div>
+</section>
+
+<section class="view" id="vShop" hidden>
+  <div class="chips" id="chips"></div>
+  <div class="bar">
+    <span class="cnt">残り <b id="left">0</b> 品</span>
+    <div class="seg" id="filt"><button data-f="todo">未購入のみ</button><button data-f="all">すべて</button></div>
+    <button class="btn" id="orderBtn">売り場の順番</button>
+  </div>
+  <p class="sync" id="sync" hidden></p>
+  <div id="list"></div>
+  <div class="add">
+    <form id="addForm"><input id="addIn" placeholder="例：卵2パックと牛乳、ネギ" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="btn mic" id="micBtn" aria-label="声で入力" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="btn pri">追加</button></form>
+    <p class="note" id="addNote">「と」「、」「あと」で自動で分けます。キーボードのマイクで話してもOK。</p>
+  </div>
+</section>
+
+<section class="view" id="vEcho" hidden>
+  <p class="note" style="margin:0 0 12px">エコーショウとの連携は、このあと設定します。設定が終わると、こんなふうに話しかけられます。</p>
+  <div class="say">
+    <p><b>追加</b>　アレクサ、くぼすけ買い物メモで<br>卵と牛乳とネギを追加して</p>
+    <p><b>数量つき</b>　アレクサ、くぼすけ買い物メモで<br>豚肉を2パック追加して</p>
+    <p><b>読み上げ</b>　アレクサ、くぼすけ買い物メモで<br>今のリストを教えて</p>
+    <p><b>削除</b>　アレクサ、くぼすけ買い物メモで<br>牛乳を消して</p>
+    <p><b>★</b>　アレクサ、くぼすけ買い物メモで<br>卵を絶対買うにして</p>
+  </div>
+</section>
+</div>
+
+<div class="ov" id="ov" hidden><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast" hidden><span id="tMsg"></span><button id="tUndo">元に戻す</button></div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+
+/* ===== 設定 ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDds2pgCDFnYpuHYNx1_zAIrmSHYM69OdY",
+  authDomain: "kubosuke-app.firebaseapp.com",
+  projectId: "kubosuke-app",
+  storageBucket: "kubosuke-app.firebasestorage.app",
+  messagingSenderId: "229140343149",
+  appId: "1:229140343149:web:ded3bcf333590a45b5d264"
+};
+// Firestoreのルールと同じ2人。キーはメールアドレス、値は y=佑介 / u=うらら
+const MEMBERS = { 'rockbandbocaras@gmail.com': 'y', 'rarara.o29o29@gmail.com': 'u' };
+const NAMES = { y: '佑介', u: 'うらら' };
+const SPACE = 'spaces/kubosuke';
+
+/* ===== 品名の分割・数量・売り場の判定 ===== */
+const CATS=['野菜・果物','お肉・お魚','乳製品・卵','パン・主食','調味料・乾物','冷凍・惣菜','日用品・雑貨','その他'];
+const DICT={
+'野菜・果物':['キャベツ','レタス','トマト','きゅうり','キュウリ','なす','ナス','茄子','にんじん','人参','ニンジン','玉ねぎ','たまねぎ','玉葱','タマネギ','ねぎ','ネギ','葱','じゃがいも','ジャガイモ','ほうれん草','小松菜','もやし','ピーマン','白菜','大根','ごぼう','ブロッコリー','かぼちゃ','きのこ','しめじ','えのき','まいたけ','舞茸','しいたけ','椎茸','エリンギ','にんにく','ニンニク','しょうが','生姜','バナナ','りんご','リンゴ','みかん','いちご','イチゴ','レモン','アボカド','キウイ','ぶどう','オレンジ','大葉','パセリ','ニラ','にら','セロリ','里芋','さといも','さつまいも','とうもろこし','オクラ','水菜','豆苗','野菜','果物','フルーツ','ミニトマト','長ねぎ'],
+'お肉・お魚':['肉','豚','牛肉','牛こま','鶏','ささみ','ひき肉','挽肉','ベーコン','ハム','ウインナー','ソーセージ','魚','鮭','さけ','サーモン','まぐろ','マグロ','刺身','さば','サバ','鯖','あじ','いか','えび','エビ','海老','たこ','しらす','ちくわ','かまぼこ','あさり','ぶり','たら'],
+'乳製品・卵':['卵','たまご','玉子','タマゴ','牛乳','ミルク','ヨーグルト','チーズ','バター','生クリーム','豆乳','マーガリン','豆腐','とうふ','納豆','なっとう','油揚げ','厚揚げ','こんにゃく'],
+'パン・主食':['パン','食パン','米','お米','ごはん','ご飯','パスタ','スパゲッティ','うどん','そば','ラーメン','中華麺','焼きそば','餅','シリアル','グラノーラ','ロールパン','ベーグル','麺'],
+'調味料・乾物':['醤油','しょうゆ','味噌','みそ','砂糖','塩','こしょう','胡椒','酢','みりん','料理酒','サラダ油','ごま油','オリーブオイル','ごま','マヨネーズ','ケチャップ','ソース','ドレッシング','だし','出汁','コンソメ','カレールー','小麦粉','片栗粉','パン粉','のり','海苔','わかめ','かつおぶし','鰹節','昆布','缶詰','ツナ','ポン酢','めんつゆ','七味','わさび','からし','はちみつ','ジャム','コーヒー','紅茶','お茶','麦茶'],
+'冷凍・惣菜':['冷凍','アイス','惣菜','弁当','餃子','ぎょうざ','唐揚げ','からあげ','コロッケ','冷食','ピザ','サラダチキン','おにぎり','寿司'],
+'日用品・雑貨':['トイレットペーパー','ティッシュ','洗剤','柔軟剤','シャンプー','リンス','コンディショナー','ボディソープ','石鹸','せっけん','歯ブラシ','歯磨き','歯みがき','ラップ','アルミホイル','ゴミ袋','ごみ袋','スポンジ','電池','マスク','綿棒','キッチンペーパー','ハンドソープ','漂白剤','ハイター','ジップロック','保存袋','ポリ袋','電球']
+};
+const PROTECT=['とうもろこし','ところてん','さといも','とんかつ','とうふ','とうがらし','ちくわぶ'];
+const KN={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+const TSU={'ひとつ':1,'ふたつ':2,'みっつ':3,'よっつ':4,'いつつ':5};
+function kanjiNum(s){if(s.includes('十')){const p=s.split('十');return (p[0]?KN[p[0]]||1:1)*10+(p[1]?KN[p[1]]||0:0)}return KN[s]||1}
+function toHalf(s){return s.replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ')}
+function dictCat(name){let best='',cat='その他';for(const c in DICT)for(const k of DICT[c])if(name.includes(k)&&k.length>best.length){best=k;cat=c}return cat}
+function guessCat(name){return (meta.learn&&meta.learn[name])||dictCat(name)}
+function parseQty(p){
+  p=p.replace(/を$/,'').trim();
+  let m=p.match(/^(.+?)を?\s*(ひとつ|ふたつ|みっつ|よっつ|いつつ)$/);
+  if(m)return{name:m[1].replace(/を$/,'').trim(),qty:'×'+TSU[m[2]]};
+  m=p.match(/^(.+?)を?\s*[×xX✕]?\s*(\d+|[一二三四五六七八九十]+)\s*(個|こ|本|ほん|パック|袋|ふくろ|枚|まい|玉|束|缶|箱|丁|切れ|キロ|kg|グラム|g|リットル|L|つ|ケース|房|株|尾|匹|セット|ロール)?$/);
+  if(m&&m[1].trim()){
+    const n=/^\d+$/.test(m[2])?+m[2]:kanjiNum(m[2]);
+    let u=(m[3]||'').replace(/^こ$/,'個').replace('ほん','本').replace('ふくろ','袋').replace('まい','枚');
+    if(u==='個'||u==='つ')u='';
+    return{name:m[1].replace(/を$/,'').trim(),qty:'×'+n+u};
+  }
+  return{name:p,qty:''};
+}
+function splitTo(chunk){
+  const keep=[];let c=chunk;
+  PROTECT.forEach(w=>{c=c.split(w).join('\u0001'+keep.length+'\u0002');keep.push(w)});
+  for(const cat in DICT)for(const k of DICT[cat])if(k.includes('と')&&c.includes(k)){c=c.split(k).join('\u0001'+keep.length+'\u0002');keep.push(k)}
+  const out=[];
+  c.split('と').forEach(seg=>{const weak=!seg||/^[ぁ-ゖ]$/.test(seg);if(out.length&&weak)out[out.length-1]+='と'+seg;else out.push(seg)});
+  for(let i=0;i<out.length-1;i++)if(!out[i]||/^[ぁ-ゖ]$/.test(out[i])){out[i+1]=out[i]+'と'+out[i+1];out.splice(i,1);i--}
+  return out.map(s=>s.replace(/\u0001(\d+)\u0002/g,(_,i)=>keep[+i]));
+}
+function splitItems(text){
+  let t=toHalf(text).trim().replace(/^(アレクサ|alexa)[、,。\s]*/i,'').replace(/^くぼすけ(買い物|かいもの)メモ(で|に)?[、,\s]*/,'');
+  let prev;
+  do{prev=t;t=t.replace(/(を)?(追加しといて|追加しておいて|追加して|追加|ついかして|ついか|入れといて|入れて|いれて|買ってきて|買っといて|買って|かってきて|お願いします|お願い|おねがい|ください|下さい|リストに)$/,'').replace(/[。！!\s]+$/,'').replace(/を$/,'')}while(t!==prev);
+  const res=[];
+  t.split(/[、,，。・\/\s]+|あとは|あと|それと|それから|および|及び/).map(s=>s.trim()).filter(Boolean)
+   .forEach(ch=>splitTo(ch).forEach(p=>{p=p.trim();if(p){const q=parseQty(p);if(q.name)res.push(q)}}));
+  return res;
+}
+
+/* ===== Firebase ===== */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+const itemsCol = collection(db, SPACE + '/items');
+const metaRef = doc(db, SPACE + '/meta/shop');
+
+/* ===== 画面の状態 ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
+let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], order: CATS.slice() };
+let view = ls.get('view', 'menu'), theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
+let fromCache = false, pending = false, unsub = [];
+
+function setTheme(t) {
+  theme = t; ls.set('theme', t); document.documentElement.dataset.app = t;
+  document.querySelector('meta[name=theme-color]').content = { latte: '#f3e9dc', nordic: '#f4f6f2', night: '#16171c' }[t] || '#f3e9dc';
+  document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+}
+setTheme(theme);
+
+function screen(id) { ['vLoad', 'vLogin', 'vDenied', 'vMain'].forEach(v => $(v).hidden = v !== id) }
+
+/* ===== トースト（元に戻す付き） ===== */
+let undoFn = null, tTimer = 0;
+function toast(msg, undo) {
+  $('tMsg').textContent = msg; undoFn = undo || null; $('tUndo').hidden = !undo; $('toast').hidden = false;
+  clearTimeout(tTimer); tTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null }, 4500);
+}
+$('tUndo').onclick = () => { if (undoFn) undoFn(); undoFn = null; $('toast').hidden = true };
+function fail(e) { console.error(e); toast('保存できませんでした：' + (e.code === 'permission-denied' ? '権限がありません（ルールを確認）' : e.message)) }
+
+// 指定したアイテムの「今の状態」を覚えておき、あとで元に戻せるようにする
+function snapshotOf(ids) {
+  const saved = ids.map(id => { const it = items.find(i => i.id === id); if (!it) return { id, data: null }; const { id: _, ...data } = it; return { id, data } });
+  return () => { const b = writeBatch(db); saved.forEach(s => s.data ? b.set(doc(itemsCol, s.id), s.data) : b.delete(doc(itemsCol, s.id))); b.commit().catch(fail) };
+}
+
+/* ===== ログイン ===== */
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: 'select_account' });
+$('loginBtn').onclick = async () => {
+  $('loginErr').textContent = '';
+  try { await signInWithPopup(auth, provider) }
+  catch (e) {
+    if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(e.code)) {
+      try { await signInWithRedirect(auth, provider) } catch (e2) { $('loginErr').textContent = 'ログインできませんでした（' + e2.code + '）' }
+    } else if (e.code !== 'auth/popup-closed-by-user') {
+      $('loginErr').textContent = 'ログインできませんでした（' + (e.code || e.message) + '）';
+    }
+  }
+};
+getRedirectResult(auth).catch(e => { $('loginErr').textContent = 'ログインできませんでした（' + e.code + '）' });
+const doLogout = () => { unsub.forEach(f => f()); unsub = []; signOut(auth) };
+$('logout').onclick = doLogout;
+$('deniedOut').onclick = doLogout;
+
+onAuthStateChanged(auth, user => {
+  unsub.forEach(f => f()); unsub = [];
+  if (!user) { me = null; screen('vLogin'); return }
+  const email = (user.email || '').toLowerCase();
+  me = MEMBERS[email];
+  if (!me) { $('deniedMsg').textContent = email + ' は登録されていません。佑介かうららのGoogleアカウントでログインしてください。'; screen('vDenied'); return }
+  $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
+  $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
+  screen('vMain'); setView(['menu', 'shop', 'echo'].includes(view) ? view : 'menu');
+  unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
+    items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    fromCache = snap.metadata.fromCache; pending = snap.metadata.hasPendingWrites; render();
+  }, fail));
+  unsub.push(onSnapshot(metaRef, snap => {
+    const d = snap.data() || {};
+    meta = { learn: d.learn || {}, buy: d.buy || {}, pinned: d.pinned || [], order: (d.order || []).filter(c => CATS.includes(c)) };
+    CATS.forEach(c => { if (!meta.order.includes(c)) meta.order.push(c) });
+    render();
+  }, fail));
+});
+
+/* ===== 画面切り替え ===== */
+function setView(v) {
+  view = v; ls.set('view', v);
+  $('vMenu').hidden = v !== 'menu'; $('vShop').hidden = v !== 'shop'; $('vEcho').hidden = v !== 'echo';
+  $('back').hidden = v === 'menu';
+  $('ttl').textContent = v === 'shop' ? '買い物メモ' : v === 'echo' ? 'エコーの話し方' : 'くぼすけアプリ';
+  window.scrollTo(0, 0); render();
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setView(b.dataset.go));
+$('back').onclick = () => setView('menu');
+$('themes').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setTheme(b.dataset.t) });
+
+/* ===== 描画 ===== */
+function render() {
+  if (!me) return;
+  const todo = items.filter(i => !i.done);
+  $('mCount').textContent = todo.length; $('left').textContent = todo.length;
+  document.querySelectorAll('#filt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
+  const off = !navigator.onLine || (fromCache && pending);
+  $('sync').hidden = !off; $('sync').textContent = 'オフラインです。つながったら自動で同期します。';
+  if (view === 'shop') renderShop(todo);
+}
+window.addEventListener('online', render); window.addEventListener('offline', render);
+
+function renderShop(todo) {
+  const open = new Set(todo.map(i => i.name));
+  const buy = Object.entries(meta.buy).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+  const chips = meta.pinned.map(n => ({ n, pin: true })).concat(buy.filter(n => !meta.pinned.includes(n)).map(n => ({ n, pin: false }))).filter(c => !open.has(c.n)).slice(0, 14);
+  $('chips').innerHTML = chips.length ? chips.map(c => `<button class="chip${c.pin ? ' pin' : ''}" data-chip="${esc(c.n)}">＋ ${esc(c.n)}${!c.pin ? `<small>${meta.buy[c.n]}回</small>` : ''}</button>`).join('') : '<span class="note">買い物をすると、よく買うものがここに並びます</span>';
+  const row = i => `<div class="it${i.done ? ' done' : ''}${i.star && !i.done ? ' imp' : ''}" data-id="${esc(i.id)}">
+    <button class="ck" data-act="ck" aria-label="${i.done ? '未購入に戻す' : '買った'}"><i>${i.done ? '✓' : ''}</i></button>
+    <button class="nm" data-act="ed"><span><span class="t">${esc(i.name)}</span>${i.qty ? `<span class="q">${esc(i.qty)}</span>` : ''}</span>${i.memo ? `<span class="m">${esc(i.memo)}</span>` : ''}</button>
+    ${NAMES[i.by] ? `<span class="av by ${i.by}" title="${NAMES[i.by]}が追加">${NAMES[i.by][0]}</span>` : ''}
+    <button class="star${i.star ? ' on' : ''}" data-act="st" aria-label="絶対買う">${i.star ? '★' : '☆'}</button></div>`;
+  let h = '';
+  meta.order.forEach(c => {
+    const g = todo.filter(i => (CATS.includes(i.cat) ? i.cat : 'その他') === c).sort((a, b) => (!!b.star - !!a.star) || ((a.at || 0) - (b.at || 0)));
+    if (g.length) h += `<div class="grp"><p class="gh">${esc(c)}<span>${g.length}</span></p><div class="card">${g.map(row).join('')}</div></div>`;
+  });
+  if (!todo.length) h += `<div class="empty">${items.length ? 'ぜんぶ買えました。おつかれさま！' : 'まだ何もありません。下の欄から追加してみてください'}</div>`;
+  const done = items.filter(i => i.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+  if (filter === 'all' && done.length) h += `<div class="grp"><p class="gh">購入済み<button class="btn" data-act="clear" style="min-height:36px;padding:4px 12px">まとめて削除</button></p><div class="card">${done.map(row).join('')}</div></div>`;
+  else if (done.length) h += `<p class="note" style="text-align:center;margin-top:16px">購入済み ${done.length} 品は非表示中</p>`;
+  $('list').innerHTML = h;
+}
+
+/* ===== 書き込み ===== */
+function addParsed(list, by) {
+  const b = writeBatch(db), added = [], dup = [], ids = [];
+  list.forEach(({ name, qty }) => {
+    const ex = items.find(i => !i.done && i.name === name);
+    if (ex) { if (qty) { ids.push(ex.id); b.update(doc(itemsCol, ex.id), { qty }) } dup.push(name); return }
+    const ref = doc(itemsCol);
+    ids.push(ref.id);
+    b.set(ref, { name, qty, memo: '', cat: guessCat(name), star: false, done: false, by, at: Date.now(), doneAt: 0 });
+    added.push(name + (qty ? ' ' + qty : ''));
+  });
+  const undo = snapshotOf(ids);
+  b.commit().catch(fail);
+  return { added, dup, undo };
+}
+function addText(v) {
+  const list = splitItems(v); if (!list.length) return;
+  const r = addParsed(list, me);
+  toast((r.added.length ? r.added.length + '品追加：' + r.added.join('・') : '') + (r.dup.length ? (r.added.length ? ' / ' : '') + 'もうあります：' + r.dup.join('・') : ''), r.undo);
+}
+$('addForm').addEventListener('submit', e => { e.preventDefault(); const v = $('addIn').value.trim(); if (!v) return; addText(v); $('addIn').value = '' });
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const r = addParsed([{ name: b.dataset.chip, qty: '' }], me); if (r.added.length) toast('「' + b.dataset.chip + '」を追加しました', r.undo) });
+$('filt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; ls.set('filter', filter); render() } });
+
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'clear') {
+    const ids = items.filter(i => i.done).map(i => i.id), undo = snapshotOf(ids), wb = writeBatch(db);
+    ids.forEach(id => wb.delete(doc(itemsCol, id))); wb.commit().catch(fail);
+    toast(ids.length + '品を削除しました', undo); return;
+  }
+  const it = items.find(i => i.id === b.closest('.it').dataset.id); if (!it) return;
+  if (b.dataset.act === 'ck') {
+    const done = !it.done, wb = writeBatch(db);
+    wb.update(doc(itemsCol, it.id), { done, doneAt: done ? Date.now() : 0 });
+    wb.set(metaRef, { buy: { [it.name]: increment(done ? 1 : -1) } }, { merge: true });
+    wb.commit().catch(fail);
+  } else if (b.dataset.act === 'st') {
+    setDoc(doc(itemsCol, it.id), { star: !it.star }, { merge: true }).catch(fail);
+  } else if (b.dataset.act === 'ed') openEdit(it);
+});
+
+/* ===== 編集シート ===== */
+const ov = $('ov'), sh = $('sh');
+const close = () => { ov.hidden = true; sh.innerHTML = ''; sh.onclick = null };
+ov.addEventListener('click', e => { if (e.target === ov) close() });
+function openEdit(it) {
+  sh.innerHTML = `<h3>編集</h3>
+  <label>品名<input id="fN" value="${esc(it.name)}"></label>
+  <div class="two"><label>数量<input id="fQ" value="${esc(it.qty)}" placeholder="×2"></label>
+  <label>売り場<select id="fC">${CATS.map(c => `<option${c === it.cat ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label></div>
+  <label>メモ<input id="fM" value="${esc(it.memo)}" placeholder="低脂肪、特売なら など"></label>
+  <label class="tg">絶対買う（★）<input type="checkbox" id="fS"${it.star ? ' checked' : ''}></label>
+  <label class="tg">「よく買うもの」に固定<input type="checkbox" id="fP"${meta.pinned.includes(it.name) ? ' checked' : ''}></label>
+  <p class="note">${NAMES[it.by] ? '追加：' + NAMES[it.by] : 'エコーから追加'}</p>
+  <div class="acts"><button class="btn warn" id="fDel">削除</button><button class="btn" id="fX">閉じる</button><button class="btn pri" id="fOk">保存</button></div>`;
+  ov.hidden = false;
+  $('fX').onclick = close;
+  $('fDel').onclick = () => { const undo = snapshotOf([it.id]); const wb = writeBatch(db); wb.delete(doc(itemsCol, it.id)); wb.commit().catch(fail); close(); toast('「' + it.name + '」を削除しました', undo) };
+  $('fOk').onclick = () => {
+    const nn = $('fN').value.trim() || it.name, nc = $('fC').value, undo = snapshotOf([it.id]);
+    const wb = writeBatch(db); let msg = '保存しました';
+    wb.update(doc(itemsCol, it.id), { name: nn, qty: $('fQ').value.trim(), memo: $('fM').value.trim(), cat: nc, star: $('fS').checked });
+    const mu = {};
+    if (nc !== dictCat(nn)) { if (meta.learn[nn] !== nc) { mu.learn = { [nn]: nc }; msg = '「' + nn + '」は次から「' + nc + '」に入ります' } }
+    else if (meta.learn[nn]) mu.learn = { [nn]: deleteField() };
+    const pinned = meta.pinned.filter(n => n !== nn && n !== it.name); if ($('fP').checked) pinned.unshift(nn);
+    if (pinned.join('\n') !== meta.pinned.join('\n')) mu.pinned = pinned;
+    if (Object.keys(mu).length) wb.set(metaRef, mu, { merge: true });
+    wb.commit().catch(fail); close(); toast(msg, undo);
+  };
+}
+function openOrder() {
+  let order = meta.order.slice();
+  const draw = () => {
+    sh.innerHTML = `<h3>売り場の順番</h3><p class="note">よく行くスーパーを回る順に並べると、上から順に買っていけます。2人で共通です。</p><div class="ord">${order.map((c, i) => `<div><span>${esc(c)}</span><button data-up="${i}" aria-label="上へ"${i ? '' : ' disabled'}>↑</button><button data-dn="${i}" aria-label="下へ"${i < order.length - 1 ? '' : ' disabled'}>↓</button></div>`).join('')}</div><div class="acts"><button class="btn" id="oR">最初の順に戻す</button><button class="btn pri" id="oX">完了</button></div>`;
+    $('oX').onclick = () => { setDoc(metaRef, { order }, { merge: true }).catch(fail); close() };
+    $('oR').onclick = () => { order = CATS.slice(); draw() };
+  };
+  draw(); ov.hidden = false;
+  sh.onclick = e => { const u = e.target.closest('[data-up],[data-dn]'); if (!u) return; const i = +(u.dataset.up ?? u.dataset.dn), j = u.dataset.up != null ? i - 1 : i + 1; [order[i], order[j]] = [order[j], order[i]]; draw() };
+}
+$('orderBtn').onclick = openOrder;
+
+/* ===== 音声入力（対応しているスマホだけボタンを出す） ===== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  $('micBtn').hidden = false;
+  let rec = null;
+  $('micBtn').onclick = () => {
+    if (rec) { rec.stop(); return }
+    rec = new SR(); rec.lang = 'ja-JP'; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onresult = e => { const t = e.results[0][0].transcript; $('addIn').value = t; addText(t); $('addIn').value = '' };
+    rec.onerror = e => { if (e.error !== 'aborted' && e.error !== 'no-speech') toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください') };
+    rec.onend = () => { rec = null; $('micBtn').classList.remove('on') };
+    $('micBtn').classList.add('on');
+    try { rec.start() } catch (e) { rec = null; $('micBtn').classList.remove('on') }
+  };
+}
+
+/* ===== オフライン用（ホーム画面アプリ化） ===== */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>
