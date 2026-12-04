@@ -166,7 +166,7 @@ button{cursor:pointer}
   <div class="hero"><img src="icon-512.png" alt="くぼすけアプリのアイコン"><h2>くぼすけアプリ</h2><p class="note">佑介とうららの、なんでもアプリ</p></div>
   <div class="tiles">
     <button class="tile" data-go="shop"><b>買い物メモ</b><span class="big" id="mCount">0</span><span>まだ買っていないもの</span></button>
-    <button class="tile" data-go="echo"><b>エコーの話し方</b><span>アレクサへの話しかけ方</span></button>
+    <button class="tile" data-go="echo"><b>Amazon Echoの話し方</b><span>アレクサへの話しかけ方</span></button>
     <button class="tile wide" disabled><b>リマインドメモ</b><span>そのうち追加</span></button>
   </div>
   <p class="sec">このスマホの設定</p>
@@ -199,7 +199,7 @@ button{cursor:pointer}
 </section>
 
 <section class="view" id="vEcho" hidden>
-  <p class="note" style="margin:0 0 12px">エコーショウとの連携は、このあと設定します。設定が終わると、こんなふうに話しかけられます。</p>
+  <p class="note" style="margin:0 0 12px">Amazon Echoにこんなふうに話しかけると、買い物メモに反映されます。</p>
   <div class="say">
     <p><b>追加</b>　アレクサ、くぼすけ買い物メモで<br>卵と牛乳とネギを追加して</p>
     <p><b>数量つき</b>　アレクサ、くぼすけ買い物メモで<br>豚肉を2パック追加して</p>
@@ -367,7 +367,7 @@ function setView(v) {
   view = v; ls.set('view', v);
   $('vMenu').hidden = v !== 'menu'; $('vShop').hidden = v !== 'shop'; $('vEcho').hidden = v !== 'echo';
   $('back').hidden = v === 'menu';
-  $('ttl').textContent = v === 'shop' ? '買い物メモ' : v === 'echo' ? 'エコーの話し方' : 'くぼすけアプリ';
+  $('ttl').textContent = v === 'shop' ? '買い物メモ' : v === 'echo' ? 'Amazon Echoの話し方' : 'くぼすけアプリ';
   window.scrollTo(0, 0); render();
 }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setView(b.dataset.go));
@@ -462,7 +462,7 @@ function openEdit(it) {
   <label>メモ<input id="fM" value="${esc(it.memo)}" placeholder="低脂肪、特売なら など"></label>
   <label class="tg">絶対買う（★）<input type="checkbox" id="fS"${it.star ? ' checked' : ''}></label>
   <label class="tg">「よく買うもの」に固定<input type="checkbox" id="fP"${meta.pinned.includes(it.name) ? ' checked' : ''}></label>
-  <p class="note">${NAMES[it.by] ? '追加：' + NAMES[it.by] : 'エコーから追加'}</p>
+  <p class="note">${NAMES[it.by] ? '追加：' + NAMES[it.by] : 'Amazon Echoから追加'}</p>
   <div class="acts"><button class="btn warn" id="fDel">削除</button><button class="btn" id="fX">閉じる</button><button class="btn pri" id="fOk">保存</button></div>`;
   ov.hidden = false;
   $('fX').onclick = close;
