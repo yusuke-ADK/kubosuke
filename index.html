@@ -421,7 +421,7 @@ button,input,select{font-family:inherit}
     <button class="btn" id="gemCopy" style="width:100%">この文をコピーする</button>
   </div></details>
   <details><summary>くぼすけマイク</summary><div class="bd">
-    <ul><li>大きなマイクボタンを押して話すと、そのまま買い出しメモに入ります</li><li>マイクボタンが使えないスマホでは、入力欄が出ます。キーボードのマイクで話してください</li><li>ホーム画面にマイク専用のアイコンを置く機能は<span class="soon">準備中</span>です</li></ul>
+    <ul><li>大きなマイクボタンを押して話すと、そのまま買い出しメモに入ります</li><li>マイクボタンが使えないスマホでは、入力欄が出ます。キーボードのマイクで話してください</li><li><b>Androidは、ホーム画面にマイク専用のアイコンを置けます。</b>ホーム画面の「くぼすけアプリ」のアイコンを長押しすると、「くぼすけマイク」「買い出しメモ」「リマインド」が出ます。タップするとその画面がすぐ開きます。「くぼすけマイク」を長押ししたまま指をずらして離すと、ホーム画面に専用のアイコンとして置けます</li><li>長押ししても出てこないときは、1日ほど待つと出るようになります。それでも出ないときは、「くぼすけアプリ」のアイコンをホーム画面から削除して、Chromeでアプリのページを開き、もう一度「ホーム画面に追加」してください（買い出しメモやリマインドは消えません）</li><li>iPhoneには、この長押しのメニューがありません。アプリを開いて、メニューの「くぼすけマイク」を押してください</li></ul>
   </div></details>
   <details><summary>テーマ（着せかえ）</summary><div class="bd">
     <ul><li>メニューの「このスマホの設定」→「テーマを選ぶ」から変えられます</li><li>色だけ変わる「色のテーマ」と、背景の景色・イラスト・文字の形まで変わる「着せかえテーマ」があります</li><li>テーマはスマホごとに別々です。相手のスマホには影響しません</li></ul>
@@ -531,6 +531,7 @@ let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], order: CATS.
 let view = ls.get('view', 'menu'), theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
 const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Echo・Geminiの話し方', help: '使い方ガイド' };
 { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
+window.addEventListener('hashchange', () => { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
 let fromCache = false, pending = false, unsub = [];
 
 
