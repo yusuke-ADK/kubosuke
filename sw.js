@@ -1,6 +1,6 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v4';
+const CACHE = 'kubosuke-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
   // アプリ本体：ネット優先（更新がすぐ届く）、圏外ならキャッシュ
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')))
