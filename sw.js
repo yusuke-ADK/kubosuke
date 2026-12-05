@@ -1,6 +1,6 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v7';
+const CACHE = 'kubosuke-v8';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -46,4 +46,21 @@ self.addEventListener('fetch', e => {
     e.respondWith(cacheFirst(req));
   }
   // それ以外（Firestoreの通信・ログインなど）はService Workerを通さない
+});
+
+// リマインドの通知（くぼすけのサーバーから届く）
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {} } catch (x) { d = { body: e.data && e.data.text() } }
+  e.waitUntil(self.registration.showNotification(d.title || 'くぼすけ', {
+    body: d.body || '', tag: d.tag || 'kubosuke', renotify: true,
+    icon: 'icon-192.png', badge: 'icon-192.png', data: { url: './#remind' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) if (c.url.startsWith(self.registration.scope)) { c.focus(); return c.navigate(url) }
+    return clients.openWindow(url);
+  }));
 });
