@@ -220,7 +220,7 @@ button,input,select{font-family:inherit}
     <button class="tile" data-go="shop"><b>買い出しメモ</b><span class="big" id="mCount">0</span><span>まだ買っていないもの</span></button>
     <button class="tile" data-go="remind"><b>リマインド</b><span class="big" id="mRem">0</span><span class="nx" id="mNext"></span></button>
     <button class="tile" data-go="mic"><b>くぼすけマイク</b><span>声で買い出しメモに追加</span></button>
-    <button class="tile" data-go="talk"><b>Amazon Echoの話し方</b><span>使える言い方の一覧</span></button>
+    <button class="tile" data-go="talk"><b>Echo・Geminiの話し方</b><span>「家族アプリで」の使い方</span></button>
     <button class="tile wide" data-go="help"><b>使い方ガイド</b><span>できることを全部のせています</span></button>
   </div>
   <p class="sec">このスマホの設定</p>
@@ -263,31 +263,46 @@ button,input,select{font-family:inherit}
 </section>
 
 <section class="view gd" id="vTalk" hidden>
-  <p class="note" style="margin:0 0 12px">Amazon Echoには、最初に<b>呼び出し名</b>を言ってから用事を話します。</p>
-  <details open><summary>買い出しメモ（買い物リスト）</summary><div class="bd">
-    <p style="margin:0">「<b>アレクサ、買い出しメモで</b>」に続けて話します。</p>
+  <p class="note" style="margin:0 0 12px">Amazon EchoとGeminiには、最初に<b>「家族アプリで」</b>と言ってから用事を話します。覚えるのは次の2つだけです。</p>
+  <div class="tip" style="margin-top:0"><b>買い物は「〜を追加して」</b>　例：家族アプリで、卵と牛乳を追加して<br><b>リマインドは「日時＋〜を登録して」</b>　例：家族アプリで、明日の朝8時にゴミ出しを登録して</div>
+  <details open><summary>Amazon Echo</summary><div class="bd">
+    <p style="margin:0">「<b>アレクサ、家族アプリで</b>」に続けて話します。Echoでできるのは<b>買い出しメモ</b>だけです（リマインドはできません。理由は下の「Echoでリマインドができない理由」）。</p>
     <h4>追加する</h4>
-    <span class="say">卵と牛乳とネギを追加して<small>「と」「、」「あと」で区切ると、まとめて追加できます</small></span>
-    <span class="say">豚肉を2パック追加して<small>数量も読み取ります（2本・3個・1袋 など）</small></span>
-    <p class="note">ほかの言い方：「〇〇を追加」「〇〇追加して」「〇〇を入れて」「〇〇をリストに追加して」「〇〇をリストに入れて」「〇〇を足して」「〇〇をメモして」</p>
+    <span class="say">アレクサ、家族アプリで、卵と牛乳とネギを追加して<small>「と」「、」「あと」で区切ると、まとめて追加できます。「2パック」「3本」などの数量も読み取ります</small></span>
+    <p class="note">ほかの言い方：「〇〇を入れて」「〇〇お願い」「〇〇買ってきて」「〇〇が切れた」「〇〇がない」</p>
     <h4>読み上げる</h4>
-    <span class="say">リストを教えて</span>
-    <p class="note">ほかの言い方：「今のリストを教えて」「買い物リストを教えて」「リストを読んで」「読み上げて」「何を買えばいい」「何がある」「何が入ってる」</p>
-    <h4>消す</h4>
-    <span class="say">牛乳を消して</span>
-    <p class="note">ほかの言い方：「〇〇を削除して」「〇〇を消去して」「〇〇はいらない」「〇〇をリストから消して」</p>
-    <h4>★（絶対買う）を付ける</h4>
-    <span class="say">卵を絶対買うにして</span>
-    <p class="note">ほかの言い方：「〇〇を絶対にして」「〇〇に星をつけて」「〇〇を重要にして」「〇〇は絶対買って」。リストにないものは、★付きで追加します。</p>
-    <h4>続けて頼む</h4>
-    <span class="say">アレクサ、買い出しメモを開いて<small>「何を追加しますか？」と聞かれるので、「卵を追加して」のように続けて話せます</small></span>
+    <span class="say">アレクサ、家族アプリで、リストを教えて</span>
+    <p class="note">ほかの言い方：「買い出しメモを教えて」「何買うんだっけ」「何が残ってる」</p>
+    <h4>消す・★を付ける</h4>
+    <p style="margin:0">これは、前からある「<b>買い出しメモ</b>」という呼び名で話します。</p>
+    <span class="say">アレクサ、買い出しメモで、牛乳を消して</span>
+    <span class="say">アレクサ、買い出しメモで、卵を絶対買うにして<small>リストにないものは、★付きで追加します</small></span>
+    <p class="note">「アレクサ、買い出しメモで、〇〇を追加して」「〜リストを教えて」も、今まで通り使えます。</p>
+    <h4>聞き取ってもらうコツ</h4>
+    <ul><li>「家族アプリで」のところを、区切ってゆっくり言うと外れにくくなります</li><li>言い終わりの「追加して」まで、はっきり言ってください。言い終わりがないと聞き取ってもらえません</li></ul>
   </div></details>
-  <details><summary>くぼすけライン（リマインド）<span class="soon">準備中</span></summary><div class="bd">
-    <p style="margin:0">Amazon Echoからリマインドを登録する機能は、これから追加します。今は、アプリの「リマインド」かLINEの「くぼすけ通知」から登録してください。</p>
+  <details open><summary>Gemini（Androidの電源ボタン長押し など）</summary><div class="bd">
+    <p style="margin:0">「<b>家族アプリで</b>」に続けて話します。買い出しメモとリマインドの両方ができます。</p>
+    <h4>リマインド</h4>
+    <span class="say">家族アプリで、明日の夜9時に歯医者の予約を登録して</span>
+    <span class="say">家族アプリで、毎週火曜の朝7時に燃えるゴミを登録して<small>くり返しもOK。「うららに」「佑介に」「前日にも」も使えます</small></span>
+    <h4>買い物</h4>
+    <span class="say">家族アプリで、バナナを追加して</span>
+    <h4>しくみと注意</h4>
+    <ul>
+      <li>Geminiは、Googleカレンダーの「<b>家族アプリ</b>」カレンダーに予定として入れます。くぼすけが1〜2分おきにそれを取り込み、カレンダーからは消します</li>
+      <li>「予定を作成しますか？」と出たら、カレンダーが「<b>家族アプリ</b>」になっているのを確かめて「<b>送信</b>」を押してください</li>
+      <li>買い物は「買い出し バナナ」のような予定になりますが、取り込むと買い出しメモに入ります</li>
+      <li>最初に一度、Geminiに「家族アプリ」のルールを登録しておく必要があります（使い方ガイドの「Gemini」を見てください）</li>
+    </ul>
+  </div></details>
+  <details><summary>Echoでリマインドができない理由</summary><div class="bd">
+    <p style="margin:0">Echoには、Alexaにもともと入っている<b>Alexaのリマインダー</b>があります。「リマインドして」「登録して」と言うと、Alexaがそちらを優先してしまい、くぼすけには届きません。</p>
+    <ul><li>「佑介さん、うららさんのうち誰にリマインドしますか？」と聞かれたら、それはAlexaのリマインダーです。「キャンセル」と言って止めてください</li><li>リマインドは、Gemini・LINE・くぼすけアプリから登録してください</li></ul>
   </div></details>
   <details><summary>「ティルン♪」と鳴ったとき</summary><div class="bd">
     <p style="margin:0">Alexaが、どの機能に渡せばいいか分からなかったときの音です。</p>
-    <ul><li>呼び出し名が合っているか確認してください（「買い出し<b>アプリ</b>」ではなく「買い出し<b>メモ</b>」）</li><li>「〇〇を追加して」のように、言い終わりまではっきり話してください</li></ul>
+    <ul><li>「家族アプリで」を、区切ってゆっくり言い直してください</li><li>「〇〇を追加して」のように、言い終わりまではっきり話してください</li></ul>
   </div></details>
 </section>
 
@@ -300,11 +315,18 @@ button,input,select{font-family:inherit}
       <li>電波がないところでも使えます。つながったら自動で同期します</li>
       <li>メニューの「<b>買い出しメモ</b>」「<b>リマインド</b>」「<b>くぼすけマイク</b>」から、それぞれの機能を開きます。次に開いたときは、前回見ていた画面から始まります</li>
     </ul>
+    <h4>話しかけて使うときのルール</h4>
+    <table>
+      <tr><td>呼び名</td><td>Amazon EchoとGeminiでは、最初に「<b>家族アプリで</b>」と言います。LINEとアプリでは呼び名はいりません</td></tr>
+      <tr><td>買い物</td><td>「〜を<b>追加して</b>」。例：卵と牛乳を追加して</td></tr>
+      <tr><td>リマインド</td><td>日時を入れて「〜を<b>登録して</b>」。例：明日の朝8時にゴミ出しを登録して</td></tr>
+    </table>
+    <p class="note">日時が入っていればリマインドに、入っていなければ買い出しメモに、くぼすけが自動で振り分けます。どちらに入れたかは、毎回返事で伝えます。</p>
     <div class="tip">画面が古いままのときは、アプリを一度閉じて開き直してください。新しい版に切り替わります。</div>
   </div></details>
   <details><summary>買い出しメモ</summary><div class="bd">
     <h4>追加する</h4>
-    <ul><li>下の入力欄に入れて「追加」。「<b>卵2パックと牛乳、あとネギ</b>」のように、まとめて入れると自動で分けます</li><li>「2パック」「3本」などの数量も読み取ります</li><li>入力欄の横にマイクボタンが出ているスマホでは、押して話すだけで追加できます。出ていないときは、キーボードのマイクで話してください</li></ul>
+    <ul><li>下の入力欄に入れて「追加」。「<b>卵2パックと牛乳、あとネギ</b>」のように、まとめて入れると自動で分けます</li><li>「2パック」「3本」などの数量も読み取ります</li><li>入力欄の横にマイクボタンが出ているスマホでは、押して話すだけで追加できます。出ていないときは、キーボードのマイクで話してください</li><li>Amazon Echo・Gemini・LINEからも追加できます（それぞれの見出しを見てください）</li></ul>
     <h4>よく買うもの（上のボタン）</h4>
     <ul><li>買った回数が多いものが自動で並びます。タップするだけで追加できます</li><li>品物を編集して「<b>よく買うものに固定</b>」をオンにすると、いつも左端（色付き）に出ます</li></ul>
     <h4>売り場ごとの自動分け</h4>
@@ -312,12 +334,12 @@ button,input,select{font-family:inherit}
     <h4>買い物中</h4>
     <ul><li>左の○をタップすると「買った」になり、下の「購入済み」に移ります。もう一度タップすると戻ります</li><li>☆をタップすると★（絶対買う）になり、売り場の中で一番上に出ます</li><li>買い終わったら「購入済み」の「まとめて削除」で片付けます</li><li>「未購入のみ」にすると、購入済みを隠せます</li></ul>
     <h4>編集・削除</h4>
-    <ul><li>品物の名前をタップすると、名前・数量・メモ・売り場を変えたり、削除したりできます</li><li>右の丸い「佑」「う」は、誰が追加したかの印です（Amazon Echoから追加したものは印なし）</li><li>間違えて消したときは、下に出る「<b>元に戻す</b>」を押してください（数秒で消えます）</li></ul>
+    <ul><li>品物の名前をタップすると、名前・数量・メモ・売り場を変えたり、削除したりできます</li><li>右の丸い「佑」「う」は、誰が追加したかの印です（Amazon Echoなどから追加したものは印なし）</li><li>間違えて消したときは、下に出る「<b>元に戻す</b>」を押してください（数秒で消えます）</li></ul>
   </div></details>
   <details><summary>リマインド</summary><div class="bd">
     <p style="margin:0">決めた時間に、LINEの「<b>くぼすけ通知</b>」からお知らせが届きます。ふつうは2人のグループ「くぼすけ」に、「うららに〜」のように頼んだものは本人との1対1のトークに届きます。</p>
     <h4>登録のしかた</h4>
-    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Amazon Echo</b>：<span class="soon">準備中</span></li></ul>
+    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「Echo・Geminiの話し方」の「Echoでリマインドができない理由」）</li></ul>
     <h4>読み取れる日時の言い方</h4>
     <table>
       <tr><td>日付</td><td>12/11、12月11日、今日、明日、あさって、金曜、来週の金曜</td></tr>
@@ -327,6 +349,7 @@ button,input,select{font-family:inherit}
       <tr><td>送り先</td><td>うららに〜、佑介に〜（その人とくぼすけ通知の1対1のトークに届きます。言わなければ2人のグループ）</td></tr>
       <tr><td>前日にも</td><td>「前日にも」を付けると、前日の夜8時にもお知らせ</td></tr>
     </table>
+    <p class="note">「〜ってリマインドして」と言って日時がないときは、くぼすけが「いつお知らせしますか？」と聞き返します。</p>
     <h4>通知が届いたら（LINEのボタン）</h4>
     <table>
       <tr><td>完了</td><td>1回きりのものは「完了済み」に移ります。くり返しのものは、次の回がそのまま残ります</td></tr>
@@ -357,23 +380,36 @@ button,input,select{font-family:inherit}
       <tr><td>使い方</td><td>LINEでの使い方を短く説明します</td></tr>
       <tr><td>くぼすけアプリ</td><td>アプリを開きます</td></tr>
       <tr><td>買い出しメモ</td><td>アプリの買い出しメモを開きます</td></tr>
-      <tr><td>Echoの話し方</td><td>Amazon Echoへの話し方のページを開きます</td></tr>
+      <tr><td>Echoの話し方</td><td>アプリの「Echo・Geminiの話し方」のページを開きます</td></tr>
     </table>
     <p class="note">メニューは、トーク画面の下の「メニュー」の文字を押すと閉じたり開いたりできます。パソコン版のLINEには、メニューは出ません。</p>
     <h4>入力欄の上のボタン</h4>
     <p style="margin:0">くぼすけ通知が返事をすると、入力欄のすぐ上に「一覧を見る」「登録する」「使い方」などのボタンが出ます。<b>グループでも使えます</b>。ほかのメッセージを送ると消えます。</p>
     <h4>文字で送ってもOK</h4>
     <table>
-      <tr><td>12/11 19時 映画の予約</td><td>そのままリマインドを登録</td></tr>
+      <tr><td>12/11 19時 映画の予約</td><td>日時が入っているので、リマインドに登録</td></tr>
+      <tr><td>卵と牛乳</td><td>日時がないので、「買い出しメモに追加しますか？」と確認 →「追加する」で買い出しメモへ（1対1のトークだけ）</td></tr>
       <tr><td>リマインド</td><td>登録中の一覧</td></tr>
       <tr><td>使い方</td><td>LINEでの使い方の説明</td></tr>
       <tr><td>3日後、15時半 など</td><td>お知らせのあとに送ると、さっきのリマインドをその時間にもう一度お知らせ</td></tr>
     </table>
-    <div class="tip">グループでは、日時の入ったメッセージ（「明日の朝8時に〜」など）だけに反応して、リマインドとして登録します。ふつうの会話には反応しません。間違えて登録されたときは、返事の「<b>取り消す</b>」を押してください。</div>
+    <div class="tip">グループでは、日時の入ったメッセージ（「明日の朝8時に〜」など）だけに反応して、リマインドとして登録します。ふつうの会話や買い物には反応しません。間違えて登録されたときは、返事の「<b>取り消す</b>」を押してください。</div>
   </div></details>
   <details><summary>Amazon Echo</summary><div class="bd">
-    <ul><li>「アレクサ、<b>買い出しメモで</b>〜」：買い出しメモの追加・読み上げ・削除・★</li><li>「アレクサ、くぼすけラインで〜」：リマインドの登録<span class="soon">準備中</span></li></ul>
-    <p>使える言い方は、メニューの「<b>Amazon Echoの話し方</b>」に全部のせています。</p>
+    <ul><li>「アレクサ、<b>家族アプリで</b>〜を追加して」：買い出しメモに追加・読み上げ</li><li>「アレクサ、<b>買い出しメモで</b>〜」：買い出しメモの追加・読み上げ・削除・★</li><li>リマインドは、Echoではできません</li></ul>
+    <p>使える言い方は、メニューの「<b>Echo・Geminiの話し方</b>」に全部のせています。</p>
+  </div></details>
+  <details><summary>Gemini</summary><div class="bd">
+    <ul><li>「<b>家族アプリで</b>〜を追加して」で買い出しメモに、「家族アプリで、日時＋〜を登録して」でリマインドに入ります</li><li>「予定を作成しますか？」と出たら「送信」を押します。1〜2分でくぼすけに取り込まれます</li><li>使える言い方は、メニューの「<b>Echo・Geminiの話し方</b>」にのせています</li></ul>
+    <h4>最初に1回だけやる設定（1人ずつ）</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します（佑介が作って、うららに共有しています）</li><li>Geminiアプリで、右上の自分のアイコン →「Personal Intelligence」→「Instructions for Gemini」（Geminiへの指示）を開きます</li><li>「追加」を押して、下の文をそのまま貼り付けて保存します</li></ol>
+    <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="gemRule">「家族アプリ」は、私とパートナーが使っている買い物メモとリマインドの仕組みで、Googleカレンダーの「家族アプリ」カレンダーにつながっています。Googleファミリーリンクなど、ほかのアプリのことではありません。
+私が「家族アプリで」「家族アプリに」と言ったら、必ずGoogleカレンダーの「家族アプリ」カレンダーに予定を1つ追加してください。ToDoリスト、Google Keep、メモ、ほかのカレンダー、ほかのアプリには入れないでください。
+・日時があるもの（例：家族アプリで、明日の朝8時にゴミ出しを登録して）は、その日時に、内容をタイトルにした予定にしてください。
+・「毎週火曜」「毎月25日」などのくり返しは、くり返しの予定にはせず、1回だけの予定にして、タイトルの先頭に「毎週火曜」のようにそのまま書いてください。
+・「うららに」「佑介に」「前日にも」という言葉は、タイトルにそのまま残してください。
+・日時がないもの（例：家族アプリで、卵と牛乳を追加して）は買い物です。タイトルを「買い出し 卵と牛乳」のように「買い出し」で始めて、今から10分後の予定にしてください。時刻は聞き返さないでください。</div>
+    <button class="btn" id="gemCopy" style="width:100%">この文をコピーする</button>
   </div></details>
   <details><summary>くぼすけマイク</summary><div class="bd">
     <ul><li>大きなマイクボタンを押して話すと、そのまま買い出しメモに入ります</li><li>マイクボタンが使えないスマホでは、入力欄が出ます。キーボードのマイクで話してください</li><li>ホーム画面にマイク専用のアイコンを置く機能は<span class="soon">準備中</span>です</li></ul>
@@ -387,7 +423,9 @@ button,input,select{font-family:inherit}
       <tr><td>画面が古いまま</td><td>アプリを閉じて開き直します。2回目で切り替わることがあります</td></tr>
       <tr><td>間違えて消した</td><td>すぐに出る「元に戻す」を押します。リマインドは「完了済み」からも戻せます</td></tr>
       <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認してください。送り先が自分だけのものは、1対1のトークに届きます</td></tr>
-      <tr><td>Echoが「ティルン」と鳴る</td><td>呼び出し名（買い出しメモ）を確認して、もう一度話してください</td></tr>
+      <tr><td>Echoが「ティルン」と鳴る</td><td>「家族アプリで」を区切ってゆっくり、言い終わりの「追加して」まではっきり言い直してください</td></tr>
+      <tr><td>Echoに「誰にリマインドしますか？」と聞かれた</td><td>Alexaのリマインダーです。「キャンセル」と言って止めて、リマインドはGemini・LINE・アプリから登録してください</td></tr>
+      <tr><td>Geminiで頼んだのに入らない</td><td>Googleカレンダーの「家族アプリ」に予定が入っているか確認します。ほかのカレンダーに入っていたら、「家族アプリで」と言い直してください。「送信」を押し忘れていないかも確認します</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
     </table>
   </div></details>
@@ -481,7 +519,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], order: CATS.slice() };
 let view = ls.get('view', 'menu'), theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
-const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Amazon Echoの話し方', help: '使い方ガイド' };
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Echo・Geminiの話し方', help: '使い方ガイド' };
 { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
 let fromCache = false, pending = false, unsub = [];
 
@@ -725,6 +763,7 @@ function openThemes() {
   sh.onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; setTheme(b.dataset.th); const y = sh.scrollTop; openThemes(); sh.scrollTop = y };
 }
 $('themeBtn').onclick = openThemes;
+$('gemCopy').onclick = () => { const t = $('gemRule').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('コピーしました。Geminiの指示に貼り付けてください')).catch(() => toast('コピーできませんでした。文を長押しして選んでください')) };
 applyTheme();
 
 /* ===== リマインド ===== */
@@ -788,7 +827,7 @@ function renderRem() {
     const g = list.filter(f); if (!g.length) return;
     h += `<div class="rg"><p class="rh">${lab}</p><div class="card">${g.map(r => `<div class="rc" data-rid="${esc(r.id)}"><div class="tm"><b>${hm(r.at)}</b><span>${lab === 'これから' || r.fired ? md(r.at) : ''}</span></div><button class="rb" data-ract="ed"><span class="t">${esc(r.title)}</span><span class="tags">${r.repeat ? `<span class="tag">${repLabel(r.repeat)}</span>` : ''}${toTag(r)}${r.pre ? '<span class="tag">前日にも</span>' : ''}${r.fired ? '<span class="tag fired">通知済み</span>' : ''}${NAMES[r.by] ? `<span class="tag">${NAMES[r.by]}が登録</span>` : ''}</span></button><button class="rdone" data-ract="done" aria-label="完了">✓</button></div>`).join('')}</div></div>`;
   });
-  if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の欄や、LINEの「くぼすけ通知」から登録できます</div>';
+  if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の欄や、LINEの「くぼすけ通知」、Geminiから登録できます</div>';
   if (doneRems.length) h += `<details class="gd" style="margin-top:18px"><summary style="font-size:15px">完了済み（${doneRems.length}）</summary><div class="bd">${doneRems.map(r => `<div class="dl"><span><s>${esc(r.title)}</s><br><small>${full(r.at)}</small></span><button class="btn" data-restore="${esc(r.id)}" style="min-height:36px;padding:4px 10px">元に戻す</button></div>`).join('')}</div></details>`;
   $('rlist').innerHTML = h;
 }
