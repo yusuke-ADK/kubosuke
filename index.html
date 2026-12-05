@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja" data-app="latte">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>くぼすけアプリ</title>
 <meta name="theme-color" content="#f3e9dc">
+<meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,13 +15,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DotGothic16&family=Zen+Old+Mincho:wght@500;700&family=Kiwi+Maru:wght@500&family=Yusei+Magic&display=swap" rel="stylesheet">
 <style>
 /* くぼすけアプリ 本番版
    テーマ：latte（カフェ・ラテ）/ nordic（北欧）/ night（ダーク） */
 :root{--bg:#f3e9dc;--sf:#fffaf3;--ink:#3b2a20;--sub:#8a6f5c;--ac:#a0613a;--ac2:#6f4e37;--line:#e6d6c3;--st:#d9822b;--soft:#efe0cd;--y:#4a78b0;--u:#d0607a;--onac:#fff;color-scheme:light}
-[data-app=nordic]{--bg:#f4f6f2;--sf:#ffffff;--ink:#22302a;--sub:#66756d;--ac:#5f8a68;--ac2:#3f6448;--line:#dde4dd;--st:#cf9a12;--soft:#e7eee6}
-[data-app=night]{--bg:#16171c;--sf:#212329;--ink:#eeebe5;--sub:#a29e95;--ac:#d9a66a;--ac2:#f0c58e;--line:#30323b;--st:#f2b544;--soft:#2a2c33;--y:#7fa8dd;--u:#ee8fa5;--onac:#1b1408;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -133,7 +132,60 @@ button{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);z-index:30;width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;font-size:14px}
 .toast span{flex:1}
 .toast button{border:0;background:none;color:var(--bg);font-weight:900;text-decoration:underline;min-height:40px;padding:0 8px}
+/* テーマ（着せかえ）：色はJSでCSS変数に入れる。柄は --pat、文字の形は --font */
+body{background-color:var(--bg);background-image:var(--pat,none);font-family:var(--font,"Zen Maru Gothic"),"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+button,input,select{font-family:inherit}
+.hd{background-color:var(--bg);background-image:var(--pat,none)}
+.add{background-color:var(--bg);background-image:var(--pat,none)}
+.hd .deco{height:38px;width:auto}
+.hero .deco{height:70px;width:auto;margin-top:10px;border-radius:0;box-shadow:none}
+.tile .nx{font-size:13px;color:var(--ink);font-weight:700}
+/* リマインド */
+.rg{margin-top:16px}.rh{font-size:14px;font-weight:700;color:var(--ac2);margin:0 0 6px 4px}
+.rc{display:flex;gap:10px;align-items:stretch;padding:10px 10px 10px 4px;border-top:1px solid var(--line)}.rc:first-child{border-top:0}
+.tm{flex:none;width:64px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.tm b{font-size:20px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.tm span{font-size:12px;color:var(--sub)}
+.rb{flex:1;border:0;background:none;text-align:left;padding:0;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.rb .t{font-size:16px;font-weight:700;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ac2);white-space:nowrap}
+.tag.y{background:color-mix(in srgb,var(--y) 18%,var(--sf));color:var(--y)}.tag.u{background:color-mix(in srgb,var(--u) 18%,var(--sf));color:var(--u)}
+.tag.fired{background:var(--st);color:#fff}
+.rdone{flex:none;align-self:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--sub);font-weight:900}
+.prev{background:var(--sf);border:1px dashed var(--ac);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.prev b{color:var(--ac2)}
+.dl{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.dl span{flex:1;color:var(--sub)}
+/* くぼすけマイク */
+.micv{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:12px;text-align:center}
+.mbig{width:150px;height:150px;border-radius:50%;border:0;background:var(--ac);color:var(--onac);display:grid;place-items:center;box-shadow:0 8px 0 var(--ac2)}
+.mbig svg{width:64px;height:64px}
+.mbig.on{animation:pl 1s infinite}@keyframes pl{50%{transform:scale(.95)}}
+.heard{min-height:56px;font-size:20px;font-weight:700}
+.inst{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px 16px;width:100%;text-align:left}
+.micf{display:flex;gap:8px;width:100%}.micf input{flex:1;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:48px}
+/* 使い方ガイド・話し方 */
+.gd details{background:var(--sf);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.gd summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"＋";color:var(--ac);font-weight:900}
+.gd details[open] summary::after{content:"－"}
+.gd .bd{padding:0 16px 14px;font-size:15px;line-height:1.7}
+.gd h4{margin:14px 0 4px;font-size:15px;color:var(--ac2)}
+.gd ul{margin:4px 0;padding-left:1.2em}
+.gd li{margin:3px 0}
+.gd .say{display:block;background:var(--soft);border-radius:10px;padding:6px 10px;margin:4px 0;font-weight:700}
+.gd .say small{display:block;font-weight:500;color:var(--sub);font-size:13px}
+.gd .tip{background:color-mix(in srgb,var(--st) 14%,var(--sf));border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}
+.gd table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.gd td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.gd td:first-child{font-weight:700;white-space:nowrap;padding-right:10px}
+.soon{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--sub);margin-left:6px;vertical-align:middle}
+/* テーマ選択 */
+.thg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.thg button{border:2px solid transparent;border-radius:16px;padding:0;overflow:hidden;text-align:left}
+.thg button[aria-pressed=true]{border-color:var(--ink)}
 </style>
+<style id="themeCss"></style>
 </head>
 <body>
 <div class="app">
@@ -158,25 +210,22 @@ button{cursor:pointer}
 <div id="vMain" hidden>
 <header class="hd">
   <button class="back" id="back" hidden>‹ メニュー</button>
-  <h1 id="ttl">くぼすけアプリ</h1>
+  <h1 id="ttl">くぼすけアプリ</h1><img id="deco" class="deco" alt="" hidden>
   <span class="who"><span class="av y" id="whoAv">佑</span><span id="whoNm">佑介</span></span>
 </header>
 
 <section class="view" id="vMenu">
-  <div class="hero"><img src="icon-512.png" alt="くぼすけアプリのアイコン"><h2>くぼすけアプリ</h2><p class="note">佑介とうららの、なんでもアプリ</p></div>
+  <div class="hero"><img src="icon-512.png" alt="くぼすけアプリのアイコン"><img id="heroDeco" class="deco" alt="" hidden><h2>くぼすけアプリ</h2><p class="note">佑介とうららの、なんでもアプリ</p></div>
   <div class="tiles">
-    <button class="tile" data-go="shop"><b>買い物メモ</b><span class="big" id="mCount">0</span><span>まだ買っていないもの</span></button>
-    <button class="tile" data-go="echo"><b>Amazon Echoの話し方</b><span>アレクサへの話しかけ方</span></button>
-    <button class="tile wide" disabled><b>リマインドメモ</b><span>そのうち追加</span></button>
+    <button class="tile" data-go="shop"><b>買い出しメモ</b><span class="big" id="mCount">0</span><span>まだ買っていないもの</span></button>
+    <button class="tile" data-go="remind"><b>リマインド</b><span class="big" id="mRem">0</span><span class="nx" id="mNext"></span></button>
+    <button class="tile" data-go="mic"><b>くぼすけマイク</b><span>声で買い出しメモに追加</span></button>
+    <button class="tile" data-go="talk"><b>Amazon Echoの話し方</b><span>使える言い方の一覧</span></button>
+    <button class="tile wide" data-go="help"><b>使い方ガイド</b><span>できることを全部のせています</span></button>
   </div>
   <p class="sec">このスマホの設定</p>
   <div class="panel">
-    <div class="row"><span>テーマ</span>
-      <div class="sw" id="themes">
-        <button data-t="latte" aria-label="カフェ・ラテ"><i style="background:#f3e9dc"></i><i style="background:#a0613a"></i></button>
-        <button data-t="nordic" aria-label="北欧ナチュラル"><i style="background:#ffffff"></i><i style="background:#5f8a68"></i></button>
-        <button data-t="night" aria-label="ナイト・ダーク"><i style="background:#212329"></i><i style="background:#d9a66a"></i></button>
-      </div></div>
+    <div class="row"><span>テーマ <b id="themeName" style="color:var(--ac2)"></b></span><button class="btn" id="themeBtn">テーマを選ぶ</button></div>
     <div class="row"><span id="acct"></span><button class="btn" id="logout">ログアウト</button></div>
   </div>
 </section>
@@ -198,16 +247,152 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section class="view" id="vEcho" hidden>
-  <p class="note" style="margin:0 0 12px">Amazon Echoにこんなふうに話しかけると、買い物メモに反映されます。</p>
-  <div class="say">
-    <p><b>追加</b>　アレクサ、買い出しメモで<br>卵と牛乳とネギを追加して</p>
-    <p><b>数量つき</b>　アレクサ、買い出しメモで<br>豚肉を2パック追加して</p>
-    <p><b>読み上げ</b>　アレクサ、買い出しメモで<br>今のリストを教えて</p>
-    <p><b>削除</b>　アレクサ、買い出しメモで<br>牛乳を消して</p>
-    <p><b>★</b>　アレクサ、買い出しメモで<br>卵を絶対買うにして</p>
+<section class="view" id="vRemind" hidden>
+  <div id="rlist"></div>
+  <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm"><input id="rIn" placeholder="例：明日の朝8時にゴミ出し" autocomplete="off" enterkeyhint="done"><button class="btn pri">登録</button></form><p class="note">「毎週火曜の朝7時」「30分後」「うららに」「前日にも」も読み取ります。</p></div>
+</section>
+
+<section class="view" id="vMic" hidden>
+  <div class="micv">
+    <p class="note" id="micLead">ボタンを押して話すと、買い出しメモに入ります</p>
+    <button class="mbig" id="mbig" aria-label="話す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <div class="heard" id="heard"></div>
+    <form class="micf" id="micForm" hidden><input id="micIn" placeholder="キーボードのマイクで話してください" autocomplete="off" enterkeyhint="done"><button class="btn pri">追加</button></form>
+    <div class="inst"><b>話し方の例</b><p class="note" style="margin-top:6px">「卵2パックと牛乳、あとネギ」のように、まとめて話すと自動で分けて追加します。</p></div>
   </div>
 </section>
+
+<section class="view gd" id="vTalk" hidden>
+  <p class="note" style="margin:0 0 12px">Amazon Echoには、最初に<b>呼び出し名</b>を言ってから用事を話します。</p>
+  <details open><summary>買い出しメモ（買い物リスト）</summary><div class="bd">
+    <p style="margin:0">「<b>アレクサ、買い出しメモで</b>」に続けて話します。</p>
+    <h4>追加する</h4>
+    <span class="say">卵と牛乳とネギを追加して<small>「と」「、」「あと」で区切ると、まとめて追加できます</small></span>
+    <span class="say">豚肉を2パック追加して<small>数量も読み取ります（2本・3個・1袋 など）</small></span>
+    <p class="note">ほかの言い方：「〇〇を追加」「〇〇追加して」「〇〇を入れて」「〇〇をリストに追加して」「〇〇をリストに入れて」「〇〇を足して」「〇〇をメモして」</p>
+    <h4>読み上げる</h4>
+    <span class="say">リストを教えて</span>
+    <p class="note">ほかの言い方：「今のリストを教えて」「買い物リストを教えて」「リストを読んで」「読み上げて」「何を買えばいい」「何がある」「何が入ってる」</p>
+    <h4>消す</h4>
+    <span class="say">牛乳を消して</span>
+    <p class="note">ほかの言い方：「〇〇を削除して」「〇〇を消去して」「〇〇はいらない」「〇〇をリストから消して」</p>
+    <h4>★（絶対買う）を付ける</h4>
+    <span class="say">卵を絶対買うにして</span>
+    <p class="note">ほかの言い方：「〇〇を絶対にして」「〇〇に星をつけて」「〇〇を重要にして」「〇〇は絶対買って」。リストにないものは、★付きで追加します。</p>
+    <h4>続けて頼む</h4>
+    <span class="say">アレクサ、買い出しメモを開いて<small>「何を追加しますか？」と聞かれるので、「卵を追加して」のように続けて話せます</small></span>
+  </div></details>
+  <details><summary>くぼすけライン（リマインド）<span class="soon">準備中</span></summary><div class="bd">
+    <p style="margin:0">Amazon Echoからリマインドを登録する機能は、これから追加します。今は、アプリの「リマインド」かLINEの「くぼすけ通知」から登録してください。</p>
+  </div></details>
+  <details><summary>「ティルン♪」と鳴ったとき</summary><div class="bd">
+    <p style="margin:0">Alexaが、どの機能に渡せばいいか分からなかったときの音です。</p>
+    <ul><li>呼び出し名が合っているか確認してください（「買い出し<b>アプリ</b>」ではなく「買い出し<b>メモ</b>」）</li><li>「〇〇を追加して」のように、言い終わりまではっきり話してください</li></ul>
+  </div></details>
+</section>
+
+<section class="view gd" id="vHelp" hidden>
+  <p class="note" style="margin:0 0 12px">くぼすけアプリでできることを、全部ここにまとめています。見出しをタップすると開きます。</p>
+  <details open><summary>はじめに</summary><div class="bd">
+    <ul>
+      <li><b>くぼすけアプリ</b>は、佑介とうららの2人だけで使うアプリです。Googleアカウントでログインします</li>
+      <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ反映</b>されます</li>
+      <li>電波がないところでも使えます。つながったら自動で同期します</li>
+      <li>メニューの「<b>買い出しメモ</b>」「<b>リマインド</b>」「<b>くぼすけマイク</b>」から、それぞれの機能を開きます。次に開いたときは、前回見ていた画面から始まります</li>
+    </ul>
+    <div class="tip">画面が古いままのときは、アプリを一度閉じて開き直してください。新しい版に切り替わります。</div>
+  </div></details>
+  <details><summary>買い出しメモ</summary><div class="bd">
+    <h4>追加する</h4>
+    <ul><li>下の入力欄に入れて「追加」。「<b>卵2パックと牛乳、あとネギ</b>」のように、まとめて入れると自動で分けます</li><li>「2パック」「3本」などの数量も読み取ります</li><li>入力欄の横にマイクボタンが出ているスマホでは、押して話すだけで追加できます。出ていないときは、キーボードのマイクで話してください</li></ul>
+    <h4>よく買うもの（上のボタン）</h4>
+    <ul><li>買った回数が多いものが自動で並びます。タップするだけで追加できます</li><li>品物を編集して「<b>よく買うものに固定</b>」をオンにすると、いつも左端（色付き）に出ます</li></ul>
+    <h4>売り場ごとの自動分け</h4>
+    <ul><li>品物は「野菜・果物」「お肉・お魚」などの売り場に自動で分かれます。分からないものは「その他」に入ります</li><li>品物をタップして売り場を変えると、<b>次からその売り場に入るよう覚えます</b>（2人共通）</li><li>「売り場の順番」で、よく行くスーパーの回る順に並べ替えられます</li></ul>
+    <h4>買い物中</h4>
+    <ul><li>左の○をタップすると「買った」になり、下の「購入済み」に移ります。もう一度タップすると戻ります</li><li>☆をタップすると★（絶対買う）になり、売り場の中で一番上に出ます</li><li>買い終わったら「購入済み」の「まとめて削除」で片付けます</li><li>「未購入のみ」にすると、購入済みを隠せます</li></ul>
+    <h4>編集・削除</h4>
+    <ul><li>品物の名前をタップすると、名前・数量・メモ・売り場を変えたり、削除したりできます</li><li>右の丸い「佑」「う」は、誰が追加したかの印です（Amazon Echoから追加したものは印なし）</li><li>間違えて消したときは、下に出る「<b>元に戻す</b>」を押してください（数秒で消えます）</li></ul>
+  </div></details>
+  <details><summary>リマインド</summary><div class="bd">
+    <p style="margin:0">決めた時間に、LINEの「<b>くぼすけ通知</b>」からお知らせが届きます。ふつうは2人のグループ「くぼすけ」に、「うららに〜」のように頼んだものは本人との1対1のトークに届きます。</p>
+    <h4>登録のしかた</h4>
+    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Amazon Echo</b>：<span class="soon">準備中</span></li></ul>
+    <h4>読み取れる日時の言い方</h4>
+    <table>
+      <tr><td>日付</td><td>12/11、12月11日、今日、明日、あさって、金曜、来週の金曜</td></tr>
+      <tr><td>時刻</td><td>19時、19:30、19時半、夜7時、朝8時、午後3時（時刻がないときは朝9時）</td></tr>
+      <tr><td>あとで</td><td>30分後、2時間後、3日後</td></tr>
+      <tr><td>くり返し</td><td>毎日、毎週火曜、毎月25日</td></tr>
+      <tr><td>送り先</td><td>うららに〜、佑介に〜（その人とくぼすけ通知の1対1のトークに届きます。言わなければ2人のグループ）</td></tr>
+      <tr><td>前日にも</td><td>「前日にも」を付けると、前日の夜8時にもお知らせ</td></tr>
+    </table>
+    <h4>通知が届いたら（LINEのボタン）</h4>
+    <table>
+      <tr><td>完了</td><td>1回きりのものは「完了済み」に移ります。くり返しのものは、次の回がそのまま残ります</td></tr>
+      <tr><td>10分後</td><td>10分後にもう一度お知らせします</td></tr>
+      <tr><td>1時間後</td><td>1時間後にもう一度お知らせします</td></tr>
+      <tr><td>明日の同じ時間</td><td>明日の同じ時刻にもう一度お知らせします</td></tr>
+      <tr><td>日時を選ぶ</td><td>カレンダーと時計から、好きな日時を選べます</td></tr>
+    </table>
+    <div class="tip">お知らせのあとにLINEで「<b>3日後</b>」「<b>15時半</b>」「<b>明日の朝9時</b>」のように返信すると、さっきのリマインドをその時間にもう一度お知らせします。</div>
+    <h4>アプリでの確認・変更</h4>
+    <ul><li>「今日」「明日」「これから」に分かれて並びます。お知らせ済みでまだ完了していないものは、上の「通知済み」に出ます</li><li>タップすると、内容・日時・くり返し・送り先・前日のお知らせを変更したり、削除したりできます</li><li>右の✓で完了にします。完了したものは一番下の「完了済み」から元に戻せます</li></ul>
+    <h4>届く場所</h4>
+    <ul><li>今はLINEに届きます。Amazon Echoでの読み上げと、アプリの通知は<span class="soon">準備中</span>です</li></ul>
+    <div class="tip">LINEの無料プランで送れるお知らせは月に200通までです。2人のグループに送ると1回で2通分なので、月100回くらいが目安です。登録したときの返事などは数に入りません。</div>
+  </div></details>
+  <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
+    <h4>はじめて使うとき</h4>
+    <ul><li>LINEで「くぼすけ通知」を友だち追加します（ID：<b>@982efdyt</b>）</li><li>最初に「あなたはどちらですか？」と聞かれるので、自分の名前のボタンを押します</li></ul>
+    <h4>2つのトーク</h4>
+    <table>
+      <tr><td>グループ「くぼすけ」</td><td>佑介・うらら・くぼすけ通知の3人のグループです。2人向けのお知らせが届きます</td></tr>
+      <tr><td>1対1のトーク</td><td>自分とくぼすけ通知だけのトークです。自分あてのお知らせが届きます。下に<b>メニュー</b>が出ています</td></tr>
+    </table>
+    <h4>メニュー（1対1のトークの下）</h4>
+    <table>
+      <tr><td>登録する</td><td>何を・いつ、を順番に聞かれて登録できます</td></tr>
+      <tr><td>一覧を見る</td><td>登録中のリマインドを出します</td></tr>
+      <tr><td>使い方</td><td>LINEでの使い方を短く説明します</td></tr>
+      <tr><td>くぼすけアプリ</td><td>アプリを開きます</td></tr>
+      <tr><td>買い出しメモ</td><td>アプリの買い出しメモを開きます</td></tr>
+      <tr><td>Echoの話し方</td><td>Amazon Echoへの話し方のページを開きます</td></tr>
+    </table>
+    <p class="note">メニューは、トーク画面の下の「メニュー」の文字を押すと閉じたり開いたりできます。パソコン版のLINEには、メニューは出ません。</p>
+    <h4>入力欄の上のボタン</h4>
+    <p style="margin:0">くぼすけ通知が返事をすると、入力欄のすぐ上に「一覧を見る」「登録する」「使い方」などのボタンが出ます。<b>グループでも使えます</b>。ほかのメッセージを送ると消えます。</p>
+    <h4>文字で送ってもOK</h4>
+    <table>
+      <tr><td>12/11 19時 映画の予約</td><td>そのままリマインドを登録</td></tr>
+      <tr><td>リマインド</td><td>登録中の一覧</td></tr>
+      <tr><td>使い方</td><td>LINEでの使い方の説明</td></tr>
+      <tr><td>3日後、15時半 など</td><td>お知らせのあとに送ると、さっきのリマインドをその時間にもう一度お知らせ</td></tr>
+    </table>
+    <div class="tip">グループでは、日時の入ったメッセージ（「明日の朝8時に〜」など）だけに反応して、リマインドとして登録します。ふつうの会話には反応しません。間違えて登録されたときは、返事の「<b>取り消す</b>」を押してください。</div>
+  </div></details>
+  <details><summary>Amazon Echo</summary><div class="bd">
+    <ul><li>「アレクサ、<b>買い出しメモで</b>〜」：買い出しメモの追加・読み上げ・削除・★</li><li>「アレクサ、くぼすけラインで〜」：リマインドの登録<span class="soon">準備中</span></li></ul>
+    <p>使える言い方は、メニューの「<b>Amazon Echoの話し方</b>」に全部のせています。</p>
+  </div></details>
+  <details><summary>くぼすけマイク</summary><div class="bd">
+    <ul><li>大きなマイクボタンを押して話すと、そのまま買い出しメモに入ります</li><li>マイクボタンが使えないスマホでは、入力欄が出ます。キーボードのマイクで話してください</li><li>ホーム画面にマイク専用のアイコンを置く機能は<span class="soon">準備中</span>です</li></ul>
+  </div></details>
+  <details><summary>テーマ（着せかえ）</summary><div class="bd">
+    <ul><li>メニューの「このスマホの設定」→「テーマを選ぶ」から変えられます</li><li>色だけ変わる「色のテーマ」と、柄やイラスト・文字の形まで変わる「着せかえテーマ」があります</li><li>テーマはスマホごとに別々です。相手のスマホには影響しません</li></ul>
+  </div></details>
+  <details><summary>困ったとき</summary><div class="bd">
+    <table>
+      <tr><td>相手の追加が出てこない</td><td>電波を確認して、アプリを開き直してください</td></tr>
+      <tr><td>画面が古いまま</td><td>アプリを閉じて開き直します。2回目で切り替わることがあります</td></tr>
+      <tr><td>間違えて消した</td><td>すぐに出る「元に戻す」を押します。リマインドは「完了済み」からも戻せます</td></tr>
+      <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認してください。送り先が自分だけのものは、1対1のトークに届きます</td></tr>
+      <tr><td>Echoが「ティルン」と鳴る</td><td>呼び出し名（買い出しメモ）を確認して、もう一度話してください</td></tr>
+      <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
+    </table>
+  </div></details>
+</section>
+
 </div>
 
 <div class="ov" id="ov" hidden><div class="sh" id="sh"></div></div>
@@ -217,7 +402,7 @@ button{cursor:pointer}
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, deleteDoc, query, orderBy, limit, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
 /* ===== 設定 ===== */
 const firebaseConfig = {
@@ -296,14 +481,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], order: CATS.slice() };
 let view = ls.get('view', 'menu'), theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Amazon Echoの話し方', help: '使い方ガイド' };
+{ const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
 let fromCache = false, pending = false, unsub = [];
 
-function setTheme(t) {
-  theme = t; ls.set('theme', t); document.documentElement.dataset.app = t;
-  document.querySelector('meta[name=theme-color]').content = { latte: '#f3e9dc', nordic: '#f4f6f2', night: '#16171c' }[t] || '#f3e9dc';
-  document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-}
-setTheme(theme);
 
 function screen(id) { ['vLoad', 'vLogin', 'vDenied', 'vMain'].forEach(v => $(v).hidden = v !== id) }
 
@@ -349,11 +530,13 @@ onAuthStateChanged(auth, user => {
   if (!me) { $('deniedMsg').textContent = email + ' は登録されていません。佑介かうららのGoogleアカウントでログインしてください。'; screen('vDenied'); return }
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
-  screen('vMain'); setView(['menu', 'shop', 'echo'].includes(view) ? view : 'menu');
+  screen('vMain'); setView(view);
   unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
     items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     fromCache = snap.metadata.fromCache; pending = snap.metadata.hasPendingWrites; render();
   }, fail));
+  unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
+  unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
     const d = snap.data() || {};
     meta = { learn: d.learn || {}, buy: d.buy || {}, pinned: d.pinned || [], order: (d.order || []).filter(c => CATS.includes(c)) };
@@ -364,15 +547,14 @@ onAuthStateChanged(auth, user => {
 
 /* ===== 画面切り替え ===== */
 function setView(v) {
+  if (!VIEWS[v]) v = 'menu';
   view = v; ls.set('view', v);
-  $('vMenu').hidden = v !== 'menu'; $('vShop').hidden = v !== 'shop'; $('vEcho').hidden = v !== 'echo';
-  $('back').hidden = v === 'menu';
-  $('ttl').textContent = v === 'shop' ? '買い物メモ' : v === 'echo' ? 'Amazon Echoの話し方' : 'くぼすけアプリ';
+  Object.keys(VIEWS).forEach(k => $('v' + k[0].toUpperCase() + k.slice(1)).hidden = k !== v);
+  $('back').hidden = v === 'menu'; $('ttl').textContent = VIEWS[v];
   window.scrollTo(0, 0); render();
 }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setView(b.dataset.go));
 $('back').onclick = () => setView('menu');
-$('themes').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setTheme(b.dataset.t) });
 
 /* ===== 描画 ===== */
 function render() {
@@ -382,7 +564,10 @@ function render() {
   document.querySelectorAll('#filt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
   const off = !navigator.onLine || (fromCache && pending);
   $('sync').hidden = !off; $('sync').textContent = 'オフラインです。つながったら自動で同期します。';
+  const act = rems.filter(r => !r.fired).sort((a, b) => a.at - b.at);
+  $('mRem').textContent = rems.length; $('mNext').textContent = act[0] ? '次：' + md(act[0].at) + ' ' + act[0].title : '';
   if (view === 'shop') renderShop(todo);
+  if (view === 'remind') renderRem();
 }
 window.addEventListener('online', render); window.addEventListener('offline', render);
 
@@ -491,6 +676,198 @@ function openOrder() {
   sh.onclick = e => { const u = e.target.closest('[data-up],[data-dn]'); if (!u) return; const i = +(u.dataset.up ?? u.dataset.dn), j = u.dataset.up != null ? i - 1 : i + 1; [order[i], order[j]] = [order[j], order[i]]; draw() };
 }
 $('orderBtn').onclick = openOrder;
+
+
+/* ===== テーマ（着せかえ） ===== */
+const TA={"deco": {"cats": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-60%20-70%20240%20120%22%3E%3Cg%20transform%3D%22translate%280%200%29%20scale%281%29%22%3E%0A%3Cpath%20d%3D%22M-40%20-16%20L-36%20-64%20L-6%20-36Z%22%20fill%3D%22%23f0a24e%22/%3E%3Cpath%20d%3D%22M40%20-16%20L36%20-64%20L6%20-36Z%22%20fill%3D%22%23f0a24e%22/%3E%0A%3Cpath%20d%3D%22M-34%20-24%20L-32%20-52%20L-16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%3Cpath%20d%3D%22M34%20-24%20L32%20-52%20L16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%23f0a24e%22/%3E%0A%3Cpath%20d%3D%22M-14%20-32%20q4%2010%200%2016%20M0%20-36%20q4%2010%200%2018%20M14%20-32%20q4%2010%200%2016%22%20stroke%3D%22%23d9792c%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-46%204%20l-8%20-2%20M46%204%20l8%20-2%22%20stroke%3D%22%23d9792c%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%2217%22%20rx%3D%2220%22%20ry%3D%2214%22%20fill%3D%22%23fffaf2%22/%3E%0A%3Cpath%20d%3D%22M-22%200%20q8%20-9%2016%200%20M6%200%20q8%20-9%2016%200%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-5%209%20L5%209%20L0%2015Z%22%20fill%3D%22%23f07a8a%22/%3E%0A%3Cpath%20d%3D%22M0%2015%20q-6%208%20-12%203%20M0%2015%20q6%208%2012%203%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-24%2014%20l-22%20-4%20M-24%2020%20l-22%204%20M24%2014%20l22%20-4%20M24%2020%20l22%204%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%0A%3Cpath%20d%3D%22M-30%2034%20Q0%2046%2030%2034%22%20stroke%3D%22%232f6fd0%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%22-5%22%20y%3D%2240%22%20width%3D%2210%22%20height%3D%2216%22%20rx%3D%225%22%20fill%3D%22%23e3b23c%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%233d82e6%22/%3E%0A%3C/g%3E%3Cg%20transform%3D%22translate%28120%204%29%20scale%281%29%22%3E%0A%3Cpath%20d%3D%22M-40%20-16%20L-36%20-64%20L-6%20-36Z%22%20fill%3D%22%238c939c%22/%3E%3Cpath%20d%3D%22M40%20-16%20L36%20-64%20L6%20-36Z%22%20fill%3D%22%238c939c%22/%3E%0A%3Cpath%20d%3D%22M-34%20-24%20L-32%20-52%20L-16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%3Cpath%20d%3D%22M34%20-24%20L32%20-52%20L16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%238c939c%22/%3E%0A%3Cpath%20d%3D%22M-4%20-40%20C-12%20-24%20-6%20-12%20-2%20-6%20C2%20-14%208%20-26%204%20-40Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M-26%208%20C-20%20-2%20-8%202%200%208%20C8%202%2020%20-2%2026%208%20C30%2030%20-30%2030%20-26%208Z%22%20fill%3D%22%23fff%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%2217%22%20rx%3D%2220%22%20ry%3D%2214%22%20fill%3D%22%23ffffff%22/%3E%0A%3Cpath%20d%3D%22M-22%200%20q8%20-9%2016%200%20M6%200%20q8%20-9%2016%200%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-5%209%20L5%209%20L0%2015Z%22%20fill%3D%22%23f07a8a%22/%3E%0A%3Cpath%20d%3D%22M0%2015%20q-6%208%20-12%203%20M0%2015%20q6%208%2012%203%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-24%2014%20l-22%20-4%20M-24%2020%20l-22%204%20M24%2014%20l22%20-4%20M24%2020%20l22%204%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%0A%0A%3C/g%3E%3C/svg%3E", "couple": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-60%20-10%20250%20170%22%3E%3Cg%20transform%3D%22translate%280%200%29%20scale%281%29%22%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%22122%22%20rx%3D%2238%22%20ry%3D%2230%22%20fill%3D%22%23f4f2ee%22/%3E%0A%3Cpath%20d%3D%22M-14%2094%20Q0%20102%2014%2094%20L12%20104%20Q0%20110%20-12%20104Z%22%20fill%3D%22%23e2ddd4%22/%3E%0A%3Cpath%20d%3D%22M-44%2068%20C-50%2020%20-20%202%200%204%20C20%202%2050%2020%2044%2068%20C43%2078%2040%2084%2036%2086%20L30%2058%20L-30%2058%20L-36%2086%20C-40%2084%20-43%2078%20-44%2068Z%22%20fill%3D%22%231c1714%22/%3E%0A%3Cellipse%20cx%3D%22-36%22%20cy%3D%2266%22%20rx%3D%225%22%20ry%3D%228%22%20fill%3D%22%23f6d2b0%22/%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2266%22%20rx%3D%225%22%20ry%3D%228%22%20fill%3D%22%23f6d2b0%22/%3E%0A%3Cpath%20d%3D%22M-34%2052%20C-36%2082%20-22%20104%200%20106%20C22%20104%2036%2082%2034%2052%20C34%2030%2018%2018%200%2018%20C-18%2018%20-34%2030%20-34%2052Z%22%20fill%3D%22%23f6d2b0%22/%3E%0A%3Cpath%20d%3D%22M-40%2060%20C-44%2018%20-16%204%200%209%20C16%204%2044%2018%2040%2060%20C38%2044%2028%2032%2012%2028%20C6%2026%202%2022%200%2016%20C-2%2022%20-6%2026%20-12%2028%20C-28%2032%20-38%2044%20-40%2060Z%22%20fill%3D%22%231c1714%22/%3E%0A%3Cpath%20d%3D%22M-40%2050%20C-45%2062%20-43%2074%20-38%2082%20C-36%2072%20-34%2062%20-33%2054Z%20M40%2050%20C45%2062%2043%2074%2038%2082%20C36%2072%2034%2062%2033%2054Z%22%20fill%3D%22%231c1714%22/%3E%0A%3Cpath%20d%3D%22M-25%2046%20Q-17%2042%20-8%2045%20M8%2045%20Q17%2042%2025%2046%22%20stroke%3D%22%231c1714%22%20stroke-width%3D%224.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-24%2058%20Q-17%2052%20-9%2058%20Q-17%2063%20-24%2058Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M9%2058%20Q17%2052%2024%2058%20Q17%2063%209%2058Z%22%20fill%3D%22%23fff%22/%3E%0A%3Ccircle%20cx%3D%22-16%22%20cy%3D%2258%22%20r%3D%224.2%22%20fill%3D%22%232c211b%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2258%22%20r%3D%224.2%22%20fill%3D%22%232c211b%22/%3E%0A%3Ccircle%20cx%3D%22-14.8%22%20cy%3D%2256.6%22%20r%3D%221.4%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2217.2%22%20cy%3D%2256.6%22%20r%3D%221.4%22%20fill%3D%22%23fff%22/%3E%0A%3Cpath%20d%3D%22M-25%2057%20Q-17%2050%20-8%2056%20M8%2056%20Q17%2050%2025%2057%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-2%2062%20Q-4%2072%20-1%2074%20Q3%2075%205%2073%22%20stroke%3D%22%23d9a17d%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-14%2082%20Q0%2080%2014%2082%20Q11%2092%200%2093%20Q-11%2092%20-14%2082Z%22%20fill%3D%22%239c3d3a%22/%3E%0A%3Cpath%20d%3D%22M-12.5%2082.5%20Q0%2080.5%2012.5%2082.5%20L11.5%2087%20Q0%2085.5%20-11.5%2087Z%22%20fill%3D%22%23fff%22/%3E%0A%3Cpath%20d%3D%22M-14%2082%20Q0%2080%2014%2082%22%20stroke%3D%22%23a2524a%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cellipse%20cx%3D%22-26%22%20cy%3D%2280%22%20rx%3D%225%22%20ry%3D%223%22%20fill%3D%22%23e9967f%22%20opacity%3D%22.45%22/%3E%3Cellipse%20cx%3D%2226%22%20cy%3D%2280%22%20rx%3D%225%22%20ry%3D%223%22%20fill%3D%22%23e9967f%22%20opacity%3D%22.45%22/%3E%0A%3Cpath%20d%3D%22M48%2016%20l3%20-9%20l3%209%20l9%203%20l-9%203%20l-3%209%20l-3%20-9%20l-9%20-3z%22%20fill%3D%22%23fff6b8%22/%3E%0A%3C/g%3E%3Cg%20transform%3D%22translate%28130%200%29%20scale%281%29%22%3E%0A%3Cpath%20d%3D%22M-42%2056%20C-48%2012%20-18%202%200%204%20C18%202%2048%2012%2042%2056%20C46%2092%2044%20120%2036%20128%20L-36%20128%20C-44%20120%20-46%2092%20-42%2056Z%22%20fill%3D%22%236e4126%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%22124%22%20rx%3D%2236%22%20ry%3D%2228%22%20fill%3D%22%238a5a3c%22/%3E%0A%3Cpath%20d%3D%22M-14%20100%20L0%20112%20L14%20100%22%20stroke%3D%22%236e4630%22%20stroke-width%3D%223%22%20fill%3D%22none%22/%3E%0A%3Cpath%20d%3D%22M-36%2056%20C-38%2088%20-20%20106%200%20106%20C20%20106%2038%2088%2036%2056%20C36%2030%2018%2020%200%2020%20C-18%2020%20-36%2030%20-36%2056Z%22%20fill%3D%22%23ffe8d6%22/%3E%0A%3Cpath%20d%3D%22M-38%2056%20C-40%2020%20-18%208%200%209%20C18%208%2040%2020%2038%2056%20L36%2058%20C34%2055%2033%2056%2031%2059%20C28%2056%2026%2057%2024%2059%20C21%2056%2018%2057%2016%2059%20C13%2056%2010%2057%208%2059%20C5%2056%202%2057%200%2059%20C-2%2057%20-5%2056%20-8%2059%20C-10%2057%20-13%2056%20-16%2059%20C-18%2057%20-21%2056%20-24%2059%20C-26%2057%20-28%2056%20-31%2059%20C-33%2056%20-34%2055%20-36%2058Z%22%20fill%3D%22%236e4126%22/%3E%0A%3Cpath%20d%3D%22M-38%2054%20C-41%2080%20-38%20100%20-33%20114%20M38%2054%20C41%2080%2038%20100%2033%20114%22%20stroke%3D%22%236e4126%22%20stroke-width%3D%229%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%0A%3Cellipse%20cx%3D%22-15%22%20cy%3D%2268%22%20rx%3D%227.5%22%20ry%3D%228.5%22%20fill%3D%22%233a2418%22/%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2268%22%20rx%3D%227.5%22%20ry%3D%228.5%22%20fill%3D%22%233a2418%22/%3E%0A%3Ccircle%20cx%3D%22-12.5%22%20cy%3D%2265%22%20r%3D%222.8%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2265%22%20r%3D%222.8%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22-17%22%20cy%3D%2271%22%20r%3D%221.2%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2271%22%20r%3D%221.2%22%20fill%3D%22%23fff%22/%3E%0A%3Cpath%20d%3D%22M-24%2064%20Q-15%2057%20-6%2063%20M6%2063%20Q15%2057%2024%2064%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-24%2064%20l-4%20-2%20M24%2064%20l4%20-2%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M0%2075%20q-1.5%204%201%205%22%20stroke%3D%22%23e8b49a%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cellipse%20cx%3D%22-24%22%20cy%3D%2282%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23f59aa8%22%20opacity%3D%22.7%22/%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2282%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23f59aa8%22%20opacity%3D%22.7%22/%3E%0A%3Cpath%20d%3D%22M-8%2088%20Q0%2092%208%2088%20Q4%2093%200%2093%20Q-4%2093%20-8%2088Z%22%20fill%3D%22%23e87d8c%22/%3E%0A%3Cpath%20d%3D%22M-8%2088%20Q0%2091%208%2088%22%20stroke%3D%22%23c45a6a%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cg%20transform%3D%22translate%2836%2096%29%22%3E%3Crect%20x%3D%22-9%22%20y%3D%22-2%22%20width%3D%2220%22%20height%3D%2218%22%20rx%3D%228%22%20fill%3D%22%23ffe8d6%22/%3E%3Crect%20x%3D%22-7%22%20y%3D%22-30%22%20width%3D%227%22%20height%3D%2230%22%20rx%3D%223.5%22%20fill%3D%22%23ffe8d6%22%20transform%3D%22rotate%28-12%29%22/%3E%3Crect%20x%3D%222%22%20y%3D%22-30%22%20width%3D%227%22%20height%3D%2230%22%20rx%3D%223.5%22%20fill%3D%22%23ffe8d6%22%20transform%3D%22rotate%2812%29%22/%3E%3C/g%3E%0A%3C/g%3E%3C/svg%3E", "sleep": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-60%20-70%20240%20120%22%3E%3Cg%20transform%3D%22translate%280%200%29%20scale%281%29%22%3E%0A%3Cpath%20d%3D%22M-40%20-16%20L-36%20-64%20L-6%20-36Z%22%20fill%3D%22%23f0a24e%22/%3E%3Cpath%20d%3D%22M40%20-16%20L36%20-64%20L6%20-36Z%22%20fill%3D%22%23f0a24e%22/%3E%0A%3Cpath%20d%3D%22M-34%20-24%20L-32%20-52%20L-16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%3Cpath%20d%3D%22M34%20-24%20L32%20-52%20L16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%23f0a24e%22/%3E%0A%3Cpath%20d%3D%22M-14%20-32%20q4%2010%200%2016%20M0%20-36%20q4%2010%200%2018%20M14%20-32%20q4%2010%200%2016%22%20stroke%3D%22%23d9792c%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-46%204%20l-8%20-2%20M46%204%20l8%20-2%22%20stroke%3D%22%23d9792c%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%2217%22%20rx%3D%2220%22%20ry%3D%2214%22%20fill%3D%22%23fffaf2%22/%3E%0A%3Cpath%20d%3D%22M-22%200%20q8%20-9%2016%200%20M6%200%20q8%20-9%2016%200%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-5%209%20L5%209%20L0%2015Z%22%20fill%3D%22%23f07a8a%22/%3E%0A%3Cpath%20d%3D%22M0%2015%20q-6%208%20-12%203%20M0%2015%20q6%208%2012%203%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-24%2014%20l-22%20-4%20M-24%2020%20l-22%204%20M24%2014%20l22%20-4%20M24%2020%20l22%204%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%0A%3Cpath%20d%3D%22M-30%2034%20Q0%2046%2030%2034%22%20stroke%3D%22%232f6fd0%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%22-5%22%20y%3D%2240%22%20width%3D%2210%22%20height%3D%2216%22%20rx%3D%225%22%20fill%3D%22%23e3b23c%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%233d82e6%22/%3E%0A%3C/g%3E%3Cg%20transform%3D%22translate%28120%204%29%20scale%281%29%22%3E%0A%3Cpath%20d%3D%22M-40%20-16%20L-36%20-64%20L-6%20-36Z%22%20fill%3D%22%238c939c%22/%3E%3Cpath%20d%3D%22M40%20-16%20L36%20-64%20L6%20-36Z%22%20fill%3D%22%238c939c%22/%3E%0A%3Cpath%20d%3D%22M-34%20-24%20L-32%20-52%20L-16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%3Cpath%20d%3D%22M34%20-24%20L32%20-52%20L16%20-36Z%22%20fill%3D%22%23f6a5b0%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2248%22%20ry%3D%2240%22%20fill%3D%22%238c939c%22/%3E%0A%3Cpath%20d%3D%22M-4%20-40%20C-12%20-24%20-6%20-12%20-2%20-6%20C2%20-14%208%20-26%204%20-40Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M-26%208%20C-20%20-2%20-8%202%200%208%20C8%202%2020%20-2%2026%208%20C30%2030%20-30%2030%20-26%208Z%22%20fill%3D%22%23fff%22/%3E%0A%3Cellipse%20cx%3D%220%22%20cy%3D%2217%22%20rx%3D%2220%22%20ry%3D%2214%22%20fill%3D%22%23ffffff%22/%3E%0A%3Cpath%20d%3D%22M-22%200%20q8%20-9%2016%200%20M6%200%20q8%20-9%2016%200%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-5%209%20L5%209%20L0%2015Z%22%20fill%3D%22%23f07a8a%22/%3E%0A%3Cpath%20d%3D%22M0%2015%20q-6%208%20-12%203%20M0%2015%20q6%208%2012%203%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M-24%2014%20l-22%20-4%20M-24%2020%20l-22%204%20M24%2014%20l22%20-4%20M24%2020%20l22%204%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%0A%0A%3C/g%3E%3Ctext%20x%3D%22150%22%20y%3D%22-40%22%20font-size%3D%2234%22%20fill%3D%22%23ffe9a8%22%20font-family%3D%22sans-serif%22%3Ez%20z%3C/text%3E%3C/svg%3E", "veg": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-40%20-80%20260%20170%22%3E%3Cg%20transform%3D%22translate%280%200%29%20rotate%28-10%29%20scale%280.9%29%22%3E%3Crect%20x%3D%22-7%22%20y%3D%22-10%22%20width%3D%2214%22%20height%3D%2290%22%20rx%3D%227%22%20fill%3D%22%23f6f1e4%22/%3E%3Cpath%20d%3D%22M-6%200%20C-14%20-30%20-18%20-50%20-28%20-70%20L-18%20-72%20C-8%20-50%20-2%20-30%202%20-2Z%22%20fill%3D%22%234f9a45%22/%3E%3Cpath%20d%3D%22M5%200%20C12%20-28%2018%20-46%2030%20-62%20L36%20-56%20C24%20-40%2014%20-22%208%202Z%22%20fill%3D%22%236fb35b%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2870%2010%29%20rotate%2810%29%20scale%280.9%29%22%3E%3Cpath%20d%3D%22M-14%20-30%20L14%20-30%20L2%2046%20Q0%2052%20-2%2046Z%22%20fill%3D%22%23f28c28%22/%3E%3Cpath%20d%3D%22M-8%20-10%20l8%202%20M-4%2012%20l7%202%22%20stroke%3D%22%23d46a10%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-30%20l-12%20-22%20M0%20-30%20l2%20-26%20M0%20-30%20l14%20-20%22%20stroke%3D%22%234f9a45%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28140%2020%29%20scale%281%29%22%3E%3Cpath%20d%3D%22M0%20-16%20C-30%20-32%20-40%206%20-24%2024%20C-14%2036%20-4%2030%200%2028%20C4%2030%2014%2036%2024%2024%20C40%206%2030%20-32%200%20-16Z%22%20fill%3D%22%23e04848%22/%3E%3Cpath%20d%3D%22M0%20-16%20q2%20-14%208%20-20%22%20stroke%3D%22%236b4423%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M6%20-26%20q14%20-10%2022%202%20q-12%206%20-22%20-2Z%22%20fill%3D%22%235aa04a%22/%3E%3Cellipse%20cx%3D%22-14%22%20cy%3D%22-4%22%20rx%3D%225%22%20ry%3D%228%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28205%200%29%20rotate%2814%29%20scale%280.8%29%22%3E%3Crect%20x%3D%22-14%22%20y%3D%22-60%22%20width%3D%2228%22%20height%3D%22120%22%20rx%3D%2214%22%20fill%3D%22%23d99a52%22/%3E%3Cpath%20d%3D%22M-8%20-40%20l14%20-8%20M-8%20-14%20l14%20-8%20M-8%2012%20l14%20-8%20M-8%2038%20l14%20-8%22%20stroke%3D%22%23f6d39a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E", "onigiri": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-50%20-50%20100%20100%22%3E%3Cg%20transform%3D%22translate%280%200%29%20scale%281%29%22%3E%3Cpath%20d%3D%22M0%20-40%20C14%20-40%2044%2016%2040%2030%20C36%2042%20-36%2042%20-40%2030%20C-44%2016%20-14%20-40%200%20-40Z%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22-18%22%20y%3D%2212%22%20width%3D%2236%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%2326323a%22/%3E%3Ccircle%20cx%3D%22-10%22%20cy%3D%22-2%22%20r%3D%223%22%20fill%3D%22%232c211b%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%22-2%22%20r%3D%223%22%20fill%3D%22%232c211b%22/%3E%3Cpath%20d%3D%22M-5%205%20q5%205%2010%200%22%20stroke%3D%22%232c211b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E"}, "pat": {"paws": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%3E%3Cg%20transform%3D%22translate%2815%2018%29%22%20fill%3D%22%23d9782f%22%20opacity%3D%220.16%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%224%22%20rx%3D%226%22%20ry%3D%225%22/%3E%3Ccircle%20cx%3D%22-6%22%20cy%3D%22-4%22%20r%3D%222.6%22/%3E%3Ccircle%20cx%3D%22-2%22%20cy%3D%22-7%22%20r%3D%222.6%22/%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%22-7%22%20r%3D%222.6%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%22-4%22%20r%3D%222.6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2845%2048%29%22%20fill%3D%22%238c939c%22%20opacity%3D%220.16%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%224%22%20rx%3D%226%22%20ry%3D%225%22/%3E%3Ccircle%20cx%3D%22-6%22%20cy%3D%22-4%22%20r%3D%222.6%22/%3E%3Ccircle%20cx%3D%22-2%22%20cy%3D%22-7%22%20r%3D%222.6%22/%3E%3Ccircle%20cx%3D%222.5%22%20cy%3D%22-7%22%20r%3D%222.6%22/%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%22-4%22%20r%3D%222.6%22/%3E%3C/g%3E%3C/svg%3E\")", "gingham": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%3E%3Crect%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22none%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2230%22%20height%3D%2260%22%20fill%3D%22%23d94a3a%22%20opacity%3D%22.07%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2260%22%20height%3D%2230%22%20fill%3D%22%23d94a3a%22%20opacity%3D%22.07%22/%3E%3C/svg%3E\")", "pixel": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%224%22%20height%3D%224%22%20fill%3D%22%23fff%22%20opacity%3D%22.5%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2234%22%20width%3D%224%22%20height%3D%224%22%20fill%3D%22%23ffe066%22%20opacity%3D%22.6%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2250%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22/%3E%3Crect%20x%3D%2252%22%20y%3D%226%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%237fd6ff%22%20opacity%3D%22.7%22/%3E%3C/svg%3E\")", "asanoha": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%3E%3Cg%20stroke%3D%22%232b3a67%22%20stroke-width%3D%221%22%20opacity%3D%22.12%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M30%200%20L30%2060%20M0%2015%20L60%2045%20M0%2045%20L60%2015%20M0%200%20L30%2015%20L60%200%20M0%2060%20L30%2045%20L60%2060%20M0%2015%20L0%2045%20M60%2015%20L60%2045%22/%3E%3C/g%3E%3C/svg%3E\")", "yume": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%3E%3Cpath%20d%3D%22M15%2010%20l2%205%20l5%202%20l-5%202%20l-2%205%20l-2%20-5%20l-5%20-2%20l5%20-2z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.8%22/%3E%3Cpath%20transform%3D%22translate%2844%2042%29%20scale%28.5%29%22%20d%3D%22M0%2012%20C-30%20-10%20-16%20-34%200%20-20%20C16%20-34%2030%20-10%200%2012Z%22%20fill%3D%22%23ff9ec7%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2212%22%20r%3D%222.5%22%20fill%3D%22%23b9a6ff%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2246%22%20r%3D%222%22%20fill%3D%22%238fe3ff%22%20opacity%3D%22.7%22/%3E%3C/svg%3E\")", "yasai": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20opacity%3D%22.18%22%3E%3Cpath%20transform%3D%22translate%2814%2016%29%20rotate%2820%29%20scale%28.35%29%22%20d%3D%22M-14%20-30%20L14%20-30%20L2%2046%20Q0%2052%20-2%2046Z%22%20fill%3D%22%23f28c28%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2244%22%20r%3D%227%22%20fill%3D%22%23e04848%22/%3E%3Cpath%20transform%3D%22translate%2844%2015%29%20scale%28.3%29%22%20d%3D%22M-6%200%20C-14%20-30%20-18%20-50%20-28%20-70%20L-18%20-72%20C-8%20-50%20-2%20-30%202%20-2Z%22%20fill%3D%22%234f9a45%22/%3E%3C/g%3E%3C/svg%3E\")", "stars": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2212%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2230%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22/%3E%3Cpath%20d%3D%22M30%2046%20l1.5%204%20l4%201.5%20l-4%201.5%20l-1.5%204%20l-1.5%20-4%20l-4%20-1.5%20l4%20-1.5z%22%20fill%3D%22%23ffe9a8%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2254%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22/%3E%3C/svg%3E\")", "stripe": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2215%22%20height%3D%2260%22%20fill%3D%22%23d8344a%22%20opacity%3D%22.06%22/%3E%3Crect%20x%3D%2230%22%20y%3D%220%22%20width%3D%2215%22%20height%3D%2260%22%20fill%3D%22%23d8344a%22%20opacity%3D%22.06%22/%3E%3C/svg%3E\")"}};
+const TV = ['bg', 'sf', 'ink', 'sub', 'ac', 'ac2', 'line', 'st', 'soft'];
+const THEMES = [
+ {id:'latte',name:'カフェ・ラテ',v:['#f3e9dc','#fffaf3','#3b2a20','#8a6f5c','#a0613a','#6f4e37','#e6d6c3','#d9822b','#efe0cd']},
+ {id:'nordic',name:'北欧ナチュラル',v:['#f4f6f2','#ffffff','#22302a','#66756d','#5f8a68','#3f6448','#dde4dd','#cf9a12','#e7eee6']},
+ {id:'night',name:'ナイト',dark:1,v:['#16171c','#212329','#eeebe5','#a29e95','#d9a66a','#f0c58e','#30323b','#f2b544','#2a2c33']},
+ {id:'sakura',name:'さくら',v:['#fdf0f3','#fffafb','#4a2a33','#946270','#c94f6d','#9e3550','#f3d6de','#e39a2f','#f9e1e7']},
+ {id:'soda',name:'ソーダ',v:['#eaf6fb','#ffffff','#1d3946','#56747f','#1f86b8','#17668f','#cfe6f0','#f0a830','#dcf0f8']},
+ {id:'lemon',name:'レモン',v:['#fffbe6','#ffffff','#3d3518','#7a6f40','#a67c00','#7a5b00','#f1e7b8','#e07a2f','#fbf1c4']},
+ {id:'lavender',name:'ラベンダー',v:['#f4f1fb','#ffffff','#2f2a45','#6e6888','#6a53b8','#4e3f94','#e2dcf2','#e0952f','#e9e3f8']},
+ {id:'matcha',name:'抹茶',v:['#eef1e4','#fbfcf6','#2b3320','#646d50','#5b7d2e','#435f22','#d9dfc6','#c98a2a','#e2e8d2']},
+ {id:'kuha',name:'クーちゃんとはるちゃん',ill:1,deco:'cats',pat:'paws',font:'Kiwi Maru',v:['#fbf1e4','#fffaf2','#3d2a1c','#86694f','#d07024','#8f4d18','#efd9bf','#e05a6a','#f5e3cc']},
+ {id:'shokutaku',name:'ふたりの食卓',ill:1,deco:'couple',pat:'gingham',v:['#fff6e3','#fffdf6','#3b2a20','#86684f','#c9432f','#8f2c1e','#f0dfc0','#e0952f','#fbe9c6']},
+ {id:'dot',name:'ドット絵ゲーム',ill:1,dark:1,deco:'onigiri',pat:'pixel',font:'DotGothic16',css:'.tile,.card,.panel,.btn,.chip,.seg,.seg button,.prev,.inst,.add input,.micf input,.gd details,.sh,.rdone,.mbig{border-radius:0!important}.tile,.card,.panel,.gd details{box-shadow:4px 4px 0 var(--line)}',v:['#1b1f3a','#262b52','#f4f1e8','#aab1d8','#ffcc33','#ffe38a','#3c4380','#ff6b6b','#2f356a']},
+ {id:'wa',name:'和モダン',ill:1,deco:'cats',pat:'asanoha',font:'Zen Old Mincho',v:['#f5f0e6','#fffdf7','#1f2a48','#666a7a','#2b3a67','#1a2547','#e2dccd','#c8463d','#ebe4d4']},
+ {id:'yume',name:'ゆめかわ',ill:1,deco:'cats',pat:'yume',font:'Yusei Magic',v:['#fdf0fb','#ffffff','#5a3a6b','#8f6fa3','#c94f9c','#9a3f7c','#f4d9f0','#5f8cff','#f8e2f6']},
+ {id:'yasai',name:'おやさい畑',ill:1,deco:'veg',pat:'yasai',v:['#f2f5e6','#fffff8','#2f3a1e','#667249','#c96a22','#8f4a14','#dde4c5','#e04848','#e7edd2']},
+ {id:'hoshi',name:'星空とおやすみ猫',ill:1,dark:1,deco:'sleep',pat:'stars',v:['#141a33','#1d2547','#eef0ff','#a6acd0','#ffd36e','#ffe7a8','#2e3866','#ff9a6e','#263063']},
+ {id:'kissa',name:'レトロ喫茶',ill:1,deco:'couple',pat:'stripe',font:'Kiwi Maru',v:['#f7efe2','#fffaf1','#3a1f1a','#846456','#23784b','#1a5c39','#ead9c2','#d8344a','#f0e2cc']}
+];
+function applyTheme() {
+  const t = THEMES.find(x => x.id === theme) || THEMES[0], st = document.documentElement.style;
+  TV.forEach((k, i) => st.setProperty('--' + k, t.v[i]));
+  st.setProperty('--onac', t.dark ? '#1b1408' : '#ffffff'); st.setProperty('--y', t.dark ? '#7fa8dd' : '#4a78b0'); st.setProperty('--u', t.dark ? '#ee8fa5' : '#d0607a');
+  st.colorScheme = t.dark ? 'dark' : 'light';
+  st.setProperty('--pat', t.pat ? TA.pat[t.pat] : 'none');
+  st.setProperty('--font', t.font ? `"${t.font}"` : '"Zen Maru Gothic"');
+  $('themeCss').textContent = t.css || '';
+  document.querySelector('meta[name=theme-color]').content = t.v[0];
+  ['deco', 'heroDeco'].forEach(id => { const e = $(id); if (t.deco) e.src = TA.deco[t.deco]; e.hidden = !t.deco });
+  $('themeName').textContent = t.name;
+}
+function setTheme(t) { theme = t; ls.set('theme', t); applyTheme() }
+function themeCard(t) {
+  const [bg, sf, ink, , ac, , ln] = t.v;
+  return `<button data-th="${t.id}" aria-pressed="${t.id === theme}" style="background:${bg};${t.pat ? `background-image:${TA.pat[t.pat]};` : ''}color:${ink};font-family:${t.font ? `'${t.font}',` : ''}'Zen Maru Gothic',sans-serif">
+  <div style="padding:10px 10px 8px;display:flex;align-items:center;gap:6px;min-height:52px">${t.deco ? `<img src="${TA.deco[t.deco]}" alt="" style="height:34px;width:auto">` : ''}<span style="font-weight:700;font-size:14px;line-height:1.3">${t.name}</span></div>
+  <div style="margin:0 10px 10px;background:${sf};border:1px solid ${ln};border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;border:2px solid ${ac}"></span><span style="font-size:12px;flex:1">卵 ×2</span><span style="background:${ac};color:${t.dark ? '#1b1408' : '#fff'};border-radius:6px;font-size:11px;padding:1px 6px">追加</span></div></button>`;
+}
+function openThemes() {
+  const g = f => THEMES.filter(f).map(themeCard).join('');
+  sh.innerHTML = `<h3>テーマを選ぶ</h3><p class="note">タップするとすぐ切り替わります。このスマホだけに反映されます。</p><p style="margin:4px 0 0;font-weight:700">色のテーマ</p><div class="thg">${g(t => !t.ill)}</div><p style="margin:8px 0 0;font-weight:700">着せかえテーマ</p><p class="note">柄・イラスト・文字の形まで変わります</p><div class="thg">${g(t => t.ill)}</div><div class="acts"><button class="btn pri" id="thX">完了</button></div>`;
+  ov.hidden = false; $('thX').onclick = close;
+  sh.onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; setTheme(b.dataset.th); const y = sh.scrollTop; openThemes(); sh.scrollTop = y };
+}
+$('themeBtn').onclick = openThemes;
+applyTheme();
+
+/* ===== リマインド ===== */
+const W = '日月火水木金土', DAY = 86400000, FAR = 9e15;
+const pad = n => String(n).padStart(2, '0');
+const D = t => new Date(t);
+const hm = t => { const d = D(t); return d.getHours() + ':' + pad(d.getMinutes()) };
+const md = t => { const d = D(t); return `${d.getMonth() + 1}/${d.getDate()}(${W[d.getDay()]})` };
+const full = t => md(t) + ' ' + hm(t);
+const repLabel = r => !r ? '' : r === 'd' ? '毎日' : r[0] === 'w' ? `毎週${W[+r.slice(1)]}曜` : `毎月${r.slice(1)}日`;
+const dayStart = t => { const d = D(t); d.setHours(0, 0, 0, 0); return d.getTime() };
+function z2h(s) { return s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/／/g, '/').replace(/：/g, ':') }
+function parseRem(raw, opt) {
+  opt = opt || {};
+  const now = Date.now(); let t = z2h(raw).trim().replace(/^アレクサ[、,\s]*/, '').replace(/^くぼすけ(ライン|LINE)(で|に)?[、,\s]*/i, '');
+  let to = 'both'; if (/うららに/.test(t)) { to = 'u'; t = t.replace(/うららに/, '') } else if (/(ゆうすけ|佑介)に/.test(t)) { to = 'y'; t = t.replace(/(ゆうすけ|佑介)に/, '') }
+  let pre = false; if (/前日にも(教えて|通知して|知らせて)?/.test(t)) { pre = true; t = t.replace(/[、,]?前日にも(教えて|通知して|知らせて)?/, '') }
+  t = t.replace(/(を|って|と)?(リマインドして|リマインド|通知して|知らせて|送って|教えて)[。]?$/, '');
+  let d = D(now), dateSet = false, timeSet = false, repeat = null, m;
+  if (m = t.match(/(\d+)分後/)) { d = D(now + +m[1] * 60000); dateSet = timeSet = true; t = t.replace(m[0], '') }
+  else if (m = t.match(/(\d+)時間後/)) { d = D(now + +m[1] * 3600000); dateSet = timeSet = true; t = t.replace(m[0], '') }
+  else if (m = t.match(/(\d+)日後/)) { d = D(now); d.setDate(d.getDate() + +m[1]); dateSet = true; t = t.replace(m[0], '') }
+  if (m = t.match(/毎週([日月火水木金土])曜日?/)) { repeat = 'w' + W.indexOf(m[1]); d.setDate(d.getDate() + (W.indexOf(m[1]) - d.getDay() + 7) % 7); dateSet = true; t = t.replace(m[0], '') }
+  else if (m = t.match(/毎月(\d{1,2})日/)) { repeat = 'm' + m[1]; d.setDate(+m[1]); if (dayStart(d) < dayStart(now)) d.setMonth(d.getMonth() + 1); dateSet = true; t = t.replace(m[0], '') }
+  else if (m = t.match(/毎日/)) { repeat = 'd'; t = t.replace(m[0], '') }
+  if (!dateSet) {
+    if (m = t.match(/(?:(\d{4})年)?(\d{1,2})[\/月](\d{1,2})日?/)) { d = new Date(m[1] ? +m[1] : D(now).getFullYear(), +m[2] - 1, +m[3]); if (!m[1] && d.getTime() < dayStart(now)) d.setFullYear(d.getFullYear() + 1); dateSet = true; t = t.replace(m[0], '') }
+    else if (m = t.match(/明後日|あさって/)) { d.setDate(d.getDate() + 2); dateSet = true; t = t.replace(m[0], '') }
+    else if (m = t.match(/明日|あした/)) { d.setDate(d.getDate() + 1); dateSet = true; t = t.replace(m[0], '') }
+    else if (m = t.match(/今日|きょう/)) { dateSet = true; t = t.replace(m[0], '') }
+    else if (m = t.match(/(来週の?)?([日月火水木金土])曜日?/)) { let k = (W.indexOf(m[2]) - d.getDay() + 7) % 7; if (m[1]) k += 7; else if (k === 0) k = 7; d.setDate(d.getDate() + k); dateSet = true; t = t.replace(m[0], '') }
+  }
+  if (!timeSet && (m = t.match(/(朝|午前|昼|午後|夕方|夜)?の?(\d{1,2})(?::(\d{2})|時(半|(\d{1,2})分)?)/))) { let h = +m[2], mi = m[3] ? +m[3] : m[4] === '半' ? 30 : m[5] ? +m[5] : 0; if (/午後|夕方|夜/.test(m[1] || '') && h < 12) h += 12; d.setHours(h, mi, 0, 0); timeSet = true; t = t.replace(m[0], '') }
+  if (!timeSet && (m = t.match(/朝|昼|夕方|夜/))) { d.setHours({ 朝: 8, 昼: 12, 夕方: 17, 夜: 20 }[m[0]], 0, 0, 0); timeSet = true; t = t.replace(m[0], '') }
+  if (!timeSet) { if (opt.base) { const b = D(opt.base); d.setHours(b.getHours(), b.getMinutes(), 0, 0) } else d.setHours(9, 0, 0, 0) }
+  if (d.getTime() <= now) d.setDate(d.getDate() + (repeat && repeat[0] === 'w' ? 7 : 1));
+  const title = t.replace(/^[\s、,のにでをは]+|[\s、,のにでをって]+$/g, '').trim();
+  if (!title) return null;
+  return { title, at: d.getTime(), repeat, to, pre, found: !!(dateSet || timeSet || repeat) };
+}
+function nextOf(r) { const d = D(r.at); do { if (r.repeat === 'd') d.setDate(d.getDate() + 1); else if (r.repeat[0] === 'w') d.setDate(d.getDate() + 7); else d.setMonth(d.getMonth() + 1) } while (d.getTime() <= Date.now()); return d.getTime() }
+const preAt = r => dayStart(r.at) - 4 * 3600000;          // 前日の夜8時
+function fixNext(r) {                                        // くぼすけ通知（サーバー）が見る「次に送る時刻」
+  if (r.pre && preAt(r) <= Date.now()) r.preDone = true;
+  r.preDone = !!r.preDone;
+  r.next = r.fired ? FAR : (r.pre && !r.preDone ? preAt(r) : r.at);
+  return r;
+}
+const remCol = collection(db, SPACE + '/reminders'), doneCol = collection(db, SPACE + '/doneRem');
+let rems = [], doneRems = [];
+const clean = r => { const { id, ...data } = r; return data };
+const toTag = r => r.to === 'u' ? '<span class="tag u">うらら宛て</span>' : r.to === 'y' ? '<span class="tag y">佑介宛て</span>' : '';
+const preview = r => `<b>${esc(full(r.at))}</b>${r.repeat ? '（' + repLabel(r.repeat) + '）' : ''}　${esc(r.title)}${r.to !== 'both' ? '　' + (r.to === 'u' ? 'うらら宛て' : '佑介宛て') : ''}${r.pre ? '　前日にも' : ''}`;
+
+function renderRem() {
+  const list = rems.slice().sort((a, b) => a.at - b.at);
+  const today = dayStart(Date.now()), tmr = today + DAY, after = today + 2 * DAY;
+  const groups = [['通知済み（まだ完了していない）', r => r.fired], ['今日', r => !r.fired && r.at < tmr], ['明日', r => !r.fired && r.at >= tmr && r.at < after], ['これから', r => !r.fired && r.at >= after]];
+  let h = '';
+  groups.forEach(([lab, f]) => {
+    const g = list.filter(f); if (!g.length) return;
+    h += `<div class="rg"><p class="rh">${lab}</p><div class="card">${g.map(r => `<div class="rc" data-rid="${esc(r.id)}"><div class="tm"><b>${hm(r.at)}</b><span>${lab === 'これから' || r.fired ? md(r.at) : ''}</span></div><button class="rb" data-ract="ed"><span class="t">${esc(r.title)}</span><span class="tags">${r.repeat ? `<span class="tag">${repLabel(r.repeat)}</span>` : ''}${toTag(r)}${r.pre ? '<span class="tag">前日にも</span>' : ''}${r.fired ? '<span class="tag fired">通知済み</span>' : ''}${NAMES[r.by] ? `<span class="tag">${NAMES[r.by]}が登録</span>` : ''}</span></button><button class="rdone" data-ract="done" aria-label="完了">✓</button></div>`).join('')}</div></div>`;
+  });
+  if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の欄や、LINEの「くぼすけ通知」から登録できます</div>';
+  if (doneRems.length) h += `<details class="gd" style="margin-top:18px"><summary style="font-size:15px">完了済み（${doneRems.length}）</summary><div class="bd">${doneRems.map(r => `<div class="dl"><span><s>${esc(r.title)}</s><br><small>${full(r.at)}</small></span><button class="btn" data-restore="${esc(r.id)}" style="min-height:36px;padding:4px 10px">元に戻す</button></div>`).join('')}</div></details>`;
+  $('rlist').innerHTML = h;
+}
+$('rIn').oninput = () => { const r = $('rIn').value.trim() ? parseRem($('rIn').value) : null; $('rprev').hidden = !r; if (r) $('rprev').innerHTML = preview(r) };
+$('rForm').onsubmit = e => {
+  e.preventDefault();
+  const r = parseRem($('rIn').value);
+  if (!r) { toast('いつ・何をお知らせするか読み取れませんでした'); return }
+  if (rems.some(x => x.title === r.title && x.at === r.at)) { toast('同じリマインドがもう登録されています'); return }
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: r.pre, preDone: false, ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const ref = doc(remCol);
+  setDoc(ref, data).catch(fail);
+  $('rIn').value = ''; $('rprev').hidden = true;
+  toast('登録しました：' + full(r.at) + ' ' + r.title, () => deleteDoc(ref).catch(fail));
+};
+function completeRem(r) {
+  if (r.repeat) {
+    const before = clean(r);
+    setDoc(doc(remCol, r.id), fixNext({ ...clean(r), at: nextOf(r), fired: false, preDone: false })).catch(fail);
+    toast('完了にしました。次は ' + full(nextOf(r)) + ' です', () => setDoc(doc(remCol, r.id), before).catch(fail));
+    return;
+  }
+  const b = writeBatch(db);
+  b.set(doc(doneCol, r.id), { ...clean(r), doneAt: Date.now(), next: FAR }); b.delete(doc(remCol, r.id)); b.commit().catch(fail);
+  toast('「' + r.title + '」を完了にしました', () => { const u = writeBatch(db); u.set(doc(remCol, r.id), clean(r)); u.delete(doc(doneCol, r.id)); u.commit().catch(fail) });
+}
+$('rlist').onclick = e => {
+  const rs = e.target.closest('[data-restore]');
+  if (rs) {
+    const r = doneRems.find(x => x.id === rs.dataset.restore); if (!r) return;
+    const { doneAt, ...rest } = clean(r);
+    const b = writeBatch(db); b.set(doc(remCol, r.id), fixNext({ ...rest, fired: r.at <= Date.now() })); b.delete(doc(doneCol, r.id)); b.commit().catch(fail);
+    toast('「' + r.title + '」を元に戻しました'); return;
+  }
+  const b = e.target.closest('[data-ract]'); if (!b) return;
+  const r = rems.find(x => x.id === b.closest('.rc').dataset.rid); if (!r) return;
+  if (b.dataset.ract === 'done') completeRem(r); else editRem(r);
+};
+function editRem(r) {
+  const d = D(r.at), dv = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, tv = `${pad(d.getHours())}:${pad(d.getMinutes())}`, rp = r.repeat || '';
+  sh.innerHTML = `<h3>リマインドを編集</h3><label>内容<input id="gT" value="${esc(r.title)}"></label>
+  <div class="two"><label>日付<input type="date" id="gD" value="${dv}"></label><label>時刻<input type="time" id="gH" value="${tv}"></label></div>
+  <div class="two"><label>くり返し<select id="gR"><option value="">なし</option><option value="d"${rp === 'd' ? ' selected' : ''}>毎日</option><option value="w"${rp[0] === 'w' ? ' selected' : ''}>毎週（同じ曜日）</option><option value="m"${rp[0] === 'm' ? ' selected' : ''}>毎月（同じ日）</option></select></label>
+  <label>送り先<select id="gW"><option value="both">2人のグループ</option><option value="y"${r.to === 'y' ? ' selected' : ''}>佑介だけ</option><option value="u"${r.to === 'u' ? ' selected' : ''}>うららだけ</option></select></label></div>
+  <label class="tg">前日の夜8時にもお知らせ<input type="checkbox" id="gP"${r.pre ? ' checked' : ''}></label>
+  <p class="note">${NAMES[r.by] ? NAMES[r.by] + 'が登録' : 'LINEから登録'}</p>
+  <div class="acts"><button class="btn warn" id="gDel">削除</button><button class="btn" id="gX">閉じる</button><button class="btn pri" id="gO">保存</button></div>`;
+  ov.hidden = false;
+  $('gX').onclick = close;
+  $('gDel').onclick = () => { const before = clean(r); deleteDoc(doc(remCol, r.id)).catch(fail); close(); toast('「' + r.title + '」を削除しました', () => setDoc(doc(remCol, r.id), before).catch(fail)) };
+  $('gO').onclick = () => {
+    const [Y, M, Dd] = $('gD').value.split('-').map(Number), [h, mi] = $('gH').value.split(':').map(Number);
+    if (!Y || isNaN(h)) { toast('日付と時刻を入れてください'); return }
+    const nd = new Date(Y, M - 1, Dd, h, mi), v = $('gR').value, before = clean(r);
+    const changedTime = nd.getTime() !== r.at;
+    const data = { ...clean(r), title: $('gT').value.trim() || r.title, at: nd.getTime(), repeat: v === 'w' ? 'w' + nd.getDay() : v === 'm' ? 'm' + nd.getDate() : v || null, to: $('gW').value, pre: $('gP').checked };
+    if (changedTime) { data.fired = nd.getTime() <= Date.now() ? !!r.fired : false; data.preDone = false }
+    setDoc(doc(remCol, r.id), fixNext(data)).catch(fail);
+    close(); toast('保存しました', () => setDoc(doc(remCol, r.id), before).catch(fail));
+  };
+}
+
+/* ===== くぼすけマイク ===== */
+{
+  const SRm = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const useForm = () => { $('micForm').hidden = false; $('micLead').textContent = 'このスマホでは、下の欄にキーボードのマイクで話してください'; $('mbig').hidden = true };
+  if (!SRm) useForm();
+  let rec = null;
+  $('mbig').onclick = () => {
+    if (rec) { rec.stop(); return }
+    rec = new SRm(); rec.lang = 'ja-JP'; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onresult = e => { const t = e.results[0][0].transcript; const list = splitItems(t); if (!list.length) { $('heard').textContent = '聞き取れませんでした'; return } const r = addParsed(list, me); $('heard').textContent = (r.added.length ? r.added.join('、') + ' を追加しました' : '') + (r.dup.length ? '　もうあります：' + r.dup.join('、') : ''); if (r.added.length) toast(r.added.length + '品追加しました', r.undo) };
+    rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') useForm(); else if (e.error !== 'aborted' && e.error !== 'no-speech') $('heard').textContent = 'うまく聞き取れませんでした。もう一度押してください' };
+    rec.onend = () => { rec = null; $('mbig').classList.remove('on'); if ($('heard').textContent === '聞いています…') $('heard').textContent = '' };
+    $('mbig').classList.add('on'); $('heard').textContent = '聞いています…';
+    try { rec.start() } catch (e) { rec = null; $('mbig').classList.remove('on'); useForm() }
+  };
+  $('micForm').onsubmit = e => { e.preventDefault(); const v = $('micIn').value.trim(); if (!v) return; addText(v); $('micIn').value = '' };
+}
 
 /* ===== 音声入力（対応しているスマホだけボタンを出す） ===== */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
