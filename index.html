@@ -224,7 +224,7 @@ button,input,select{font-family:inherit}
     <button class="tile" data-go="shop"><b>買い出しメモ</b><span class="big" id="mCount">0</span><span>まだ買っていないもの</span></button>
     <button class="tile" data-go="remind"><b>リマインド</b><span class="big" id="mRem">0</span><span class="nx" id="mNext"></span></button>
     <button class="tile" data-go="mic"><b>くぼすけマイク</b><span>声で買い出しメモに追加</span></button>
-    <button class="tile" data-go="talk"><b>Echo・Geminiの話し方</b><span>「家族アプリで」の使い方</span></button>
+    <button class="tile" data-go="talk"><b>Echo・Gemini・Siriの話し方</b><span>「家族アプリで」の使い方</span></button>
     <button class="tile wide" data-go="help"><b>使い方ガイド</b><span>できることを全部のせています</span></button>
   </div>
   <p class="sec">このスマホの設定</p>
@@ -268,7 +268,7 @@ button,input,select{font-family:inherit}
 </section>
 
 <section class="view gd" id="vTalk" hidden>
-  <p class="note" style="margin:0 0 12px">Amazon EchoとGeminiには、最初に<b>「家族アプリで」</b>と言ってから用事を話します。覚えるのは次の2つだけです。</p>
+  <p class="note" style="margin:0 0 12px">Amazon EchoとGeminiには、最初に<b>「家族アプリで」</b>と言ってから用事を話します。iPhoneのSiriは、<b>「Hey Siri、家族アプリ」</b>と呼んでから用事を話します。覚えるのは次の2つだけです。</p>
   <div class="tip" style="margin-top:0"><b>買い物は「〜を追加して」</b>　例：家族アプリで、卵と牛乳を追加して<br><b>リマインドは「日時＋〜を登録して」</b>　例：家族アプリで、明日の朝8時にゴミ出しを登録して</div>
   <details open><summary>Amazon Echo</summary><div class="bd">
     <p style="margin:0">「<b>アレクサ、家族アプリで</b>」に続けて話します。Echoでできるのは<b>買い出しメモ</b>だけです（リマインドはできません。理由は下の「Echoでリマインドができない理由」）。</p>
@@ -286,7 +286,7 @@ button,input,select{font-family:inherit}
     <h4>聞き取ってもらうコツ</h4>
     <ul><li>「家族アプリで」のところを、区切ってゆっくり言うと外れにくくなります</li><li>言い終わりの「追加して」まで、はっきり言ってください。言い終わりがないと聞き取ってもらえません</li></ul>
   </div></details>
-  <details open><summary>Gemini（Androidの電源ボタン長押し など）</summary><div class="bd">
+  <details open><summary>Gemini（Androidは電源ボタン長押し、iPhoneはロック画面のマイク）</summary><div class="bd">
     <p style="margin:0">「<b>家族アプリで</b>」に続けて話します。買い出しメモとリマインドの両方ができます。</p>
     <h4>リマインド</h4>
     <span class="say">家族アプリで、明日の夜9時に歯医者の予約を登録して</span>
@@ -300,6 +300,16 @@ button,input,select{font-family:inherit}
       <li>買い物は「買い出し バナナ」のような予定になりますが、取り込むと買い出しメモに入ります</li>
       <li>最初に一度、Geminiに「家族アプリ」のルールを登録しておく必要があります（使い方ガイドの「Gemini」を見てください）</li>
     </ul>
+  </div></details>
+  <details open><summary>Siri（iPhone）</summary><div class="bd">
+    <p style="margin:0">「<b>Hey Siri、家族アプリ</b>」と話しかけて、聞き取りが始まったら用事を話します。<b>2回に分けて話す</b>のがポイントです。買い出しメモとリマインドの両方ができ、「送信」を押さなくても<b>その場ですぐ入ります</b>。</p>
+    <h4>買い物</h4>
+    <span class="say">Hey Siri、家族アプリ<small>（聞き取りが始まったら）</small>卵と牛乳を追加して</span>
+    <h4>リマインド</h4>
+    <span class="say">Hey Siri、家族アプリ<small>（聞き取りが始まったら）</small>明日の朝8時にゴミ出しを登録して</span>
+    <h4>読み上げる</h4>
+    <span class="say">Hey Siri、家族アプリ<small>（聞き取りが始まったら）</small>買い出しメモを読んで</span>
+    <p class="note">「リマインドを教えて」で、登録中のリマインドも読み上げます。使うには、最初に一度ショートカットを作る設定がいります（使い方ガイドの「Siri（iPhone）」を見てください）。</p>
   </div></details>
   <details><summary>Echoでリマインドができない理由</summary><div class="bd">
     <p style="margin:0">Echoには、Alexaにもともと入っている<b>Alexaのリマインダー</b>があります。「リマインドして」「登録して」と言うと、Alexaがそちらを優先してしまい、くぼすけには届きません。</p>
@@ -323,7 +333,7 @@ button,input,select{font-family:inherit}
     </ul>
     <h4>話しかけて使うときのルール</h4>
     <table>
-      <tr><td>呼び名</td><td>Amazon EchoとGeminiでは、最初に「<b>家族アプリで</b>」と言います。LINEとアプリでは呼び名はいりません</td></tr>
+      <tr><td>呼び名</td><td>Amazon EchoとGeminiでは、最初に「<b>家族アプリで</b>」と言います。iPhoneのSiriは「<b>Hey Siri、家族アプリ</b>」と呼んでから話します。LINEとアプリでは呼び名はいりません</td></tr>
       <tr><td>買い物</td><td>「〜を<b>追加して</b>」。例：卵と牛乳を追加して</td></tr>
       <tr><td>リマインド</td><td>日時を入れて「〜を<b>登録して</b>」。例：明日の朝8時にゴミ出しを登録して</td></tr>
     </table>
@@ -345,7 +355,7 @@ button,input,select{font-family:inherit}
   <details><summary>リマインド</summary><div class="bd">
     <p style="margin:0">決めた時間に、LINEの「<b>くぼすけ通知</b>」からお知らせが届きます。ふつうは2人のグループ「くぼすけ」に、「うららに〜」のように頼んだものは本人との1対1のトークに届きます。</p>
     <h4>登録のしかた</h4>
-    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「Echo・Geminiの話し方」の「Echoでリマインドができない理由」）</li></ul>
+    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「Echo・Gemini・Siriの話し方」の「Echoでリマインドができない理由」）</li></ul>
     <h4>読み取れる日時の言い方</h4>
     <table>
       <tr><td>日付</td><td>12/11、12月11日、今日、明日、あさって、金曜、来週の金曜</td></tr>
@@ -389,7 +399,7 @@ button,input,select{font-family:inherit}
       <tr><td>使い方</td><td>LINEでの使い方を短く説明します</td></tr>
       <tr><td>くぼすけアプリ</td><td>アプリを開きます</td></tr>
       <tr><td>買い出しメモ</td><td>アプリの買い出しメモを開きます</td></tr>
-      <tr><td>Echoの話し方</td><td>アプリの「Echo・Geminiの話し方」のページを開きます</td></tr>
+      <tr><td>Echoの話し方</td><td>アプリの「Echo・Gemini・Siriの話し方」のページを開きます</td></tr>
     </table>
     <p class="note">メニューは、トーク画面の下の「メニュー」の文字を押すと閉じたり開いたりできます。パソコン版のLINEには、メニューは出ません。</p>
     <h4>入力欄の上のボタン</h4>
@@ -406,12 +416,18 @@ button,input,select{font-family:inherit}
   </div></details>
   <details><summary>Amazon Echo</summary><div class="bd">
     <ul><li>「アレクサ、<b>家族アプリで</b>〜を追加して」：買い出しメモに追加・読み上げ</li><li>「アレクサ、<b>買い出しメモで</b>〜」：買い出しメモの追加・読み上げ・削除・★</li><li>リマインドは、Echoでは登録も読み上げもできません</li></ul>
-    <p>使える言い方は、メニューの「<b>Echo・Geminiの話し方</b>」に全部のせています。</p>
+    <p>使える言い方は、メニューの「<b>Echo・Gemini・Siriの話し方</b>」に全部のせています。</p>
+  </div></details>
+  <details><summary>Siri（iPhone）</summary><div class="bd">
+    <ul><li>「<b>Hey Siri、家族アプリ</b>」と話しかけ、聞き取りが始まったら「卵と牛乳を追加して」「明日の朝8時にゴミ出しを登録して」のように話します。その場で入り、結果を読み上げます</li><li>「買い出しメモを読んで」「リマインドを教えて」で、中身を読み上げます</li><li>使える言い方は、メニューの「<b>Echo・Gemini・Siriの話し方</b>」にのせています</li></ul>
+    <h4>最初に1回だけやる設定（iPhoneごと）</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を入れます。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
+    <p class="note">受け口のURLは合言葉入りなので、ここにはのせていません。佑介に聞いてください。ほかの人には教えないでください。</p>
   </div></details>
   <details><summary>Gemini</summary><div class="bd">
-    <ul><li>「<b>家族アプリで</b>〜を追加して」で買い出しメモに、「家族アプリで、日時＋〜を登録して」でリマインドに入ります</li><li>「予定を作成しますか？」と出たら「送信」を押します。1〜2分でくぼすけに取り込まれます</li><li>使える言い方は、メニューの「<b>Echo・Geminiの話し方</b>」にのせています</li></ul>
+    <ul><li>「<b>家族アプリで</b>〜を追加して」で買い出しメモに、「家族アプリで、日時＋〜を登録して」でリマインドに入ります</li><li>「予定を作成しますか？」と出たら「送信」を押します。1〜2分でくぼすけに取り込まれます</li><li>使える言い方は、メニューの「<b>Echo・Gemini・Siriの話し方</b>」にのせています</li></ul>
     <h4>最初に1回だけやる設定（1人ずつ）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します（佑介が作って、うららに共有しています）</li><li>Geminiアプリで、右上の自分のアイコン →「Personal Intelligence」→「Instructions for Gemini」（Geminiへの指示）を開きます</li><li>「追加」を押して、下の文をそのまま貼り付けて保存します</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します（佑介が作って、うららに共有しています）</li><li>Geminiアプリで、右上の自分のアイコン →「Personal Intelligence」→「Instructions for Gemini」（Geminiへの指示）を開きます</li><li>「追加」を押して、下の文をそのまま貼り付けて保存します</li><li><b>iPhoneの場合</b>は、ロック画面を長押し →「カスタマイズ」→「ロック画面」→ 時計の下の枠を押して、「Gemini」の「<b>マイクを開く</b>」を置いておくと、ワンタップで話しかけられます（iPhoneは「OK Google」では呼び出せません）</li></ol>
     <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="gemRule">「家族アプリ」は、私とパートナーが使っている買い物メモとリマインドの仕組みで、Googleカレンダーの「家族アプリ」カレンダーにつながっています。Googleファミリーリンクなど、ほかのアプリのことではありません。
 私が「家族アプリで」「家族アプリに」と言ったら、必ずGoogleカレンダーの「家族アプリ」カレンダーに予定を1つ追加してください。ToDoリスト、Google Keep、メモ、ほかのカレンダー、ほかのアプリには入れないでください。
 ・日時があるもの（例：家族アプリで、明日の朝8時にゴミ出しを登録して）は、その日時に、内容をタイトルにした予定にしてください。
@@ -435,6 +451,8 @@ button,input,select{font-family:inherit}
       <tr><td>Echoが「ティルン」と鳴る</td><td>「家族アプリで」を区切ってゆっくり、言い終わりの「追加して」まではっきり言い直してください</td></tr>
       <tr><td>Echoに「誰にリマインドしますか？」と聞かれた</td><td>Alexaのリマインダーです。「キャンセル」と言って止めて、リマインドはGemini・LINE・アプリから登録してください</td></tr>
       <tr><td>スマホに通知が来ない</td><td>メニューの「リマインドの通知」が「オン」になっているか確認します。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可してください。iPhoneはホーム画面のアイコンから開いているかも確認します。アプリをホーム画面から削除して入れ直したときは、通知が「オフ」に戻るので、もう一度「オンにする」を押してください</td></tr>
+      <tr><td>Geminiが「Gmailの設定がオフ」と言う</td><td>Gmailアプリの「設定」→ 自分のアカウント →「データのプライバシー」で、「<b>Google Workspace のスマート機能</b>」だけをオンにします。その下の「他の Google サービスのスマート機能」はオフのままで大丈夫です</td></tr>
+      <tr><td>Siriで「家族アプリ」が動かない</td><td>ショートカットの名前が「家族アプリ」になっているか確認します。違うショートカットが動いたら、似た名前のショートカット（「アプリ」など）の名前を変えてください。「許可しますか？」で「1度だけ許可」を選んだときは、ショートカットアプリで▶を押して、もう一度「常に許可」を選びます</td></tr>
       <tr><td>Geminiで頼んだのに入らない</td><td>Googleカレンダーの「家族アプリ」に予定が入っているか確認します。ほかのカレンダーに入っていたら、「家族アプリで」と言い直してください。「送信」を押し忘れていないかも確認します</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
     </table>
@@ -529,7 +547,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], order: CATS.slice() };
 let view = ls.get('view', 'menu'), theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
-const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Echo・Geminiの話し方', help: '使い方ガイド' };
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Echo・Gemini・Siriの話し方', help: '使い方ガイド' };
 { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
 window.addEventListener('hashchange', () => { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
 let fromCache = false, pending = false, unsub = [];
