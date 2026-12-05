@@ -1,6 +1,6 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v8';
+const CACHE = 'kubosuke-v9';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -53,7 +53,7 @@ self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {} } catch (x) { d = { body: e.data && e.data.text() } }
   e.waitUntil(self.registration.showNotification(d.title || 'くぼすけ', {
     body: d.body || '', tag: d.tag || 'kubosuke', renotify: true,
-    icon: 'icon-192.png', badge: 'icon-192.png', data: { url: './#remind' }
+    icon: 'icon-192.png', badge: 'badge-96.png', data: { url: './#remind' }
   }));
 });
 self.addEventListener('notificationclick', e => {
