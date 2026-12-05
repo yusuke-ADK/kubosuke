@@ -1,7 +1,7 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v15';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const CACHE = 'kubosuke-v16';
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './sc-mic.png', './sc-shop.png', './sc-remind.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
