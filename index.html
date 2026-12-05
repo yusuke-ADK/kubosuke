@@ -329,7 +329,7 @@ button,input,select{font-family:inherit}
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ反映</b>されます</li>
       <li>電波がないところでも使えます。つながったら自動で同期します</li>
       <li>Androidの戻るボタン（◁）を押すと、開いている画面を閉じたり、メニューに戻ったりします</li>
-      <li>メニューの「<b>買い出しメモ</b>」「<b>リマインド</b>」「<b>くぼすけマイク</b>」から、それぞれの機能を開きます。次に開いたときは、前回見ていた画面から始まります</li>
+      <li>メニューの「<b>買い出しメモ</b>」「<b>リマインド</b>」「<b>くぼすけマイク</b>」から、それぞれの機能を開きます。アプリを閉じて開き直すと、いつもこのメニューから始まります（ほかのアプリを見て戻ってきただけなら、見ていた画面のままです）。ホーム画面のアイコン長押しの「マイク」などや、リマインドの通知から開いたときは、その画面が直接開きます</li>
     </ul>
     <h4>話しかけて使うときのルール</h4>
     <table>
@@ -546,7 +546,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], order: CATS.slice() };
-let view = ls.get('view', 'menu'), theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
+let view = 'menu', theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
 const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Echo・Gemini・Siriの話し方', help: '使い方ガイド' };
 { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
 window.addEventListener('hashchange', () => { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
@@ -627,7 +627,7 @@ function setView(v, fromPop) {
     if (v !== 'menu' && onView === 'menu') history.pushState({ k: 'view' }, '');
     else if (v === 'menu' && onView !== 'menu' && history.state && history.state.k === 'view') { ignorePop = true; history.back() }
   }
-  onView = v; view = v; ls.set('view', v); document.body.dataset.view = v;
+  onView = v; view = v; document.body.dataset.view = v;
   Object.keys(VIEWS).forEach(k => $('v' + k[0].toUpperCase() + k.slice(1)).hidden = k !== v);
   $('back').hidden = v === 'menu'; $('ttl').textContent = VIEWS[v];
   window.scrollTo(0, 0); render();
