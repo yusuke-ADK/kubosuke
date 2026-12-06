@@ -1,6 +1,6 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v22';
+const CACHE = 'kubosuke-v23';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './sc-mic.png', './sc-shop.png', './sc-remind.png', './sc-tatekae.png', './themes.js', './tatekae/', './tatekae/index.html', './addhome.js', './go/shop/', './go/shop/manifest.json', './go/rem/', './go/rem/manifest.json', './go/tk/', './go/tk/manifest.json', './go/mic-shop/', './go/mic-shop/manifest.json', './go/mic-rem/', './go/mic-rem/manifest.json', './go/mic-tk/', './go/mic-tk/manifest.json'];
 
 self.addEventListener('install', e => {
@@ -53,7 +53,7 @@ self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {} } catch (x) { d = { body: e.data && e.data.text() } }
   e.waitUntil(self.registration.showNotification(d.title || 'くぼすけ', {
     body: d.body || '', tag: d.tag || 'kubosuke', renotify: true,
-    icon: 'icon-192.png', badge: 'badge-96.png', data: { url: './#remind' }
+    icon: 'icon-192.png', badge: 'badge-96.png', data: { url: d.url || './#remind' }
   }));
 });
 self.addEventListener('notificationclick', e => {
