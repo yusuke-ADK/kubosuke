@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#f3e9dc">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
+<script src="addhome.js"></script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -58,6 +59,37 @@ a.tile{text-decoration:none;color:inherit}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 .tile.wide b{flex:1}
 .tile[disabled]{opacity:.55;cursor:default}
+/* メニュー（アプリ3つ＋それぞれのマイク） */
+.hero.sm{flex-direction:row;gap:14px;text-align:left;padding:2px 2px 6px}
+.hero.sm img{width:64px;border-radius:22%;box-shadow:0 3px 0 var(--line)}
+.hero.sm h2{margin:0;font-size:24px}
+.hero.sm .deco{height:44px;margin:0 0 0 auto}
+.sec2{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 8px;font-size:15px;font-weight:700;color:var(--sub)}.sec2 small{font-size:12px;font-weight:500}
+.apps{display:grid;gap:10px;position:relative}
+.appc{display:flex;align-items:stretch;background:var(--sf);border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:box-shadow .15s}
+.appc.lift{position:relative;z-index:5;box-shadow:0 12px 26px rgba(0,0,0,.24);outline:2px solid var(--ac);transition:none;scale:1.02}
+.appc .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:14px 12px 14px 14px;text-align:left;color:inherit;text-decoration:none;font:inherit}
+.appc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}.appc .ic svg{width:24px;height:24px}
+.ic.shop{background:#3f9d4a}.ic.rem{background:#4a78b0}.ic.tk{background:#dea01e}
+.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px}
+.appc .tx small{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appc .big{flex:none;font-size:28px;font-weight:900;color:var(--ac);line-height:1}
+.appc .arw{flex:none;color:var(--sub);font-size:22px}
+.appc .am{flex:none;width:62px;border:0;border-left:1.5px dashed var(--line);background:var(--soft);display:grid;place-content:center;justify-items:center;gap:2px;color:var(--ink);font:inherit}
+.appc .am svg{width:22px;height:22px}.appc .am small{font-size:10.5px;font-weight:700;color:var(--sub)}
+.am.shop svg{color:#3f9d4a}.am.rem svg{color:#4a78b0}.am.tk svg{color:#c98a0c}
+.appLine{display:block;position:absolute;left:4px;right:4px;height:4px;margin-top:-7px;background:var(--ac);border-radius:2px;pointer-events:none;z-index:6}
+.appLine::before,.appLine::after{content:"";position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--ac)}.appLine::before{left:-6px}.appLine::after{right:-6px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.lk{display:grid;justify-items:center;gap:4px;border:1px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 4px;min-height:64px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.25}
+.lk svg{width:20px;height:20px;color:var(--ac)}
+/* 立替メモの確認・ホーム画面に置く */
+.lbl{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:-6px}
+.pk{display:flex;gap:8px}.pk button{flex:1;min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-weight:700;font-size:15px;color:var(--ink)}
+.pk button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.pk.need button{border-color:#c0392b}
+.warnTx{color:#c0392b;font-weight:700;font-size:13px;margin:0}
+.hs{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.hs img{width:44px;height:44px;border-radius:12px}.hs span{flex:1;font-weight:700}
 .sec{margin:26px 0 10px;font-size:15px;font-weight:700;color:var(--sub)}
 .panel{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:14px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -225,14 +257,26 @@ button,input,select{font-family:inherit}
 </header>
 
 <section class="view" id="vMenu">
-  <div class="hero"><img src="icon-512.png" alt="くぼすけアプリのアイコン"><img id="heroDeco" class="deco" alt="" hidden><h2>くぼすけアプリ</h2><p class="note">佑介とうららの、なんでもアプリ</p></div>
-  <div class="tiles">
-    <button class="tile" data-go="shop"><b>買い出しメモ</b><span class="big" id="mCount">0</span><span>まだ買っていないもの</span></button>
-    <button class="tile" data-go="remind"><b>リマインド</b><span class="big" id="mRem">0</span><span class="nx" id="mNext"></span></button>
-    <a class="tile" href="tatekae/"><b>立替メモ</b><span>ふたりの立て替えを記録・精算</span></a>
-    <button class="tile" data-go="mic"><b>くぼすけマイク</b><span>声で買い出しメモに追加</span></button>
-    <button class="tile" data-go="talk"><b>Echo・Gemini・Siriの話し方</b><span>「家族アプリで」の使い方</span></button>
-    <button class="tile" data-go="help"><b>使い方ガイド</b><span>できることを全部のせています</span></button>
+  <div class="hero sm"><img src="icon-512.png" alt="くぼすけアプリのアイコン"><div><h2>くぼすけアプリ</h2><p class="note">佑介とうららの、なんでもアプリ</p></div><img id="heroDeco" class="deco" alt="" hidden></div>
+  <p class="sec2">アプリ<small>長押しで並べ替え</small></p>
+  <div class="apps" id="apps">
+    <div class="appc" data-app="shop">
+      <button class="go" data-go="shop"><span class="ic shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3" fill="currentColor" stroke="none" opacity=".001"/><path d="M10 8h6M10 12h6M10 16h6"/><circle cx="7.3" cy="8" r=".6"/><circle cx="7.3" cy="12" r=".6"/><circle cx="7.3" cy="16" r=".6"/></svg></span><span class="tx"><b>買い出しメモ</b><small>まだ買っていないもの</small></span><span class="big" id="mCount">0</span></button>
+      <button class="am shop" data-mic="shop" aria-label="買い出しメモのマイク"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>マイク</small></button>
+    </div>
+    <div class="appc" data-app="rem">
+      <button class="go" data-go="remind"><span class="ic rem"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="1.6"/><path d="M6 11a6 6 0 0 1 12 0v4l1.6 2.2H4.4L6 15z"/><circle cx="12" cy="20" r="1.9"/></svg></span><span class="tx"><b>リマインド</b><small id="mNext">これからのお知らせ</small></span><span class="big" id="mRem">0</span></button>
+      <button class="am rem" data-mic="rem" aria-label="リマインドのマイク"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>マイク</small></button>
+    </div>
+    <div class="appc" data-app="tk">
+      <a class="go" href="tatekae/"><span class="ic tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 7 5-7M12 11v9M8 13h8M8 16.5h8"/></svg></span><span class="tx"><b>立替メモ</b><small>ふたりの立て替えを記録・精算</small></span><span class="arw">›</span></a>
+      <button class="am tk" data-mic="tk" aria-label="立替メモのマイク"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>マイク</small></button>
+    </div>
+  </div>
+  <div class="links">
+    <button class="lk" data-go="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>声での話し方</button>
+    <button class="lk" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-3a3 3 0 0 0-3 3"/></svg>使い方ガイド</button>
+    <button class="lk" id="homeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>ホーム画面に置く</button>
   </div>
   <p class="sec">このスマホの設定</p>
   <div class="panel">
@@ -261,22 +305,23 @@ button,input,select{font-family:inherit}
 
 <section class="view" id="vRemind" hidden>
   <div id="rlist"></div>
-  <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm"><input id="rIn" placeholder="例：明日の朝8時にゴミ出し" autocomplete="off" enterkeyhint="done"><button class="btn pri">登録</button></form><p class="note">「毎週火曜の朝7時」「30分後」「うららに」「前日にも」も読み取ります。</p></div>
+  <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm"><input id="rIn" placeholder="例：明日の朝8時にゴミ出し" autocomplete="off" enterkeyhint="done"><button type="button" class="btn mic" id="rMicBtn" aria-label="声で登録" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn pri">登録</button></form><p class="note">「毎週火曜の朝7時」「30分後」「うららに」「前日にも」も読み取ります。</p></div>
 </section>
 
 <section class="view" id="vMic" hidden>
   <div class="micv">
     <p class="note" id="micLead">ボタンを押して話すと、買い出しメモに入ります</p>
     <button class="mbig" id="mbig" aria-label="話す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    <div class="heard" id="heard"></div>
-    <form class="micf" id="micForm" hidden><input id="micIn" placeholder="キーボードのマイクで話してください" autocomplete="off" enterkeyhint="done"><button class="btn pri">追加</button></form>
-    <div class="inst"><b>話し方の例</b><p class="note" style="margin-top:6px">「卵2パックと牛乳、あとネギ」のように、まとめて話すと自動で分けて追加します。</p></div>
+    <div class="heard" id="heard"></div><button class="btn" id="micOpen" hidden></button>
+    <form class="micf" id="micForm" hidden><input id="micIn" placeholder="キーボードのマイクで話してください" autocomplete="off" enterkeyhint="done"><button class="btn pri" id="micGo">追加</button></form>
+    <div class="inst"><b>話し方の例</b><p class="note" style="margin-top:6px" id="micEx">「卵2パックと牛乳、あとネギ」のように、まとめて話すと自動で分けて追加します。</p></div>
   </div>
 </section>
 
 <section class="view gd" id="vTalk" hidden>
-  <p class="note" style="margin:0 0 12px">Amazon EchoとGeminiには、最初に<b>「家族アプリで」</b>と言ってから用事を話します。iPhoneのSiriは、<b>「Hey Siri、家族アプリ」</b>と呼んでから用事を話します。覚えるのは次の2つだけです。</p>
-  <div class="tip" style="margin-top:0"><b>買い物は「〜を追加して」</b>　例：家族アプリで、卵と牛乳を追加して<br><b>リマインドは「日時＋〜を登録して」</b>　例：家族アプリで、明日の朝8時にゴミ出しを登録して</div>
+  <p class="note" style="margin:0 0 12px">Amazon EchoとGeminiには、最初に<b>「家族アプリで」</b>と言ってから用事を話します。iPhoneのSiriは、<b>「Hey Siri、家族アプリ」</b>と呼んでから用事を話します。言い方は決まっていません。<b>日時があればリマインド、なければ買い物</b>に入ります。</p>
+  <div class="tip" style="margin-top:0"><b>買い物</b>　例：家族アプリで、卵と牛乳を追加して／家族アプリで、バナナ買いたい／家族アプリで、ティッシュが切れた<br><b>リマインド（日時を入れる）</b>　例：家族アプリで、明日の朝8時にゴミ出しを登録して／家族アプリで、30分後に洗濯物ってLINEで教えて<br><b>立替メモ（GeminiとSiriだけ）</b>　例：家族アプリで、立替メモ、佑介3000円ドンキで買い出し折半</div>
+  <p class="note">「リマインドで」「通知で」「買い物リストで」「立替メモで」のように、入れたい場所を先に言うと、より確実に振り分けます。</p>
   <details><summary>Amazon Echo</summary><div class="bd">
     <p style="margin:0">「<b>アレクサ、家族アプリで</b>」に続けて話します。Echoでできるのは<b>買い出しメモ</b>だけです（リマインドはできません。理由は下の「Echoでリマインドができない理由」）。</p>
     <h4>追加する</h4>
@@ -294,26 +339,34 @@ button,input,select{font-family:inherit}
     <ul><li>「家族アプリで」のところを、区切ってゆっくり言うと外れにくくなります</li><li>言い終わりの「追加して」まで、はっきり言ってください。言い終わりがないと聞き取ってもらえません</li></ul>
   </div></details>
   <details><summary>Gemini（Androidは電源ボタン長押し、iPhoneはロック画面のマイク）</summary><div class="bd">
-    <p style="margin:0">「<b>家族アプリで</b>」に続けて話します。買い出しメモとリマインドの両方ができます。</p>
+    <p style="margin:0">「<b>家族アプリで</b>」に続けて話します。買い出しメモ・リマインド・立替メモができます。言い方は決まっていないので、ふだんの言葉で話してください。</p>
     <h4>リマインド</h4>
-    <span class="say">家族アプリで、明日の夜9時に歯医者の予約を登録して</span>
+    <span class="say">家族アプリで、明日の夜9時に歯医者の予約を登録して<small>「リマインドして」「通知して」「LINEで教えて」「知らせて」なども使えます</small></span>
     <span class="say">家族アプリで、毎週火曜の朝7時に燃えるゴミを登録して<small>くり返しもOK。「うららに」「佑介に」「前日にも」も使えます</small></span>
     <h4>買い物</h4>
-    <span class="say">家族アプリで、バナナを追加して</span>
+    <span class="say">家族アプリで、バナナを追加して<small>「〜買いたい」「〜が切れた」「買い物リストで〜」なども使えます</small></span>
+    <h4>立替メモ</h4>
+    <span class="say">家族アプリで、立替メモ、佑介3000円ドンキで買い出し折半</span>
+    <span class="say">立替メモで、昨日うらら外食代3000円パスタ代、全額立て替え</span>
+    <ul><li>日付を言わなければ今日、項目を言わなければ「指定なし」、メモを言わなければ空、分け方は「全額」と言わなければ折半になります</li><li><b>払った人</b>と<b>金額</b>を言わなかったときは、Geminiが聞き返します</li><li>最後に「これで追加していいですか？」と聞かれるので、「はい」と答えてから「送信」を押します</li><li>入ると、スマホに「立替メモに追加しました」と通知が来ます。入れられなかったときも通知でお知らせします</li></ul>
     <h4>しくみと注意</h4>
     <ul>
       <li>Geminiは、Googleカレンダーの「<b>家族アプリ</b>」カレンダーに予定として入れます。くぼすけが1〜2分おきにそれを取り込み、カレンダーからは消します</li>
       <li>「予定を作成しますか？」と出たら、カレンダーが「<b>家族アプリ</b>」になっているのを確かめて「<b>送信</b>」を押してください</li>
-      <li>買い物は「買い出し バナナ」のような予定になりますが、取り込むと買い出しメモに入ります</li>
+      <li>買い物は「買い出し バナナ」、立替メモは「立替 12/5 うらら 3000円 …」のような予定になりますが、取り込むとそれぞれ買い出しメモ・立替メモに入ります</li>
+      <li>「くぼすけ相談係」が答えてしまったら、新しいチャットを開いて（相談係が選ばれていない状態で）、もう一度「家族アプリで〜」と言ってください</li>
       <li>最初に一度、Geminiに「家族アプリ」のルールを登録しておく必要があります（使い方ガイドの「Gemini」を見てください）</li>
     </ul>
   </div></details>
   <details><summary>Siri（iPhone）</summary><div class="bd">
-    <p style="margin:0">「<b>Hey Siri、家族アプリ</b>」と話しかけて、聞き取りが始まったら用事を話します。<b>2回に分けて話す</b>のがポイントです。買い出しメモとリマインドの両方ができ、「送信」を押さなくても<b>その場ですぐ入ります</b>。</p>
+    <p style="margin:0">「<b>Hey Siri、家族アプリ</b>」と話しかけて、聞き取りが始まったら用事を話します。<b>2回に分けて話す</b>のがポイントです。買い出しメモ・リマインド・立替メモができ、「送信」を押さなくても<b>その場ですぐ入ります</b>。言い方は決まっていません。</p>
     <h4>買い物</h4>
     <span class="say">Hey Siri、家族アプリ<small>（聞き取りが始まったら）</small>卵と牛乳を追加して</span>
     <h4>リマインド</h4>
     <span class="say">Hey Siri、家族アプリ<small>（聞き取りが始まったら）</small>明日の朝8時にゴミ出しを登録して</span>
+    <h4>立替メモ</h4>
+    <span class="say">Hey Siri、家族アプリ<small>（聞き取りが始まったら）</small>立替メモ、2500円スーパー</span>
+    <ul><li>足りないことがあると、Siriが「どちらが払いましたか？」「金額はいくらですか？」と聞き返します。続けて「うらら」「3000円」のように答えてください</li><li>最後に「これで立替メモに追加していいですか？」と聞かれるので、「はい」で追加、「やめる」で取りやめ。「いや、4000円」のように言い直すこともできます</li><li>「私」「俺」と言うと、そのiPhoneの持ち主が払ったことになります</li></ul>
     <h4>読み上げる</h4>
     <span class="say">Hey Siri、家族アプリ<small>（聞き取りが始まったら）</small>買い出しメモを読んで</span>
     <p class="note">「リマインドを教えて」で、登録中のリマインドも読み上げます。使うには、最初に一度ショートカットを作る設定がいります（使い方ガイドの「Siri（iPhone）」を見てください）。</p>
@@ -336,20 +389,24 @@ button,input,select{font-family:inherit}
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ反映</b>されます</li>
       <li>電波がないところでも使えます。つながったら自動で同期します</li>
       <li>Androidの戻るボタン（◁）を押すと、開いている画面を閉じたり、メニューに戻ったりします</li>
-      <li>メニューの「<b>買い出しメモ</b>」「<b>リマインド</b>」「<b>立替メモ</b>」「<b>くぼすけマイク</b>」から、それぞれの機能を開きます。アプリを閉じて開き直すと、いつもこのメニューから始まります（ほかのアプリを見て戻ってきただけなら、見ていた画面のままです）。ホーム画面のアイコン長押しの「マイク」などや、リマインドの通知から開いたときは、その画面が直接開きます</li>
+      <li>メニューの「<b>買い出しメモ</b>」「<b>リマインド</b>」「<b>立替メモ</b>」から、それぞれの機能を開きます。アプリを閉じて開き直すと、いつもこのメニューから始まります（ほかのアプリを見て戻ってきただけなら、見ていた画面のままです）。ホーム画面に置いたアイコンや、リマインドの通知から開いたときは、その画面が直接開きます</li>
+      <li>それぞれの右側の「<b>マイク</b>」を押すと、その機能に声で入れられます（くわしくは「マイク」の見出し）</li>
+      <li>3つの並び順は、<b>長押しして浮いたら指をすべらせて</b>、線が出た場所で離すと入れ替えられます。並び順はスマホごとに覚えます（相手のスマホには影響しません）</li>
+      <li>メニューの下の「<b>声での話し方</b>」「<b>使い方ガイド</b>」「<b>ホーム画面に置く</b>」から、説明やショートカットの置き方を開きます</li>
     </ul>
     <h4>話しかけて使うときのルール</h4>
     <table>
       <tr><td>呼び名</td><td>Amazon EchoとGeminiでは、最初に「<b>家族アプリで</b>」と言います。iPhoneのSiriは「<b>Hey Siri、家族アプリ</b>」と呼んでから話します。LINEとアプリでは呼び名はいりません</td></tr>
-      <tr><td>買い物</td><td>「〜を<b>追加して</b>」。例：卵と牛乳を追加して</td></tr>
-      <tr><td>リマインド</td><td>日時を入れて「〜を<b>登録して</b>」。例：明日の朝8時にゴミ出しを登録して</td></tr>
+      <tr><td>買い物</td><td><b>日時がない</b>ものは買い物。例：卵と牛乳を追加して／バナナ買いたい／ティッシュが切れた</td></tr>
+      <tr><td>リマインド</td><td><b>日時がある</b>ものはリマインド。例：明日の朝8時にゴミ出しを登録して／30分後に洗濯物ってLINEで教えて</td></tr>
+      <tr><td>立替メモ</td><td>「<b>立替メモ</b>」と言うか、誰がいくら払ったかを話す（GeminiとSiriだけ）。例：立替メモ、佑介3000円ドンキで買い出し折半</td></tr>
     </table>
     <p class="note">日時が入っていればリマインドに、入っていなければ買い出しメモに、くぼすけが自動で振り分けます。どちらに入れたかは、毎回返事で伝えます。</p>
     <div class="tip">画面が古いままのときは、アプリを一度閉じて開き直してください。新しい版に切り替わります。</div>
   </div></details>
   <details><summary>買い出しメモ</summary><div class="bd">
     <h4>追加する</h4>
-    <ul><li>下の入力欄に入れて「追加」。「<b>卵2パックと牛乳、あとネギ</b>」のように、まとめて入れると自動で分けます</li><li>「2パック」「3本」などの数量も読み取ります</li><li>入力欄の横にマイクボタンが出ているスマホでは、押して話すだけで追加できます。出ていないときは、キーボードのマイクで話してください</li><li>Amazon Echo・Gemini・Siri・LINEからも追加できます（それぞれの見出しを見てください）</li></ul>
+    <ul><li>下の入力欄に入れて「追加」。「<b>卵2パックと牛乳、あとネギ</b>」のように、まとめて入れると自動で分けます</li><li>「2パック」「3本」などの数量も読み取ります</li><li>入力欄の横にマイクボタンが出ているスマホでは、押して話すだけで追加できます。出ていないときは、キーボードのマイクで話してください。メニューの買い出しメモの「<b>マイク</b>」からも追加できます</li><li>Amazon Echo・Gemini・Siri・LINEからも追加できます（それぞれの見出しを見てください）</li></ul>
     <h4>よく買うもの（上のボタン）</h4>
     <ul><li>買った回数が多いものが自動で並びます。タップするだけで追加できます</li><li>品物を編集して「<b>よく買うものに固定</b>」をオンにすると、いつも左端（色付き）に出ます</li></ul>
     <h4>売り場ごとの自動分け</h4>
@@ -362,7 +419,7 @@ button,input,select{font-family:inherit}
   <details><summary>リマインド</summary><div class="bd">
     <p style="margin:0">決めた時間に、LINEの「<b>くぼすけ通知</b>」からお知らせが届きます。ふつうは2人のグループ「くぼすけ」に、「うららに〜」のように頼んだものは本人との1対1のトークに届きます。</p>
     <h4>登録のしかた</h4>
-    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Siri</b>（iPhone）：「Hey Siri、家族アプリ」→ 聞き取りが始まったら「明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「Echo・Gemini・Siriの話し方」の「Echoでリマインドができない理由」）</li></ul>
+    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>アプリのマイク</b>：リマインド画面の欄の横のマイクボタンか、メニューのリマインドの「<b>マイク</b>」を押して「明日の朝8時にゴミ出し」のように話すと、<b>すぐ登録</b>されます。間違えたときは下に出る「元に戻す」を押します。日時が聞き取れなかったときは登録せずにお知らせします</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Siri</b>（iPhone）：「Hey Siri、家族アプリ」→ 聞き取りが始まったら「明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「声での話し方」の「Echoでリマインドができない理由」）</li></ul>
     <h4>読み取れる日時の言い方</h4>
     <table>
       <tr><td>日付</td><td>12/11、12月11日、今日、明日、あさって、金曜、来週の金曜</td></tr>
@@ -392,9 +449,13 @@ button,input,select{font-family:inherit}
     <div class="tip">LINEの無料プランで送れるお知らせは月に200通までです。2人のグループに送ると1回で2通分なので、月100回くらいが目安です。登録したときの返事などは数に入りません。</div>
   </div></details>
   <details><summary>立替メモ</summary><div class="bd">
-    <ul><li>ふたりで立て替えたお金を記録して、精算する機能です。メニューの「<b>立替メモ</b>」から開きます</li><li>使い方（記録のしかた、テンプレート、精算、電卓など）は、前からある立替メモと<b>まったく同じ</b>です。記録もそのまま引き継いでいます</li><li>見た目は、くぼすけアプリで選んだ<b>着せかえテーマ</b>に合わせて変わります</li><li>左上の「<b>‹ メニュー</b>」で、くぼすけアプリのメニューに戻ります</li><li>前の立替メモのアドレスやアイコンから開いても、自動でこちらに移ります</li></ul>
+    <ul><li>ふたりで立て替えたお金を記録して、精算する機能です。メニューの「<b>立替メモ</b>」から開きます</li><li>使い方（記録のしかた、テンプレート、精算、電卓など）は、前からある立替メモと<b>まったく同じ</b>です。記録もそのまま引き継いでいます</li><li>見た目は、くぼすけアプリで選んだ<b>着せかえテーマ</b>に合わせて変わります</li><li>左上の「<b>‹ メニュー</b>」で、くぼすけアプリのメニューに戻ります。その横の「<b>声で追加</b>」で、立替メモのマイクが開きます</li><li>前の立替メモのアドレスやアイコンから開いても、自動でこちらに移ります</li></ul>
+    <h4>アプリのマイクで登録する</h4>
+    <ul><li>メニューの立替メモの「<b>マイク</b>」（立替メモの画面なら上の「声で追加」）を押して、「佑介3000円ドンキで買い出し折半」のように話します</li><li>聞き取った内容が<b>確認の画面</b>に並びます。日付・払った人・金額・項目・メモ・分け方をその場で直して、「<b>これで追加</b>」を押すと入ります</li><li>払った人や金額を言わなかったときは、赤く出るので選んだり入れたりしてください。「私」「俺」と言うと、そのスマホの持ち主になります</li></ul>
+    <h4>声で登録する（Gemini・Siri）</h4>
+    <ul><li>Geminiは「<b>家族アプリで、立替メモ、佑介3000円ドンキで買い出し折半</b>」、Siriは「Hey Siri、家族アプリ」→「<b>立替メモ、佑介3000円ドンキで買い出し折半</b>」のように話します</li><li>日付を言わなければ今日、項目を言わなければ「指定なし」、メモを言わなければ空、分け方は「全額」と言わなければ折半です</li><li>払った人と金額を言わなかったときは聞き返されます。最後に「これで追加していいですか？」に「はい」と答えると入ります</li><li>項目は、立替メモの項目の名前（「外食代」「日用品」など）をそのまま言うと選ばれます</li><li>Amazon EchoとLINEからは登録できません</li></ul>
     <h4>ホーム画面に立替メモ専用のアイコンを置く</h4>
-    <ul><li><b>Android</b>：ホーム画面の「くぼすけアプリ」のアイコンを長押しすると「<b>立替メモ</b>」が出ます。長押ししたまま指をずらして離すと、専用アイコンとして置けます</li><li><b>iPhone</b>：Safariで立替メモを開き（くぼすけアプリのメニュー →「立替メモ」を開いたときのアドレス <b>yusuke-adk.github.io/kubosuke/tatekae/</b>）、共有ボタン →「<b>ホーム画面に追加</b>」を押します。「立替メモ」という名前で、¥マークの付いたアイコンが置けます</li><li>iPhoneでは、新しいアイコンから最初に開いたとき、「この端末の持ち主」をもう一度選ぶことがあります（記録は消えません）</li></ul>
+    <ul><li>メニューの「<b>ホーム画面に置く</b>」から置けます（「ホーム画面に置く」の見出しを見てください）</li><li>前に置いた立替メモのアイコンも、そのまま使えます。iPhoneでは、新しいアイコンから最初に開いたとき、「この端末の持ち主」をもう一度選ぶことがあります（記録は消えません）</li></ul>
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
@@ -411,7 +472,7 @@ button,input,select{font-family:inherit}
       <tr><td>使い方</td><td>LINEでの使い方を短く説明します</td></tr>
       <tr><td>くぼすけアプリ</td><td>アプリを開きます</td></tr>
       <tr><td>買い出しメモ</td><td>アプリの買い出しメモを開きます</td></tr>
-      <tr><td>Echoの話し方</td><td>アプリの「Echo・Gemini・Siriの話し方」のページを開きます</td></tr>
+      <tr><td>Echoの話し方</td><td>アプリの「声での話し方」のページを開きます</td></tr>
     </table>
     <p class="note">メニューは、トーク画面の下の「メニュー」の文字を押すと閉じたり開いたりできます。パソコン版のLINEには、メニューは出ません。</p>
     <h4>入力欄の上のボタン</h4>
@@ -428,28 +489,52 @@ button,input,select{font-family:inherit}
   </div></details>
   <details><summary>Amazon Echo</summary><div class="bd">
     <ul><li>「アレクサ、<b>家族アプリで</b>〜を追加して」：買い出しメモに追加・読み上げ</li><li>「アレクサ、<b>買い出しメモで</b>〜」：買い出しメモの追加・読み上げ・削除・★</li><li>リマインドは、Echoでは登録も読み上げもできません</li></ul>
-    <p>使える言い方は、メニューの「<b>Echo・Gemini・Siriの話し方</b>」に全部のせています。</p>
+    <p>使える言い方は、メニューの「<b>声での話し方</b>」に全部のせています。</p>
   </div></details>
   <details><summary>Siri（iPhone）</summary><div class="bd">
-    <ul><li>「<b>Hey Siri、家族アプリ</b>」と話しかけ、聞き取りが始まったら「卵と牛乳を追加して」「明日の朝8時にゴミ出しを登録して」のように話します。その場で入り、結果を読み上げます</li><li>「買い出しメモを読んで」「リマインドを教えて」で、中身を読み上げます</li><li>使える言い方は、メニューの「<b>Echo・Gemini・Siriの話し方</b>」にのせています</li></ul>
+    <ul><li>「<b>Hey Siri、家族アプリ</b>」と話しかけ、聞き取りが始まったら「卵と牛乳を追加して」「明日の朝8時にゴミ出しを登録して」「立替メモ、2500円スーパー」のように話します。その場で入り、結果を読み上げます。Siriが聞き返したら、続けて答えます</li><li>「買い出しメモを読んで」「リマインドを教えて」で、中身を読み上げます</li><li>使える言い方は、メニューの「<b>声での話し方</b>」にのせています</li></ul>
     <h4>最初に1回だけやる設定（iPhoneごと）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を入れます。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を入れます。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）。これで、Siriが聞き返したときだけ続けて答えられます</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
     <p class="note">受け口のURLは合言葉入りなので、ここにはのせていません。佑介に聞いてください。ほかの人には教えないでください。</p>
   </div></details>
   <details><summary>Gemini</summary><div class="bd">
-    <ul><li>「<b>家族アプリで</b>〜を追加して」で買い出しメモに、「家族アプリで、日時＋〜を登録して」でリマインドに入ります</li><li>「予定を作成しますか？」と出たら「送信」を押します。1〜2分でくぼすけに取り込まれます</li><li>使える言い方は、メニューの「<b>Echo・Gemini・Siriの話し方</b>」にのせています</li></ul>
+    <ul><li>「<b>家族アプリで</b>」に続けて話すと、日時があればリマインド、なければ買い出しメモ、「立替メモ」や誰がいくら払ったかの話なら立替メモに入ります</li><li>「予定を作成しますか？」と出たら「送信」を押します。1〜2分でくぼすけに取り込まれます</li><li>使える言い方は、メニューの「<b>声での話し方</b>」にのせています</li></ul>
     <h4>最初に1回だけやる設定（1人ずつ）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します（佑介が作って、うららに共有しています）</li><li>Geminiアプリで、右上の自分のアイコン →「Personal Intelligence」→「Instructions for Gemini」（Geminiへの指示）を開きます</li><li>「追加」を押して、下の文をそのまま貼り付けて保存します</li><li><b>iPhoneの場合</b>は、ロック画面を長押し →「カスタマイズ」→「ロック画面」→ 時計の下の枠を押して、「Gemini」の「<b>マイクを開く</b>」を置いておくと、ワンタップで話しかけられます（iPhoneは「OK Google」では呼び出せません）</li></ol>
-    <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="gemRule">「家族アプリ」は、私とパートナーが使っている買い物メモとリマインドの仕組みで、Googleカレンダーの「家族アプリ」カレンダーにつながっています。Googleファミリーリンクなど、ほかのアプリのことではありません。
-私が「家族アプリで」「家族アプリに」と言ったら、必ずGoogleカレンダーの「家族アプリ」カレンダーに予定を1つ追加してください。ToDoリスト、Google Keep、メモ、ほかのカレンダー、ほかのアプリには入れないでください。
-・日時があるもの（例：家族アプリで、明日の朝8時にゴミ出しを登録して）は、その日時に、内容をタイトルにした予定にしてください。
-・「毎週火曜」「毎月25日」などのくり返しは、くり返しの予定にはせず、1回だけの予定にして、タイトルの先頭に「毎週火曜」のようにそのまま書いてください。
-・「うららに」「佑介に」「前日にも」という言葉は、タイトルにそのまま残してください。
-・日時がないもの（例：家族アプリで、卵と牛乳を追加して）は買い物です。タイトルを「買い出し 卵と牛乳」のように「買い出し」で始めて、今から10分後の予定にしてください。時刻は聞き返さないでください。</div>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します（佑介が作って、うららに共有しています）</li><li>Geminiアプリで、右上の自分のアイコン →「Personal Intelligence」→「Instructions for Gemini」（Geminiへの指示）を開きます</li><li>「追加」を押して、下の文をそのまま貼り付けて保存します。前の文が入っているときは、前の文を消してから貼り付けてください</li><li><b>iPhoneの場合</b>は、ロック画面を長押し →「カスタマイズ」→「ロック画面」→ 時計の下の枠を押して、「Gemini」の「<b>マイクを開く</b>」を置いておくと、ワンタップで話しかけられます（iPhoneは「OK Google」では呼び出せません）</li></ol>
+    <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="gemRule">「家族アプリ」は、私とパートナー（佑介とうらら）が使っている、買い物メモ・リマインド・立替メモの仕組みで、Googleカレンダーの「家族アプリ」カレンダーにつながっています。Googleファミリーリンクなど、ほかのアプリのことではありません。
+私が「家族アプリで」「立替メモで」「買い物リストで」「リマインドで」などと言ったら、言い方が決まった形でなくても何をしたいかをくみ取り、必ずGoogleカレンダーの「家族アプリ」カレンダーに予定を1つ追加してください。ToDoリスト、Google Keep、メモ、ほかのカレンダー、ほかのアプリ、スキル（くぼすけ相談係など）は使わないでください。
+次の3つのどれかに振り分けます。
+【リマインド】日時や「〜分後」があるもの（「リマインドして」「通知して」「LINEで教えて」「登録して」など言い方は問いません）。その日時に、用事だけをタイトルにした予定にしてください。「毎週火曜」「毎月25日」などのくり返しは1回だけの予定にして、タイトルの先頭に「毎週火曜」のようにそのまま書いてください。「うららに」「佑介に」「前日にも」はタイトルに残してください。
+【買い物】日時がないもの（「追加して」「買いたい」「切れた」など）。タイトルを「買い出し 卵と牛乳」のように「買い出し」で始め、今から10分後の予定にしてください。時刻は聞き返さないでください。
+【立替メモ】「立替」「立て替え」「折半」「全額」や、誰がいくら払ったかの話。次を読み取ってください。
+・日付：言わなければ今日
+・払った人：佑介かうらら。「私」「俺」ならタイトルにも「私」と書く。言っていなければ必ず「どちらが払いましたか？」と聞く
+・金額：言っていなければ必ず「金額はいくらですか？」と聞く
+・項目（食費、外食代、日用品、家賃、光熱水費、交通費、娯楽・レジャー、旅行、その他など）：言わなければ書かない
+・メモ：言わなければ書かない
+・分け方：ふつうは「折半」。「全額」「全部立て替え」なら「全額」
+そろったら「12月5日、うららが払った、外食代、3000円、メモ パスタ代、全額。これで追加していいですか？」のように確認し、「はい」と言われてから、タイトルを「立替 12/5 うらら 3000円 外食代 パスタ代 全額」の形にして、今から10分後の予定にしてください。</div>
     <button class="btn" id="gemCopy" style="width:100%">この文をコピーする</button>
   </div></details>
-  <details><summary>くぼすけマイク</summary><div class="bd">
-    <ul><li>大きなマイクボタンを押して話すと、そのまま買い出しメモに入ります</li><li>マイクボタンが使えないスマホでは、入力欄が出ます。キーボードのマイクで話してください</li><li><b>Androidは、ホーム画面にマイク専用のアイコンを置けます。</b>ホーム画面の「くぼすけアプリ」のアイコンを長押しすると、「立替メモ」「くぼすけマイク」「買い出しメモ」「リマインド」が出ます。タップするとその画面がすぐ開きます。「くぼすけマイク」を長押ししたまま指をずらして離すと、ホーム画面に専用のアイコンとして置けます</li><li>長押ししても出てこないときは、1日ほど待つと出るようになります。それでも出ないときは、「くぼすけアプリ」のアイコンをホーム画面から削除して、Chromeでアプリのページを開き、もう一度「ホーム画面に追加」してください。買い出しメモやリマインドは消えませんが、<b>リマインドの通知とテーマは元に戻る</b>ので、メニューの「リマインドの通知」をもう一度オンにして、テーマも選び直してください</li><li>iPhoneには、この長押しのメニューがありません。アプリを開いて、メニューの「くぼすけマイク」を押してください</li></ul>
+  <details><summary>マイク</summary><div class="bd">
+    <p style="margin:0">メニューの3つの機能には、それぞれ右側に「<b>マイク</b>」が付いています。押すとその機能のマイクの画面が開きます。</p>
+    <table>
+      <tr><td>買い出しメモ</td><td>大きなマイクボタンを押して「卵2パックと牛乳、あとネギ」のように話すと、<b>すぐ追加</b>されます</td></tr>
+      <tr><td>リマインド</td><td>「明日の朝8時にゴミ出し」のように日時と用事を話すと、<b>すぐ登録</b>されます。「元に戻す」で取り消せます</td></tr>
+      <tr><td>立替メモ</td><td>「佑介3000円ドンキで買い出し折半」のように話すと、<b>確認の画面</b>が出ます。直してから「これで追加」</td></tr>
+    </table>
+    <ul><li>マイクの画面の「〇〇を開く」で、その機能の画面に移れます</li><li>マイクボタンが使えないスマホでは、入力欄が出ます。キーボードのマイクで話してください</li><li>前にホーム画面に置いた「くぼすけマイク」のアイコンは、そのまま買い出しメモのマイクとして使えます</li></ul>
+  </div></details>
+  <details><summary>ホーム画面に置く（ショートカット）</summary><div class="bd">
+    <p style="margin:0">メニューの下の「<b>ホーム画面に置く</b>」から、次の6つを、それぞれ専用のアイコンとしてホーム画面に置けます。押すとその画面がすぐ開きます。</p>
+    <ul><li>買い出しメモ・リマインド・立替メモ（くぼすけのイラストに印が付いたアイコン）</li><li>買い出しメモのマイク（緑）・リマインドのマイク（青）・立替メモのマイク（黄色）</li></ul>
+    <h4>Android</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの「ホーム画面に置く」で、置きたいものの「<b>置く</b>」を押します</li><li>Chromeで専用のページが開くので、「<b>ホーム画面に置く</b>」を押します</li><li>いつもの追加の画面が出たら「<b>インストール</b>」（または「追加」）を押します</li></ol>
+    <ul><li>「ホーム画面に置く」のボタンが出ないときは、Chromeの右上の「︙」→「ホーム画面に追加」→「インストール」を押します</li><li>くぼすけアプリとログインは共通なので、置いたアイコンからそのまま使えます</li></ul>
+    <h4>iPhone</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの「ホーム画面に置く」で、置きたいものの「<b>アドレスをコピー</b>」を押します</li><li><b>Safari</b>を開いて、アドレス欄に貼り付けて開きます</li><li>共有ボタン（四角から上向きの矢印）→「<b>ホーム画面に追加</b>」→「<b>追加</b>」を押します</li><li>置いたアイコンを最初に開いたときだけ、<b>Googleでのログイン</b>がいります（iPhoneはアイコンごとに保存場所が別になる仕組みのため）。通知とテーマも、くぼすけアプリ本体のアイコンで設定してください</li></ol>
+    <h4>アイコン長押しのメニュー（Android）</h4>
+    <ul><li>ホーム画面の「くぼすけアプリ」のアイコンを長押しすると、「買い出しメモ」「リマインド」「立替メモ」が出ます（Chromeの決まりで3つまでです）。長押ししたまま指をずらして離しても、アイコンとして置けます</li><li>長押ししても出てこないときは、1日ほど待つと出るようになります</li></ul>
   </div></details>
   <details><summary>テーマ（着せかえ）</summary><div class="bd">
     <ul><li>メニューの「このスマホの設定」→「テーマを選ぶ」から変えられます</li><li>色だけ変わる「色のテーマ」と、背景の景色・イラスト・文字の形まで変わる「着せかえテーマ」があります</li><li>テーマはスマホごとに別々です。相手のスマホには影響しません</li><li>選んだテーマは、<b>立替メモの見た目にも反映</b>されます</li></ul>
@@ -464,8 +549,14 @@ button,input,select{font-family:inherit}
       <tr><td>Echoに「誰にリマインドしますか？」と聞かれた</td><td>Alexaのリマインダーです。「キャンセル」と言って止めて、リマインドはGemini・Siri・LINE・アプリから登録してください</td></tr>
       <tr><td>スマホに通知が来ない</td><td>メニューの「リマインドの通知」が「オン」になっているか確認します。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可してください。iPhoneはホーム画面のアイコンから開いているかも確認します。アプリをホーム画面から削除して入れ直したときは、通知が「オフ」に戻るので、もう一度「オンにする」を押してください</td></tr>
       <tr><td>Geminiが「Gmailの設定がオフ」と言う</td><td>Gmailアプリの「設定」→ 自分のアカウント →「データのプライバシー」で、「<b>Google Workspace のスマート機能</b>」だけをオンにします。その下の「他の Google サービスのスマート機能」はオフのままで大丈夫です</td></tr>
+      <tr><td>Geminiで頼んだら「くぼすけ相談係」が答えた</td><td>相談係は使い方の質問用です。新しいチャットを開いて（相談係が選ばれていない状態で）、もう一度「家族アプリで〜」と言ってください。何度も出るときは佑介に伝えてください</td></tr>
+      <tr><td>立替メモに入らない（Gemini）</td><td>「立替メモに入れられませんでした」の通知が来たら、払った人か金額が抜けています。もう一度、払った人と金額を入れて言い直してください。Googleカレンダーの「家族アプリ」に「立替 …」の予定が残っていないかも確認します</td></tr>
+      <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（使い方ガイドの「Siri（iPhone）」の設定）。5分以上たつと聞き返した話は消えるので、最初から言い直してください</td></tr>
       <tr><td>Siriで「家族アプリ」が動かない</td><td>ショートカットの名前が「家族アプリ」になっているか確認します。違うショートカットが動いたら、似た名前のショートカット（「アプリ」など）の名前を変えてください。「許可しますか？」で「1度だけ許可」を選んだときは、ショートカットアプリで▶を押して、もう一度「常に許可」を選びます</td></tr>
       <tr><td>Geminiで頼んだのに入らない</td><td>Googleカレンダーの「家族アプリ」に予定が入っているか確認します。ほかのカレンダーに入っていたら、「家族アプリで」と言い直してください。「送信」を押し忘れていないかも確認します</td></tr>
+      <tr><td>マイクボタンが出ない・使えない</td><td>マイクの画面で入力欄が出ているスマホは、キーボードのマイクで話してください。初めて使うときに「マイクの使用を許可しますか？」と出たら「許可」を押します</td></tr>
+      <tr><td>立替メモのマイクで「保存できませんでした」と出る</td><td>電波を確認して、もう一度「これで追加」を押してください。続くときは佑介に伝えてください</td></tr>
+      <tr><td>ホーム画面に置いたアイコンで、ログインを求められた（iPhone）</td><td>iPhoneの仕組みで、アイコンごとに最初の1回だけログインがいります。佑介かうららのGoogleアカウントでログインしてください</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
     </table>
   </div></details>
@@ -480,8 +571,8 @@ button,input,select{font-family:inherit}
 <script src="themes.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, deleteDoc, query, orderBy, limit, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, deleteDoc, getDoc, query, orderBy, limit, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
 /* ===== 設定 ===== */
 const firebaseConfig = {
@@ -514,6 +605,13 @@ const PROTECT=['とうもろこし','ところてん','さといも','とんか�
 const KN={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
 const TSU={'ひとつ':1,'ふたつ':2,'みっつ':3,'よっつ':4,'いつつ':5};
 function kanjiNum(s){if(s.includes('十')){const p=s.split('十');return (p[0]?KN[p[0]]||1:1)*10+(p[1]?KN[p[1]]||0:0)}return KN[s]||1}
+/* 頭の言葉（家族アプリで・立替メモで など）と、言い終わり（リマインドして・登録して など） */
+function stripHead(t){let hint='',prev;do{prev=t;t=t.replace(/^(hey\s*siri|ヘイ\s*シリ|シリ|アレクサ|alexa|オーケーグーグル|ok\s*google|ねえグーグル)[、,。\s]*/i,'').replace(/^(家族アプリ|かぞくアプリ|家族のアプリ|くぼすけ(アプリ|ライン|LINE|システム)?)(で|に|の|から|へ|を使って)?[、,。\s]*/i,'');let m;
+ if(m=t.match(/^(立替メモ|立て替えメモ|建て替えメモ|たてかえメモ|立替|立て替え|建て替え|たてかえ)(で|に|へ|を)?[、,。\s]*/)){hint='tk';t=t.slice(m[0].length)}
+ else if(m=t.match(/^(リマインド|リマインダー|通知|お知らせ|LINE|ライン|アラーム|予定)(で|に|へ|として)[、,。\s]*/i)){hint='rem';t=t.slice(m[0].length)}
+ else if(m=t.match(/^(買い出しメモ|買いだしメモ|かいだしメモ|買い物リスト|買物リスト|かいものリスト|買い物メモ|買い物|買い出し|お買い物)(で|に|へ|として|の)?[、,。\s]*/)){hint='shop';t=t.slice(m[0].length)}}while(t!==prev);return{t:t.trim(),hint}}
+const REM_END=/[、,\s]*(を|って|と|の|で)?(リマインドしといて|リマインドしておいて|リマインドして|リマインド|通知しといて|通知しておいて|通知して|通知|お知らせして|お知らせ|知らせといて|知らせておいて|知らせて|教えといて|教えておいて|教えて|送って|登録しといて|登録しておいて|登録して|登録|予定に入れて|予定入れて|予定追加して|入れといて|入れておいて|入れて|追加しといて|追加しておいて|追加して|追加|セットしといて|セットして|設定しといて|設定して|予約して|メモしといて|メモしておいて|メモして|メモ|覚えといて|覚えておいて|忘れないように(教えて|言って|して|通知して)?|思い出させて|声かけて|言って|呼んで|アラーム(かけて|して|を?セットして)?|お願いします|お願い|ください|下さい|ね|よ)[。！!？?\s]*$/;
+function stripRemEnd(t){let prev;do{prev=t;t=t.replace(REM_END,'')}while(t!==prev&&t);return t}
 function toHalf(s){return s.replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ')}
 function dictCat(name){let best='',cat='その他';for(const c in DICT)for(const k of DICT[c])if(name.includes(k)&&k.length>best.length){best=k;cat=c}return cat}
 function allCats(){const ex=((typeof meta!=='undefined'&&meta.extra)||[]).filter(c=>c&&!CATS.includes(c));return CATS.filter(c=>c!=='その他').concat(ex,['その他'])}
@@ -542,9 +640,9 @@ function splitTo(chunk){
   return out.map(s=>s.replace(/\u0001(\d+)\u0002/g,(_,i)=>keep[+i]));
 }
 function splitItems(text){
-  let t=toHalf(text).trim().replace(/^(アレクサ|alexa)[、,。\s]*/i,'').replace(/^くぼすけ(買い物|かいもの)メモ(で|に)?[、,\s]*/,'');
+  let t=stripHead(toHalf(text).trim()).t.replace(/^くぼすけ(買い物|かいもの)メモ(で|に)?[、,\s]*/,'');
   let prev;
-  do{prev=t;t=t.replace(/(を)?(追加しといて|追加しておいて|追加して|追加|ついかして|ついか|入れといて|入れて|いれて|買ってきて|買っといて|買って|かってきて|お願いします|お願い|おねがい|ください|下さい|リストに)$/,'').replace(/[。！!\s]+$/,'').replace(/を$/,'')}while(t!==prev);
+  do{prev=t;t=t.replace(/(を|が|も)?(買い物リストに|買い出しメモに|リストに|メモに)?(追加しといて|追加しておいて|追加して|追加|ついかして|ついか|入れといて|入れておいて|入れて|いれて|登録しといて|登録して|登録|メモしといて|メモして|書いといて|書いておいて|書いて|買ってきて|買っといて|買っておいて|買って|かってきて|買いたい|買わなきゃ|買わないと|買わなくちゃ|買う|買うことにする|買いに行く|欲しい|ほしい|要る|いる|必要|切れた|切れそう|切れてる|きれた|なくなった|無くなった|なくなりそう|ない|お願いします|お願い|おねがい|ください|下さい)$/,'').replace(/[。！!？?\s]+$/,'').replace(/(を|が|も)$/,'')}while(t!==prev);
   const res=[];
   t.split(/[、,，。・\/\s]+|あとは|あと|それと|それから|および|及び/).map(s=>s.trim()).filter(Boolean)
    .forEach(ch=>splitTo(ch).forEach(p=>{p=p.trim();if(p){const q=parseQty(p);if(q.name)res.push(q)}}));
@@ -564,9 +662,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], extra: [], order: CATS.slice() };
 let view = 'menu', theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
-const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'くぼすけマイク', talk: 'Echo・Gemini・Siriの話し方', help: '使い方ガイド' };
-{ const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
-window.addEventListener('hashchange', () => { const hv = { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#mic': 'mic', '#help': 'help', '#menu': 'menu' }[location.hash]; if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'マイク', talk: '声での話し方', help: '使い方ガイド' };
+let micMode = 'shop';
+const MICH = { '#mic': 'shop', '#mic-shop': 'shop', '#mic-rem': 'rem', '#mic-tk': 'tk' };
+const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#help': 'help', '#menu': 'menu' }[h] };
+{ const hv = hashView(location.hash); if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
+window.addEventListener('hashchange', () => { const hv = hashView(location.hash); if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
 let fromCache = false, pending = false, unsub = [];
 
 
@@ -647,10 +748,11 @@ function setView(v, fromPop) {
   }
   onView = v; view = v; document.body.dataset.view = v;
   Object.keys(VIEWS).forEach(k => $('v' + k[0].toUpperCase() + k.slice(1)).hidden = k !== v);
-  $('back').hidden = v === 'menu'; $('ttl').textContent = VIEWS[v];
+  $('back').hidden = v === 'menu'; $('ttl').textContent = v === 'mic' ? MICS[micMode].t : VIEWS[v]; if (v === 'mic') micSetup();
   window.scrollTo(0, 0); render();
 }
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => setView(b.dataset.go));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (appDragged) return; setView(b.dataset.go) });
+document.querySelectorAll('[data-mic]').forEach(b => b.onclick = () => { if (appDragged) return; micMode = b.dataset.mic; setView('mic') });
 $('back').onclick = () => setView('menu');
 
 /* ===== 描画 ===== */
@@ -880,10 +982,10 @@ const dayStart = t => { const d = D(t); d.setHours(0, 0, 0, 0); return d.getTime
 function z2h(s) { return s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/／/g, '/').replace(/：/g, ':') }
 function parseRem(raw, opt) {
   opt = opt || {};
-  const now = Date.now(); let t = z2h(raw).trim().replace(/^アレクサ[、,\s]*/, '').replace(/^くぼすけ(ライン|LINE)(で|に)?[、,\s]*/i, '');
+  const now = Date.now(); let t = stripHead(z2h(raw).trim()).t;
   let to = 'both'; if (/うららに/.test(t)) { to = 'u'; t = t.replace(/うららに/, '') } else if (/(ゆうすけ|佑介)に/.test(t)) { to = 'y'; t = t.replace(/(ゆうすけ|佑介)に/, '') }
   let pre = false; if (/前日にも(教えて|通知して|知らせて)?/.test(t)) { pre = true; t = t.replace(/[、,]?前日にも(教えて|通知して|知らせて)?/, '') }
-  t = t.replace(/(を|って|と)?(リマインドして|リマインド|通知して|知らせて|送って|教えて)[。]?$/, '');
+  t = stripRemEnd(t);
   let d = D(now), dateSet = false, timeSet = false, repeat = null, m;
   if (m = t.match(/(\d+)分後/)) { d = D(now + +m[1] * 60000); dateSet = timeSet = true; t = t.replace(m[0], '') }
   else if (m = t.match(/(\d+)時間後/)) { d = D(now + +m[1] * 3600000); dateSet = timeSet = true; t = t.replace(m[0], '') }
@@ -902,6 +1004,7 @@ function parseRem(raw, opt) {
   if (!timeSet && (m = t.match(/朝|昼|夕方|夜/))) { d.setHours({ 朝: 8, 昼: 12, 夕方: 17, 夜: 20 }[m[0]], 0, 0, 0); timeSet = true; t = t.replace(m[0], '') }
   if (!timeSet) { if (opt.base) { const b = D(opt.base); d.setHours(b.getHours(), b.getMinutes(), 0, 0) } else d.setHours(9, 0, 0, 0) }
   if (d.getTime() <= now) d.setDate(d.getDate() + (repeat && repeat[0] === 'w' ? 7 : 1));
+  t = stripRemEnd(t.replace(/(って|と)?[、,\s]*(LINE|ライン|スマホ|携帯|通知|プッシュ)((で|に|へ)[、,\s]*|$)/gi, ' ').replace(/\s+/g, ' ').trim());
   const title = t.replace(/^[\s、,のにでをは]+|[\s、,のにでをって]+$/g, '').trim();
   if (!title) return null;
   return { title, at: d.getTime(), repeat, to, pre, found: !!(dateSet || timeSet || repeat) };
@@ -934,6 +1037,19 @@ function renderRem() {
   $('rlist').innerHTML = h;
 }
 $('rIn').oninput = () => { const r = $('rIn').value.trim() ? parseRem($('rIn').value) : null; $('rprev').hidden = !r; if (r) $('rprev').innerHTML = preview(r) };
+// 文からリマインドを登録する（入力欄・マイク共通）。結果の文を返す
+function addRemText(text) {
+  const r = parseRem(text);
+  if (!r) return { ok: false, msg: 'いつ・何をお知らせするか読み取れませんでした' };
+  if (!r.found) return { ok: false, msg: `「${r.title}」をいつお知らせするか聞き取れませんでした。「明日の朝8時に${r.title}」のように、日時も一緒に話してください` };
+  if (rems.some(x => x.title === r.title && x.at === r.at)) return { ok: false, msg: '同じリマインドがもう登録されています' };
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: r.pre, preDone: false, ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const ref = doc(remCol);
+  setDoc(ref, data).catch(fail);
+  const msg = '登録しました：' + full(r.at) + (r.repeat ? '（' + repLabel(r.repeat) + '）' : '') + ' ' + r.title;
+  toast(msg, () => deleteDoc(ref).catch(fail));
+  return { ok: true, msg };
+}
 $('rForm').onsubmit = e => {
   e.preventDefault();
   const r = parseRem($('rIn').value);
@@ -999,23 +1115,199 @@ function editRem(r) {
   };
 }
 
-/* ===== くぼすけマイク ===== */
-{
-  const SRm = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const useForm = () => { $('micForm').hidden = false; $('micLead').textContent = 'このスマホでは、下の欄にキーボードのマイクで話してください'; $('mbig').hidden = true };
-  if (!SRm) useForm();
+/* ===== マイク（買い出しメモ・リマインド・立替メモ） ===== */
+const MICS = {
+  shop: { t: '買い出しマイク', lead: 'ボタンを押して話すと、買い出しメモに入ります', ex: '「卵2パックと牛乳、あとネギ」のように、まとめて話すと自動で分けて追加します。', go: '追加', open: ['買い出しメモを開く', () => setView('shop')] },
+  rem: { t: 'リマインドマイク', lead: 'ボタンを押して話すと、リマインドに登録します', ex: '「明日の朝8時にゴミ出し」「毎週火曜の朝7時に燃えるゴミ」「30分後に洗濯物」のように、日時と用事を一緒に話します。「うららに」「前日にも」も使えます。', go: '登録', open: ['リマインドを開く', () => setView('remind')] },
+  tk: { t: '立替マイク', lead: 'ボタンを押して話すと、確認の画面が出ます', ex: '「佑介3000円ドンキで買い出し折半」「昨日うらら外食代3000円パスタ代、全額立て替え」のように話します。日付を言わなければ今日、分け方は「全額」と言わなければ折半です。払った人や金額は、確認の画面で選び直せます。', go: '確認', open: ['立替メモを開く', () => { location.href = 'tatekae/' }] }
+};
+const SRm = window.SpeechRecognition || window.webkitSpeechRecognition;
+let micForm = !SRm;
+function micSetup() {
+  const m = MICS[micMode];
+  $('micLead').textContent = micForm ? 'このスマホでは、下の欄にキーボードのマイクで話してください' : m.lead;
+  $('micEx').textContent = m.ex; $('micGo').textContent = m.go;
+  $('micForm').hidden = !micForm; $('mbig').hidden = micForm;
+  $('heard').textContent = ''; $('micOpen').hidden = false; $('micOpen').textContent = m.open[0]; $('micOpen').onclick = m.open[1];
+}
+// 聞き取った文を、それぞれの場所へ
+function voiceTo(mode, t) {
+  if (mode === 'shop') {
+    const list = splitItems(t); if (!list.length) return '聞き取れませんでした';
+    const r = addParsed(list, me); if (r.added.length) toast(r.added.length + '品追加しました', r.undo);
+    return (r.added.length ? r.added.join('、') + ' を追加しました' : '') + (r.dup.length ? '　もうあります：' + r.dup.join('、') : '');
+  }
+  if (mode === 'rem') return addRemText(t).msg;
+  openTk(t); return '「' + t + '」';
+}
+function listen(btn, onText, onFail) {
   let rec = null;
-  $('mbig').onclick = () => {
+  btn.onclick = () => {
     if (rec) { rec.stop(); return }
     rec = new SRm(); rec.lang = 'ja-JP'; rec.interimResults = false; rec.maxAlternatives = 1;
-    rec.onresult = e => { const t = e.results[0][0].transcript; const list = splitItems(t); if (!list.length) { $('heard').textContent = '聞き取れませんでした'; return } const r = addParsed(list, me); $('heard').textContent = (r.added.length ? r.added.join('、') + ' を追加しました' : '') + (r.dup.length ? '　もうあります：' + r.dup.join('、') : ''); if (r.added.length) toast(r.added.length + '品追加しました', r.undo) };
-    rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') useForm(); else if (e.error !== 'aborted' && e.error !== 'no-speech') $('heard').textContent = 'うまく聞き取れませんでした。もう一度押してください' };
-    rec.onend = () => { rec = null; $('mbig').classList.remove('on'); if ($('heard').textContent === '聞いています…') $('heard').textContent = '' };
-    $('mbig').classList.add('on'); $('heard').textContent = '聞いています…';
-    try { rec.start() } catch (e) { rec = null; $('mbig').classList.remove('on'); useForm() }
+    rec.onresult = e => onText(e.results[0][0].transcript);
+    rec.onerror = e => { if (e.error !== 'aborted' && e.error !== 'no-speech') onFail(e.error) };
+    rec.onend = () => { rec = null; btn.classList.remove('on'); if (btn === $('mbig') && $('heard').textContent === '聞いています…') $('heard').textContent = '' };
+    btn.classList.add('on'); if (btn === $('mbig')) $('heard').textContent = '聞いています…';
+    try { rec.start() } catch (e) { rec = null; btn.classList.remove('on'); onFail('start') }
   };
-  $('micForm').onsubmit = e => { e.preventDefault(); const v = $('micIn').value.trim(); if (!v) return; addText(v); $('micIn').value = '' };
 }
+if (SRm) {
+  listen($('mbig'), t => { $('heard').textContent = voiceTo(micMode, t) }, err => {
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'start') { micForm = true; micSetup() } else $('heard').textContent = 'うまく聞き取れませんでした。もう一度押してください';
+  });
+  $('micBtn').hidden = false; listen($('micBtn'), t => { addText(t) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'));
+  $('rMicBtn').hidden = false; listen($('rMicBtn'), t => { const r = addRemText(t); if (!r.ok) toast(r.msg) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'));
+}
+$('micForm').onsubmit = e => { e.preventDefault(); const v = $('micIn').value.trim(); if (!v) return; $('heard').textContent = voiceTo(micMode, v); $('micIn').value = '' };
+
+/* ===== 立替メモ（声で追加。立替メモ用のFirebaseに書き込む） ===== */
+const PAIR_CFG = { apiKey: 'AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU', authDomain: 'pair-app-61a15.firebaseapp.com', projectId: 'pair-app-61a15', storageBucket: 'pair-app-61a15.firebasestorage.app', messagingSenderId: '547054744435', appId: '1:547054744435:web:8988a8932afaf118e10b06' };
+let pairP = null;
+function pair() {
+  if (!pairP) pairP = (async () => { const app = initializeApp(PAIR_CFG, 'pair'); await signInAnonymously(getAuth(app)); return initializeFirestore(app, {}) })();
+  return pairP;
+}
+const TK_DEF = ['食費', '外食代', '日用品', '家賃', '光熱水費', '交通費', '娯楽・レジャー', '旅行', 'その他'];
+async function tkCats() { try { const db2 = await pair(); const d = await getDoc(doc(db2, 'settings/categories')); const l = d.exists() && d.data().list; return (l && l.length ? l : TK_DEF).filter(c => c && c !== '指定なし') } catch (e) { return TK_DEF } }
+const KNUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+function yenOf(t) {
+  let m = t.match(/(\d[\d,]*)\s*円/); if (m) return { n: +m[1].replace(/,/g, ''), s: m[0] };
+  m = t.match(/(?:(\d+)万)?(?:(\d+)千)?(?:(\d+)百)?(\d+)?円/);
+  if (m && (m[1] || m[2] || m[3] || m[4])) return { n: (+m[1] || 0) * 10000 + (+m[2] || 0) * 1000 + (+m[3] || 0) * 100 + (+m[4] || 0), s: m[0] };
+  m = t.match(/([一二三四五六七八九十百千万]+)円/);
+  if (m) { let n = 0, cur = 0, sec = 0; for (const ch of m[1]) { const d = KNUM[ch]; if (d) cur = d; else if (ch === '十') { sec += (cur || 1) * 10; cur = 0 } else if (ch === '百') { sec += (cur || 1) * 100; cur = 0 } else if (ch === '千') { sec += (cur || 1) * 1000; cur = 0 } else if (ch === '万') { n += (sec + cur || 1) * 10000; sec = 0; cur = 0 } } return { n: n + sec + cur, s: m[0] } }
+  return null;
+}
+const PNAME = { y: 'ゆうすけ', u: 'うらら' };
+function parseTk(raw, cats) {
+  let t = stripHead(z2h(raw || '').trim()).t, prev, m, r;
+  do { prev = t; t = t.replace(/[、,\s]*(で|を|と|として|に)?(立替メモ|立て替えメモ|建て替えメモ)?(に|へ|で)?(追加しといて|追加しておいて|追加して|追加|登録して|登録|入れといて|入れておいて|入れて|記録して|記録|メモして|つけといて|つけて|お願いします|お願い|ください|下さい)[。！!？?\s]*$/, '').trim() } while (t !== prev && t);
+  const now = new Date(), d = { date: '', payer: '', amount: 0, category: '指定なし', memo: '', split: 'EQUAL' };
+  const ymd = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
+  if (r = yenOf(t)) { d.amount = r.n; t = t.replace(r.s, ' ') }
+  let dt = null;
+  if (m = t.match(/(?:(\d{4})年)?(\d{1,2})[\/月](\d{1,2})日?/)) { dt = new Date(m[1] ? +m[1] : now.getFullYear(), +m[2] - 1, +m[3]); if (!m[1] && dt > now) dt.setFullYear(dt.getFullYear() - 1) }
+  else if (m = t.match(/一昨日|おととい/)) { dt = new Date(now); dt.setDate(dt.getDate() - 2) }
+  else if (m = t.match(/昨日|きのう/)) { dt = new Date(now); dt.setDate(dt.getDate() - 1) }
+  else if (m = t.match(/(\d+)日前/)) { dt = new Date(now); dt.setDate(dt.getDate() - +m[1]) }
+  else if (m = t.match(/今日|きょう|本日/)) dt = new Date(now);
+  else if (m = t.match(/(先週の?)?([日月火水木金土])曜日?/)) { dt = new Date(now); let k = (dt.getDay() - W.indexOf(m[2]) + 7) % 7; if (m[1]) k += 7; dt.setDate(dt.getDate() - k) }
+  if (dt) { d.date = ymd(dt); t = t.replace(m[0], ' ') }
+  if (m = t.match(/(ゆうすけ|佑介|ユウスケ|祐介|裕介|雄介)(さん|くん)?(が|は)?/)) { d.payer = 'ゆうすけ'; t = t.replace(m[0], ' ') }
+  else if (m = t.match(/(うらら|ウララ|麗)(さん|ちゃん)?(が|は)?/)) { d.payer = 'うらら'; t = t.replace(m[0], ' ') }
+  else if (m = t.match(/(俺|おれ|僕|ぼく|私|わたし|あたし|自分)(が|は)?/)) { d.payer = PNAME[me] || ''; t = t.replace(m[0], ' ') }
+  if (m = t.match(/全額(立て替え|立替|建て替え|たてかえ)?|全部(立て替え|立替|出し|払い)|(立て替え|立替|建て替え)全額/)) { d.split = 'PAY_ALL'; t = t.replace(m[0], ' ') }
+  else if (m = t.match(/折半|せっぱん|割り勘|わりかん|半分こ|半分|半額/)) t = t.replace(m[0], ' ');
+  t = t.replace(/立替メモ|立て替えメモ|建て替えメモ|立て替え|立替|建て替え|たてかえ/g, ' ').replace(/(を|で)?(支払った|支払って|払った|はらった|払って|払う|出した|出して|立て替えた|使った)/g, ' ');
+  let best = '';
+  for (const c of cats) for (const k of [c, c.replace(/[代費]$/, '')]) if (k.length >= 2 && t.includes(k) && k.length > best.length) { best = k; d.category = c }
+  if (best) t = t.replace(best, ' ');
+  t = t.replace(/指定なし|項目なし|カテゴリなし|メモなし/g, ' ');
+  d.memo = t.replace(/[、,。\s]+/g, ' ').trim().replace(/^(で|の|が|は|を|に|と)\s*|\s*(で|の|が|は|を|に|と)$/g, '').replace(/\s+/g, '');
+  if (!d.date) d.date = ymd(now);
+  return d;
+}
+async function openTk(text) {
+  const cats = await tkCats(), d = parseTk(text, cats);
+  const opts = ['指定なし'].concat(cats).map(c => `<option${c === d.category ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  sh.innerHTML = `<h3>立替メモに追加</h3><p class="note">聞き取った内容：「${esc(text)}」</p>
+  <label>日付<input type="date" id="tD" value="${d.date}"></label>
+  <p class="lbl">払った人</p><div class="pk" id="tP"><button type="button" data-v="ゆうすけ">佑介</button><button type="button" data-v="うらら">うらら</button></div>
+  <label>金額（円）<input id="tA" inputmode="numeric" value="${d.amount || ''}" placeholder="例：3000"></label>
+  <label>項目<select id="tC">${opts}</select></label>
+  <label>メモ<input id="tM" value="${esc(d.memo)}" placeholder="なくてもOK"></label>
+  <p class="lbl">分け方</p><div class="pk" id="tS"><button type="button" data-v="EQUAL">折半</button><button type="button" data-v="PAY_ALL">全額立て替え</button></div>
+  <p class="warnTx" id="tW" hidden></p>
+  <div class="acts"><button class="btn" id="tX">やめる</button><button class="btn pri" id="tO">これで追加</button></div>`;
+  openSheet();
+  const pick = (id, v) => { $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); $(id).classList.remove('need') };
+  let payer = d.payer, split = d.split; pick('tP', payer); pick('tS', split);
+  const need = () => { const miss = []; if (!payer) miss.push('払った人'); if (!(+z2h($('tA').value).replace(/[^\d]/g, '') > 0)) miss.push('金額'); return miss };
+  const warn = () => { const miss = need(); $('tW').hidden = !miss.length; $('tW').textContent = miss.join('と') + 'を入れてください'; $('tP').classList.toggle('need', !payer) };
+  warn();
+  $('tP').onclick = e => { const b = e.target.closest('button'); if (b) { payer = b.dataset.v; pick('tP', payer); warn() } };
+  $('tS').onclick = e => { const b = e.target.closest('button'); if (b) { split = b.dataset.v; pick('tS', split) } };
+  $('tA').oninput = warn;
+  $('tX').onclick = () => { close(); $('heard').textContent = '立替メモへの追加をやめました' };
+  $('tO').onclick = async () => {
+    if (need().length) { warn(); return }
+    const amount = +z2h($('tA').value).replace(/[^\d]/g, ''), category = $('tC').value, memo = $('tM').value.trim(), date = $('tD').value || parseTk('', []).date;
+    const data = { payer, category, memo, amount, title: memo ? `${category}（${memo}）` : category, splitType: split, ratioY: 1, ratioU: 1, personalItems: [], date: date.replace(/-/g, '/'), rawDate: date, createdAt: Date.now() };
+    $('tO').disabled = true;
+    try {
+      const db2 = await pair(), ref = doc(collection(db2, 'transactions')); await setDoc(ref, data); close();
+      const msg = `立替メモに追加しました：${+date.slice(5, 7)}/${+date.slice(8)} ${payer === 'ゆうすけ' ? '佑介' : 'うらら'}が払った ${amount.toLocaleString()}円 ${category}${memo ? '（' + memo + '）' : ''} ${split === 'PAY_ALL' ? '全額立て替え' : '折半'}`;
+      $('heard').textContent = msg; toast('立替メモに追加しました', () => deleteDoc(ref).catch(fail));
+    } catch (e) { $('tO').disabled = false; fail(e) }
+  };
+}
+
+/* ===== メニューの並べ替え（このスマホに保存）：長押しで持ち上げて指でずらす ===== */
+let appDragged = false;
+{
+  const box = $('apps'), KEY = 'kubosuke.appOrder';
+  const apply = () => { let o = []; try { o = JSON.parse(localStorage.getItem(KEY) || '[]') } catch (e) { } o.forEach(k => { const el = box.querySelector(`[data-app="${k}"]`); if (el) box.appendChild(el) }) };
+  apply();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...box.querySelectorAll('.appc')].map(e => e.dataset.app))) } catch (e) { } };
+  let drag = null, timer = 0, start = null, raf = 0;
+  const rows = () => [...box.querySelectorAll('.appc')];
+  const lift = (row, y) => { drag = { row, y0: y, to: 0, line: document.createElement('i') }; drag.line.className = 'appLine'; box.appendChild(drag.line); row.classList.add('lift'); appDragged = true; if (navigator.vibrate) navigator.vibrate(15); place(y) };
+  const place = y => {
+    if (!drag) return;
+    drag.row.style.transform = `translateY(${y - drag.y0}px)`;
+    const others = rows().filter(r => r !== drag.row); let to = 0;
+    others.forEach(r => { const b = r.getBoundingClientRect(); if (y > b.top + b.height / 2) to++ });
+    drag.to = to;
+    const lr = box.getBoundingClientRect();
+    const top = to < others.length ? others[to].getBoundingClientRect().top - lr.top - 5 + 7 : others[others.length - 1].getBoundingClientRect().bottom - lr.top + 5 + 7;
+    drag.line.style.top = top + 'px';
+    cancelAnimationFrame(raf);
+    const sp = y < 70 ? -8 : y > innerHeight - 70 ? 8 : 0;
+    if (sp) raf = requestAnimationFrame(() => { scrollBy(0, sp); drag && (drag.y0 -= sp, place(y)) });
+  };
+  const drop = () => {
+    clearTimeout(timer); cancelAnimationFrame(raf); start = null;
+    if (!drag) return; const { row, to, line } = drag; drag = null;
+    line.remove(); row.classList.remove('lift'); row.style.transform = '';
+    const others = rows().filter(r => r !== row);
+    if (to < others.length) box.insertBefore(row, others[to]); else box.appendChild(row);
+    save(); setTimeout(() => { appDragged = false }, 60);
+  };
+  box.addEventListener('touchstart', e => { const row = e.target.closest('.appc'); if (!row) return; const t = e.touches[0]; start = { x: t.clientX, y: t.clientY }; timer = setTimeout(() => { if (start) lift(row, start.y) }, 400) }, { passive: true });
+  box.addEventListener('touchmove', e => { const t = e.touches[0]; if (drag) { e.preventDefault(); place(t.clientY); return } if (start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > 8) { clearTimeout(timer); start = null } }, { passive: false });
+  box.addEventListener('touchend', e => { if (drag) e.preventDefault(); drop() }); box.addEventListener('touchcancel', drop);
+  box.addEventListener('contextmenu', e => e.preventDefault());
+  box.addEventListener('mousedown', e => {
+    const row = e.target.closest('.appc'); if (!row || e.button) return;
+    const y0 = e.clientY; let tm = setTimeout(() => lift(row, y0), 400);
+    const mv = ev => { if (!drag && Math.abs(ev.clientY - y0) > 6) { clearTimeout(tm); lift(row, y0) } if (drag) place(ev.clientY) };
+    const up = () => { clearTimeout(tm); removeEventListener('mousemove', mv); removeEventListener('mouseup', up); drop() };
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+  box.querySelector('a.go').addEventListener('click', e => { if (appDragged) e.preventDefault() });
+  box.addEventListener('dragstart', e => e.preventDefault());
+}
+
+/* ===== ホーム画面に置く（6つのショートカット） ===== */
+const HOMES = [['shop', '買い出しメモ'], ['rem', 'リマインド'], ['tk', '立替メモ'], ['mic-shop', '買い出しメモのマイク'], ['mic-rem', 'リマインドのマイク'], ['mic-tk', '立替メモのマイク']];
+$('homeBtn').onclick = () => {
+  const base = new URL('go/', location.href.replace(/[?#].*$/, '').replace(/go\/[^/]+\/$/, '')).href;
+  const android = /Android/.test(navigator.userAgent), ios = /iPhone|iPad/.test(navigator.userAgent);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  sh.innerHTML = `<h3>ホーム画面に置く</h3><p class="note">${android ? '置きたいものの「置く」を押すと、Chromeで専用のページが開きます。そのページの「ホーム画面に置く」を押してください。' : ios ? (standalone ? '「アドレスをコピー」を押してから、<b>Safari</b>を開いてアドレス欄に貼り付けて開きます。開いたページの共有ボタン →「ホーム画面に追加」を押してください。' : '「開く」を押して、開いたページの共有ボタン →「ホーム画面に追加」を押してください。') + '<br>iPhoneでは、新しく置いたアイコンを最初に開いたときだけ、Googleでのログインがいります。' : '置きたいものを開いて、ブラウザのメニューからホーム画面に追加してください。'}</p>
+  ${HOMES.map(([k, n]) => `<div class="hs"><img src="go/${k}/icon-512.png" alt=""><span>${n}</span><button class="btn" data-h="${k}">${android ? '置く' : ios && standalone ? 'アドレスをコピー' : '開く'}</button></div>`).join('')}
+  <div class="acts"><button class="btn" id="hsX">閉じる</button></div>`;
+  openSheet();
+  $('hsX').onclick = close;
+  sh.onclick = e => {
+    const b = e.target.closest('[data-h]'); if (!b) return;
+    const url = base + b.dataset.h + '/?add=1';
+    if (android) location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    else if (ios && standalone) (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('コピーしました。Safariのアドレス欄に貼り付けてください')).catch(() => toast(url));
+    else window.open(url, '_blank');
+  };
+};
 
 /* ===== スマホへの通知（Web Push） ===== */
 const VAPID_PUB = 'BGgikmZ6KGN613aCo-aXKZ3y08UT484F1poKKDRmcLVG3lj6dy_HCyiKgQ_F3fQXj2nrxjTm--qOfLqd5navfPE';
@@ -1043,22 +1335,6 @@ $('pushBtn').onclick = async () => {
     toast('このスマホの通知をオンにしました'); pushStatus();
   } catch (e) { console.error(e); toast('通知をオンにできませんでした：' + e.message) }
 };
-
-/* ===== 音声入力（対応しているスマホだけボタンを出す） ===== */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (SR) {
-  $('micBtn').hidden = false;
-  let rec = null;
-  $('micBtn').onclick = () => {
-    if (rec) { rec.stop(); return }
-    rec = new SR(); rec.lang = 'ja-JP'; rec.interimResults = false; rec.maxAlternatives = 1;
-    rec.onresult = e => { const t = e.results[0][0].transcript; $('addIn').value = t; addText(t); $('addIn').value = '' };
-    rec.onerror = e => { if (e.error !== 'aborted' && e.error !== 'no-speech') toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください') };
-    rec.onend = () => { rec = null; $('micBtn').classList.remove('on') };
-    $('micBtn').classList.add('on');
-    try { rec.start() } catch (e) { rec = null; $('micBtn').classList.remove('on') }
-  };
-}
 
 /* ===== オフライン用（ホーム画面アプリ化） ===== */
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
