@@ -209,12 +209,14 @@ button,input,select{font-family:inherit}
 .mbig .bars{display:none;gap:6px;align-items:center;height:64px}.mbig .bars i{width:9px;border-radius:5px;background:currentColor;animation:bar 0.9s ease-in-out infinite}
 .mbig .bars i:nth-child(2){animation-delay:.15s}.mbig .bars i:nth-child(3){animation-delay:.3s}.mbig .bars i:nth-child(4){animation-delay:.45s}.mbig .bars i:nth-child(5){animation-delay:.6s}
 @keyframes bar{0%,100%{height:14px}50%{height:56px}}
+.mwrap.on .mbig{transform:scale(calc(1 + var(--lv, 0) * .12))}
 .mwrap.on .mbig svg{display:none}.mwrap.on .mbig .bars{display:flex}
 .mstate{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--sub)}.mwrap.on+.mstate{color:#e0394a}
 .mwrap.on+.mstate::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#e0394a;margin-right:6px;vertical-align:1px;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
 /* 話している言葉をその場で文字にする */
 .live{width:100%;min-height:64px;box-sizing:border-box;padding:14px 16px;border-radius:16px;background:var(--sf);border:2px dashed #e0394a;font-size:20px;font-weight:700;line-height:1.5;text-align:left;color:var(--ink)}
+.live.rec:empty::before{content:"（話し終わると、ここに文字が出ます）";color:var(--sub);font-weight:500;font-size:15px}
 .live:empty::before{content:"（話すと、ここに文字が出ます）";color:var(--sub);font-weight:500;font-size:15px}
 .live::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-3px;background:#e0394a;animation:pulse .8s infinite}
 .heard{min-height:56px;font-size:20px;font-weight:700}
@@ -533,7 +535,7 @@ button,input,select{font-family:inherit}
     <p style="margin:0">メニューの3つの機能には、それぞれ右側に「<b>マイク</b>」が付いています。押すとその機能のマイクの画面が開きます。</p>
     <table>
       <tr><td>買い出しメモ</td><td>大きなマイクボタンを押して「卵2パックと牛乳、あとネギ」のように話すと、<b>すぐ追加</b>されます</td></tr>
-      <tr><td>聞いている間</td><td>ボタンが<b>赤く</b>なり、まわりに波が広がって、中に音の棒が動きます。話している言葉が、下の点線の枠に<b>その場で文字になって</b>出ます。話し終わって少しすると自動で入ります（もう一度押しても終わります）。買い出しメモ・リマインドの画面の小さいマイクでは、入力欄に赤い字で出ます</td></tr>
+      <tr><td>聞いている間</td><td>ボタンが<b>赤く</b>なり、まわりに波が広がって、中に音の棒が動きます。話している言葉が、下の点線の枠に<b>その場で文字になって</b>出ます。話し終わって少しすると自動で入ります（もう一度押しても終わります）。買い出しメモ・リマインドの画面の小さいマイクでは、入力欄に赤い字で出ます。<b>iPhone</b>は録音してから文字にするので、話し終わって1〜2秒後に「文字にしています…」のあと、まとめて出ます</td></tr>
       <tr><td>リマインド</td><td>「明日の朝8時にゴミ出し」のように日時と用事を話すと、<b>すぐ登録</b>されます。「元に戻す」で取り消せます</td></tr>
       <tr><td>立替メモ</td><td>「佑介3000円ドンキで買い出し折半」のように話すと、<b>確認の画面</b>が出ます。直してから「これで追加」</td></tr>
     </table>
@@ -1156,7 +1158,7 @@ function voiceTo(mode, t) {
   if (mode === 'rem') return addRemText(t).msg;
   openTk(t); return '「' + t + '」';
 }
-function listen(btn, onText, onFail, onLive) {
+let listen = function (btn, onText, onFail, onLive) {
   // iPhoneの聞き取り機能は、①終わっても「終わった」の合図（onend）が来ないことがある ②話し終わっても結果がなかなか確定しない
   // ③ホーム画面のアプリでは、聞き取りの部品を毎回作り直すと2回目から何も聞き取らなくなる、という癖がある。
   // そこで、途中の結果も受け取って話が止まったら自分で区切り、iPhoneでは聞き取りの部品を1つだけ作って使い回す。
@@ -1215,8 +1217,74 @@ function listen(btn, onText, onFail, onLive) {
     start();
   };
 }
+/* iPhone用：録音して、くぼすけ本体（Cloudflareの文字起こしAI）で文字にする。
+   iPhoneの聞き取り機能はホーム画面のアプリで2回目から音を受け取らなくなるため、iPhoneではこちらを使う。
+   話し始めてから約1.2秒だまると自動で区切る（最長15秒）。 */
+const STT_URL = 'https://kubosuke.rockbandbocaras.workers.dev/stt';
+function wav16k(chunks, rate) {
+  let n = 0; for (const c of chunks) n += c.length;
+  const all = new Float32Array(n); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length }
+  const ratio = rate / 16000, len = Math.floor(all.length / ratio), pcm = new Int16Array(len);
+  for (let i = 0; i < len; i++) { let sum = 0, cnt = 0; for (let j = Math.floor(i * ratio); j < Math.floor((i + 1) * ratio) && j < all.length; j++) { sum += all[j]; cnt++ } const v = Math.max(-1, Math.min(1, cnt ? sum / cnt : 0)); pcm[i] = v < 0 ? v * 0x8000 : v * 0x7fff }
+  const buf = new ArrayBuffer(44 + pcm.length * 2), d = new DataView(buf);
+  const w = (p, t) => { for (let i = 0; i < t.length; i++) d.setUint8(p + i, t.charCodeAt(i)) };
+  w(0, 'RIFF'); d.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, 16000, true); d.setUint32(28, 32000, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, pcm.length * 2, true);
+  new Int16Array(buf, 44).set(pcm);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+function listenRec(btn, onText, onFail, onLive) {
+  let st = null;   // 録音中の状態
+  const say = t => { if (btn === $('mbig')) $('heard').textContent = t; else if (t) toast(t) };
+  const stopRec = async (send) => {
+    if (!st) return; const s = st; st = null;
+    clearInterval(s.iv); try { s.proc.disconnect(); s.src.disconnect() } catch (e) { }
+    s.stream.getTracks().forEach(t => t.stop()); try { s.ctx.close() } catch (e) { }
+    btn.classList.remove('on'); btn.style.removeProperty('--lv'); if (onLive) onLive(null);
+    if (!send) return;
+    if (!s.spoke) { say('うまく聞き取れませんでした。ボタンを押してから話してください'); return }
+    say('文字にしています…');
+    try {
+      const tok = await auth.currentUser.getIdToken();
+      const r = await fetch(STT_URL, { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'audio/wav' }, body: wav16k(s.chunks, s.rate) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || r.status);
+      const t = (j.text || '').trim();
+      if (btn === $('mbig') && $('heard').textContent === '文字にしています…') $('heard').textContent = '';
+      if (t) onText(t); else say('うまく聞き取れませんでした。もう一度押して話してください');
+    } catch (e) { say('文字にできませんでした。電波を確かめて、もう一度押してください') }
+  };
+  btn.onclick = async () => {
+    if (st) { stopRec(true); return }                              // 録音中に押したら、そこまでで文字にする
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();                                           // 押した瞬間に作る（iPhoneの決まり）
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }) }
+    catch (e) { try { ctx.close() } catch (_) { } onFail(e && e.name === 'NotAllowedError' ? 'not-allowed' : 'start'); return }
+    await ctx.resume().catch(() => { });
+    const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1);
+    const s = st = { ctx, stream, src, proc, chunks: [], rate: ctx.sampleRate, spoke: false, quiet: 0, t0: Date.now(), iv: 0 };
+    proc.onaudioprocess = e => {
+      if (st !== s) return;
+      const x = e.inputBuffer.getChannelData(0); s.chunks.push(new Float32Array(x));
+      let sum = 0; for (let i = 0; i < x.length; i += 4) sum += x[i] * x[i];
+      const rms = Math.sqrt(sum / (x.length / 4)), lv = Math.min(1, rms * 12);
+      btn.style.setProperty('--lv', lv.toFixed(2));
+      if (rms > 0.02) { s.spoke = true; s.quiet = 0 } else if (s.spoke) s.quiet += x.length / s.rate;
+    };
+    src.connect(proc); proc.connect(ctx.destination);
+    btn.classList.add('on'); if (onLive) onLive(''); $('heard').textContent = '';
+    s.iv = setInterval(() => {
+      if (st !== s) return;
+      const sec = (Date.now() - s.t0) / 1000;
+      if ((s.spoke && s.quiet > 1.2) || sec > 15 || (!s.spoke && sec > 7)) stopRec(true);
+    }, 200);
+  };
+}
 let micOk = false;   // 一度でもマイクで聞き取れたか（iPhoneの一時的なエラーで、入力欄の画面に切り替えてしまわないため）
-if (SRm) {
+const IOS_REC = /iPhone|iPad/.test(navigator.userAgent) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+if (IOS_REC) { micForm = false; listen = listenRec; $('live').classList.add('rec') }
+if (SRm || IOS_REC) {
   listen($('mbig'), t => { micOk = true; $('heard').textContent = voiceTo(micMode, t) }, err => {
     if (err === 'not-allowed' || (!micOk && (err === 'service-not-allowed' || err === 'start'))) { micForm = true; micSetup() } else $('heard').textContent = 'うまく聞き取れませんでした。もう一度押してください';
   }, t => {
