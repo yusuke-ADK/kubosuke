@@ -1216,8 +1216,11 @@
     .btn-template{background:linear-gradient(135deg,var(--ac2) 0%,color-mix(in srgb,var(--ac2) 75%,#000) 100%)!important;color:var(--onac)!important;box-shadow:0 5px 14px color-mix(in srgb,var(--ac2) 28%,transparent)!important}
     .modal-content::-webkit-scrollbar-thumb{background:var(--line)!important}
     /* くぼすけのメニューへ戻るボタン */
+    /* 上の帯：iPhoneでは画面のいちばん上に白いもや（時計などを読みやすくするため）が重なるので、メインの画面と同じように色の帯の上にボタンを並べる */
+    .top-bar{position:fixed;top:0;left:0;right:0;z-index:60;margin:0!important;height:calc(env(safe-area-inset-top,0px) + 54px);padding:calc(env(safe-area-inset-top,0px) + 7px) max(12px,env(safe-area-inset-right)) 0 12px;box-sizing:border-box;background:var(--bg);border-bottom:1px solid var(--line);align-items:flex-start}
+    body{padding-top:calc(env(safe-area-inset-top,0px) + 64px)!important}
     .kb-mic{left:calc(max(8px,env(safe-area-inset-left)) + 92px)!important}.kb-mic svg{width:15px;height:15px;margin-right:3px}
-    .kb-home{position:absolute;left:max(8px,env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top,0px));z-index:50;display:inline-flex;align-items:center;gap:2px;padding:6px 12px;border-radius:999px;background:var(--sf);color:var(--ac);border:1px solid var(--line);font-weight:900;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+    .kb-home{position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top,0px));z-index:61;display:inline-flex;align-items:center;gap:2px;padding:6px 12px;border-radius:999px;background:var(--sf);color:var(--ac);border:1px solid var(--line);font-weight:900;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   </style>
   <script src="../themes.js"></script>
   <script>
@@ -1226,7 +1229,7 @@
       var id; try { id = localStorage.getItem('kubosuke.theme') } catch (e) {}
       var t = THEMES.find(function(x){ return x.id === id }) || THEMES[0], st = document.documentElement.style;
       TV.forEach(function(k, i){ st.setProperty('--' + k, t.v[i]) });
-      st.setProperty('--onac', t.dark ? '#1b1408' : '#ffffff');
+      st.setProperty('--onac', t.onac || (t.dark ? '#1b1408' : '#ffffff'));
       st.colorScheme = t.dark ? 'dark' : 'light';
       st.setProperty('--pat', t.pat ? TA.pat[t.pat] : 'none'); st.setProperty('--scene', sceneUrl(t));
       st.setProperty('--font', t.font ? '"' + t.font + '"' : '"Zen Maru Gothic"');
