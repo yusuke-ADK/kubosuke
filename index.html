@@ -278,6 +278,7 @@ button,input,select{font-family:inherit}
     <button class="lk" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-3a3 3 0 0 0-3 3"/></svg>使い方ガイド</button>
     <button class="lk" id="homeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>ホーム画面に置く</button>
   </div>
+  <p class="warnTx" id="pushLost" hidden style="margin:16px 2px -8px">⚠ このスマホのリマインドの通知が、いつの間にかオフになっています。下の「通知をオンにする」を押してください。押しても戻らないときは、使い方ガイドの「困ったとき」の「通知がいつの間にかオフになる」を見てください。</p>
   <p class="sec">このスマホの設定</p>
   <div class="panel">
     <div class="row"><span>テーマ <b id="themeName" style="color:var(--ac2)"></b></span><button class="btn" id="themeBtn">テーマを選ぶ</button></div>
@@ -529,7 +530,7 @@ button,input,select{font-family:inherit}
     <ul><li>ホーム画面の「くぼすけアプリ」のアイコンを長押しすると、「買い出しメモ」「リマインド」「立替メモ」が出ます（Chromeの決まりで3つまでです）。長押ししたまま指をずらして離しても、アイコンとして置けます</li><li>長押ししても出てこないときは、1日ほど待つと出るようになります</li></ul>
   </div></details>
   <details><summary>テーマ（着せかえ）</summary><div class="bd">
-    <ul><li>メニューの「このスマホの設定」→「テーマを選ぶ」から変えられます</li><li>色だけ変わる「色のテーマ」と、背景の景色・イラスト・文字の形まで変わる「着せかえテーマ」があります</li><li>テーマはスマホごとに別々です。相手のスマホには影響しません</li><li>選んだテーマは、<b>立替メモの見た目にも反映</b>されます</li></ul>
+    <ul><li>メニューの「このスマホの設定」→「テーマを選ぶ」から変えられます</li><li>色だけ変わる「色のテーマ」と、背景の景色・イラスト・文字の形まで変わる「着せかえテーマ」があります。着せかえテーマには、季節の「春（Sakura Breeze）」「夏（Ocean & Sun）」「秋（Maple Harvest）」「冬（Snow & Warmth）」や「鯱ファミリー」もあります</li><li>テーマはスマホごとに別々です。相手のスマホには影響しません</li><li>選んだテーマは、<b>立替メモの見た目にも反映</b>されます</li></ul>
   </div></details>
   <details><summary>困ったとき</summary><div class="bd">
     <table>
@@ -546,6 +547,7 @@ button,input,select{font-family:inherit}
       <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（使い方ガイドの「Siri（iPhone）」の設定）。5分以上たつと聞き返した話は消えるので、最初から言い直してください</td></tr>
       <tr><td>Siriで「家族アプリ」が動かない</td><td>ショートカットの名前が「家族アプリ」になっているか確認します。違うショートカットが動いたら、似た名前のショートカット（「アプリ」など）の名前を変えてください。「許可しますか？」で「1度だけ許可」を選んだときは、ショートカットアプリで▶を押して、もう一度「常に許可」を選びます</td></tr>
       <tr><td>Geminiで頼んだのに入らない</td><td>Googleカレンダーの「家族アプリ」に予定が入っているか確認します。ほかのカレンダーに入っていたら、「家族アプリで」と言い直してください。「送信」を押し忘れていないかも確認します</td></tr>
+      <tr><td>通知がいつの間にかオフになる（Android）</td><td>「ホーム画面に置く」で置いたアイコンも、Androidでは別のアプリとして扱われ、通知の許可がアプリごとにあります。置いたアイコンの通知が許可されていないと、くぼすけアプリの通知まで止まることがあります。スマホの「設定」→「アプリ」で、置いたアイコンの名前（「立替マイク」など）を選び、「通知」をオンにしてから、くぼすけアプリで「通知をオンにする」を押してください</td></tr>
       <tr><td>マイクボタンが出ない・使えない</td><td>マイクの画面で入力欄が出ているスマホは、キーボードのマイクで話してください。初めて使うときに「マイクの使用を許可しますか？」と出たら「許可」を押します</td></tr>
       <tr><td>立替メモのマイクで「保存できませんでした」と出る</td><td>電波を確認して、もう一度「これで追加」を押してください。続くときは佑介に伝えてください</td></tr>
       <tr><td>ホーム画面に置いたアイコンで、ログインを求められた（iPhone）</td><td>iPhoneの仕組みで、アイコンごとに最初の1回だけログインがいります。佑介かうららのGoogleアカウントでログインしてください</td></tr>
@@ -937,7 +939,7 @@ $('orderBtn').onclick = openOrder;
 function applyTheme() {
   const t = THEMES.find(x => x.id === theme) || THEMES[0], st = document.documentElement.style;
   TV.forEach((k, i) => st.setProperty('--' + k, t.v[i]));
-  st.setProperty('--onac', t.dark ? '#1b1408' : '#ffffff'); st.setProperty('--y', t.dark ? '#7fa8dd' : '#4a78b0'); st.setProperty('--u', t.dark ? '#b99af0' : '#8a5cc7');
+  st.setProperty('--onac', t.onac || (t.dark ? '#1b1408' : '#ffffff')); st.setProperty('--y', t.dark ? '#7fa8dd' : '#4a78b0'); st.setProperty('--u', t.dark ? '#b99af0' : '#8a5cc7');
   st.colorScheme = t.dark ? 'dark' : 'light';
   st.setProperty('--pat', t.pat ? TA.pat[t.pat] : 'none'); st.setProperty('--scene', sceneUrl(t));
   st.setProperty('--font', t.font ? `"${t.font}"` : '"Zen Maru Gothic"');
@@ -951,7 +953,7 @@ function themeCard(t) {
   const [bg, sf, ink, , ac, , ln] = t.v;
   return `<button data-th="${t.id}" aria-pressed="${t.id === theme}" style="background:${bg};${t.img ? `background-image:${t.scrim},url('${t.img}');background-size:cover;background-position:center 30%;` : ''}${t.pat ? `background-image:${TA.pat[t.pat].replace(/"/g, "'")}${SCN[t.id] ? ',' + sceneUrl(t).replace(/"/g, "'") : ''};background-size:auto,cover;background-position:0 0,center bottom;background-repeat:repeat,no-repeat;` : ''}color:${ink};font-family:${t.font ? `'${t.font}',` : ''}'Zen Maru Gothic',sans-serif">
   <div style="padding:10px 10px 8px;display:flex;align-items:center;gap:6px;min-height:52px">${t.thumb ? `<img src="${t.thumb}" alt="" style="height:34px;width:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px ${sf}">` : t.deco ? `<img src="${TA.deco[t.deco]}" alt="" style="height:34px;width:auto">` : ''}<span style="font-weight:700;font-size:14px;line-height:1.3;${t.img ? `text-shadow:0 0 6px ${bg},0 0 2px ${bg}` : ''}">${t.name}</span></div>
-  <div style="margin:0 10px 10px;background:${sf};border:1px solid ${ln};border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;border:2px solid ${ac}"></span><span style="font-size:12px;flex:1">卵 ×2</span><span style="background:${ac};color:${t.dark ? '#1b1408' : '#fff'};border-radius:6px;font-size:11px;padding:1px 6px">追加</span></div></button>`;
+  <div style="margin:0 10px 10px;background:${sf};border:1px solid ${ln};border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;border:2px solid ${ac}"></span><span style="font-size:12px;flex:1">卵 ×2</span><span style="background:${ac};color:${t.onac || (t.dark ? '#1b1408' : '#fff')};border-radius:6px;font-size:11px;padding:1px 6px">追加</span></div></button>`;
 }
 function openThemes() {
   const g = f => THEMES.filter(f).map(themeCard).join('');
@@ -1346,8 +1348,12 @@ async function pushStatus() {
   const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (!can) { $('pushState').textContent = '使えません'; $('pushBtn').hidden = true; $('pushNote').textContent = /iPhone|iPad/.test(navigator.userAgent) && !standalone ? 'iPhoneでは、Safariの共有ボタン →「ホーム画面に追加」で置いたアイコンから開くと、通知が使えます。' : 'このブラウザでは通知が使えません。'; return }
-  const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+  const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+  // 自分でオンにしたのに、いつの間にか外れていたとき：許可が残っていれば自動でつなぎ直す。許可まで外れていたらメニューで知らせる
+  let wanted = false; try { wanted = localStorage.getItem('kubosuke.pushWanted') === '1' } catch (e) { }
+  if (wanted && !sub && Notification.permission === 'granted') { try { sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: ub64(VAPID_PUB) }) } catch (e) { } }
   const on = !!sub && Notification.permission === 'granted';
+  $('pushLost').hidden = !(wanted && !on);
   $('pushState').textContent = on ? 'オン' : Notification.permission === 'denied' ? 'ブロック中' : 'オフ';
   $('pushBtn').textContent = on ? 'オフにする' : '通知をオンにする';
   $('pushNote').textContent = Notification.permission === 'denied' ? 'スマホの設定で、くぼすけアプリ（またはブラウザ）の通知を「許可」にしてから、もう一度押してください。' : 'このスマホに、リマインドの時間に通知を出します。スマホごとに設定します。';
@@ -1356,10 +1362,11 @@ async function pushStatus() {
 $('pushBtn').onclick = async () => {
   try {
     const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
-    if (sub && Notification.permission === 'granted') { await deleteDoc(doc(subCol, subId(sub.endpoint))).catch(() => {}); await sub.unsubscribe(); toast('このスマホの通知をオフにしました'); return pushStatus() }
+    if (sub && Notification.permission === 'granted') { await deleteDoc(doc(subCol, subId(sub.endpoint))).catch(() => {}); await sub.unsubscribe(); try { localStorage.removeItem('kubosuke.pushWanted') } catch (e) { } toast('このスマホの通知をオフにしました'); return pushStatus() }
     if (await Notification.requestPermission() !== 'granted') { toast('通知が許可されませんでした'); return pushStatus() }
     sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: ub64(VAPID_PUB) });
     await setDoc(doc(subCol, subId(sub.endpoint)), { ...sub.toJSON(), who: me, ua: navigator.userAgent.slice(0, 120), at: Date.now() });
+    try { localStorage.setItem('kubosuke.pushWanted', '1') } catch (e) { }
     toast('このスマホの通知をオンにしました'); pushStatus();
   } catch (e) { console.error(e); toast('通知をオンにできませんでした：' + e.message) }
 };
