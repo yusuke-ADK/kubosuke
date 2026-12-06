@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DotGothic16&family=Zen+Old+Mincho:wght@500;700&family=Kiwi+Maru:wght@500&family=Yusei+Magic&display=swap">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="../addhome.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="立替メモ">
@@ -1215,6 +1216,7 @@
     .btn-template{background:linear-gradient(135deg,var(--ac2) 0%,color-mix(in srgb,var(--ac2) 75%,#000) 100%)!important;color:var(--onac)!important;box-shadow:0 5px 14px color-mix(in srgb,var(--ac2) 28%,transparent)!important}
     .modal-content::-webkit-scrollbar-thumb{background:var(--line)!important}
     /* くぼすけのメニューへ戻るボタン */
+    .kb-mic{left:calc(max(8px,env(safe-area-inset-left)) + 92px)!important}.kb-mic svg{width:15px;height:15px;margin-right:3px}
     .kb-home{position:absolute;left:max(8px,env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top,0px));z-index:50;display:inline-flex;align-items:center;gap:2px;padding:6px 12px;border-radius:999px;background:var(--sf);color:var(--ac);border:1px solid var(--line);font-weight:900;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   </style>
   <script src="../themes.js"></script>
@@ -1238,6 +1240,7 @@
 <body>
 <div id="kbScene" aria-hidden="true"></div>
 <a class="kb-home" href="../">‹ メニュー</a>
+<a class="kb-home kb-mic" href="../#mic-tk" aria-label="声で追加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>声で追加</a>
 
 
   <div class="sync-banner" id="syncBanner">

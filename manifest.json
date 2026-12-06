@@ -30,32 +30,6 @@
   ],
   "shortcuts": [
     {
-      "name": "立替メモ",
-      "short_name": "立替メモ",
-      "description": "ふたりの立て替えを記録する",
-      "url": "./tatekae/",
-      "icons": [
-        {
-          "src": "sc-tatekae.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "くぼすけマイク",
-      "short_name": "マイク",
-      "description": "声で買い出しメモに入れる",
-      "url": "./#mic",
-      "icons": [
-        {
-          "src": "sc-mic.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
       "name": "買い出しメモ",
       "short_name": "買い出しメモ",
       "url": "./#shop",
@@ -74,6 +48,19 @@
       "icons": [
         {
           "src": "sc-remind.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "立替メモ",
+      "short_name": "立替メモ",
+      "description": "ふたりの立て替えを記録する",
+      "url": "./tatekae/",
+      "icons": [
+        {
+          "src": "sc-tatekae.png",
           "sizes": "192x192",
           "type": "image/png"
         }
