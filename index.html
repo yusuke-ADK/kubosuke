@@ -1320,11 +1320,11 @@ let appDragged = false;
 /* ===== ホーム画面に置く（6つのショートカット） ===== */
 const HOMES = [['shop', '買い出しメモ'], ['rem', 'リマインド'], ['tk', '立替メモ'], ['mic-shop', '買い出しメモのマイク'], ['mic-rem', 'リマインドのマイク'], ['mic-tk', '立替メモのマイク']];
 $('homeBtn').onclick = () => {
-  const base = new URL('go/', location.href.replace(/[?#].*$/, '').replace(/go\/[^/]+\/$/, '')).href;
+  const base = location.origin + '/kubosuke-go/';   // ショートカットは本体の外の置き場所（本体の中だと、Androidが本体で開いてしまうため）
   const android = /Android/.test(navigator.userAgent), ios = /iPhone|iPad/.test(navigator.userAgent);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   sh.innerHTML = `<h3>ホーム画面に置く</h3><p class="note">${android ? '置きたいものの「置く」を押すと、Chromeで専用のページが開きます。そのページの「ホーム画面に置く」を押してください。' : ios ? (standalone ? '「アドレスをコピー」を押してから、<b>Safari</b>を開いてアドレス欄に貼り付けて開きます。開いたページの共有ボタン →「ホーム画面に追加」を押してください。' : '「開く」を押して、開いたページの共有ボタン →「ホーム画面に追加」を押してください。') + '<br>iPhoneでは、新しく置いたアイコンを最初に開いたときだけ、Googleでのログインがいります。' : '置きたいものを開いて、ブラウザのメニューからホーム画面に追加してください。'}</p>
-  ${HOMES.map(([k, n]) => `<div class="hs"><img src="go/${k}/icon-512.png" alt=""><span>${n}</span><button class="btn" data-h="${k}">${android ? '置く' : ios && standalone ? 'アドレスをコピー' : '開く'}</button></div>`).join('')}
+  ${HOMES.map(([k, n]) => `<div class="hs"><img src="${base}${k}/icon-512.png" alt=""><span>${n}</span><button class="btn" data-h="${k}">${android ? '置く' : ios && standalone ? 'アドレスをコピー' : '開く'}</button></div>`).join('')}
   <div class="acts"><button class="btn" id="hsX">閉じる</button></div>`;
   openSheet();
   $('hsX').onclick = close;

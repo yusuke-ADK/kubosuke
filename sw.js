@@ -1,7 +1,7 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v23';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './sc-mic.png', './sc-shop.png', './sc-remind.png', './sc-tatekae.png', './themes.js', './tatekae/', './tatekae/index.html', './addhome.js', './go/shop/', './go/shop/manifest.json', './go/rem/', './go/rem/manifest.json', './go/tk/', './go/tk/manifest.json', './go/mic-shop/', './go/mic-shop/manifest.json', './go/mic-rem/', './go/mic-rem/manifest.json', './go/mic-tk/', './go/mic-tk/manifest.json'];
+const CACHE = 'kubosuke-v24';
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './sc-mic.png', './sc-shop.png', './sc-remind.png', './sc-tatekae.png', './themes.js', './tatekae/', './tatekae/index.html', './addhome.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
