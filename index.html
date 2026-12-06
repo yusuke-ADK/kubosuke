@@ -348,7 +348,7 @@ button,input,select{font-family:inherit}
     <h4>立替メモ</h4>
     <span class="say">家族アプリで、立替メモ、佑介3000円ドンキで買い出し折半</span>
     <span class="say">立替メモで、昨日うらら外食代3000円パスタ代、全額立て替え</span>
-    <ul><li>日付を言わなければ今日、項目を言わなければ「指定なし」、メモを言わなければ空、分け方は「全額」と言わなければ折半になります</li><li>「えーと、俺が3000円払ったから折半で登録して」のように、だらだら話しても、Geminiが意味をまとめてくれます</li><li><b>払った人</b>と<b>金額</b>が分からなかったときは、Geminiが聞き返します</li><li>「〇〇で立替メモに登録しますね」とまとめを伝えてくれるので、内容を確かめて「送信」を押します</li><li>入ると、スマホに「立替メモに追加しました」と通知が来ます。入れられなかったときも通知でお知らせします</li></ul>
+    <ul><li>日付を言わなければ今日、項目を言わなければ「指定なし」、メモを言わなければ空、分け方は「全額」と言わなければ折半になります</li><li>「えーと、俺が3000円払ったから折半で登録して」のように、だらだら話しても、Geminiが意味をまとめてくれます</li><li><b>払った人</b>と<b>金額</b>が分からなかったときは、Geminiが聞き返します</li><li>「〇〇で立替メモに登録しますね」とまとめを伝えてくれるので、内容を確かめて「送信」を押します</li><li>入ると、スマホに「立替メモに追加しました」と通知が来ます</li><li>入れられなかったときは、通知に加えて、<b>くぼすけアプリを開いたときに「登録できなかったものがあります」</b>と出ます。「入れ直す」で確認の画面が開くので、直して「これで追加」。いらなければ「もう大丈夫」。どちらかを押すまで、開くたびに出ます</li></ul>
     <h4>しくみと注意</h4>
     <ul>
       <li>Geminiは、Googleカレンダーの「<b>家族アプリ</b>」カレンダーに予定として入れます。くぼすけが1〜2分おきにそれを取り込み、カレンダーからは消します</li>
@@ -453,7 +453,7 @@ button,input,select{font-family:inherit}
     <h4>アプリのマイクで登録する</h4>
     <ul><li>メニューの立替メモの「<b>マイク</b>」（立替メモの画面なら上の「声で追加」）を押して、「佑介3000円ドンキで買い出し折半」のように話します</li><li>聞き取った内容が<b>確認の画面</b>に並びます。日付・払った人・金額・項目・メモ・分け方をその場で直して、「<b>これで追加</b>」を押すと入ります</li><li>払った人や金額を言わなかったときは、赤く出るので選んだり入れたりしてください。「私」「俺」と言うと、そのスマホの持ち主になります</li></ul>
     <h4>声で登録する（Gemini・Siri）</h4>
-    <ul><li>Geminiは「<b>家族アプリで、立替メモ、佑介3000円ドンキで買い出し折半</b>」、Siriは「Hey Siri、家族アプリ」→「<b>立替メモ、佑介3000円ドンキで買い出し折半</b>」のように話します</li><li>日付を言わなければ今日、項目を言わなければ「指定なし」、メモを言わなければ空、分け方は「全額」と言わなければ折半です</li><li>払った人と金額を言わなかったときは聞き返されます。Siriは最後の「これで追加していいですか？」に「はい」、Geminiはまとめを確かめて「送信」を押すと入ります</li><li>項目は、立替メモの項目の名前（「外食代」「日用品」など）をそのまま言うと選ばれます</li><li>Amazon EchoとLINEからは登録できません</li></ul>
+    <ul><li>Geminiは「<b>家族アプリで、立替メモ、佑介3000円ドンキで買い出し折半</b>」、Siriは「Hey Siri、家族アプリ」→「<b>立替メモ、佑介3000円ドンキで買い出し折半</b>」のように話します</li><li>日付を言わなければ今日、項目を言わなければ「指定なし」、メモを言わなければ空、分け方は「全額」と言わなければ折半です</li><li>Geminiで入れられなかったものは、くぼすけアプリを開いたときに「登録できなかったものがあります」と出るので、「入れ直す」か「もう大丈夫」を押します</li><li>払った人と金額を言わなかったときは聞き返されます。Siriは最後の「これで追加していいですか？」に「はい」、Geminiはまとめを確かめて「送信」を押すと入ります</li><li>項目は、立替メモの項目の名前（「外食代」「日用品」など）をそのまま言うと選ばれます</li><li>Amazon EchoとLINEからは登録できません</li></ul>
     <h4>ホーム画面に立替メモ専用のアイコンを置く</h4>
     <ul><li>メニューの「<b>ホーム画面に置く</b>」から置けます（「ホーム画面に置く」の見出しを見てください）</li><li>前に置いた立替メモのアイコンも、そのまま使えます。iPhoneでは、新しいアイコンから最初に開いたとき、「この端末の持ち主」をもう一度選ぶことがあります（記録は消えません）</li></ul>
   </div></details>
@@ -542,7 +542,7 @@ button,input,select{font-family:inherit}
       <tr><td>スマホに通知が来ない</td><td>メニューの「リマインドの通知」が「オン」になっているか確認します。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可してください。iPhoneはホーム画面のアイコンから開いているかも確認します。アプリをホーム画面から削除して入れ直したときは、通知が「オフ」に戻るので、もう一度「オンにする」を押してください</td></tr>
       <tr><td>Geminiが「Gmailの設定がオフ」と言う</td><td>Gmailアプリの「設定」→ 自分のアカウント →「データのプライバシー」で、「<b>Google Workspace のスマート機能</b>」だけをオンにします。その下の「他の Google サービスのスマート機能」はオフのままで大丈夫です</td></tr>
       <tr><td>Geminiで頼んだら「くぼすけ相談係」が答えた</td><td>相談係は使い方の質問用です。新しいチャットを開いて（相談係が選ばれていない状態で）、もう一度「家族アプリで〜」と言ってください。何度も出るときは佑介に伝えてください</td></tr>
-      <tr><td>立替メモに入らない（Gemini）</td><td>「立替メモに入れられませんでした」の通知が来たら、払った人か金額が抜けています。もう一度、払った人と金額を入れて言い直してください。Googleカレンダーの「家族アプリ」に「立替 …」の予定が残っていないかも確認します</td></tr>
+      <tr><td>立替メモに入らない（Gemini）</td><td>くぼすけアプリを開くと「登録できなかったものがあります」と出るので、理由を見て「入れ直す」を押し、直して「これで追加」を押します。何も出ないときは、Googleカレンダーの「家族アプリ」に「立替 …」の予定が残っていないか確認し、残っていれば佑介に伝えてください</td></tr>
       <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（使い方ガイドの「Siri（iPhone）」の設定）。5分以上たつと聞き返した話は消えるので、最初から言い直してください</td></tr>
       <tr><td>Siriで「家族アプリ」が動かない</td><td>ショートカットの名前が「家族アプリ」になっているか確認します。違うショートカットが動いたら、似た名前のショートカット（「アプリ」など）の名前を変えてください。「許可しますか？」で「1度だけ許可」を選んだときは、ショートカットアプリで▶を押して、もう一度「常に許可」を選びます</td></tr>
       <tr><td>Geminiで頼んだのに入らない</td><td>Googleカレンダーの「家族アプリ」に予定が入っているか確認します。ほかのカレンダーに入っていたら、「家族アプリで」と言い直してください。「送信」を押し忘れていないかも確認します</td></tr>
@@ -712,6 +712,7 @@ onAuthStateChanged(auth, user => {
     items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     fromCache = snap.metadata.fromCache; pending = snap.metadata.hasPendingWrites; render();
   }, fail));
+  unsub.push(onSnapshot(alertCol, snap => { alerts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.who === 'both' || a.who === me).sort((a, b) => (a.at || 0) - (b.at || 0)); maybeAlert() }, () => {}));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
@@ -1153,6 +1154,35 @@ if (SRm) {
 }
 $('micForm').onsubmit = e => { e.preventDefault(); const v = $('micIn').value.trim(); if (!v) return; $('heard').textContent = voiceTo(micMode, v); $('micIn').value = '' };
 
+/* ===== 登録できなかったもの（アプリを開いたときに出す。入れ直すか「もう大丈夫」を押すまで出し続ける） ===== */
+const alertCol = collection(db, SPACE + '/alerts');
+let alerts = [], alertShown = '';
+const KIND = { tk: '立替メモ' };
+function maybeAlert() {
+  if (!alerts.length || !ov.hidden || $('vMain').hidden) return;
+  const key = alerts.map(a => a.id).join();
+  if (key === alertShown) return;
+  alertShown = key; showAlerts();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { alertShown = ''; setTimeout(maybeAlert, 600) } });
+function showAlerts() {
+  if (!alerts.length) { close(); return }
+  sh.innerHTML = `<h3>登録できなかったものがあります</h3><p class="note">声で頼んだもののうち、うまく入らなかったものです。「入れ直す」で直して登録するか、いらなければ「もう大丈夫」を押してください。押すまで、アプリを開くたびにお知らせします。</p>
+  ${alerts.map(a => `<div class="hs" style="display:grid;gap:8px"><div><b>${esc(KIND[a.kind] || '')}</b>　<small class="note">${esc(full(a.at || Date.now()))}</small><br>「${esc(a.say || a.raw || '')}」<p class="warnTx" style="margin-top:4px">${esc(a.why || '')}</p></div><div class="acts"><button class="btn" data-ok="${esc(a.id)}">もう大丈夫</button><button class="btn pri" data-redo="${esc(a.id)}">入れ直す</button></div></div>`).join('')}
+  <div class="acts"><button class="btn" id="alX">あとで</button></div>`;
+  openSheet();
+  $('alX').onclick = close;
+  sh.onclick = e => {
+    const ok = e.target.closest('[data-ok]'), redo = e.target.closest('[data-redo]');
+    if (ok) { const a = alerts.find(x => x.id === ok.dataset.ok); deleteDoc(doc(alertCol, ok.dataset.ok)).catch(fail); alerts = alerts.filter(x => x !== a); alertShown = alerts.map(x => x.id).join(); toast('お知らせを消しました', () => a && setDoc(doc(alertCol, a.id), (({ id, ...r }) => r)(a)).catch(fail)); if (alerts.length) showAlerts(); else close() }
+    if (redo) {
+      const a = alerts.find(x => x.id === redo.dataset.redo); if (!a) return;
+      close(); micMode = 'tk';
+      setTimeout(() => { setView('mic'); openTk(a.raw || a.say || '', () => deleteDoc(doc(alertCol, a.id)).catch(fail)) }, 350);
+    }
+  };
+}
+
 /* ===== 立替メモ（声で追加。立替メモ用のFirebaseに書き込む） ===== */
 const PAIR_CFG = { apiKey: 'AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU', authDomain: 'pair-app-61a15.firebaseapp.com', projectId: 'pair-app-61a15', storageBucket: 'pair-app-61a15.firebasestorage.app', messagingSenderId: '547054744435', appId: '1:547054744435:web:8988a8932afaf118e10b06' };
 let pairP = null;
@@ -1186,6 +1216,7 @@ function parseTk(raw, cats) {
   else if (m = t.match(/今日|きょう|本日/)) dt = new Date(now);
   else if (m = t.match(/(先週の?)?([日月火水木金土])曜日?/)) { dt = new Date(now); let k = (dt.getDay() - W.indexOf(m[2]) + 7) % 7; if (m[1]) k += 7; dt.setDate(dt.getDate() - k) }
   if (dt) { d.date = ymd(dt); t = t.replace(m[0], ' ') }
+  if (!d.amount && (m = t.match(/(^|[^\d\/:.])(\d{1,3}(?:,\d{3})+|\d{2,7})(?![\d\/:.]|\s*(月|日|時|分|個|本|枚|人|回|歳|才))/))) { d.amount = +m[2].replace(/,/g, ''); t = t.replace(m[2], ' ') }
   if (m = t.match(/(ゆうすけ|佑介|ユウスケ|祐介|裕介|雄介)(さん|くん)?(が|は)?/)) { d.payer = 'ゆうすけ'; t = t.replace(m[0], ' ') }
   else if (m = t.match(/(うらら|ウララ|麗)(さん|ちゃん)?(が|は)?/)) { d.payer = 'うらら'; t = t.replace(m[0], ' ') }
   else if (m = t.match(/(俺|おれ|僕|ぼく|私|わたし|あたし|自分)(が|は)?/)) { d.payer = PNAME[me] || ''; t = t.replace(m[0], ' ') }
@@ -1205,7 +1236,7 @@ function parseTk(raw, cats) {
   if (!d.date) d.date = ymd(now);
   return d;
 }
-async function openTk(text) {
+async function openTk(text, onDone) {
   const cats = await tkCats(), d = parseTk(text, cats);
   const opts = ['指定なし'].concat(cats).map(c => `<option${c === d.category ? ' selected' : ''}>${esc(c)}</option>`).join('');
   sh.innerHTML = `<h3>立替メモに追加</h3><p class="note">聞き取った内容：「${esc(text)}」</p>
@@ -1235,7 +1266,7 @@ async function openTk(text) {
     try {
       const db2 = await pair(), ref = doc(collection(db2, 'transactions')); await setDoc(ref, data); close();
       const msg = `立替メモに追加しました：${+date.slice(5, 7)}/${+date.slice(8)} ${payer === 'ゆうすけ' ? '佑介' : 'うらら'}が払った ${amount.toLocaleString()}円 ${category}${memo ? '（' + memo + '）' : ''} ${split === 'PAY_ALL' ? '全額立て替え' : '折半'}`;
-      $('heard').textContent = msg; toast('立替メモに追加しました', () => deleteDoc(ref).catch(fail));
+      $('heard').textContent = msg; toast('立替メモに追加しました', () => deleteDoc(ref).catch(fail)); if (onDone) onDone();
     } catch (e) { $('tO').disabled = false; fail(e) }
   };
 }
