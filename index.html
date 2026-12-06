@@ -138,8 +138,9 @@ a.tile{text-decoration:none;color:inherit}
 .add .btn{min-height:48px;padding:0 18px}
 .mic{width:48px;padding:0!important;display:grid;place-items:center}
 .mic svg{width:22px;height:22px}
-.mic.on{background:#c0392b;border-color:#c0392b;color:#fff;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.6}}
+.mic.on{background:#e0394a;border-color:#e0394a;color:#fff;animation:micRing 1.2s ease-out infinite}
+@keyframes micRing{0%{box-shadow:0 0 0 0 rgba(224,57,74,.55)}100%{box-shadow:0 0 0 12px rgba(224,57,74,0)}}
+input.livein{color:#e0394a!important;font-weight:700}
 .add .note{margin-top:6px}
 
 /* echo help */
@@ -198,7 +199,24 @@ button,input,select{font-family:inherit}
 .micv{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:12px;text-align:center}
 .mbig{width:150px;height:150px;border-radius:50%;border:0;background:var(--ac);color:var(--onac);display:grid;place-items:center;box-shadow:0 8px 0 var(--ac2)}
 .mbig svg{width:64px;height:64px}
-.mbig.on{animation:pl 1s infinite}@keyframes pl{50%{transform:scale(.95)}}
+.mbig{position:relative;z-index:1;transition:transform .12s,background .2s}.mbig:active{transform:translateY(4px) scale(.97);box-shadow:0 4px 0 var(--ac2)}
+/* 聞いている間：赤くなり、まわりに波紋、中のマイクが音の棒に変わる */
+.mwrap{position:relative;display:grid;place-items:center;width:200px;height:200px}
+.mwrap .ring{position:absolute;inset:25px;border-radius:50%;background:#e0394a;opacity:0;pointer-events:none}
+.mwrap.on .ring{animation:ripple 1.6s ease-out infinite}.mwrap.on .ring.r2{animation-delay:.8s}
+@keyframes ripple{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.55);opacity:0}}
+.mwrap.on .mbig{background:#e0394a;color:#fff;box-shadow:0 8px 0 #a3202e}
+.mbig .bars{display:none;gap:6px;align-items:center;height:64px}.mbig .bars i{width:9px;border-radius:5px;background:currentColor;animation:bar 0.9s ease-in-out infinite}
+.mbig .bars i:nth-child(2){animation-delay:.15s}.mbig .bars i:nth-child(3){animation-delay:.3s}.mbig .bars i:nth-child(4){animation-delay:.45s}.mbig .bars i:nth-child(5){animation-delay:.6s}
+@keyframes bar{0%,100%{height:14px}50%{height:56px}}
+.mwrap.on .mbig svg{display:none}.mwrap.on .mbig .bars{display:flex}
+.mstate{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--sub)}.mwrap.on+.mstate{color:#e0394a}
+.mwrap.on+.mstate::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#e0394a;margin-right:6px;vertical-align:1px;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+/* 話している言葉をその場で文字にする */
+.live{width:100%;min-height:64px;box-sizing:border-box;padding:14px 16px;border-radius:16px;background:var(--sf);border:2px dashed #e0394a;font-size:20px;font-weight:700;line-height:1.5;text-align:left;color:var(--ink)}
+.live:empty::before{content:"（話すと、ここに文字が出ます）";color:var(--sub);font-weight:500;font-size:15px}
+.live::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-3px;background:#e0394a;animation:pulse .8s infinite}
 .heard{min-height:56px;font-size:20px;font-weight:700}
 .inst{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px 16px;width:100%;text-align:left}
 .micf{display:flex;gap:8px;width:100%}.micf input{flex:1;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:48px}
@@ -312,7 +330,9 @@ button,input,select{font-family:inherit}
 <section class="view" id="vMic" hidden>
   <div class="micv">
     <p class="note" id="micLead">ボタンを押して話すと、買い出しメモに入ります</p>
-    <button class="mbig" id="mbig" aria-label="話す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <div class="mwrap" id="mwrap"><span class="ring"></span><span class="ring r2"></span><button class="mbig" id="mbig" aria-label="話す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></button></div>
+    <p class="mstate" id="mstate">押して話す</p>
+    <div class="live" id="live" hidden></div>
     <div class="heard" id="heard"></div><button class="btn" id="micOpen" hidden></button>
     <form class="micf" id="micForm" hidden><input id="micIn" placeholder="キーボードのマイクで話してください" autocomplete="off" enterkeyhint="done"><button class="btn pri" id="micGo">追加</button></form>
     <div class="inst"><b>話し方の例</b><p class="note" style="margin-top:6px" id="micEx">「卵2パックと牛乳、あとネギ」のように、まとめて話すと自動で分けて追加します。</p></div>
@@ -513,6 +533,7 @@ button,input,select{font-family:inherit}
     <p style="margin:0">メニューの3つの機能には、それぞれ右側に「<b>マイク</b>」が付いています。押すとその機能のマイクの画面が開きます。</p>
     <table>
       <tr><td>買い出しメモ</td><td>大きなマイクボタンを押して「卵2パックと牛乳、あとネギ」のように話すと、<b>すぐ追加</b>されます</td></tr>
+      <tr><td>聞いている間</td><td>ボタンが<b>赤く</b>なり、まわりに波が広がって、中に音の棒が動きます。話している言葉が、下の点線の枠に<b>その場で文字になって</b>出ます。話し終わって少しすると自動で入ります（もう一度押しても終わります）。買い出しメモ・リマインドの画面の小さいマイクでは、入力欄に赤い字で出ます</td></tr>
       <tr><td>リマインド</td><td>「明日の朝8時にゴミ出し」のように日時と用事を話すと、<b>すぐ登録</b>されます。「元に戻す」で取り消せます</td></tr>
       <tr><td>立替メモ</td><td>「佑介3000円ドンキで買い出し折半」のように話すと、<b>確認の画面</b>が出ます。直してから「これで追加」</td></tr>
     </table>
@@ -1122,8 +1143,8 @@ function micSetup() {
   const m = MICS[micMode];
   $('micLead').textContent = micForm ? 'このスマホでは、下の欄にキーボードのマイクで話してください' : m.lead;
   $('micEx').textContent = m.ex; $('micGo').textContent = m.go;
-  $('micForm').hidden = !micForm; $('mbig').hidden = micForm;
-  $('heard').textContent = ''; $('micOpen').hidden = false; $('micOpen').textContent = m.open[0]; $('micOpen').onclick = m.open[1];
+  $('micForm').hidden = !micForm;
+  $('heard').textContent = ''; $('live').hidden = true; $('mwrap').hidden = micForm; $('mstate').hidden = micForm; $('micOpen').hidden = false; $('micOpen').textContent = m.open[0]; $('micOpen').onclick = m.open[1];
 }
 // 聞き取った文を、それぞれの場所へ
 function voiceTo(mode, t) {
@@ -1135,7 +1156,7 @@ function voiceTo(mode, t) {
   if (mode === 'rem') return addRemText(t).msg;
   openTk(t); return '「' + t + '」';
 }
-function listen(btn, onText, onFail) {
+function listen(btn, onText, onFail, onLive) {
   // iPhoneでは、①聞き取りが終わっても「終わった」の合図（onend）が来ない ②話し終わっても結果がなかなか確定しない、ことがあり、
   // 2回目以降ボタンが反応しなくなっていた。そこで、途中の聞き取り結果も受け取り、話が止まって約1.2秒たったら自分で区切って登録し、
   // 押されるたびに前の聞き取りを必ず片付けてから新しく始める。
@@ -1143,20 +1164,20 @@ function listen(btn, onText, onFail) {
   const reset = () => {
     clearTimeout(timer);
     if (rec) { const r = rec; rec = null; r.onresult = r.onerror = r.onend = null; try { r.abort() } catch (e) { } last = Date.now() }
-    busy = false; btn.classList.remove('on');
-    if (btn === $('mbig') && $('heard').textContent === '聞いています…') $('heard').textContent = '';
+    busy = false; btn.classList.remove('on'); if (onLive) onLive(null);
   };
   const finish = () => {                                            // 聞き取った文を1回だけ渡して片付ける
     if (done) return; done = true;
     const t = heard.trim(); reset();
     if (t) onText(t); else if (btn === $('mbig')) $('heard').textContent = 'うまく聞き取れませんでした。もう一度押して話してください';
+    else toast('うまく聞き取れませんでした。もう一度押して話してください');
   };
   const start = () => {
     const r = new SRm(); rec = r; busy = true; heard = ''; done = false;
     r.lang = 'ja-JP'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
     r.onresult = e => {
       let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
-      heard = t; clearTimeout(timer);
+      heard = t; clearTimeout(timer); if (onLive) onLive(t);
       timer = setTimeout(finish, e.results[e.results.length - 1].isFinal ? 150 : 1200);
     };
     r.onerror = e => {
@@ -1165,7 +1186,7 @@ function listen(btn, onText, onFail) {
       done = true; reset(); onFail(er);
     };
     r.onend = () => { if (rec === r) finish() };
-    btn.classList.add('on'); if (btn === $('mbig')) $('heard').textContent = '聞いています…';
+    btn.classList.add('on'); if (onLive) onLive(''); if (navigator.vibrate) navigator.vibrate(30);
     timer = setTimeout(finish, 12000);                              // 12秒たっても区切れなければ、そこまでの内容で終える
     try { r.start() } catch (e) { done = true; reset(); onFail('start') }
   };
@@ -1180,9 +1201,16 @@ let micOk = false;   // 一度でもマイクで聞き取れたか（iPhoneの�
 if (SRm) {
   listen($('mbig'), t => { micOk = true; $('heard').textContent = voiceTo(micMode, t) }, err => {
     if (err === 'not-allowed' || (!micOk && (err === 'service-not-allowed' || err === 'start'))) { micForm = true; micSetup() } else $('heard').textContent = 'うまく聞き取れませんでした。もう一度押してください';
+  }, t => {
+    const on = t !== null;
+    $('mwrap').classList.toggle('on', on);
+    $('mstate').innerHTML = on ? '聞いています… 話してください<br><small style="font-weight:500">話し終わると自動で入ります（もう一度押しても終わります）</small>' : '押して話す';
+    $('live').hidden = !on; if (on) { $('live').textContent = t; $('heard').textContent = '' }
   });
-  $('micBtn').hidden = false; listen($('micBtn'), t => { addText(t) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'));
-  $('rMicBtn').hidden = false; listen($('rMicBtn'), t => { const r = addRemText(t); if (!r.ok) toast(r.msg) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'));
+  // 小さいマイク：話している言葉を、その場で入力欄に赤い字で出す
+  const liveIn = (inp, ph) => t => { if (t === null) { inp.classList.remove('livein'); inp.value = ''; inp.placeholder = ph } else { inp.classList.add('livein'); inp.value = t; inp.placeholder = '聞いています… 話してください' } };
+  $('micBtn').hidden = false; listen($('micBtn'), t => { addText(t) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'), liveIn($('addIn'), $('addIn').placeholder));
+  $('rMicBtn').hidden = false; listen($('rMicBtn'), t => { const r = addRemText(t); if (!r.ok) toast(r.msg) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'), liveIn($('rIn'), $('rIn').placeholder));
 }
 $('micForm').onsubmit = e => { e.preventDefault(); const v = $('micIn').value.trim(); if (!v) return; $('heard').textContent = voiceTo(micMode, v); $('micIn').value = '' };
 
