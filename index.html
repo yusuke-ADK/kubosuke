@@ -523,9 +523,9 @@ button,input,select{font-family:inherit}
     <ul><li>買い出しメモ・リマインド・立替メモ（くぼすけのイラストに印が付いたアイコン）</li><li>買い出しメモのマイク（緑）・リマインドのマイク（青）・立替メモのマイク（黄色）</li></ul>
     <h4>Android</h4>
     <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの「ホーム画面に置く」で、置きたいものの「<b>置く</b>」を押します</li><li>Chromeで専用のページが開くので、「<b>ホーム画面に置く</b>」を押します</li><li>いつもの追加の画面が出たら「<b>インストール</b>」（または「追加」）を押します</li></ol>
-    <ul><li>「ホーム画面に置く」のボタンが出ないときは、Chromeの右上の「︙」→「ホーム画面に追加」→「インストール」を押します</li><li>くぼすけアプリとログインは共通なので、置いたアイコンからそのまま使えます</li></ul>
+    <ul><li>「ホーム画面に置く」のボタンが出ないときは、Chromeの右上の「︙」→「ホーム画面に追加」→「インストール」を押します</li><li>最後の「インストール」の確認は、勝手にアイコンが増えないようにするためのAndroidとChromeの決まりなので、省くことはできません</li><li>くぼすけアプリとログインは共通なので、置いたアイコンからそのまま使えます</li></ul>
     <h4>iPhone</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの「ホーム画面に置く」で、置きたいものの「<b>アドレスをコピー</b>」を押します</li><li><b>Safari</b>を開いて、アドレス欄に貼り付けて開きます</li><li>共有ボタン（四角から上向きの矢印）→「<b>ホーム画面に追加</b>」→「<b>追加</b>」を押します</li><li>置いたアイコンを最初に開いたときだけ、<b>Googleでのログイン</b>がいります（iPhoneはアイコンごとに保存場所が別になる仕組みのため）。通知とテーマも、くぼすけアプリ本体のアイコンで設定してください</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの「ホーム画面に置く」で、置きたいものの「<b>Safariで開く</b>」を押します（Safariが自動で開きます）</li><li>開いたページの共有ボタン（四角から上向きの矢印）→「<b>ホーム画面に追加</b>」→「<b>追加</b>」を押します</li><li>Safariが開かないときは、「<b>コピー</b>」を押してから、Safariのアドレス欄に貼り付けて開きます</li><li>iPhoneは、アプリからホーム画面に自動で置くことができない仕組みなので、共有ボタンからの追加は自分で押します</li><li>置いたアイコンを最初に開いたときだけ、<b>Googleでのログイン</b>がいります（iPhoneはアイコンごとに保存場所が別になる仕組みのため）。通知とテーマも、くぼすけアプリ本体のアイコンで設定してください</li></ol>
     <h4>アイコン長押しのメニュー（Android）</h4>
     <ul><li>ホーム画面の「くぼすけアプリ」のアイコンを長押しすると、「買い出しメモ」「リマインド」「立替メモ」が出ます（Chromeの決まりで3つまでです）。長押ししたまま指をずらして離しても、アイコンとして置けます</li><li>長押ししても出てこないときは、1日ほど待つと出るようになります</li></ul>
   </div></details>
@@ -1136,20 +1136,50 @@ function voiceTo(mode, t) {
   openTk(t); return '「' + t + '」';
 }
 function listen(btn, onText, onFail) {
-  let rec = null;
-  btn.onclick = () => {
-    if (rec) { rec.stop(); return }
-    rec = new SRm(); rec.lang = 'ja-JP'; rec.interimResults = false; rec.maxAlternatives = 1;
-    rec.onresult = e => onText(e.results[0][0].transcript);
-    rec.onerror = e => { if (e.error !== 'aborted' && e.error !== 'no-speech') onFail(e.error) };
-    rec.onend = () => { rec = null; btn.classList.remove('on'); if (btn === $('mbig') && $('heard').textContent === '聞いています…') $('heard').textContent = '' };
+  // iPhoneでは、①聞き取りが終わっても「終わった」の合図（onend）が来ない ②話し終わっても結果がなかなか確定しない、ことがあり、
+  // 2回目以降ボタンが反応しなくなっていた。そこで、途中の聞き取り結果も受け取り、話が止まって約1.2秒たったら自分で区切って登録し、
+  // 押されるたびに前の聞き取りを必ず片付けてから新しく始める。
+  let rec = null, busy = false, last = 0, timer = 0, heard = '', done = false;
+  const reset = () => {
+    clearTimeout(timer);
+    if (rec) { const r = rec; rec = null; r.onresult = r.onerror = r.onend = null; try { r.abort() } catch (e) { } last = Date.now() }
+    busy = false; btn.classList.remove('on');
+    if (btn === $('mbig') && $('heard').textContent === '聞いています…') $('heard').textContent = '';
+  };
+  const finish = () => {                                            // 聞き取った文を1回だけ渡して片付ける
+    if (done) return; done = true;
+    const t = heard.trim(); reset();
+    if (t) onText(t); else if (btn === $('mbig')) $('heard').textContent = 'うまく聞き取れませんでした。もう一度押して話してください';
+  };
+  const start = () => {
+    const r = new SRm(); rec = r; busy = true; heard = ''; done = false;
+    r.lang = 'ja-JP'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+    r.onresult = e => {
+      let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      heard = t; clearTimeout(timer);
+      timer = setTimeout(finish, e.results[e.results.length - 1].isFinal ? 150 : 1200);
+    };
+    r.onerror = e => {
+      const er = e.error;
+      if (er === 'aborted' || er === 'no-speech') { finish(); return }
+      done = true; reset(); onFail(er);
+    };
+    r.onend = () => { if (rec === r) finish() };
     btn.classList.add('on'); if (btn === $('mbig')) $('heard').textContent = '聞いています…';
-    try { rec.start() } catch (e) { rec = null; btn.classList.remove('on'); onFail('start') }
+    timer = setTimeout(finish, 12000);                              // 12秒たっても区切れなければ、そこまでの内容で終える
+    try { r.start() } catch (e) { done = true; reset(); onFail('start') }
+  };
+  btn.onclick = () => {
+    if (busy) { finish(); return }                                  // 聞いている途中で押したら、そこまでの内容で終える
+    reset();
+    const wait = Math.max(0, 500 - (Date.now() - last));           // 前の聞き取りを止めた直後は少し待つ（iPhone対策）
+    if (wait) setTimeout(start, wait); else start();
   };
 }
+let micOk = false;   // 一度でもマイクで聞き取れたか（iPhoneの一時的なエラーで、入力欄の画面に切り替えてしまわないため）
 if (SRm) {
-  listen($('mbig'), t => { $('heard').textContent = voiceTo(micMode, t) }, err => {
-    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'start') { micForm = true; micSetup() } else $('heard').textContent = 'うまく聞き取れませんでした。もう一度押してください';
+  listen($('mbig'), t => { micOk = true; $('heard').textContent = voiceTo(micMode, t) }, err => {
+    if (err === 'not-allowed' || (!micOk && (err === 'service-not-allowed' || err === 'start'))) { micForm = true; micSetup() } else $('heard').textContent = 'うまく聞き取れませんでした。もう一度押してください';
   });
   $('micBtn').hidden = false; listen($('micBtn'), t => { addText(t) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'));
   $('rMicBtn').hidden = false; listen($('rMicBtn'), t => { const r = addRemText(t); if (!r.ok) toast(r.msg) }, () => toast('このスマホではマイクボタンが使えませんでした。キーボードのマイクで話してください'));
@@ -1325,16 +1355,18 @@ $('homeBtn').onclick = () => {
   const base = location.origin + '/kubosuke-go/';   // ショートカットは本体の外の置き場所（本体の中だと、Androidが本体で開いてしまうため）
   const android = /Android/.test(navigator.userAgent), ios = /iPhone|iPad/.test(navigator.userAgent);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  sh.innerHTML = `<h3>ホーム画面に置く</h3><p class="note">${android ? '置きたいものの「置く」を押すと、Chromeで専用のページが開きます。そのページの「ホーム画面に置く」を押してください。' : ios ? (standalone ? '「アドレスをコピー」を押してから、<b>Safari</b>を開いてアドレス欄に貼り付けて開きます。開いたページの共有ボタン →「ホーム画面に追加」を押してください。' : '「開く」を押して、開いたページの共有ボタン →「ホーム画面に追加」を押してください。') + '<br>iPhoneでは、新しく置いたアイコンを最初に開いたときだけ、Googleでのログインがいります。' : '置きたいものを開いて、ブラウザのメニューからホーム画面に追加してください。'}</p>
-  ${HOMES.map(([k, n]) => `<div class="hs"><img src="${base}${k}/icon-512.png" alt=""><span>${n}</span><button class="btn" data-h="${k}">${android ? '置く' : ios && standalone ? 'アドレスをコピー' : '開く'}</button></div>`).join('')}
+  sh.innerHTML = `<h3>ホーム画面に置く</h3><p class="note">${android ? '置きたいものの「置く」を押すと、Chromeで専用のページが開きます。そのページの「ホーム画面に置く」を押してください。' : ios ? '「Safariで開く」を押すと、Safariで専用のページが開きます。そのページの共有ボタン →「ホーム画面に追加」→「追加」を押してください（iPhoneは、アプリから自動でホーム画面に置くことができない仕組みです）。<br>Safariが開かないときは「コピー」を押して、Safariのアドレス欄に貼り付けてください。' + '<br>iPhoneでは、新しく置いたアイコンを最初に開いたときだけ、Googleでのログインがいります。' : '置きたいものを開いて、ブラウザのメニューからホーム画面に追加してください。'}</p>
+  ${HOMES.map(([k, n]) => `<div class="hs"><img src="${base}${k}/icon-512.png" alt=""><span>${n}</span>${ios ? `<button class="btn" data-c="${k}" style="padding:0 10px">コピー</button>` : ''}<button class="btn" data-h="${k}">${android ? '置く' : ios ? 'Safariで開く' : '開く'}</button></div>`).join('')}
   <div class="acts"><button class="btn" id="hsX">閉じる</button></div>`;
   openSheet();
   $('hsX').onclick = close;
   sh.onclick = e => {
+    const c = e.target.closest('[data-c]');
+    if (c) { const u = base + c.dataset.c + '/?add=1'; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('コピーしました。Safariのアドレス欄に貼り付けてください')).catch(() => toast(u)); return }
     const b = e.target.closest('[data-h]'); if (!b) return;
     const url = base + b.dataset.h + '/?add=1';
     if (android) location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
-    else if (ios && standalone) (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('コピーしました。Safariのアドレス欄に貼り付けてください')).catch(() => toast(url));
+    else if (ios && standalone) location.href = 'x-safari-' + url;   // ホーム画面のアプリの中からでも、Safari本体で開く（iOS 17以降）
     else window.open(url, '_blank');
   };
 };
