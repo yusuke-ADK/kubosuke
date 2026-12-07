@@ -10,6 +10,7 @@
   <script src="../addhome.js"></script>
   <script src="../feel.js" defer></script>
   <script src="roulette.js" defer></script>
+  <script src="gamble-comments.js" defer></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="立替メモ">
@@ -2427,18 +2428,9 @@
       const W = y > 5 ? 'うらら' : 'ゆうすけ';   // 少なくて済む人
       const other = payer === 'ゆうすけ' ? 'うらら' : 'ゆうすけ';
 
-      const tags = [
-        ['【へいわ判定】', '【引き分け速報】', '【AI審判：ドロー】'],
-        ['【まずまず判定】', '【ちょい重め速報】', '【AI審判：判定勝ち】'],
-        ['【大波乱】', '【ほぼ奢り速報】', '【AI審判：大差】'],
-        ['【💰JACKPOT速報】', '【号外】', '【伝説の瞬間】']
-      ][tier];
-      const opens = [
-        [`仲良く半分こ！ルーレットも空気を読みました。`, `ギャンブルしたのに折半。これもまた運命です。`, `今日はどちらも勝ち、どちらも負け。いちばん平和な結果です。`, `5:5、ぴったり。AIもほっとしています。`],
-        [`${L}さんが少しだけ多めに持つ結果になりました。`, `ちょっぴり${L}さん寄りの7:3。惜しい！`, `${W}さん、ほどよく得しました。にっこり。`, `大負けではないけれど、${L}さんがやや重め。`],
-        [`まさかの大差！${L}さんがほとんど持ちます。`, `${W}さんは、ほんの1割で済みました。`, `${L}さん、これはもう実質おごりです。`, `ほぼ全額コース。${L}さんの財布がざわついています。`],
-        [`出ました、全奢り！今日の主役は${L}さんです！`, `7分の1の大当たりを引いたのは、${L}さんでした。`, `${W}さん、今日はなんとタダです！`, `${L}さんの財布が、ついに本気を出す時が来ました。`]
-      ][tier];
+      // 結果ごとに、通しで書いた50種類の文から1つ（gamble-comments.js）
+      const pool = (window.GAMBLE_COMMENTS && window.GAMBLE_COMMENTS[tier]) || ['🤖 結果が出ました！'];
+      const main = pick(pool).replace(/\{L\}/g, L).replace(/\{W\}/g, W);
 
       // 金額が入っていれば、実際にいくらずつかを入れる
       let money = '';
@@ -2457,14 +2449,7 @@
                             : `${L}さんは、払ってくれた${payer}さんに全額わたしてね。`;
       }
 
-      const closes = [
-        [`けんかにならない、いちばんやさしい割り方です。`, `ルーレットも、ふたりの仲を応援しています。`, `次こそは、どちらかに運命が傾くかも…？`],
-        [`このくらいなら、笑って払える…はず！`, `次は${W}さんの番かもしれませんよ。`, `${W}さん、ちょっとだけ優しくしてあげてね。`],
-        [`${W}さん、「ありがとう」の一言で残りの気持ちを返しましょう。`, `${L}さん、次のルーレットで逆転を狙いましょう！`, `${L}さんの今日の太っ腹は、AIがしっかり覚えておきます。`],
-        [`${W}さん、${L}さんに「ごちそうさま」を忘れずに！`, `${L}さん、次のルーレットで取り返しましょう！`, `${L}さんの伝説の太っ腹、ここに記録します。`, `${W}さん、今日は${L}さんの肩でももんであげてね。`]
-      ][tier];
-
-      return [`🤖${pick(tags)} ${pick(opens)}`, `🎰 結果：${resultText}`, money, pick(closes)].filter(Boolean).join('\n\n');
+      return [main, `🎰 結果：${resultText}`, money].filter(Boolean).join('\n\n');
     }
 
     function getRandomAiSettleComment(summaryText, totalAmount, count) {
