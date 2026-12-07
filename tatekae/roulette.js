@@ -65,6 +65,28 @@
     '.btn-gamble{position:relative;overflow:hidden}',
     '.btn-gamble::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:rlGlint 4.5s ease-in-out infinite;pointer-events:none}',
     '@keyframes rlGlint{0%,78%{left:-60%}92%,100%{left:130%}}',
+    // 激アツ予告：赤く光って「激アツ!?」の文字がドン！と出る。電球も赤くなる
+    '.rl-stage.hot .rl-bulb{fill:#ff3b3b;animation-duration:.12s!important}',
+    '.rl-stage.hot.spin .rl-bulb.odd{animation-delay:.06s!important}',
+    '.rl-stage.hot svg{animation:rlFire .35s ease-in-out infinite alternate}',
+    '@keyframes rlFire{from{filter:drop-shadow(0 0 6px rgba(255,60,0,.7))}to{filter:drop-shadow(0 0 22px rgba(255,200,0,.95)) drop-shadow(0 0 8px rgba(255,0,0,.8))}}',
+    '#rouletteModal .modal-content.rl-hotbox{animation:rlBox .3s ease-in-out infinite alternate}',
+    '#rouletteModal .modal-content.rl-hotbox.rl-shake{animation:rlShake .45s linear 2,rlBox .3s ease-in-out infinite alternate}',
+    '@keyframes rlBox{from{box-shadow:0 0 0 3px #ff2a2a,0 0 30px rgba(255,40,40,.6)}to{box-shadow:0 0 0 5px #ffd23f,0 0 60px rgba(255,180,0,.9)}}',
+    '.rl-hotfx{position:fixed;inset:0;pointer-events:none;z-index:2147482002;display:flex;align-items:center;justify-content:center;overflow:hidden}',
+    '.rl-hotfx .st{position:absolute;inset:0;animation:rlStrobe 1.2s steps(1) forwards}',
+    '@keyframes rlStrobe{0%{background:rgba(255,255,255,.9)}8%{background:rgba(255,0,0,.55)}16%{background:rgba(255,255,255,.7)}24%{background:rgba(255,0,0,.5)}32%{background:rgba(255,220,0,.45)}40%{background:rgba(255,0,0,.4)}55%{background:rgba(255,0,0,.25)}75%{background:rgba(255,0,0,.12)}100%{background:transparent}}',
+    '.rl-hotfx .sun{position:absolute;width:220vmax;height:220vmax;left:50%;top:50%;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(255,215,0,.55) 0 7deg,rgba(255,40,40,.35) 7deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 55%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 55%);animation:rlSun 2.4s linear forwards}',
+    '@keyframes rlSun{0%{rotate:0deg;opacity:0;scale:.4}12%{opacity:1;scale:1}80%{opacity:1}100%{rotate:160deg;opacity:0;scale:1.2}}',
+    '.rl-hotfx .tx{position:relative;display:flex;align-items:baseline;gap:.02em;rotate:-8deg;animation:rlOut 2.4s ease-in forwards}',
+    '@keyframes rlOut{0%,82%{scale:1;opacity:1}100%{scale:1.5;opacity:0}}',
+    '.rl-hotfx .tx b{font-size:min(20vw,100px);font-weight:900;font-style:italic;line-height:1;background:linear-gradient(180deg,#fffbe0 0%,#ffe14d 35%,#ff9a00 60%,#e01010 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2.5px #7a0000;filter:drop-shadow(0 4px 0 #5a0000) drop-shadow(0 0 16px rgba(255,60,0,.9));opacity:0;animation:rlSlam2 .42s cubic-bezier(.2,1.8,.4,1) forwards;white-space:nowrap}',
+    '.rl-hotfx .tx b:nth-child(2){animation-delay:.32s}.rl-hotfx .tx b:nth-child(3){animation-delay:.64s;font-size:min(15vw,76px)}',
+    '@keyframes rlSlam2{0%{scale:3.2;opacity:0}60%{scale:.92;opacity:1}100%{scale:1;opacity:1}}',
+    '.rl-hotfx .sub{position:absolute;top:calc(50% + min(16vw,80px));font-weight:900;font-size:min(5vw,22px);color:#fff;letter-spacing:.2em;text-shadow:0 0 8px #ff0000,0 2px 0 #7a0000;opacity:0;animation:rlSub 1.6s .9s ease-out forwards}',
+    '@keyframes rlSub{0%{opacity:0;translate:0 10px}20%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0}}',
+        '.rl-shake{animation:rlShake .45s linear 2}',
+    '@keyframes rlShake{0%,100%{translate:0 0}20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-5px -2px}80%{translate:4px 3px}}',
     '@media (prefers-reduced-motion:reduce){.rl-stage *,.rl-stage,.btn-gamble::after,#rouletteDisplay{animation:none!important}}'
   ].join('\n');
   (document.head || document.documentElement).appendChild(css);
@@ -112,6 +134,16 @@
       if (!ac) return; var t = ac.currentTime;
       noise(t, .03, .5, 'bandpass', 2600 - slow * 900, 0, 3);
       tone(t, 1300 - slow * 500, .035, 'square', .05);
+    },
+    // 激アツ予告の「ウーウー！」と「ギュイン！」
+    hot: function () {
+      if (!ac) return; var t = ac.currentTime;
+      // ドン・ドン・ドン！（文字が出るたび）
+      [0, .32, .64].forEach(function (d, i) { tone(t + d, 90 - i * 10, .35, 'sine', .7, 40); noise(t + d, .2, .35, 'lowpass', 1200, 200, .7); tone(t + d, 660 * (1 + i * .25), .18, 'square', .06) });
+      // ウーウー（サイレン）
+      for (var k = 0; k < 5; k++) { tone(t + .9 + k * .26, 880, .24, 'sawtooth', .06, 1400) }
+      // ギュイーン！
+      tone(t + .9, 200, 1.2, 'square', .06, 2400); noise(t + .9, 1.1, .2, 'bandpass', 600, 7000, 1.2);
     },
     // 止まる直前の「ドキドキ」（心臓の音）
     beat: function () {
@@ -261,15 +293,46 @@
       if (el < 3200) requestAnimationFrame(frame); else cv.remove();
     })(t0);
   }
+  function hotFx() {
+    var f = document.createElement('div'); f.className = 'rl-hotfx';
+    f.innerHTML = '<div class="st"></div><div class="sun"></div><div class="tx"><b>激</b><b>アツ</b><b>!?</b></div><div class="sub">CHANCE!!</div>';
+    document.body.appendChild(f); setTimeout(function () { f.remove() }, 2500);
+    var m = document.querySelector('#rouletteModal .modal-content');
+    if (m) { m.classList.remove('rl-shake'); void m.offsetWidth; m.classList.add('rl-shake'); m.classList.add('rl-hotbox') }
+    sparks();
+    SE.hot(); vib([80, 40, 80, 40, 80, 40, 200]);
+  }
+  // 激アツの火花：真ん中から金色の火花が飛び散る
+  function sparks() {
+    var cv = document.createElement('canvas'); cv.className = 'rl-fx';
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; document.body.appendChild(cv);
+    var g = cv.getContext('2d'); g.scale(dpr, dpr);
+    var ps = [], t0 = performance.now();
+    function shot(delay) { for (var i = 0; i < 40; i++) { var a = Math.random() * 6.283, v = 6 + Math.random() * 12; ps.push({ x: W / 2, y: H / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, d: delay, l: 0, c: ['#fff6b0', '#ffd23f', '#ff8a00', '#ff2a2a'][i % 4] }) } }
+    shot(0); shot(320); shot(640);
+    (function fr(now) {
+      var el = now - t0; g.clearRect(0, 0, W, H);
+      ps.forEach(function (p) {
+        if (el < p.d) return;
+        p.vx *= .96; p.vy = p.vy * .96 + .25; p.x += p.vx; p.y += p.vy; p.l++;
+        var al = Math.max(0, 1 - p.l / 55); if (!al) return;
+        g.globalAlpha = al; g.strokeStyle = p.c; g.lineWidth = 3; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2); g.stroke();
+      });
+      if (el < 1900) requestAnimationFrame(fr); else cv.remove();
+    })(t0);
+  }
   function flash() { if (reduce) return; var f = document.createElement('div'); f.className = 'rl-flash'; document.body.appendChild(f); setTimeout(function () { f.remove() }, 750) }
 
   /* ---------- 回す ---------- */
   function cancel() {
     if (!st) return;
     cancelAnimationFrame(st.raf); st.raf = 0; clearTimeout(st.to);
-    st.stage.classList.remove('spin', 'won', 'wind');
+    st.stage.classList.remove('spin', 'won', 'wind', 'hot');
     st.segs.forEach(function (s) { s.classList.remove('win') });
     var m = document.getElementById('rouletteModal'); if (m) m.classList.remove('rl-dim');
+    var mc = document.querySelector('#rouletteModal .modal-content'); if (mc) mc.classList.remove('rl-hotbox');
   }
   // target：止める結果の番号（すでに決まっている）。onTick(i)：針の下のマスが変わった時。onDone()：止まった時
   function spin(target, onTick, onDone, onTense) {
@@ -286,13 +349,15 @@
     var turns = reduce ? 2 : 6 + Math.floor(Math.random() * 2);
     var end = a0 - (((a0 - want) % 360) + 360) % 360 + 360 * turns; // 時計回りに進む
     if (end <= a0 + 360) end += 360;
-    var D = reduce ? 1500 : 5600, t0 = performance.now(), last = idxAt(a0), lastSnd = 0, tense = false, beatAt = 0;
+    // 激アツ予告：全奢りのときほど出やすい（結果はもう決まっているので、確率は変わらない）
+    var tierT = look(s.opts[target]).tier, hot = !reduce && Math.random() < [.05, .08, .2, .6][tierT];
+    var D = reduce ? 1500 : (hot ? 7200 : 5600), t0 = performance.now(), last = idxAt(a0), lastSnd = 0, tense = false, beatAt = 0;
     function frame(now) {
       var t = now - t0;
       if (t < windMs) {
         var w = t / windMs; setAngle(a0 - back * Math.sin(w * Math.PI / 2));
       } else {
-        if (s.stage.classList.contains('wind')) { s.stage.classList.remove('wind'); s.stage.classList.add('spin') }
+        if (s.stage.classList.contains('wind')) { s.stage.classList.remove('wind'); s.stage.classList.add('spin'); if (hot) { s.stage.classList.add('hot'); hotFx() } }
         var p = Math.min(1, (t - windMs) / D);
         // 最初は一気に、最後はじわじわ（最後の1割はかなりゆっくり）
         var e = 1 - Math.pow(1 - p, 4.2);
@@ -310,7 +375,8 @@
         if (tense && !reduce && now - beatAt > 620 && p < .985) { SE.beat(); beatAt = now }
         if (p >= 1) {
           s.raf = 0;
-          s.stage.classList.remove('spin');
+          s.stage.classList.remove('spin', 'hot');
+          var mc = document.querySelector('#rouletteModal .modal-content'); if (mc) mc.classList.remove('rl-hotbox');
           onTense && onTense(false);
           var tier = look(s.opts[target]).tier;
           s.segs[target].classList.add('win');
