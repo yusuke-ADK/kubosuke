@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
 <script src="addhome.js"></script>
+<script src="feel.js" defer></script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -245,6 +246,28 @@ button,input,select{font-family:inherit}
 .thg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .thg button{border:2px solid transparent;border-radius:16px;padding:0;overflow:hidden;text-align:left}
 .thg button[aria-pressed=true]{border-color:var(--ink)}
+/* 操作感：画面の切り替え・シート・お知らせの動き（ボタンの動きは feel.js） */
+/* 下に固定の入力欄（.add）は、ずらすと位置がおかしくなるので、下からふわっと出すだけ */
+.view>:not(.add){animation:kbFwd .28s cubic-bezier(.2,.8,.3,1)}
+body[data-dir=back] .view>:not(.add){animation-name:kbBack}
+.view>.add{animation:kbBar .3s ease-out}
+@keyframes kbBar{from{opacity:0;translate:0 16px}}
+@keyframes kbFwd{from{opacity:0;translate:28px 0}}
+@keyframes kbBack{from{opacity:0;translate:-28px 0}}
+.ov:not([hidden]){animation:kbFade .22s ease-out}
+.ov:not([hidden]) .sh{animation:kbUp .36s cubic-bezier(.2,.95,.3,1.04)}
+.ov.kb-out{pointer-events:none;animation:kbFadeOut .2s ease-in forwards}
+.ov.kb-out .sh{animation:kbDown .2s ease-in forwards}
+@keyframes kbFade{from{opacity:0}}
+@keyframes kbFadeOut{to{opacity:0}}
+@keyframes kbUp{from{translate:0 100%}}
+@keyframes kbDown{to{translate:0 100%}}
+.toast:not([hidden]){animation:kbToast .34s cubic-bezier(.3,1.5,.5,1)}
+@keyframes kbToast{from{opacity:0;translate:0 24px;scale:.96}}
+.gd details[open] .bd{animation:kbOpen .26s ease-out}
+@keyframes kbOpen{from{opacity:0;translate:0 -6px}}
+.hd{transition:box-shadow .2s}
+.hd.kb-sc{box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
 </style>
 <style id="themeCss"></style>
 </head>
@@ -416,6 +439,7 @@ button,input,select{font-family:inherit}
       <li>それぞれの右側の「<b>マイク</b>」を押すと、その機能に声で入れられます（くわしくは「マイク」の見出し）</li>
       <li>3つの並び順は、<b>長押しして浮いたら指をすべらせて</b>、線が出た場所で離すと入れ替えられます。並び順はスマホごとに覚えます（相手のスマホには影響しません）</li>
       <li>メニューの下の「<b>声での話し方</b>」「<b>使い方ガイド</b>」「<b>ホーム画面に置く</b>」から、説明やショートカットの置き方を開きます</li>
+<li>ボタンを押すと、<b>少し縮んでぽよんと戻り</b>、触った所から波紋が広がります。スマホも<b>軽くブルッ</b>とします。押せたかどうかが、すぐ分かります（立替メモの画面も同じです）</li>
     </ul>
     <h4>話しかけて使うときのルール</h4>
     <table>
@@ -575,6 +599,8 @@ button,input,select{font-family:inherit}
       <tr><td>立替メモのマイクで「保存できませんでした」と出る</td><td>電波を確認して、もう一度「これで追加」を押してください。続くときは佑介に伝えてください</td></tr>
       <tr><td>ホーム画面に置いたアイコンで、ログインを求められた（iPhone）</td><td>iPhoneの仕組みで、アイコンごとに最初の1回だけログインがいります。佑介かうららのGoogleアカウントでログインしてください</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
+<tr><td>ボタンを押してもブルッとしない</td><td>iPhoneは、iOS 18以降で、「設定」→「サウンドと触覚」→「システムの触覚」がオンのときだけブルッとします。文字を入力している間はブルッとしません。Androidは、マナーモードや「おやすみモード」のときは震えないことがあります。どちらも、押した時の動き（縮む・波紋）はそのまま出ます</td></tr>
+<tr><td>画面の動きが苦手・酔いそう</td><td>スマホの設定で動きを減らすと、くぼすけアプリの動きも止まります。iPhoneは「設定」→「アクセシビリティ」→「動作」→「視差効果を減らす」をオン。Androidは「設定」→「ユーザー補助」→「アニメーションを削除」（機種によっては「視覚」の中）をオンにします</td></tr>
     </table>
   </div></details>
 </section>
@@ -764,7 +790,7 @@ function setView(v, fromPop) {
     if (v !== 'menu' && onView === 'menu') history.pushState({ k: 'view' }, '');
     else if (v === 'menu' && onView !== 'menu' && history.state && history.state.k === 'view') { ignorePop = true; history.back() }
   }
-  onView = v; view = v; document.body.dataset.view = v;
+  document.body.dataset.dir = v === 'menu' ? 'back' : 'fwd'; onView = v; view = v; document.body.dataset.view = v;
   Object.keys(VIEWS).forEach(k => $('v' + k[0].toUpperCase() + k.slice(1)).hidden = k !== v);
   $('back').hidden = v === 'menu'; $('ttl').textContent = v === 'mic' ? MICS[micMode].t : VIEWS[v]; if (v === 'mic') micSetup();
   window.scrollTo(0, 0); render();
@@ -772,6 +798,8 @@ function setView(v, fromPop) {
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (appDragged) return; setView(b.dataset.go) });
 document.querySelectorAll('[data-mic]').forEach(b => b.onclick = () => { if (appDragged) return; micMode = b.dataset.mic; setView('mic') });
 $('back').onclick = () => setView('menu');
+// 下にスクロールしたら、上のバーにうすい影
+addEventListener('scroll', () => document.querySelector('.hd').classList.toggle('kb-sc', scrollY > 4), { passive: true });
 
 /* ===== 描画 ===== */
 function render() {
@@ -854,9 +882,11 @@ $('list').addEventListener('click', e => {
 
 /* ===== 編集シート ===== */
 const ov = $('ov'), sh = $('sh');
-const hideSheet = () => { ov.hidden = true; sh.innerHTML = ''; sh.onclick = null };
+// 閉じる時は、シートが下へ下がってから消す（0.2秒）
+let shT = 0;
+const hideSheet = () => { sh.onclick = null; if (ov.hidden) { sh.innerHTML = ''; return } ov.classList.add('kb-out'); clearTimeout(shT); shT = setTimeout(() => { ov.hidden = true; ov.classList.remove('kb-out'); sh.innerHTML = '' }, 200) };
 const close = () => { hideSheet(); if (sheetPushed) { sheetPushed = false; ignorePop = true; history.back() } };
-const openSheet = () => { ov.hidden = false; if (!sheetPushed) { history.pushState({ k: 'sheet' }, ''); sheetPushed = true } };
+const openSheet = () => { clearTimeout(shT); ov.classList.remove('kb-out'); ov.hidden = false; if (!sheetPushed) { history.pushState({ k: 'sheet' }, ''); sheetPushed = true } };
 ov.addEventListener('click', e => { if (e.target === ov) close() });
 function openEdit(it) {
   sh.innerHTML = `<h3>編集</h3>
@@ -1305,7 +1335,7 @@ const alertCol = collection(db, SPACE + '/alerts');
 let alerts = [], alertShown = '';
 const KIND = { tk: '立替メモ' };
 function maybeAlert() {
-  if (!alerts.length || !ov.hidden || $('vMain').hidden) return;
+  if (!alerts.length || (!ov.hidden && !ov.classList.contains('kb-out')) || $('vMain').hidden) return;
   const key = alerts.map(a => a.id).join();
   if (key === alertShown) return;
   alertShown = key; showAlerts();
