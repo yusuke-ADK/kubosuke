@@ -61,9 +61,6 @@
     '.rl-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147482001}',
     // 回している間は、まわりを少し暗く
     '#rouletteModal.rl-dim{background:rgba(10,10,20,.62)}',
-    // 「ｷﾞｬﾝﾌﾞる？」ボタンに、ときどき光が走る
-    '.btn-gamble{position:relative;overflow:hidden}',
-    '.btn-gamble::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:rlGlint 4.5s ease-in-out infinite;pointer-events:none}',
     '@keyframes rlGlint{0%,78%{left:-60%}92%,100%{left:130%}}',
     // 激アツ予告：赤く光って「激アツ!?」の文字がドン！と出る。電球も赤くなる
     '.rl-stage.hot .rl-bulb{fill:#ff3b3b;animation-duration:.12s!important}',
@@ -87,7 +84,7 @@
     '@keyframes rlSub{0%{opacity:0;translate:0 10px}20%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0}}',
         '.rl-shake{animation:rlShake .45s linear 2}',
     '@keyframes rlShake{0%,100%{translate:0 0}20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-5px -2px}80%{translate:4px 3px}}',
-    '@media (prefers-reduced-motion:reduce){.rl-stage *,.rl-stage,.btn-gamble::after,#rouletteDisplay{animation:none!important}}'
+    '@media (prefers-reduced-motion:reduce){.rl-stage *,.rl-stage,#rouletteDisplay{animation:none!important}}'
   ].join('\n');
   (document.head || document.documentElement).appendChild(css);
 
