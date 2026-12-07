@@ -1248,7 +1248,7 @@ $('rForm').onsubmit = e => {
   toast('登録しました：' + full(r.at) + ' ' + r.title, () => deleteDoc(ref).catch(fail));
 };
 // 「選んで登録する」：欄に何か書いてあれば、読み取った内容を入れた状態で開く
-$('rNew').onclick = () => { const v = $('rIn').value.trim(), p = v ? parseRem(v) : null; remForm(null, p ? { title: p.title, at: p.found ? p.at : null, repeat: p.repeat, to: p.to, pre: p.pre } : null); };
+$('rNew').onclick = () => { const v = $('rIn').value.trim(), p = v ? parseRem(v) : null; remForm(null, { ...(p ? { title: p.title, at: p.found ? p.at : null, repeat: p.repeat, to: p.to, pre: p.pre } : {}), done: () => { $('rIn').value = ''; $('rprev').hidden = true } }); };
 function completeRem(r) {
   const nx = r.repeat ? nextOf(r) : null;
   if (nx) {
@@ -1422,6 +1422,7 @@ function remForm(r, seed) {
       if (rems.some(x => x.title === v.title && x.at === v.at)) { toast('同じリマインドがもう登録されています'); return }
       const ref = doc(remCol);
       setDoc(ref, fixNext({ ...fields, by: me, created: Date.now(), fired: false })).catch(fail);
+      if (seed && seed.done) seed.done();
       close(); toast('登録しました：' + full(v.at) + (v.repeat ? '（' + repLabel(v.repeat, v.at) + '）' : '') + ' ' + v.title, () => deleteDoc(ref).catch(fail));
       return;
     }
