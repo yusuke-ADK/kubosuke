@@ -223,8 +223,9 @@ img.deco{object-fit:contain;border-radius:0;box-shadow:none}
 .ax{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sf);color:var(--sub);font-size:18px;font-weight:700}
 .aw{font-size:12px;color:var(--sub);padding-left:4px}.aw.bad{color:#c0392b;font-weight:700}
 .gs{margin:0;line-height:1.7}
-.rnew{width:100%;margin-top:12px;display:grid;justify-items:center;gap:2px;font-size:16px;border:1.5px dashed var(--ac);color:var(--ac2)}
-.rnew small{font-weight:500;font-size:12px;color:var(--sub)}
+.rbar #rIn{display:none}.rbar #rIn.livein{display:block}.rbar #rIn.livein~.rnew{display:none}
+.rnew{flex:1;min-height:56px!important;font-size:17px;font-weight:900;border-radius:16px}
+.rbar .mic{flex:none;width:56px;min-height:56px!important;padding:0!important;display:grid;place-items:center;border-radius:16px}.rbar .mic svg{width:24px;height:24px}
 /* くぼすけマイク */
 .micv{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:12px;text-align:center}
 .mbig{width:150px;height:150px;border-radius:50%;border:0;background:var(--ac);color:var(--onac);display:grid;place-items:center;box-shadow:0 8px 0 var(--ac2)}
@@ -381,7 +382,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 
 <section class="view" id="vRemind" hidden>
   <div id="rlist"></div>
-  <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm"><input id="rIn" placeholder="例：明日の朝8時にゴミ出し" autocomplete="off" enterkeyhint="done"><button type="button" class="btn mic" id="rMicBtn" aria-label="声で登録" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn pri">登録</button></form><p class="note">「毎週火曜の朝7時」「30分後」「うららに」「前日にも」も読み取ります。</p><button type="button" class="btn rnew" id="rNew"><span>＋ 選んで登録する</span><small>くり返し・前もってのお知らせ・LINEかアプリか</small></button></div>
+  <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm" class="rbar"><input id="rIn" placeholder="聞いています…" autocomplete="off" enterkeyhint="done" tabindex="-1" aria-hidden="true"><button type="button" class="btn pri rnew" id="rNew"><span>＋ リマインドを登録</span></button><button type="button" class="btn mic" id="rMicBtn" aria-label="声で登録" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form><p class="note">マイクを押して「明日の朝8時にゴミ出し」のように話しても、すぐ登録できます。</p></div>
 </section>
 
 <section class="view" id="vMic" hidden>
@@ -500,9 +501,9 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
   <details><summary>リマインド</summary><div class="bd">
     <p style="margin:0">決めた時間に、LINEの「<b>くぼすけ通知</b>」からお知らせが届きます。ふつうは2人のグループ「くぼすけ」に、「うららに〜」のように頼んだものは本人との1対1のトークに届きます。</p>
     <h4>登録のしかた</h4>
-    <ul><li><b>アプリ（選んで登録）</b>：リマインド画面の下の「<b>＋ 選んで登録する</b>」を押すと、日付・時刻・くり返し・前もってのお知らせ・お知らせ方法・送り先を、1つずつ選んで登録できます（くわしくは下の「選んで登録する」）</li><li><b>アプリ（1行で）</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>アプリのマイク</b>：リマインド画面の欄の横のマイクボタンか、メニューのリマインドの「<b>マイク</b>」を押して「明日の朝8時にゴミ出し」のように話すと、<b>すぐ登録</b>されます。間違えたときは下に出る「元に戻す」を押します。日時が聞き取れなかったときは登録せずにお知らせします</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Siri</b>（iPhone）：「Hey Siri、家族アプリ」→ 聞き取りが始まったら「明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「声での話し方」の「Echoでリマインドができない理由」）</li></ul>
-    <h4>選んで登録する</h4>
-    <p style="margin:0">リマインド画面の下の「<b>＋ 選んで登録する</b>」を押します。リマインドをタップしたときの「編集」と<b>同じ画面</b>です。上から順に選んでいきます。</p>
+    <ul><li><b>アプリ</b>：リマインド画面のいちばん下の大きな「<b>＋ リマインドを登録</b>」を押すと、日付・時刻・くり返し・前もってのお知らせ・お知らせ方法・送り先を、1つずつ選んで登録できます（くわしくは下の「登録の画面」）</li><li><b>アプリのマイク</b>：リマインド画面の「＋ リマインドを登録」の横の小さいマイクボタンか、メニューのリマインドの「<b>マイク</b>」を押して「明日の朝8時にゴミ出し」のように話すと、<b>すぐ登録</b>されます。間違えたときは下に出る「元に戻す」を押します。日時が聞き取れなかったときは登録せずにお知らせします</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Siri</b>（iPhone）：「Hey Siri、家族アプリ」→ 聞き取りが始まったら「明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「声での話し方」の「Echoでリマインドができない理由」）</li></ul>
+    <h4>登録の画面</h4>
+    <p style="margin:0">リマインド画面のいちばん下の「<b>＋ リマインドを登録</b>」を押します。リマインドをタップしたときの「編集」と<b>同じ画面</b>です。上から順に選んでいきます。</p>
     <table>
       <tr><td>内容</td><td>何をお知らせするか（例：ゴミ出し）</td></tr>
       <tr><td>日付・時刻</td><td>カレンダーと時計で選びます。下の「今日」「明日」「7:00」「20:00」などのボタンでも選べます</td></tr>
@@ -511,16 +512,16 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>お知らせ方法</td><td>「LINE」「アプリの通知」を押して選びます。両方でもOK</td></tr>
       <tr><td>送り先</td><td>2人／佑介だけ／うららだけ</td></tr>
     </table>
-    <p class="note">いちばん下に、選んだ内容が文章でまとめて出ます。確かめてから「登録」を押してください。欄に「明日ゴミ出し」のように書いてから「選んで登録する」を押すと、読み取った内容が入った状態で開きます。</p>
-    <div class="tip">例：火曜と金曜の朝7時、前の晩にも知らせたい →「選んで登録する」→ 内容「燃えるゴミ」→「7:00」→ くり返し「毎週（曜日を選ぶ）」→「火」「金」→「＋前日の夜8時」→「登録」</div>
-    <h4>読み取れる日時の言い方（1行・声・LINE）</h4>
+    <p class="note">いちばん下に、選んだ内容が文章でまとめて出ます。確かめてから「登録」を押してください。</p>
+    <div class="tip">例：火曜と金曜の朝7時、前の晩にも知らせたい →「＋ リマインドを登録」→ 内容「燃えるゴミ」→「7:00」→ くり返し「毎週（曜日を選ぶ）」→「火」「金」→「＋前日の夜8時」→「登録」</div>
+    <h4>読み取れる日時の言い方（マイク・LINE・Gemini・Siri）</h4>
     <table>
       <tr><td>日付</td><td>12/11、12月11日、今日、明日、あさって、金曜、来週の金曜</td></tr>
       <tr><td>時刻</td><td>19時、19:30、19時半、夜7時、朝8時、午後3時（時刻がないときは朝9時）</td></tr>
       <tr><td>あとで</td><td>30分後、2時間後、3日後</td></tr>
-      <tr><td>くり返し</td><td>毎日、毎週火曜、毎月25日（平日・2週ごと・第2月曜などは「選んで登録する」で）</td></tr>
+      <tr><td>くり返し</td><td>毎日、毎週火曜、毎月25日（平日・2週ごと・第2月曜などは「＋ リマインドを登録」の画面で）</td></tr>
       <tr><td>送り先</td><td>うららに〜、佑介に〜（その人とくぼすけ通知の1対1のトークに届きます。言わなければ2人のグループ）</td></tr>
-      <tr><td>前日にも</td><td>「前日にも」を付けると、前日の夜8時にもお知らせ（ほかのタイミングや何回もは「選んで登録する」で）</td></tr>
+      <tr><td>前日にも</td><td>「前日にも」を付けると、前日の夜8時にもお知らせ（ほかのタイミングや何回もは「＋ リマインドを登録」の画面で）</td></tr>
     </table>
     <p class="note">「〜ってリマインドして」と言って日時がないときは、くぼすけが「いつお知らせしますか？」と聞き返します。</p>
     <h4>通知が届いたら（LINEのボタン）</h4>
@@ -1218,7 +1219,7 @@ function renderRem() {
     const g = list.filter(f); if (!g.length) return;
     h += `<div class="rg"><p class="rh">${lab}</p><div class="card">${g.map(r => `<div class="rc" data-rid="${esc(r.id)}"><div class="tm"><b>${hm(r.at)}</b><span>${lab === 'これから' || r.fired ? md(r.at) : ''}</span></div><button class="rb" data-ract="ed"><span class="t">${esc(r.title)}</span><span class="tags">${r.repeat ? `<span class="tag">${repLabel(r.repeat, r.at)}${r.until ? '・' + md(r.until) + 'まで' : ''}</span>` : ''}${toTag(r)}${alertsOf(r).length ? `<span class="tag">${esc(alertsOf(r).map(aLabel).join('・'))}にも</span>` : ''}${r.app === false ? '<span class="tag">LINEだけ</span>' : r.ch && r.ch.line === false ? '<span class="tag">アプリだけ</span>' : ''}${r.fired ? '<span class="tag fired">通知済み</span>' : ''}${NAMES[r.by] ? `<span class="tag">${NAMES[r.by]}が登録</span>` : ''}</span></button><button class="rdone" data-ract="done" aria-label="完了">✓</button></div>`).join('')}</div></div>`;
   });
-  if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の「選んで登録する」や欄、LINEの「くぼすけ通知」、Geminiから登録できます</div>';
+  if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の「＋ リマインドを登録」やマイク、LINEの「くぼすけ通知」、Geminiから登録できます</div>';
   if (doneRems.length) h += `<details class="gd" style="margin-top:18px"><summary style="font-size:15px">完了済み（${doneRems.length}）</summary><div class="bd">${doneRems.map(r => `<div class="dl"><span><s>${esc(r.title)}</s><br><small>${full(r.at)}</small></span><button class="btn" data-restore="${esc(r.id)}" style="min-height:36px;padding:4px 10px">元に戻す</button><button class="btn warn" data-ddel="${esc(r.id)}" style="min-height:36px;padding:4px 10px">削除</button></div>`).join('')}<button class="btn warn" data-dall="1" style="width:100%;margin-top:10px">完了済みをまとめて削除</button></div></details>`;
   $('rlist').innerHTML = h;
 }
@@ -1247,8 +1248,8 @@ $('rForm').onsubmit = e => {
   $('rIn').value = ''; $('rprev').hidden = true;
   toast('登録しました：' + full(r.at) + ' ' + r.title, () => deleteDoc(ref).catch(fail));
 };
-// 「選んで登録する」：欄に何か書いてあれば、読み取った内容を入れた状態で開く
-$('rNew').onclick = () => { const v = $('rIn').value.trim(), p = v ? parseRem(v) : null; remForm(null, { ...(p ? { title: p.title, at: p.found ? p.at : null, repeat: p.repeat, to: p.to, pre: p.pre } : {}), done: () => { $('rIn').value = ''; $('rprev').hidden = true } }); };
+// 「＋ リマインドを登録」：登録の画面を開く
+$('rNew').onclick = () => remForm(null);
 function completeRem(r) {
   const nx = r.repeat ? nextOf(r) : null;
   if (nx) {
