@@ -70,6 +70,8 @@ THEMES.push({"id": "kinun", "name": "金運マネー", "ill": 1, "deco": "kinun"
    本物のクラブのマスコットなので、絵はこの公開の場所に置かない。
    絵は非公開のくぼすけ本体（/theme-art）から、ログインした2人にだけ届けて、このスマホに保存しておく。 */
 THEMES.push({"id": "grampus", "name": "グランパスくんファミリー", "ill": 1, "font": "M PLUS Rounded 1c", "v": ["#FFF4E8", "#FFFCF7", "#292321", "#75645B", "#C62828", "#8F171B", "#F0C9A8", "#D89A12", "#FBE3C9"], "onac": "#FFFFFF", "css": ".appc,.card,.panel,.tile,.gd details,.lk,.inst{border-radius:18px;border:1.5px solid #F0C9A8;box-shadow:0 2px 6px rgba(230,120,40,.18)}.hd{border-bottom:3px solid #C62828}.btn{border-radius:999px}.btn.pri{box-shadow:0 2px 0 #8F171B}.appc .big{color:#8F171B}.tag.fired{color:#292321}", "art": 1});
+/* 着せかえ「フォトフレンド」（ベージュと白のワンちゃん。絵はChatGPTが描いたもの。グランパスくんと同じく、絵は非公開のくぼすけ本体から受け取る） */
+THEMES.push({"id": "photofriend", "name": "フォトフレンド", "ill": 1, "v": ["#FFF5EC", "#FFFFFF", "#292321", "#75645B", "#BD4C38", "#8F352B", "#EBD5C7", "#A85B32", "#F8E7DC"], "onac": "#FFFFFF", "css": ".appc,.card,.panel,.tile,.gd details,.lk,.inst{border-radius:18px;border:1.5px solid #EBD5C7;box-shadow:0 2px 6px rgba(200,120,100,.16)}.hd{border-bottom:3px solid #BD4C38}.btn{border-radius:999px}.btn.pri{box-shadow:0 2px 0 #8F352B}.appc .big{color:#8F352B}", "art": 1});
 
 /* 2人だけの絵（art のあるテーマ）：このスマホに保存してある絵をつなぐ。立替メモの画面でも使う */
 function kbArtLoad() {
