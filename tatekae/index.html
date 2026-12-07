@@ -9,6 +9,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script src="../addhome.js"></script>
   <script src="../feel.js" defer></script>
+  <script src="roulette.js" defer></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="立替メモ">
@@ -1074,15 +1075,15 @@
       padding: 10px 0;
     }
     .roulette-display {
-      font-size: 1.3em;
+      font-size: 1.2em;
       font-weight: bold;
-      color: #ee5253;
+      color: var(--ac);
       min-height: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #fff5f5;
-      border: 2px dashed #ff7675;
+      background: color-mix(in srgb, var(--soft) 60%, var(--sf));
+      border: 2px dashed var(--line);
       border-radius: var(--radius-md);
       margin-bottom: 15px;
       padding: 10px;
@@ -1090,38 +1091,56 @@
     }
     .btn-spin {
       width: 100%;
-      padding: 13px;
-      background: linear-gradient(135deg, #ff9f43 0%, #ee5253 100%);
-      color: white;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--ac) 0%, var(--ac2) 100%);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,.35);
       border: none;
       border-radius: var(--radius-md);
       font-weight: bold;
-      font-size: 1.05em;
+      font-size: 1.1em;
+      letter-spacing: .04em;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(238, 82, 83, 0.32);
-      transition: transform 0.15s var(--ease-out), box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
-      min-height: 48px;
+      box-shadow: 0 6px 0 color-mix(in srgb, var(--ac) 70%, #000), 0 10px 18px color-mix(in srgb, var(--ac) 30%, transparent);
+      transition: transform 0.12s var(--ease-out), box-shadow 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+      min-height: 52px;
+      position: relative;
+      overflow: hidden;
     }
+    .btn-spin::after { content:""; position:absolute; inset:0 auto 0 -60%; width:40%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); animation: rlGlint 3s ease-in-out infinite; pointer-events:none; }
     .btn-spin:hover { filter: brightness(1.05); }
-    .btn-spin:active { transform: scale(0.98); }
-    .btn-spin:disabled { opacity: 0.6; cursor: default; transform: none; }
+    .btn-spin:active { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ac) 70%, #000), 0 3px 8px color-mix(in srgb, var(--ac) 25%, transparent); }
+    .btn-spin:disabled { opacity: 0.55; cursor: default; transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ac) 70%, #000); }
+    .btn-spin:disabled::after { display: none; }
     .btn-apply-roulette {
       width: 100%;
-      padding: 12px;
-      background: var(--primary-color);
-      color: white;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--ac) 0%, var(--ac2) 100%);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,.35);
       border: none;
       border-radius: var(--radius-md);
       font-weight: bold;
-      font-size: 0.95em;
+      font-size: 1.12em;
+      letter-spacing: .03em;
       cursor: pointer;
-      margin-top: 10px;
       display: none;
-      transition: transform 0.15s var(--ease-out), filter 0.15s ease;
-      min-height: 44px;
+      box-shadow: 0 6px 0 color-mix(in srgb, var(--ac) 70%, #000), 0 10px 18px color-mix(in srgb, var(--ac) 30%, transparent);
+      transition: transform 0.12s var(--ease-out), box-shadow 0.12s ease, filter 0.15s ease;
+      min-height: 54px;
+      position: relative;
+      overflow: hidden;
+      animation: rlApplyIn .5s cubic-bezier(.34,1.7,.5,1);
     }
-    .btn-apply-roulette:hover { filter: brightness(1.08); }
-    .btn-apply-roulette:active { transform: scale(0.98); }
+    .btn-apply-roulette::after { content:""; position:absolute; inset:0 auto 0 -60%; width:40%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); animation: rlGlint 3s ease-in-out infinite; pointer-events:none; }
+    @keyframes rlApplyIn { from { scale: .8; opacity: 0; } to { scale: 1; opacity: 1; } }
+    .btn-apply-roulette:hover { filter: brightness(1.06); }
+    .btn-apply-roulette:active { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ac) 70%, #000), 0 3px 8px color-mix(in srgb, var(--ac) 25%, transparent); }
+    /* 結果が出たあとの「もう一回まわす」は、小さく控えめに */
+    .btn-spin.small { width: auto; display: block; margin: 12px auto 0; padding: 8px 18px; min-height: 40px; font-size: .88em; letter-spacing: 0; background: var(--kb-neutral, rgba(0,0,0,.05)); color: var(--ink); text-shadow: none; border: 1px solid var(--line); border-radius: 999px; box-shadow: none; }
+    .btn-spin.small::after { display: none; }
+    .btn-spin.small:active { transform: scale(.96); box-shadow: none; }
+    .btn-spin.small:disabled { transform: none; box-shadow: none; }
 
     /* ドラッグ＆ドロップ用スタイル */
     .drag-handle { color: #b2bec3; cursor: grab; padding: 4px 10px; font-size: 1.25em; user-select: none; touch-action: none; transition: color 0.15s ease; }
@@ -1518,8 +1537,9 @@
             <label for="roulettePayerUrara">うらら</label>
           </div>
         </div>
+        <div id="rouletteWheel"></div>
         <div class="roulette-display" id="rouletteDisplay">ボタンを押してスタート！</div>
-        <button class="btn-spin" id="btnSpin" onclick="spinRoulette()">ルーレットを回す！</button>
+        <button class="btn-spin" id="btnSpin" onclick="spinRoulette()" data-feel="none">🎰 ルーレットを回す！</button>
         <button class="btn-apply-roulette" id="btnApplyRoulette" onclick="applyRouletteResult()">この結果をフォームにセット</button>
       </div>
     </div>
@@ -2392,100 +2412,7 @@
       });
     }
 
-    /* --- Web Audio API による効果音生成 --- */
-    let audioCtx = null;
-    function getAudioContext() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    // カチッというスロット音（パチンコ玉の弾けるような、ピッチが下がらない短いクリック音）
-    let tickCounter = 0;
-    function playTickSE() {
-      try {
-        const ctx = getAudioContext();
-        const now = ctx.currentTime;
-        tickCounter++;
-        const baseFreq = (tickCounter % 2 === 0) ? 2200 : 1900;
-
-        // メインのクリック（ピッチを下げず一定音程のまま超短く鳴らす＝「カチ」）
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(baseFreq, now);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.02);
-
-        // 玉がぶつかるような質感のノイズバースト
-        const bufferSize = Math.floor(ctx.sampleRate * 0.015);
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
-        }
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        const noiseGain = ctx.createGain();
-        noiseGain.gain.setValueAtTime(0.09, now);
-        noise.connect(noiseGain);
-        noiseGain.connect(ctx.destination);
-        noise.start(now);
-      } catch (e) {}
-    }
-
-    // ファンファーレ音（決定時・「ドレド↑ジャーン」を1音ずつ上げて3回繰り返す盛大な勝利演出）
-    function playFanfareSE() {
-      try {
-        const ctx = getAudioContext();
-        const now = ctx.currentTime;
-
-        const buildStep = (startTime, freqs, dur, type, peakGain) => {
-          const stopTime = startTime + dur;
-          freqs.forEach(freq => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, startTime);
-            gain.gain.setValueAtTime(0, startTime);
-            gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, stopTime);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(startTime);
-            osc.stop(stopTime);
-          });
-        };
-
-        // 1回目: ド・レ・ド → ジャーン(C5和音)
-        buildStep(now + 0.00, [523.25], 0.12, 'triangle', 0.18);          // ド
-        buildStep(now + 0.13, [659.25], 0.12, 'triangle', 0.18);          // レ
-        buildStep(now + 0.26, [523.25], 0.12, 'triangle', 0.18);          // ド
-        buildStep(now + 0.40, [523.25, 659.25, 783.99, 1046.50], 0.85, 'sawtooth', 0.16); // ジャーン
-
-        // 2回目: 1音上げてレ・ミ・レ → ジャーン(D5和音)、より盛り上がる着地
-        const off = now + 1.20;
-        buildStep(off + 0.00, [587.33], 0.12, 'triangle', 0.19);          // レ
-        buildStep(off + 0.13, [739.99], 0.12, 'triangle', 0.19);          // ファ#
-        buildStep(off + 0.26, [587.33], 0.12, 'triangle', 0.19);          // レ
-        buildStep(off + 0.40, [587.33, 739.99, 880.00, 1174.66, 1479.98], 1.1, 'sawtooth', 0.17); // ジャーン！(より豪華な和音)
-
-        // 3回目: さらに1音上げてミ・ソ#・ミ → ジャーン(E5和音)、最大級に盛り上げてフィナーレ
-        const off2 = off + 1.35;
-        buildStep(off2 + 0.00, [659.25], 0.12, 'triangle', 0.20);          // ミ
-        buildStep(off2 + 0.13, [830.61], 0.12, 'triangle', 0.20);          // ソ#
-        buildStep(off2 + 0.26, [659.25], 0.12, 'triangle', 0.20);          // ミ
-        buildStep(off2 + 0.40, [659.25, 830.61, 987.77, 1318.51, 1661.22, 1975.53], 1.4, 'sawtooth', 0.19); // ジャーン！！！(最大級の豪華な和音でフィナーレ)
-      } catch (e) {}
-    }
+    /* 割り勘ルーレットの音・円盤・紙吹雪は roulette.js にあります */
 
     /* --- AIコメント生成ヘルパー --- */
     function getRandomAiGambleComment(resultText, payer) {
@@ -2801,12 +2728,28 @@
       } else {
         document.getElementById('roulettePayerYusuke').checked = true;
       }
-      document.getElementById('rouletteDisplay').textContent = "ボタンを押してスタート！";
+      const display = document.getElementById('rouletteDisplay');
+      display.className = 'roulette-display';
+      display.textContent = "ボタンを押してスタート！";
       document.getElementById('btnApplyRoulette').style.display = 'none';
       document.getElementById('btnSpin').disabled = false;
+      resetRouletteButtons();
+      KBRoulette.build(document.getElementById('rouletteWheel'), rouletteOptions);
       document.getElementById('rouletteModal').classList.add('open');
     }
+    // ボタンを最初の形（大きい「回す」だけ）に戻す
+    function resetRouletteButtons() {
+      const btnSpin = document.getElementById('btnSpin');
+      const btnApply = document.getElementById('btnApplyRoulette');
+      btnSpin.classList.remove('small');
+      btnSpin.textContent = '🎰 ルーレットを回す！';
+      btnApply.style.display = 'none';
+      btnApply.after(btnSpin);
+      btnSpin.after(btnApply);
+    }
     function closeRouletteModal() {
+      KBRoulette.cancel();
+      document.getElementById('btnSpin').disabled = false;
       document.getElementById('rouletteModal').classList.remove('open');
     }
 
@@ -2814,45 +2757,37 @@
       const display = document.getElementById('rouletteDisplay');
       const btnSpin = document.getElementById('btnSpin');
       const btnApply = document.getElementById('btnApplyRoulette');
-      
+
       btnSpin.disabled = true;
       btnApply.style.display = 'none';
+      rouletteResult = null;
 
-      const duration = 5000; // 全体で5秒間
-      const startTime = Date.now();
-      let lastStepTime = 0;
+      // 結果の決め方は今までと同じ：7つの中から同じ確率で1つ選ぶ
+      const finalIndex = Math.floor(Math.random() * rouletteOptions.length);
 
-      function updateSlot() {
-        const now = Date.now();
-        const elapsed = now - startTime;
-
-        if (elapsed >= duration) {
-          // 5秒経過で最終結果を表示
-          const finalIndex = Math.floor(Math.random() * rouletteOptions.length);
+      // 決まった結果に向かって、円盤を回して見せる（roulette.js）
+      display.className = 'roulette-display rl-live';
+      KBRoulette.spin(finalIndex,
+        (i) => { display.textContent = rouletteOptions[i].text; },
+        (tier) => {
           rouletteResult = rouletteOptions[finalIndex];
-          display.textContent = `🎉 結果：${rouletteResult.text}`;
-          playFanfareSE(); // 決定ファンファーレ
+          display.className = 'roulette-display rl-done';
+          display.innerHTML = '';
+          const badge = document.createElement('span');
+          badge.className = 'rl-badge' + (tier === 3 ? ' jp' : '');
+          badge.textContent = KBRoulette.badge(tier);
+          const txt = document.createElement('span');
+          txt.textContent = `🎉 結果：${rouletteResult.text}`;
+          display.append(badge, txt);
           btnSpin.disabled = false;
+          // 結果が出たら「セット」を大きく、「もう一回まわす」は下に小さく
+          btnSpin.textContent = '🔄 もう一回まわす';
+          btnSpin.classList.add('small');
           btnApply.style.display = 'block';
-          return;
-        }
-
-        // 時間が経つにつれて徐々にスロットの回転速度を落とすイージング演出
-        const progress = elapsed / duration;
-        // 最初は70ms間隔、後半は最大350ms間隔に減速
-        const currentInterval = 70 + Math.pow(progress, 2.5) * 280;
-
-        if (now - lastStepTime >= currentInterval) {
-          const randomIndex = Math.floor(Math.random() * rouletteOptions.length);
-          display.textContent = rouletteOptions[randomIndex].text;
-          playTickSE(); // カチッ音
-          lastStepTime = now;
-        }
-
-        requestAnimationFrame(updateSlot);
-      }
-
-      requestAnimationFrame(updateSlot);
+          btnApply.after(btnSpin);
+        },
+        (on) => { display.classList.toggle('rl-tense', on); }
+      );
     }
 
     function applyRouletteResult() {
