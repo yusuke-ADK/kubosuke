@@ -231,9 +231,11 @@
     @keyframes gbHop { 0%,70%,100% { transform: none; } 75% { transform: translateY(-4px) rotate(-4deg) scale(1.06); } 80% { transform: translateY(0) rotate(3deg); } 85% { transform: rotate(-2deg); } 90% { transform: none; } }
     @keyframes gbDice { 0%,70%,100% { transform: none; } 78% { transform: rotate(200deg) scale(1.2); } 88% { transform: rotate(360deg); } }
     @keyframes gbTwinkle { 0%,100% { opacity: 0; transform: scale(.3) rotate(0); } 40% { opacity: 1; transform: scale(1.15) rotate(90deg); } 60% { opacity: .9; transform: scale(.9) rotate(140deg); } }
-    .btn-gamble:hover { filter: brightness(1.06) saturate(1.15); }
+    @media (hover: hover) { .btn-gamble:hover { filter: brightness(1.06) saturate(1.15); } }
     .btn-gamble:active { scale: 0.94; }
-    @media (prefers-reduced-motion: reduce) { .btn-gamble, .btn-gamble .gb-dice, .btn-gamble .gb-tw { animation: none !important; } .btn-gamble .gb-tw { opacity: 1; } }
+    /* このボタンは、スマホの「動きを減らす」設定でもキラキラさせる（iPhone と Android で同じ見た目に） */
+    /* iPhone(Safari)でもAndroidと同じ見た目にする：標準のボタンの形・文字・タップ時の灰色をなくす */
+    .btn-gamble, .btn-spin, .btn-apply-roulette { -webkit-appearance: none; appearance: none; font-family: inherit; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 
     /* フォーム入力要素 */
     input[type="text"], input[type="number"], input[type="date"], select {
@@ -1122,7 +1124,7 @@
       overflow: hidden;
     }
     .btn-spin::after { content:""; position:absolute; inset:0 auto 0 -60%; width:40%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); animation: rlGlint 3s ease-in-out infinite; pointer-events:none; }
-    .btn-spin:hover { filter: brightness(1.05); }
+    @media (hover: hover) { .btn-spin:hover { filter: brightness(1.05); } }
     .btn-spin:active { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ac) 70%, #000), 0 3px 8px color-mix(in srgb, var(--ac) 25%, transparent); }
     .btn-spin:disabled { opacity: 0.55; cursor: default; transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ac) 70%, #000); }
     .btn-spin:disabled::after { display: none; }
@@ -1148,7 +1150,7 @@
     }
     .btn-apply-roulette::after { content:""; position:absolute; inset:0 auto 0 -60%; width:40%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); animation: rlGlint 3s ease-in-out infinite; pointer-events:none; }
     @keyframes rlApplyIn { from { scale: .8; opacity: 0; } to { scale: 1; opacity: 1; } }
-    .btn-apply-roulette:hover { filter: brightness(1.06); }
+    @media (hover: hover) { .btn-apply-roulette:hover { filter: brightness(1.06); } }
     .btn-apply-roulette:active { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ac) 70%, #000), 0 3px 8px color-mix(in srgb, var(--ac) 25%, transparent); }
     .rl-money { font-size: .78em; color: var(--ink); background: var(--sf); border-radius: 999px; padding: 3px 12px; margin-top: 2px; }
     .rl-money-sub { font-size: .66em; color: var(--sub); font-weight: 700; }
