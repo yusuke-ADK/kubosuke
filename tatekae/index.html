@@ -197,30 +197,43 @@
     .btn-link:hover { opacity: 0.75; }
     .btn-link:active { transform: scale(0.96); }
 
-    /* ギャンブル（ルーレット）用ちびボタン */
+    /* ギャンブル（ルーレット）ボタン：金色にキラキラ光って目立つ。どのテーマでも同じ金色 */
     .btn-gamble {
-      background: linear-gradient(135deg, #ffeaa7 0%, #ffd97d 100%);
-      border: 1px solid #fdcb6e;
-      color: #d63031;
-      font-size: 0.78em;
-      font-weight: bold;
-      padding: 6px 12px;
-      border-radius: 14px;
+      position: relative;
+      background:
+        linear-gradient(110deg, #fff3b0 0%, #ffd23f 25%, #ffb300 45%, #fff6c8 52%, #ffc93c 60%, #ff9f1a 80%, #ffe680 100%) padding-box,
+        linear-gradient(90deg, #ff3b3b, #ffb300, #fff27a, #3bd16f, #3bb8ff, #b04bff, #ff3b3b) border-box;
+      background-size: 250% 100%, 300% 100%;
+      border: 2px solid transparent;
+      color: #b3001b;
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
+      font-size: 0.86em;
+      font-weight: 900;
+      letter-spacing: .02em;
+      padding: 7px 15px;
+      border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(214, 48, 49, 0.12);
-      transition: all 0.2s var(--ease-out);
+      box-shadow: 0 0 0 0 rgba(255, 190, 0, .7), 0 4px 12px rgba(214, 48, 49, 0.25);
+      transition: transform 0.2s var(--ease-out), filter .2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      animation: gbShine 2.4s linear infinite, gbGlow 1.6s ease-in-out infinite, gbHop 4s ease-in-out infinite;
     }
-    .btn-gamble:hover {
-      background: linear-gradient(135deg, #fdcb6e 0%, #ffb454 100%);
-      transform: scale(1.05) rotate(-2deg);
-      box-shadow: 0 4px 12px rgba(214, 48, 49, 0.2);
-    }
-    .btn-gamble:active {
-      transform: scale(0.94);
-    }
+    .btn-gamble .gb-dice { display: inline-block; animation: gbDice 4s ease-in-out infinite; }
+    .btn-gamble .gb-tw { position: absolute; font-style: normal; color: #ffd23f; text-shadow: 0 0 6px #fff, 0 0 10px #ffb300; pointer-events: none; line-height: 1; opacity: 0; animation: gbTwinkle 1.8s ease-in-out infinite; }
+    .btn-gamble .gb-tw:nth-of-type(1) { top: -9px; left: -6px; font-size: 13px; }
+    .btn-gamble .gb-tw:nth-of-type(2) { top: -11px; right: 8px; font-size: 10px; animation-delay: .45s; color: #fff6b0; }
+    .btn-gamble .gb-tw:nth-of-type(3) { bottom: -9px; right: -7px; font-size: 14px; animation-delay: .9s; }
+    .btn-gamble .gb-tw:nth-of-type(4) { bottom: -8px; left: 14px; font-size: 9px; animation-delay: 1.35s; color: #ff8fb1; }
+    @keyframes gbShine { to { background-position: -250% 0, 300% 0; } }
+    @keyframes gbGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(255,190,0,.0), 0 0 10px rgba(255,190,0,.55), 0 4px 12px rgba(214,48,49,.25); } 50% { box-shadow: 0 0 0 5px rgba(255,190,0,.18), 0 0 22px rgba(255,170,0,.9), 0 4px 14px rgba(214,48,49,.3); } }
+    @keyframes gbHop { 0%,70%,100% { transform: none; } 75% { transform: translateY(-4px) rotate(-4deg) scale(1.06); } 80% { transform: translateY(0) rotate(3deg); } 85% { transform: rotate(-2deg); } 90% { transform: none; } }
+    @keyframes gbDice { 0%,70%,100% { transform: none; } 78% { transform: rotate(200deg) scale(1.2); } 88% { transform: rotate(360deg); } }
+    @keyframes gbTwinkle { 0%,100% { opacity: 0; transform: scale(.3) rotate(0); } 40% { opacity: 1; transform: scale(1.15) rotate(90deg); } 60% { opacity: .9; transform: scale(.9) rotate(140deg); } }
+    .btn-gamble:hover { filter: brightness(1.06) saturate(1.15); }
+    .btn-gamble:active { scale: 0.94; }
+    @media (prefers-reduced-motion: reduce) { .btn-gamble, .btn-gamble .gb-dice, .btn-gamble .gb-tw { animation: none !important; } .btn-gamble .gb-tw { opacity: 1; } }
 
     /* フォーム入力要素 */
     input[type="text"], input[type="number"], input[type="date"], select {
@@ -1394,7 +1407,7 @@
         <button type="button" class="btn-link" id="toggleRatioBtn" onclick="toggleRatio('')" style="font-size: 0.78em; color: var(--text-sub);">＋ 割合を細かく設定</button>
         
         <!-- 🎲 ｷﾞｬﾝﾌﾞる？ボタン（右下配置） -->
-        <button type="button" class="btn-gamble" onclick="openRouletteModal()">🎲 ｷﾞｬﾝﾌﾞる？</button>
+        <button type="button" class="btn-gamble" onclick="openRouletteModal()"><span class="gb-dice">🎲</span>ｷﾞｬﾝﾌﾞる？<i class="gb-tw" aria-hidden="true">✦</i><i class="gb-tw" aria-hidden="true">✦</i><i class="gb-tw" aria-hidden="true">✦</i><i class="gb-tw" aria-hidden="true">✦</i></button>
       </div>
 
       <button class="btn-submit" id="btnAddTransaction" onclick="addTransaction()">記録を追加する</button>
