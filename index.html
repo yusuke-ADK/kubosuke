@@ -211,6 +211,20 @@ img.deco{object-fit:contain;border-radius:0;box-shadow:none}
 .prev{background:var(--sf);border:1px dashed var(--ac);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px}
 .prev b{color:var(--ac2)}
 .dl{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.dl span{flex:1;color:var(--sub)}
+/* リマインドの登録・編集シート */
+.gf{display:grid;gap:12px}
+.gf .lbl small,.gf label small{font-weight:500}
+.gf .gq{padding:0;margin-top:-4px;flex-wrap:wrap;overflow:visible}.gf .gq .chip{min-height:34px;padding:4px 12px;font-size:13px}
+.rx{display:grid;gap:10px;background:var(--soft);border-radius:14px;padding:10px 12px}
+.rrow{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}.rrow input{width:5.5em}
+.pk.wk{gap:4px}.pk.wk button{min-height:42px;padding:0;font-size:15px}
+.ar{display:grid;gap:2px;background:var(--soft);border-radius:14px;padding:8px 10px}
+.arow{display:flex;gap:6px;align-items:center}.arow input[data-k=n]{width:4.2em;flex:none}.arow select{flex:1;min-width:0}.arow input[type=time]{flex:1;min-width:0}
+.ax{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sf);color:var(--sub);font-size:18px;font-weight:700}
+.aw{font-size:12px;color:var(--sub);padding-left:4px}.aw.bad{color:#c0392b;font-weight:700}
+.gs{margin:0;line-height:1.7}
+.rnew{width:100%;margin-top:12px;display:grid;justify-items:center;gap:2px;font-size:16px;border:1.5px dashed var(--ac);color:var(--ac2)}
+.rnew small{font-weight:500;font-size:12px;color:var(--sub)}
 /* くぼすけマイク */
 .micv{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:12px;text-align:center}
 .mbig{width:150px;height:150px;border-radius:50%;border:0;background:var(--ac);color:var(--onac);display:grid;place-items:center;box-shadow:0 8px 0 var(--ac2)}
@@ -367,7 +381,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 
 <section class="view" id="vRemind" hidden>
   <div id="rlist"></div>
-  <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm"><input id="rIn" placeholder="例：明日の朝8時にゴミ出し" autocomplete="off" enterkeyhint="done"><button type="button" class="btn mic" id="rMicBtn" aria-label="声で登録" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn pri">登録</button></form><p class="note">「毎週火曜の朝7時」「30分後」「うららに」「前日にも」も読み取ります。</p></div>
+  <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm"><input id="rIn" placeholder="例：明日の朝8時にゴミ出し" autocomplete="off" enterkeyhint="done"><button type="button" class="btn mic" id="rMicBtn" aria-label="声で登録" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn pri">登録</button></form><p class="note">「毎週火曜の朝7時」「30分後」「うららに」「前日にも」も読み取ります。</p><button type="button" class="btn rnew" id="rNew"><span>＋ 選んで登録する</span><small>くり返し・前もってのお知らせ・LINEかアプリか</small></button></div>
 </section>
 
 <section class="view" id="vMic" hidden>
@@ -486,15 +500,27 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
   <details><summary>リマインド</summary><div class="bd">
     <p style="margin:0">決めた時間に、LINEの「<b>くぼすけ通知</b>」からお知らせが届きます。ふつうは2人のグループ「くぼすけ」に、「うららに〜」のように頼んだものは本人との1対1のトークに届きます。</p>
     <h4>登録のしかた</h4>
-    <ul><li><b>アプリ</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>アプリのマイク</b>：リマインド画面の欄の横のマイクボタンか、メニューのリマインドの「<b>マイク</b>」を押して「明日の朝8時にゴミ出し」のように話すと、<b>すぐ登録</b>されます。間違えたときは下に出る「元に戻す」を押します。日時が聞き取れなかったときは登録せずにお知らせします</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Siri</b>（iPhone）：「Hey Siri、家族アプリ」→ 聞き取りが始まったら「明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「声での話し方」の「Echoでリマインドができない理由」）</li></ul>
-    <h4>読み取れる日時の言い方</h4>
+    <ul><li><b>アプリ（選んで登録）</b>：リマインド画面の下の「<b>＋ 選んで登録する</b>」を押すと、日付・時刻・くり返し・前もってのお知らせ・お知らせ方法・送り先を、1つずつ選んで登録できます（くわしくは下の「選んで登録する」）</li><li><b>アプリ（1行で）</b>：リマインド画面の下の欄に「明日の朝8時にゴミ出し」のように入れて「登録」。入力中に、読み取った日時が表示されます</li><li><b>アプリのマイク</b>：リマインド画面の欄の横のマイクボタンか、メニューのリマインドの「<b>マイク</b>」を押して「明日の朝8時にゴミ出し」のように話すと、<b>すぐ登録</b>されます。間違えたときは下に出る「元に戻す」を押します。日時が聞き取れなかったときは登録せずにお知らせします</li><li><b>LINE</b>：「<b>登録する</b>」ボタンを押すと、くぼすけ通知が「何を」「いつ」を順番に聞いてくれます。「12/11 19時 映画の予約」のように、一度に送ってもOKです</li><li><b>Gemini</b>：「家族アプリで、明日の朝8時にゴミ出しを登録して」</li><li><b>Siri</b>（iPhone）：「Hey Siri、家族アプリ」→ 聞き取りが始まったら「明日の朝8時にゴミ出しを登録して」</li><li><b>Amazon Echo</b>：できません（「声での話し方」の「Echoでリマインドができない理由」）</li></ul>
+    <h4>選んで登録する</h4>
+    <p style="margin:0">リマインド画面の下の「<b>＋ 選んで登録する</b>」を押します。リマインドをタップしたときの「編集」と<b>同じ画面</b>です。上から順に選んでいきます。</p>
+    <table>
+      <tr><td>内容</td><td>何をお知らせするか（例：ゴミ出し）</td></tr>
+      <tr><td>日付・時刻</td><td>カレンダーと時計で選びます。下の「今日」「明日」「7:00」「20:00」などのボタンでも選べます</td></tr>
+      <tr><td>くり返し</td><td>しない／毎日／平日（月〜金）／毎週（曜日をいくつでも。2〜4週ごとも）／毎月（◯日・第◯◯曜・最終◯曜・月末）／毎年／◯日ごと。「終わりの日」を入れると、その日で終わります</td></tr>
+      <tr><td>前もってのお知らせ</td><td>「＋前日の夜8時」「＋1時間前」などを押すと、時間ちょうどのほかにも知らせます。5つまで増やせて、数や時刻も直せます。実際に届く日時が下に出ます。「×」で消せます</td></tr>
+      <tr><td>お知らせ方法</td><td>「LINE」「アプリの通知」を押して選びます。両方でもOK</td></tr>
+      <tr><td>送り先</td><td>2人／佑介だけ／うららだけ</td></tr>
+    </table>
+    <p class="note">いちばん下に、選んだ内容が文章でまとめて出ます。確かめてから「登録」を押してください。欄に「明日ゴミ出し」のように書いてから「選んで登録する」を押すと、読み取った内容が入った状態で開きます。</p>
+    <div class="tip">例：火曜と金曜の朝7時、前の晩にも知らせたい →「選んで登録する」→ 内容「燃えるゴミ」→「7:00」→ くり返し「毎週（曜日を選ぶ）」→「火」「金」→「＋前日の夜8時」→「登録」</div>
+    <h4>読み取れる日時の言い方（1行・声・LINE）</h4>
     <table>
       <tr><td>日付</td><td>12/11、12月11日、今日、明日、あさって、金曜、来週の金曜</td></tr>
       <tr><td>時刻</td><td>19時、19:30、19時半、夜7時、朝8時、午後3時（時刻がないときは朝9時）</td></tr>
       <tr><td>あとで</td><td>30分後、2時間後、3日後</td></tr>
-      <tr><td>くり返し</td><td>毎日、毎週火曜、毎月25日</td></tr>
+      <tr><td>くり返し</td><td>毎日、毎週火曜、毎月25日（平日・2週ごと・第2月曜などは「選んで登録する」で）</td></tr>
       <tr><td>送り先</td><td>うららに〜、佑介に〜（その人とくぼすけ通知の1対1のトークに届きます。言わなければ2人のグループ）</td></tr>
-      <tr><td>前日にも</td><td>「前日にも」を付けると、前日の夜8時にもお知らせ</td></tr>
+      <tr><td>前日にも</td><td>「前日にも」を付けると、前日の夜8時にもお知らせ（ほかのタイミングや何回もは「選んで登録する」で）</td></tr>
     </table>
     <p class="note">「〜ってリマインドして」と言って日時がないときは、くぼすけが「いつお知らせしますか？」と聞き返します。</p>
     <h4>通知が届いたら（LINEのボタン）</h4>
@@ -507,9 +533,9 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     </table>
     <div class="tip">お知らせのあとにLINEで「<b>3日後</b>」「<b>15時半</b>」「<b>明日の朝9時</b>」のように返信すると、さっきのリマインドをその時間にもう一度お知らせします。</div>
     <h4>アプリでの確認・変更</h4>
-    <ul><li>「今日」「明日」「これから」に分かれて並びます。お知らせ済みでまだ完了していないものは、上の「通知済み」に出ます</li><li>タップすると、内容・日時・くり返し・送り先・前日のお知らせを変更したり、削除したりできます</li><li>右の✓で完了にします。完了したものは一番下の「完了済み」から元に戻せます</li><li>「完了済み」では、1つずつの「<b>削除</b>」と、「<b>完了済みをまとめて削除</b>」ができます</li></ul>
+    <ul><li>「今日」「明日」「これから」に分かれて並びます。お知らせ済みでまだ完了していないものは、上の「通知済み」に出ます</li><li>一覧には、くり返し・送り先・前もってのお知らせ（「前日の20:00にも」など）・「LINEだけ」「アプリだけ」の印が付きます</li><li>タップすると「<b>リマインドを編集</b>」が開きます。登録のときと同じ画面で、どれでも変えられます。「削除」もここです</li><li>右の✓で完了にします。くり返しのものは次の回が残ります（終わりの日を過ぎていれば「完了済み」へ）。完了したものは一番下の「完了済み」から元に戻せます</li><li>「完了済み」では、1つずつの「<b>削除</b>」と、「<b>完了済みをまとめて削除</b>」ができます</li></ul>
     <h4>届く場所</h4>
-    <ul><li><b>LINE</b>：すべてのリマインドが届きます</li><li><b>スマホの通知</b>：通知をオンにしたスマホに、「リマインド　ゴミ出し」のように通知が出ます。タップするとアプリのリマインドが開きます。2人あてのものは2人のスマホに、「うららに〜」のような個人あてのものは本人のスマホだけに出ます</li><li>リマインドをタップして「<b>スマホにも通知する</b>」をオフにすると、そのリマインドはLINEだけになります（一覧に「LINEだけ」の印が付きます）</li><li>Amazon Echoでの読み上げはできません（Amazonのしくみ上、くぼすけからEchoに読み上げさせることができないためです）</li></ul>
+    <ul><li><b>LINE</b>：すべてのリマインドが届きます</li><li><b>スマホの通知</b>：通知をオンにしたスマホに、「リマインド　ゴミ出し」のように通知が出ます。タップするとアプリのリマインドが開きます。2人あてのものは2人のスマホに、「うららに〜」のような個人あてのものは本人のスマホだけに出ます</li><li>リマインドをタップして「<b>お知らせ方法</b>」で、LINEだけ・アプリの通知だけ・両方を選べます（一覧に「LINEだけ」「アプリだけ」の印が付きます）</li><li>前もってのお知らせは「明日のお知らせ」「1時間後のお知らせ」のように、あとどれくらいかが分かる題で届きます</li><li>Amazon Echoでの読み上げはできません（Amazonのしくみ上、くぼすけからEchoに読み上げさせることができないためです）</li></ul>
     <h4>スマホの通知をオンにする（スマホごとに1回）</h4>
     <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>このスマホの設定</b>」を押して開き、「リマインドの通知」の「<b>通知をオンにする</b>」を押します</li><li>「通知を許可しますか？」と聞かれたら「<b>許可</b>」を押します</li><li>「オン」と表示されればOKです</li></ol>
     <p class="note">iPhoneは、Safariの共有ボタン →「ホーム画面に追加」で置いたアイコンからアプリを開いたときだけ、通知が使えます。</p>
@@ -604,10 +630,10 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>相手の追加が出てこない</td><td>電波を確認して、アプリを開き直してください</td></tr>
       <tr><td>画面が古いまま</td><td>アプリを閉じて開き直します。2回目で切り替わることがあります</td></tr>
       <tr><td>間違えて消した</td><td>すぐに出る「元に戻す」を押します。リマインドは「完了済み」からも戻せます</td></tr>
-      <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認してください。送り先が自分だけのものは、1対1のトークに届きます</td></tr>
+      <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認してください。送り先が自分だけのものは、1対1のトークに届きます。「アプリだけ」の印があれば、タップして「お知らせ方法」の「LINE」を選んでください</td></tr>
       <tr><td>Echoが「ティルン」と鳴る</td><td>「家族アプリで」を区切ってゆっくり、言い終わりの「追加して」まではっきり言い直してください</td></tr>
       <tr><td>Echoに「誰にリマインドしますか？」と聞かれた</td><td>Alexaのリマインダーです。「キャンセル」と言って止めて、リマインドはGemini・Siri・LINE・アプリから登録してください</td></tr>
-      <tr><td>スマホに通知が来ない</td><td>メニューの「このスマホの設定」を開いて、「リマインドの通知」が「オン」になっているか確認します。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可してください。iPhoneはホーム画面のアイコンから開いているかも確認します。アプリをホーム画面から削除して入れ直したときは、通知が「オフ」に戻るので、もう一度「オンにする」を押してください</td></tr>
+      <tr><td>スマホに通知が来ない</td><td>メニューの「このスマホの設定」を開いて、「リマインドの通知」が「オン」になっているか確認します。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可してください。iPhoneはホーム画面のアイコンから開いているかも確認します。アプリをホーム画面から削除して入れ直したときは、通知が「オフ」に戻るので、もう一度「オンにする」を押してください。そのリマインドだけ来ないときは、タップして「お知らせ方法」の「アプリの通知」が選ばれているか確認します</td></tr>
       <tr><td>Geminiが「Gmailの設定がオフ」と言う</td><td>Gmailアプリの「設定」→ 自分のアカウント →「データのプライバシー」で、「<b>Google Workspace のスマート機能</b>」だけをオンにします。その下の「他の Google サービスのスマート機能」はオフのままで大丈夫です</td></tr>
       <tr><td>Geminiで頼んだら「くぼすけ相談係」が答えた</td><td>相談係は使い方の質問用です。新しいチャットを開いて（相談係が選ばれていない状態で）、もう一度「家族アプリで〜」と言ってください。何度も出るときは佑介に伝えてください</td></tr>
       <tr><td>立替メモに入らない（Gemini）</td><td>くぼすけアプリを開くと「登録できなかったものがあります」と出るので、理由を見て「入れ直す」を押し、直して「これで追加」を押します。何も出ないときは、Googleカレンダーの「家族アプリ」に「立替 …」の予定が残っていないか確認し、残っていれば佑介に伝えてください</td></tr>
@@ -1078,7 +1104,6 @@ const D = t => new Date(t);
 const hm = t => { const d = D(t); return d.getHours() + ':' + pad(d.getMinutes()) };
 const md = t => { const d = D(t); return `${d.getMonth() + 1}/${d.getDate()}(${W[d.getDay()]})` };
 const full = t => md(t) + ' ' + hm(t);
-const repLabel = r => !r ? '' : r === 'd' ? '毎日' : r[0] === 'w' ? `毎週${W[+r.slice(1)]}曜` : `毎月${r.slice(1)}日`;
 const dayStart = t => { const d = D(t); d.setHours(0, 0, 0, 0); return d.getTime() };
 function z2h(s) { return s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/／/g, '/').replace(/：/g, ':') }
 function parseRem(raw, opt) {
@@ -1110,19 +1135,79 @@ function parseRem(raw, opt) {
   if (!title) return null;
   return { title, at: d.getTime(), repeat, to, pre, found: !!(dateSet || timeSet || repeat) };
 }
-function nextOf(r) { const d = D(r.at); do { if (r.repeat === 'd') d.setDate(d.getDate() + 1); else if (r.repeat[0] === 'w') d.setDate(d.getDate() + 7); else d.setMonth(d.getMonth() + 1) } while (d.getTime() <= Date.now()); return d.getTime() }
-const preAt = r => dayStart(r.at) - 4 * 3600000;          // 前日の夜8時
+/* くり返しの決まり（文字で保存。くぼすけ本体と同じ決まり）
+   d：毎日　d3：3日ごと　w2：毎週火曜　w135：毎週 月・水・金　w135/2：2週ごと
+   m25：毎月25日（31は「月末」）　n21：毎月 第2月曜（第5は「最終」）　y：毎年 同じ日 */
+function repParse(s) {
+  if (!s) return null; let m;
+  if (m = s.match(/^d(\d*)$/)) return { k: 'd', n: +m[1] || 1 };
+  if (m = s.match(/^w([0-6]+)(?:\/(\d+))?$/)) return { k: 'w', days: [...new Set(m[1].split('').map(Number))].sort(), n: +m[2] || 1 };
+  if (m = s.match(/^m(\d{1,2})$/)) return { k: 'm', day: +m[1] };
+  if (m = s.match(/^n([1-5])([0-6])$/)) return { k: 'n', nth: +m[1], wd: +m[2] };
+  if (s === 'y') return { k: 'y' };
+  return null;
+}
+const dim = d => new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+const wkStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay()).getTime();
+function repHit(p, d, a) {                                   // d の日が、くり返しに当たるか（a はいまの回の日）
+  if (p.k === 'd') return Math.round((dayStart(d) - dayStart(a)) / DAY) % p.n === 0;
+  if (p.k === 'w') return p.days.includes(d.getDay()) && Math.round((wkStart(d) - wkStart(a)) / (7 * DAY)) % p.n === 0;
+  if (p.k === 'm') return d.getDate() === Math.min(p.day, dim(d));
+  if (p.k === 'n') return d.getDay() === p.wd && (p.nth === 5 ? d.getDate() + 7 > dim(d) : Math.ceil(d.getDate() / 7) === p.nth);
+  if (p.k === 'y') return d.getMonth() === a.getMonth() && d.getDate() === Math.min(a.getDate(), dim(d));
+  return false;
+}
+function repLabel(s, at) {
+  const p = repParse(s); if (!p) return '';
+  if (p.k === 'd') return p.n === 1 ? '毎日' : p.n + '日ごと';
+  if (p.k === 'w') {
+    const head = p.n > 1 ? p.n + '週ごと ' : '毎週', ds = p.days.join('');
+    if (ds === '12345') return p.n > 1 ? head + '平日' : '平日（月〜金）';
+    if (p.days.length === 7) return p.n > 1 ? head + '毎日' : '毎日';
+    return head + p.days.map(i => W[i]).join('・') + '曜';
+  }
+  if (p.k === 'm') return p.day >= 31 ? '毎月 月末' : `毎月${p.day}日`;
+  if (p.k === 'n') return `毎月 ${p.nth === 5 ? '最終' : '第' + p.nth}${W[p.wd]}曜`;
+  return at ? `毎年${D(at).getMonth() + 1}/${D(at).getDate()}` : '毎年';
+}
+// 次の回（いまの回より後で、いまより後）。終わりの日を過ぎたら null
+function nextOf(r, from) {
+  const p = repParse(r.repeat); if (!p) return null;
+  const a = D(r.at), off = r.at - dayStart(r.at), after = Math.max(from == null ? Date.now() : from, r.at);
+  for (let i = 1; i < 4000; i++) {
+    const t = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i).getTime() + off;
+    if (r.until && t > r.until) return null;
+    if (t > after && repHit(p, D(t), a)) return t;
+  }
+  return null;
+}
+// 最初の回：選んだ日がくり返しに当たっていて、まだ先ならその日。違えば次に当たる日
+function firstOf(r) { const p = repParse(r.repeat); if (!p) return r.at; return repHit(p, D(r.at), D(r.at)) && r.at > Date.now() ? r.at : nextOf(r) }
+
+/* 前もってのお知らせ（何回でも）：{n:30,u:'m'} 30分前／{n:2,u:'h'} 2時間前／{n:1,u:'d',t:'20:00'} 前日の20:00（n:0 は当日）
+   むかしの「前日にも」（pre:true）は、前日の20:00 1つとして読む */
+const alertsOf = r => Array.isArray(r.alerts) ? r.alerts : r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [];
+function alertAt(at, a) {
+  if (a.u === 'm') return at - a.n * 60000;
+  if (a.u === 'h') return at - a.n * 3600000;
+  const d = D(at), [h, mi] = (a.t || '20:00').split(':').map(Number); d.setDate(d.getDate() - a.n); d.setHours(h, mi, 0, 0); return d.getTime();
+}
+const aLabel = a => a.u === 'm' ? a.n + '分前' : a.u === 'h' ? a.n + '時間前' : (a.n === 0 ? '当日の' : a.n === 1 ? '前日の' : a.n + '日前の') + (a.t || '20:00').replace(/^0(\d)/, '$1');
 function fixNext(r) {                                        // くぼすけ通知（サーバー）が見る「次に送る時刻」
-  if (r.pre && preAt(r) <= Date.now()) r.preDone = true;
-  r.preDone = !!r.preDone;
-  r.next = r.fired ? FAR : (r.pre && !r.preDone ? preAt(r) : r.at);
+  const now = Date.now(), al = alertsOf(r), legacy = !Array.isArray(r.alerts), done = new Set(r.aDone || []);
+  if (legacy && r.pre && r.preDone) done.add(0);
+  al.forEach((a, i) => { if (alertAt(r.at, a) <= now) done.add(i) });
+  r.aDone = [...done].sort((x, y) => x - y);
+  r.preDone = legacy && !!r.pre && done.has(0);
+  const pend = al.map((a, i) => done.has(i) ? FAR : alertAt(r.at, a)).filter(t => t < r.at);
+  r.next = r.fired ? FAR : Math.min(r.at, ...pend);
   return r;
 }
 const remCol = collection(db, SPACE + '/reminders'), doneCol = collection(db, SPACE + '/doneRem');
 let rems = [], doneRems = [];
 const clean = r => { const { id, ...data } = r; return data };
 const toTag = r => r.to === 'u' ? '<span class="tag u">うらら宛て</span>' : r.to === 'y' ? '<span class="tag y">佑介宛て</span>' : '';
-const preview = r => `<b>${esc(full(r.at))}</b>${r.repeat ? '（' + repLabel(r.repeat) + '）' : ''}　${esc(r.title)}${r.to !== 'both' ? '　' + (r.to === 'u' ? 'うらら宛て' : '佑介宛て') : ''}${r.pre ? '　前日にも' : ''}`;
+const preview = r => `<b>${esc(full(r.at))}</b>${r.repeat ? '（' + repLabel(r.repeat, r.at) + '）' : ''}　${esc(r.title)}${r.to !== 'both' ? '　' + (r.to === 'u' ? 'うらら宛て' : '佑介宛て') : ''}${r.pre ? '　前日にも' : ''}`;
 
 function renderRem() {
   const list = rems.slice().sort((a, b) => a.at - b.at);
@@ -1131,9 +1216,9 @@ function renderRem() {
   let h = '';
   groups.forEach(([lab, f]) => {
     const g = list.filter(f); if (!g.length) return;
-    h += `<div class="rg"><p class="rh">${lab}</p><div class="card">${g.map(r => `<div class="rc" data-rid="${esc(r.id)}"><div class="tm"><b>${hm(r.at)}</b><span>${lab === 'これから' || r.fired ? md(r.at) : ''}</span></div><button class="rb" data-ract="ed"><span class="t">${esc(r.title)}</span><span class="tags">${r.repeat ? `<span class="tag">${repLabel(r.repeat)}</span>` : ''}${toTag(r)}${r.pre ? '<span class="tag">前日にも</span>' : ''}${r.app === false ? '<span class="tag">LINEだけ</span>' : ''}${r.fired ? '<span class="tag fired">通知済み</span>' : ''}${NAMES[r.by] ? `<span class="tag">${NAMES[r.by]}が登録</span>` : ''}</span></button><button class="rdone" data-ract="done" aria-label="完了">✓</button></div>`).join('')}</div></div>`;
+    h += `<div class="rg"><p class="rh">${lab}</p><div class="card">${g.map(r => `<div class="rc" data-rid="${esc(r.id)}"><div class="tm"><b>${hm(r.at)}</b><span>${lab === 'これから' || r.fired ? md(r.at) : ''}</span></div><button class="rb" data-ract="ed"><span class="t">${esc(r.title)}</span><span class="tags">${r.repeat ? `<span class="tag">${repLabel(r.repeat, r.at)}${r.until ? '・' + md(r.until) + 'まで' : ''}</span>` : ''}${toTag(r)}${alertsOf(r).length ? `<span class="tag">${esc(alertsOf(r).map(aLabel).join('・'))}にも</span>` : ''}${r.app === false ? '<span class="tag">LINEだけ</span>' : r.ch && r.ch.line === false ? '<span class="tag">アプリだけ</span>' : ''}${r.fired ? '<span class="tag fired">通知済み</span>' : ''}${NAMES[r.by] ? `<span class="tag">${NAMES[r.by]}が登録</span>` : ''}</span></button><button class="rdone" data-ract="done" aria-label="完了">✓</button></div>`).join('')}</div></div>`;
   });
-  if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の欄や、LINEの「くぼすけ通知」、Geminiから登録できます</div>';
+  if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の「選んで登録する」や欄、LINEの「くぼすけ通知」、Geminiから登録できます</div>';
   if (doneRems.length) h += `<details class="gd" style="margin-top:18px"><summary style="font-size:15px">完了済み（${doneRems.length}）</summary><div class="bd">${doneRems.map(r => `<div class="dl"><span><s>${esc(r.title)}</s><br><small>${full(r.at)}</small></span><button class="btn" data-restore="${esc(r.id)}" style="min-height:36px;padding:4px 10px">元に戻す</button><button class="btn warn" data-ddel="${esc(r.id)}" style="min-height:36px;padding:4px 10px">削除</button></div>`).join('')}<button class="btn warn" data-dall="1" style="width:100%;margin-top:10px">完了済みをまとめて削除</button></div></details>`;
   $('rlist').innerHTML = h;
 }
@@ -1144,10 +1229,10 @@ function addRemText(text) {
   if (!r) return { ok: false, msg: 'いつ・何をお知らせするか読み取れませんでした' };
   if (!r.found) return { ok: false, msg: `「${r.title}」をいつお知らせするか聞き取れませんでした。「明日の朝8時に${r.title}」のように、日時も一緒に話してください` };
   if (rems.some(x => x.title === r.title && x.at === r.at)) return { ok: false, msg: '同じリマインドがもう登録されています' };
-  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: r.pre, preDone: false, ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
   const ref = doc(remCol);
   setDoc(ref, data).catch(fail);
-  const msg = '登録しました：' + full(r.at) + (r.repeat ? '（' + repLabel(r.repeat) + '）' : '') + ' ' + r.title;
+  const msg = '登録しました：' + full(r.at) + (r.repeat ? '（' + repLabel(r.repeat, r.at) + '）' : '') + ' ' + r.title;
   toast(msg, () => deleteDoc(ref).catch(fail));
   return { ok: true, msg };
 }
@@ -1156,17 +1241,20 @@ $('rForm').onsubmit = e => {
   const r = parseRem($('rIn').value);
   if (!r) { toast('いつ・何をお知らせするか読み取れませんでした'); return }
   if (rems.some(x => x.title === r.title && x.at === r.at)) { toast('同じリマインドがもう登録されています'); return }
-  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: r.pre, preDone: false, ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
   const ref = doc(remCol);
   setDoc(ref, data).catch(fail);
   $('rIn').value = ''; $('rprev').hidden = true;
   toast('登録しました：' + full(r.at) + ' ' + r.title, () => deleteDoc(ref).catch(fail));
 };
+// 「選んで登録する」：欄に何か書いてあれば、読み取った内容を入れた状態で開く
+$('rNew').onclick = () => { const v = $('rIn').value.trim(), p = v ? parseRem(v) : null; remForm(null, p ? { title: p.title, at: p.found ? p.at : null, repeat: p.repeat, to: p.to, pre: p.pre } : null); };
 function completeRem(r) {
-  if (r.repeat) {
+  const nx = r.repeat ? nextOf(r) : null;
+  if (nx) {
     const before = clean(r);
-    setDoc(doc(remCol, r.id), fixNext({ ...clean(r), at: nextOf(r), fired: false, preDone: false })).catch(fail);
-    toast('完了にしました。次は ' + full(nextOf(r)) + ' です', () => setDoc(doc(remCol, r.id), before).catch(fail));
+    setDoc(doc(remCol, r.id), fixNext({ ...clean(r), at: nx, fired: false, preDone: false, aDone: [] })).catch(fail);
+    toast('完了にしました。次は ' + full(nx) + ' です', () => setDoc(doc(remCol, r.id), before).catch(fail));
     return;
   }
   const b = writeBatch(db);
@@ -1191,30 +1279,159 @@ $('rlist').onclick = e => {
   const r = rems.find(x => x.id === b.closest('.rc').dataset.rid); if (!r) return;
   if (b.dataset.ract === 'done') completeRem(r); else editRem(r);
 };
-function editRem(r) {
-  const d = D(r.at), dv = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, tv = `${pad(d.getHours())}:${pad(d.getMinutes())}`, rp = r.repeat || '';
-  sh.innerHTML = `<h3>リマインドを編集</h3><label>内容<input id="gT" value="${esc(r.title)}"></label>
-  <div class="two"><label>日付<input type="date" id="gD" value="${dv}"></label><label>時刻<input type="time" id="gH" value="${tv}"></label></div>
-  <div class="two"><label>くり返し<select id="gR"><option value="">なし</option><option value="d"${rp === 'd' ? ' selected' : ''}>毎日</option><option value="w"${rp[0] === 'w' ? ' selected' : ''}>毎週（同じ曜日）</option><option value="m"${rp[0] === 'm' ? ' selected' : ''}>毎月（同じ日）</option></select></label>
-  <label>送り先<select id="gW"><option value="both">2人のグループ</option><option value="y"${r.to === 'y' ? ' selected' : ''}>佑介だけ</option><option value="u"${r.to === 'u' ? ' selected' : ''}>うららだけ</option></select></label></div>
-  <label class="tg">前日の夜8時にもお知らせ<input type="checkbox" id="gP"${r.pre ? ' checked' : ''}></label>
-  <label class="tg">スマホにも通知する<input type="checkbox" id="gE"${r.app !== false ? ' checked' : ''}></label>
-  <p class="note">${NAMES[r.by] ? NAMES[r.by] + 'が登録' : 'LINEから登録'}</p>
-  <div class="acts"><button class="btn warn" id="gDel">削除</button><button class="btn" id="gX">閉じる</button><button class="btn pri" id="gO">保存</button></div>`;
+/* ===== リマインドの登録・編集（同じ画面を使う） ===== */
+const ymd = t => { const d = D(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` };
+const hhmm = t => { const d = D(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}` };
+const fromYmd = (v, tv) => { const [Y, M, Dd] = (v || '').split('-').map(Number), [h, mi] = (tv || '').split(':').map(Number); return Y && !isNaN(h) ? new Date(Y, M - 1, Dd, h, mi || 0).getTime() : null };
+const A_MAX = 5;
+const A_QUICK = [['前日の夜8時', { n: 1, u: 'd', t: '20:00' }], ['当日の朝8時', { n: 0, u: 'd', t: '08:00' }], ['1時間前', { n: 1, u: 'h' }], ['10分前', { n: 10, u: 'm' }], ['1週間前', { n: 7, u: 'd', t: '20:00' }]];
+// くり返しの文字 → 画面の選び方
+function repToUi(s) {
+  const p = repParse(s), u = { kind: '', n: 2, days: [], wn: 1, mm: 'day', until: '' };
+  if (!p) return u;
+  if (p.k === 'd') { u.kind = p.n > 1 ? 'dn' : 'd'; u.n = p.n > 1 ? p.n : 2 }
+  if (p.k === 'w') { u.days = p.days.slice(); u.wn = p.n; u.kind = p.days.join('') === '12345' && p.n === 1 ? 'wd' : 'w' }
+  if (p.k === 'm') { u.kind = 'm'; u.mm = p.day >= 31 ? 'end' : 'day' }
+  if (p.k === 'n') { u.kind = 'm'; u.mm = p.nth === 5 ? 'last' : 'nth' }
+  if (p.k === 'y') u.kind = 'y';
+  return u;
+}
+function uiToRep(u, at) {
+  const d = D(at), wd = d.getDay(), day = d.getDate();
+  if (u.kind === 'd') return 'd';
+  if (u.kind === 'dn') return 'd' + Math.max(2, Math.min(365, +u.n || 2));
+  if (u.kind === 'wd') return 'w12345';
+  if (u.kind === 'w') return u.days.length ? 'w' + u.days.slice().sort().join('') + (u.wn > 1 ? '/' + u.wn : '') : null;
+  if (u.kind === 'm') return u.mm === 'end' ? 'm31' : u.mm === 'nth' ? 'n' + Math.ceil(day / 7) + wd : u.mm === 'last' ? 'n5' + wd : 'm' + day;
+  if (u.kind === 'y') return 'y';
+  return null;
+}
+function remForm(r, seed) {
+  const isNew = !r;
+  if (!r) {
+    let at = seed && seed.at; if (!at) { const d = new Date(Date.now() + 3600000); d.setMinutes(0, 0, 0); at = d.getTime() }
+    r = { title: (seed && seed.title) || '', at, repeat: (seed && seed.repeat) || null, to: (seed && seed.to) || 'both', alerts: seed && seed.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], app: true, ch: { line: true, echo: false, app: false } };
+  }
+  const st = { rep: repToUi(r.repeat), al: alertsOf(r).map(a => ({ ...a })), line: !(r.ch && r.ch.line === false), app: r.app !== false, to: r.to || 'both' };
+  if (r.until) st.rep.until = ymd(r.until);
+  const now0 = Date.now(), chipDays = [['今日', 0], ['明日', 1], ['あさって', 2], ['1週間後', 7]];
+  sh.innerHTML = `<div class="gf" id="gF"><h3>${isNew ? 'リマインドを登録' : 'リマインドを編集'}</h3>
+  <label>内容<input id="gT" value="${esc(r.title)}" placeholder="例：ゴミ出し、歯医者の予約" autocomplete="off" enterkeyhint="done"></label>
+  <div class="two"><label>日付<input type="date" id="gD" value="${ymd(r.at)}"></label><label>時刻<input type="time" id="gH" value="${hhmm(r.at)}"></label></div>
+  <div class="chips gq" id="gQd">${chipDays.map(([l, n]) => `<button type="button" class="chip" data-qd="${n}">${l}</button>`).join('')}</div>
+  <div class="chips gq" id="gQt">${['07:00', '08:00', '12:00', '18:00', '20:00', '21:00'].map(t => `<button type="button" class="chip" data-qt="${t}">${t.replace(/^0/, '')}</button>`).join('')}</div>
+  <label>くり返し<select id="gR"><option value="">しない（1回だけ）</option><option value="d">毎日</option><option value="wd">平日（月〜金）</option><option value="w">毎週（曜日を選ぶ）</option><option value="m">毎月</option><option value="y">毎年</option><option value="dn">◯日ごと</option></select></label>
+  <div class="rx" id="gRx"></div>
+  <p class="lbl">前もってのお知らせ <small>（時間ちょうどのほかに。いくつでも）</small></p>
+  <div id="gA"></div>
+  <div class="chips gq" id="gAq"></div>
+  <p class="lbl">お知らせ方法 <small>（両方も選べます）</small></p>
+  <div class="pk" id="gC"><button type="button" data-v="line">LINE</button><button type="button" data-v="app">アプリの通知</button></div>
+  <p class="lbl">送り先</p>
+  <div class="pk" id="gW"><button type="button" data-v="both">2人</button><button type="button" data-v="y">佑介だけ</button><button type="button" data-v="u">うららだけ</button></div>
+  <div class="prev gs" id="gS"></div>
+  ${isNew ? '' : `<p class="note">${NAMES[r.by] ? NAMES[r.by] + 'が登録' : 'LINEから登録'}</p>`}
+  <div class="acts">${isNew ? '' : '<button type="button" class="btn warn" id="gDel">削除</button>'}<button type="button" class="btn" id="gX">閉じる</button><button type="button" class="btn pri" id="gO">${isNew ? '登録' : '保存'}</button></div></div>`;
+  const F = $('gF');
+  $('gR').value = st.rep.kind;
+  const atNow = () => fromYmd($('gD').value, $('gH').value);
+  const drawRx = () => {
+    const u = st.rep, at = atNow() || r.at, d = D(at), wd = d.getDay(), day = d.getDate(), last = dim(d);
+    let h = '';
+    if (u.kind === 'dn') h += `<div class="rrow"><input type="number" inputmode="numeric" min="2" max="365" id="gN" value="${u.n}"><span>日ごとにお知らせ</span></div>`;
+    if (u.kind === 'w') {
+      if (!u.days.length) u.days = [wd];
+      h += `<div class="pk wk" id="gWk">${[1, 2, 3, 4, 5, 6, 0].map(i => `<button type="button" data-wk="${i}" aria-pressed="${u.days.includes(i)}">${W[i]}</button>`).join('')}</div>`;
+      h += `<label>間かく<select id="gWn">${[1, 2, 3, 4].map(n => `<option value="${n}"${u.wn === n ? ' selected' : ''}>${n === 1 ? '毎週' : n + '週ごと'}</option>`).join('')}</select></label>`;
+    }
+    if (u.kind === 'm') {
+      const opts = [['day', `${day}日`]]; if (day <= 28) opts.push(['nth', `第${Math.ceil(day / 7)}${W[wd]}曜`]); if (day + 7 > last) opts.push(['last', `最終${W[wd]}曜`]); if (day === last) opts.push(['end', '月末']);
+      if (!opts.some(o => o[0] === u.mm)) u.mm = 'day';
+      h += `<div class="pk" id="gMm">${opts.map(([v, l]) => `<button type="button" data-mm="${v}" aria-pressed="${u.mm === v}">${l}</button>`).join('')}</div><p class="note">上の「日付」から作ります。ほかの日にしたいときは、日付を変えてください</p>`;
+    }
+    if (u.kind === 'y') h += `<p class="note">毎年 ${d.getMonth() + 1}月${day}日 にお知らせします</p>`;
+    if (u.kind) h += `<label>終わりの日 <small class="note">（入れなければ、ずっとくり返します）</small><input type="date" id="gU" value="${u.until}"></label>`;
+    $('gRx').innerHTML = h; $('gRx').hidden = !h;
+  };
+  const drawA = () => {
+    const at = atNow() || r.at;
+    $('gA').innerHTML = st.al.map((a, i) => `<div class="ar" data-ai="${i}"><div class="arow"><input type="number" inputmode="numeric" min="${a.u === 'd' ? 0 : 1}" max="99" data-k="n" value="${a.n}" aria-label="数"><select data-k="u"><option value="m"${a.u === 'm' ? ' selected' : ''}>分前</option><option value="h"${a.u === 'h' ? ' selected' : ''}>時間前</option><option value="d"${a.u === 'd' ? ' selected' : ''}>日前</option></select>${a.u === 'd' ? `<input type="time" data-k="t" value="${a.t || '20:00'}" aria-label="時刻">` : ''}<button type="button" class="ax" data-adel="${i}" aria-label="このお知らせを消す">×</button></div><small class="aw" data-aw="${i}"></small></div>`).join('');
+    $('gAq').innerHTML = st.al.length >= A_MAX ? `<p class="note">前もってのお知らせは${A_MAX}つまでです</p>` : A_QUICK.map(([l], i) => `<button type="button" class="chip" data-aq="${i}">＋${l}</button>`).join('');
+    drawAw(at);
+  };
+  const drawAw = at => st.al.forEach((a, i) => { const w = F.querySelector(`[data-aw="${i}"]`); if (!w) return; const t = alertAt(at, a), bad = !(t < at); w.textContent = (a.u === 'd' && a.n === 0 ? '当日 ' : '') + '→ ' + full(t) + (bad ? '　⚠ 時間ちょうどより後になっています' : ''); w.classList.toggle('bad', bad) });
+  const pk = () => { F.querySelectorAll('#gC button').forEach(b => b.setAttribute('aria-pressed', st[b.dataset.v])); F.querySelectorAll('#gW button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.to)) };
+  // 入れた内容をまとめる（保存にも、下の「まとめ」にも使う）
+  const read = () => {
+    const title = $('gT').value.trim(); let at = atNow();
+    if (!at) return { err: '日付と時刻を入れてください' };
+    const repeat = st.rep.kind ? uiToRep(st.rep, at) : null;
+    if (st.rep.kind === 'w' && !repeat) return { err: '曜日を1つ以上選んでください' };
+    const until = repeat && st.rep.until ? fromYmd(st.rep.until, '23:59') + 59999 : null;
+    const first = repeat ? firstOf({ at, repeat, until }) : at;
+    if (repeat && !first) return { err: '終わりの日までに、お知らせする日がありません' };
+    const al = st.al.map(a => a.u === 'd' ? { n: Math.max(0, Math.min(99, +a.n || 0)), u: 'd', t: a.t || '20:00' } : { n: Math.max(1, Math.min(99, +a.n || 1)), u: a.u });
+    if (!st.line && !st.app) return { err: 'お知らせ方法を1つ以上選んでください' };
+    return { title, at: first, picked: at, repeat, until, al };
+  };
+  const drawS = () => {
+    const v = read(); drawAw(atNow() || r.at);
+    if (v.err) { $('gS').innerHTML = `<span class="warnTx">${esc(v.err)}</span>`; return }
+    const how = st.line && st.app ? 'LINEとアプリの通知' : st.line ? 'LINEだけ' : 'アプリの通知だけ';
+    const who = st.to === 'u' ? 'うららに' : st.to === 'y' ? '佑介に' : '2人に';
+    $('gS').innerHTML = `<b>${esc(full(v.at))}</b>${v.repeat ? '（' + esc(repLabel(v.repeat, v.at)) + (v.until ? '、' + md(v.until) + 'まで' : '') + '）' : ''}に<br>「${esc(v.title || '（内容を入れてください）')}」をお知らせ${v.al.length ? '<br>' + esc(v.al.map(aLabel).join('・')) + 'にも' : ''}<br>${how}で、${who}` + (v.repeat && dayStart(v.at) !== dayStart(v.picked) ? '<br><small class="note">※ 選んだ日はくり返しに当たらないか、もう過ぎているので、最初は上の日になります</small>' : '');
+  };
+  drawRx(); drawA(); pk(); drawS();
+  F.oninput = e => {
+    const t = e.target, ar = t.closest('[data-ai]');
+    if (ar && t.dataset.k) { const a = st.al[+ar.dataset.ai]; if (t.dataset.k === 'u') { if (a.u !== t.value) { a.u = t.value; a.n = a.u === 'm' ? 10 : 1; if (a.u === 'd') a.t = a.t || '20:00'; drawA() } } else a[t.dataset.k] = t.dataset.k === 'n' ? +t.value : t.value }
+    if (t.id === 'gR') { st.rep.kind = t.value; drawRx() }
+    if (t.id === 'gN') st.rep.n = +t.value;
+    if (t.id === 'gWn') st.rep.wn = +t.value;
+    if (t.id === 'gU') st.rep.until = t.value;
+    if (t.id === 'gD') drawRx();
+    drawS();
+  };
+  F.onchange = F.oninput;
+  F.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const ds = b.dataset;
+    if (ds.qd != null) { const d = new Date(); d.setDate(d.getDate() + +ds.qd); $('gD').value = ymd(d.getTime()); drawRx() }
+    else if (ds.qt) $('gH').value = ds.qt;
+    else if (ds.wk != null) { const i = +ds.wk, s = st.rep.days; st.rep.days = s.includes(i) ? s.filter(x => x !== i) : s.concat(i); b.setAttribute('aria-pressed', st.rep.days.includes(i)) }
+    else if (ds.mm) { st.rep.mm = ds.mm; F.querySelectorAll('[data-mm]').forEach(x => x.setAttribute('aria-pressed', x === b)) }
+    else if (ds.aq != null) { st.al.push({ ...A_QUICK[+ds.aq][1] }); drawA() }
+    else if (ds.adel != null) { st.al.splice(+ds.adel, 1); drawA() }
+    else if (b.parentNode.id === 'gC') st[ds.v] = !st[ds.v];
+    else if (b.parentNode.id === 'gW') st.to = ds.v;
+    else return;
+    pk(); drawS();
+  };
   openSheet();
+  if (isNew && !r.title) setTimeout(() => $('gT').focus(), 250);
   $('gX').onclick = close;
-  $('gDel').onclick = () => { const before = clean(r); deleteDoc(doc(remCol, r.id)).catch(fail); close(); toast('「' + r.title + '」を削除しました', () => setDoc(doc(remCol, r.id), before).catch(fail)) };
+  if (!isNew) $('gDel').onclick = () => { const before = clean(r); deleteDoc(doc(remCol, r.id)).catch(fail); close(); toast('「' + r.title + '」を削除しました', () => setDoc(doc(remCol, r.id), before).catch(fail)) };
   $('gO').onclick = () => {
-    const [Y, M, Dd] = $('gD').value.split('-').map(Number), [h, mi] = $('gH').value.split(':').map(Number);
-    if (!Y || isNaN(h)) { toast('日付と時刻を入れてください'); return }
-    const nd = new Date(Y, M - 1, Dd, h, mi), v = $('gR').value, before = clean(r);
-    const changedTime = nd.getTime() !== r.at;
-    const data = { ...clean(r), title: $('gT').value.trim() || r.title, at: nd.getTime(), repeat: v === 'w' ? 'w' + nd.getDay() : v === 'm' ? 'm' + nd.getDate() : v || null, to: $('gW').value, pre: $('gP').checked, app: $('gE').checked };
-    if (changedTime) { data.fired = nd.getTime() <= Date.now() ? !!r.fired : false; data.preDone = false }
+    const v = read();
+    if (v.err) { toast(v.err); return }
+    if (!v.title) { toast('内容を入れてください'); $('gT').focus(); return }
+    if (v.al.some(a => !(alertAt(v.at, a) < v.at))) { toast('前もってのお知らせが、時間ちょうどより後になっています'); return }
+    const ch = { ...(r.ch || { line: true, echo: false, app: false }), line: st.line };
+    const fields = { title: v.title, at: v.at, repeat: v.repeat, until: v.until, alerts: v.al, aDone: [], pre: false, preDone: false, to: st.to, app: st.app, ch };
+    if (isNew) {
+      if (!v.repeat && v.at <= Date.now()) { toast('過去の日時になっています。日付と時刻を見直してください'); return }
+      if (rems.some(x => x.title === v.title && x.at === v.at)) { toast('同じリマインドがもう登録されています'); return }
+      const ref = doc(remCol);
+      setDoc(ref, fixNext({ ...fields, by: me, created: Date.now(), fired: false })).catch(fail);
+      close(); toast('登録しました：' + full(v.at) + (v.repeat ? '（' + repLabel(v.repeat, v.at) + '）' : '') + ' ' + v.title, () => deleteDoc(ref).catch(fail));
+      return;
+    }
+    const before = clean(r), data = { ...clean(r), ...fields };
+    if (v.at !== r.at || v.repeat !== (r.repeat || null)) data.fired = v.at <= Date.now() ? !!r.fired : false;
     setDoc(doc(remCol, r.id), fixNext(data)).catch(fail);
     close(); toast('保存しました', () => setDoc(doc(remCol, r.id), before).catch(fail));
   };
 }
+const editRem = r => remForm(r);
 
 /* ===== マイク（買い出しメモ・リマインド・立替メモ） ===== */
 const MICS = {
