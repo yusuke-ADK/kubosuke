@@ -192,6 +192,9 @@ button,input,select{font-family:inherit}
 .hd .deco{height:34px;width:auto;max-width:64px;object-fit:contain}
 .hd h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .deco{height:70px;width:auto;margin-top:10px;border-radius:0;box-shadow:none}
+/* 着せかえの絵は、どの画面でも縦横の比率を変えない（横長の絵でもつぶれないように） */
+img.deco{object-fit:contain;border-radius:0;box-shadow:none}
+.hero.sm img.deco{width:auto;height:44px;max-width:96px;flex:0 1 auto;min-width:0;border-radius:0;box-shadow:none}
 .tile .nx{font-size:13px;color:var(--ink);font-weight:700}
 /* リマインド */
 .rg{margin-top:16px}.rh{font-size:14px;font-weight:700;color:var(--ac2);margin:0 0 6px 4px}
@@ -1055,7 +1058,7 @@ async function fetchArt(user) {
 function themeCard(t) {
   const [bg, sf, ink, , ac, , ln] = t.v;
   return `<button data-th="${t.id}" aria-pressed="${t.id === theme}" style="background:${bg};${t.img ? `background-image:${t.scrim},url('${t.img}');background-size:cover;background-position:center 30%;` : ''}${t.pat ? `background-image:${TA.pat[t.pat].replace(/"/g, "'")}${SCN[t.id] || t.img ? ',' + sceneUrl(t).replace(/"/g, "'") : ''};background-size:auto,cover;background-position:0 0,center bottom;background-repeat:repeat,no-repeat;` : ''}color:${ink};font-family:${t.font ? `'${t.font}',` : ''}'Zen Maru Gothic',sans-serif">
-  <div style="padding:10px 10px 8px;display:flex;align-items:center;gap:6px;min-height:52px">${t.thumb ? `<img src="${t.thumb}" alt="" style="height:34px;width:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px ${sf}">` : t.deco ? `<img src="${TA.deco[t.deco]}" alt="" style="height:34px;width:auto">` : ''}<span style="font-weight:700;font-size:14px;line-height:1.3;${t.img ? `text-shadow:0 0 6px ${bg},0 0 2px ${bg}` : ''}">${t.name}</span></div>
+  <div style="padding:10px 10px 8px;display:flex;align-items:center;gap:6px;min-height:52px">${t.thumb ? `<img src="${t.thumb}" alt="" style="height:34px;width:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px ${sf}">` : t.deco ? `<img src="${TA.deco[t.deco]}" alt="" style="height:34px;width:auto;max-width:72px;object-fit:contain;flex:none">` : ''}<span style="font-weight:700;font-size:14px;line-height:1.3;${t.img ? `text-shadow:0 0 6px ${bg},0 0 2px ${bg}` : ''}">${t.name}</span></div>
   <div style="margin:0 10px 10px;background:${sf};border:1px solid ${ln};border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;border:2px solid ${ac}"></span><span style="font-size:12px;flex:1">卵 ×2</span><span style="background:${ac};color:${t.onac || (t.dark ? '#1b1408' : '#fff')};border-radius:6px;font-size:11px;padding:1px 6px">追加</span></div></button>`;
 }
 function openThemes() {
