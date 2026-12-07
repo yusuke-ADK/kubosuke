@@ -1136,6 +1136,8 @@
     @keyframes rlApplyIn { from { scale: .8; opacity: 0; } to { scale: 1; opacity: 1; } }
     .btn-apply-roulette:hover { filter: brightness(1.06); }
     .btn-apply-roulette:active { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ac) 70%, #000), 0 3px 8px color-mix(in srgb, var(--ac) 25%, transparent); }
+    .rl-money { font-size: .78em; color: var(--ink); background: var(--sf); border-radius: 999px; padding: 3px 12px; margin-top: 2px; }
+    .rl-money-sub { font-size: .66em; color: var(--sub); font-weight: 700; }
     /* 結果が出たあとの「もう一回まわす」は、小さく控えめに */
     .btn-spin.small { width: auto; display: block; margin: 12px auto 0; padding: 8px 18px; min-height: 40px; font-size: .88em; letter-spacing: 0; background: var(--kb-neutral, rgba(0,0,0,.05)); color: var(--ink); text-shadow: none; border: 1px solid var(--line); border-radius: 999px; box-shadow: none; }
     .btn-spin.small::after { display: none; }
@@ -2779,6 +2781,14 @@
           const txt = document.createElement('span');
           txt.textContent = `🎉 結果：${rouletteResult.text}`;
           display.append(badge, txt);
+          // 金額が入っていたら、実際にいくらずつになるかも出す
+          const money = rouletteMoneyLines(rouletteResult);
+          money.forEach((line, k) => {
+            const m = document.createElement('span');
+            m.className = (k === 0 && !line.startsWith('💡')) ? 'rl-money' : 'rl-money-sub';
+            m.textContent = line;
+            display.append(m);
+          });
           btnSpin.disabled = false;
           // 結果が出たら「セット」を大きく、「もう一回まわす」は下に小さく
           btnSpin.textContent = '🔄 もう一回まわす';
@@ -2788,6 +2798,26 @@
         },
         (on) => { display.classList.toggle('rl-tense', on); }
       );
+    }
+
+    // ルーレットの結果を、入力欄の金額で「誰がいくら」に直す（記録の精算と同じ計算）
+    function rouletteMoneyLines(opt) {
+      const amount = Number(document.getElementById('amount').value) || 0;
+      if (amount <= 0) return ['💡 先に金額を入れると「いくらずつ」も出ます'];
+      const payer = document.querySelector('input[name="roulettePayer"]:checked')?.value || 'ゆうすけ';
+      let personalItems = [];
+      try { personalItems = getPersonalItemsForSave(''); } catch (e) {}
+      const t = { amount, payer, personalItems,
+        splitType: opt.splitType, ratioY: opt.ratioY, ratioU: opt.ratioU };
+      const r = calcSettlement(t);
+      // 払っていない人が渡す分（amt）から、ふたりの負担を出す
+      const uPay = payer === 'ゆうすけ' ? r.amt : amount - r.amt;
+      const yPay = amount - uPay;
+      const yen = n => n.toLocaleString() + '円';
+      const lines = [`💴 ${yen(amount)} → ゆうすけ ${yen(yPay)}／うらら ${yen(uPay)}`];
+      const other = payer === 'ゆうすけ' ? 'うらら' : 'ゆうすけ';
+      lines.push(r.amt > 0 ? `（${other} ➔ ${payer} に ${yen(r.amt)}）` : `（${payer}が全部もつので、やりとりなし）`);
+      return lines;
     }
 
     function applyRouletteResult() {
