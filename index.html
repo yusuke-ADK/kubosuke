@@ -1306,6 +1306,33 @@ function uiToRep(u, at) {
   if (u.kind === 'y') return 'y';
   return null;
 }
+// 下の「まとめ」：どのくり返しを選んでも、ふつうの日本語で読めるようにする
+function whenText(rep, at) {
+  const p = repParse(rep), d = D(at), t = hm(at);
+  if (!p) return `${d.getMonth() + 1}月${d.getDate()}日(${W[d.getDay()]}) ${t}に`;
+  if (p.k === 'd') return p.n === 1 ? `毎日 ${t}に` : `${p.n}日ごとの ${t}に`;
+  if (p.k === 'w') {
+    const ds = p.days.join(''), every = p.n > 1 ? `${p.n}週ごとの ` : '毎週 ';
+    if (ds === '0123456') return p.n > 1 ? `${p.n}週ごとに、毎日 ${t}に` : `毎日 ${t}に`;
+    if (ds === '12345') return p.n > 1 ? `${p.n}週ごとの 平日（月〜金） ${t}に` : `平日（月〜金）の ${t}に`;
+    return `${every}${p.days.map(i => W[i]).join('・')}曜日${p.n > 1 ? ' ' : 'の '}${t}に`;
+  }
+  if (p.k === 'm') return p.day >= 31 ? `毎月 月末（その月の最後の日）の ${t}に` : `毎月${p.day}日の ${t}に`;
+  if (p.k === 'n') return `毎月 ${p.nth === 5 ? '最後の' : '第' + p.nth}${W[p.wd]}曜日の ${t}に`;
+  return `毎年 ${d.getMonth() + 1}月${d.getDate()}日の ${t}に`;
+}
+function sumText(v, st) {
+  const L = [];
+  L.push(`<b>${esc(whenText(v.repeat, v.at))}</b>、「${esc(v.title || '（内容を入れてください）')}」をお知らせします。`);
+  if (v.repeat) L.push(`1回目は ${esc(full(v.at))} です。${v.until ? md(v.until) + 'まで続けて、そのあとは終わります。' : '終わりの日は決めず、ずっと続けます。'}`);
+  if (v.al.length) L.push(`${v.repeat ? '毎回、' : ''}時間ちょうどのほかに、${esc(v.al.map(aLabel).join('、'))}にもお知らせします。`);
+  const how = st.line && st.app ? 'LINEとアプリの通知の両方' : st.line ? 'LINEだけ' : 'アプリの通知だけ';
+  const who = st.to === 'u' ? 'うららだけ' : st.to === 'y' ? '佑介だけ' : '2人';
+  L.push(`お知らせは${how}で、${who}に届きます。`);
+  let h = L.join('<br>');
+  if (v.repeat && dayStart(v.at) !== dayStart(v.picked)) h += '<br><small class="note">※ 選んだ日（' + md(v.picked) + '）はくり返しに当たらないか、もう過ぎているので、1回目は上の日になります</small>';
+  return h;
+}
 function remForm(r, seed) {
   const isNew = !r;
   if (!r) {
@@ -1377,9 +1404,7 @@ function remForm(r, seed) {
   const drawS = () => {
     const v = read(); drawAw(atNow() || r.at);
     if (v.err) { $('gS').innerHTML = `<span class="warnTx">${esc(v.err)}</span>`; return }
-    const how = st.line && st.app ? 'LINEとアプリの通知' : st.line ? 'LINEだけ' : 'アプリの通知だけ';
-    const who = st.to === 'u' ? 'うららに' : st.to === 'y' ? '佑介に' : '2人に';
-    $('gS').innerHTML = `<b>${esc(full(v.at))}</b>${v.repeat ? '（' + esc(repLabel(v.repeat, v.at)) + (v.until ? '、' + md(v.until) + 'まで' : '') + '）' : ''}に<br>「${esc(v.title || '（内容を入れてください）')}」をお知らせ${v.al.length ? '<br>' + esc(v.al.map(aLabel).join('・')) + 'にも' : ''}<br>${how}で、${who}` + (v.repeat && dayStart(v.at) !== dayStart(v.picked) ? '<br><small class="note">※ 選んだ日はくり返しに当たらないか、もう過ぎているので、最初は上の日になります</small>' : '');
+    $('gS').innerHTML = sumText(v, st);
   };
   drawRx(); drawA(); pk(); drawS();
   F.oninput = e => {
