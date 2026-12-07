@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DotGothic16&family=Zen+Old+Mincho:wght@500;700&family=Kiwi+Maru:wght@500&family=Yusei+Magic&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DotGothic16&family=Zen+Old+Mincho:wght@500;700&family=Kiwi+Maru:wght@500&family=Yusei+Magic&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* くぼすけアプリ 本番版
    テーマ：latte（カフェ・ラテ）/ nordic（北欧）/ night（ダーク） */
@@ -577,7 +577,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul><li>ホーム画面の「くぼすけアプリ」のアイコンを長押しすると、「買い出しメモ」「リマインド」「立替メモ」が出ます（Chromeの決まりで3つまでです）。長押ししたまま指をずらして離しても、アイコンとして置けます</li><li>長押ししても出てこないときは、1日ほど待つと出るようになります</li></ul>
   </div></details>
   <details><summary>テーマ（着せかえ）</summary><div class="bd">
-    <ul><li>メニューの「このスマホの設定」→「テーマを選ぶ」から変えられます</li><li>色だけ変わる「色のテーマ」と、背景の景色・イラスト・文字の形まで変わる「着せかえテーマ」があります。着せかえテーマには、季節の「春（Sakura Breeze）」「夏（Ocean & Sun）」「秋（Maple Harvest）」「冬（Snow & Warmth）」、赤・黄・黒のシャチの家族の「鯱ファミリー」、がま口のお財布と金貨・お札が描かれた、お金がたまりそうな「金運マネー」もあります</li><li>テーマはスマホごとに別々です。相手のスマホには影響しません</li><li>選んだテーマは、<b>立替メモの見た目にも反映</b>されます</li></ul>
+    <ul><li>メニューの「このスマホの設定」→「テーマを選ぶ」から変えられます</li><li>色だけ変わる「色のテーマ」と、背景の景色・イラスト・文字の形まで変わる「着せかえテーマ」があります。着せかえテーマには、季節の「春（Sakura Breeze）」「夏（Ocean & Sun）」「秋（Maple Harvest）」「冬（Snow & Warmth）」、赤・黄・黒のシャチの家族の「鯱ファミリー」、がま口のお財布と金貨・お札が描かれた、お金がたまりそうな「金運マネー」、グランパスくんの家族がサッカーを応援する「グランパスくんファミリー」もあります</li><li>「グランパスくんファミリー」の絵は、佑介とうららのスマホにだけ届く特別な絵です。ログインしてメニューを開くと、少しして絵が出ます（最初の1回だけ、インターネットにつながっている必要があります）。立替メモの画面にも出ます</li><li>テーマはスマホごとに別々です。相手のスマホには影響しません</li><li>選んだテーマは、<b>立替メモの見た目にも反映</b>されます</li></ul>
   </div></details>
   <details><summary>困ったとき</summary><div class="bd">
     <table>
@@ -759,6 +759,7 @@ onAuthStateChanged(auth, user => {
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
   screen('vMain'); setView(view); pushStatus().catch(() => {});
+  fetchArt(user);
   unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
     items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     fromCache = snap.metadata.fromCache; pending = snap.metadata.hasPendingWrites; render();
@@ -1002,9 +1003,20 @@ function applyTheme() {
   $('themeName').textContent = t.name;
 }
 function setTheme(t) { theme = t; ls.set('theme', t); applyTheme() }
+/* 2人だけの絵（グランパスくんファミリーなど）を、非公開のくぼすけ本体から受け取ってこのスマホに保存する */
+async function fetchArt(user) {
+  if (!kbArtNeeded()) return;
+  try {
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/theme-art', { method: 'POST', headers: { authorization: 'Bearer ' + await user.getIdToken() } });
+    if (!r.ok) return;
+    const j = await r.json();
+    Object.entries(j.art || {}).forEach(([id, a]) => { try { localStorage.setItem('kubosuke.art.' + id, JSON.stringify(a)) } catch (e) {} });
+    kbArtLoad(); applyTheme();
+  } catch (e) {}
+}
 function themeCard(t) {
   const [bg, sf, ink, , ac, , ln] = t.v;
-  return `<button data-th="${t.id}" aria-pressed="${t.id === theme}" style="background:${bg};${t.img ? `background-image:${t.scrim},url('${t.img}');background-size:cover;background-position:center 30%;` : ''}${t.pat ? `background-image:${TA.pat[t.pat].replace(/"/g, "'")}${SCN[t.id] ? ',' + sceneUrl(t).replace(/"/g, "'") : ''};background-size:auto,cover;background-position:0 0,center bottom;background-repeat:repeat,no-repeat;` : ''}color:${ink};font-family:${t.font ? `'${t.font}',` : ''}'Zen Maru Gothic',sans-serif">
+  return `<button data-th="${t.id}" aria-pressed="${t.id === theme}" style="background:${bg};${t.img ? `background-image:${t.scrim},url('${t.img}');background-size:cover;background-position:center 30%;` : ''}${t.pat ? `background-image:${TA.pat[t.pat].replace(/"/g, "'")}${SCN[t.id] || t.img ? ',' + sceneUrl(t).replace(/"/g, "'") : ''};background-size:auto,cover;background-position:0 0,center bottom;background-repeat:repeat,no-repeat;` : ''}color:${ink};font-family:${t.font ? `'${t.font}',` : ''}'Zen Maru Gothic',sans-serif">
   <div style="padding:10px 10px 8px;display:flex;align-items:center;gap:6px;min-height:52px">${t.thumb ? `<img src="${t.thumb}" alt="" style="height:34px;width:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px ${sf}">` : t.deco ? `<img src="${TA.deco[t.deco]}" alt="" style="height:34px;width:auto">` : ''}<span style="font-weight:700;font-size:14px;line-height:1.3;${t.img ? `text-shadow:0 0 6px ${bg},0 0 2px ${bg}` : ''}">${t.name}</span></div>
   <div style="margin:0 10px 10px;background:${sf};border:1px solid ${ln};border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;border:2px solid ${ac}"></span><span style="font-size:12px;flex:1">卵 ×2</span><span style="background:${ac};color:${t.onac || (t.dark ? '#1b1408' : '#fff')};border-radius:6px;font-size:11px;padding:1px 6px">追加</span></div></button>`;
 }
