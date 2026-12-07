@@ -5,7 +5,9 @@
    「視差効果を減らす」設定の端末では、短く・紙吹雪なしにする。 */
 (function () {
   if (window.KBRoulette) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ルーレットは自分で押して始める遊びなので、スマホの「動きを減らす」設定に関係なく、いつも同じ演出にする
+  //（iPhone で「視差効果を減らす」がオンだと、演出がほとんど出なかったため）
+  var reduce = false;
   var NS = 'http://www.w3.org/2000/svg';
 
   /* ---------- 見た目（CSS） ---------- */
@@ -20,10 +22,12 @@
     '.rl-seg .rl-em{stroke:none;font-size:15px}',
     '.rl-seg .rl-big{font-size:16px}',
     '.rl-seg .rl-sm{font-size:8.5px;stroke-width:2px}',
-    '.rl-seg path{stroke:rgba(255,255,255,.55);stroke-width:1.2px;transition:filter .3s ease}',
-    '.rl-stage.won .rl-seg:not(.win) path{filter:saturate(.35) brightness(.8)}',
-    '.rl-seg.win path{animation:rlWin .5s ease-in-out infinite alternate}',
-    '@keyframes rlWin{from{filter:brightness(1)}to{filter:brightness(1.35) drop-shadow(0 0 6px #fff)}}',
+    '.rl-seg .rl-bg{stroke:rgba(255,255,255,.55);stroke-width:1.2px}',
+    // iPhone(Safari)は SVG の部品に CSS の filter が効かないので、上に重ねた板の色と濃さで光らせる
+    '.rl-ov{fill:#000;opacity:0;pointer-events:none;transition:opacity .3s ease}',
+    '.rl-stage.won .rl-seg:not(.win) .rl-ov{opacity:.38}',
+    '.rl-seg.win .rl-ov{fill:#fff;stroke:#fff;stroke-width:4px;animation:rlWinOv .5s ease-in-out infinite alternate}',
+    '@keyframes rlWinOv{from{opacity:.05}to{opacity:.42}}',
     // ふちの電球
     '.rl-bulb{fill:#ffe27a;stroke:rgba(0,0,0,.25);stroke-width:.6px;transition:opacity .08s}',
     '.rl-stage .rl-bulb{animation:rlBlink 1.2s steps(1) infinite}',
@@ -65,8 +69,8 @@
     // 激アツ予告：赤く光って「激アツ!?」の文字がドン！と出る。電球も赤くなる
     '.rl-stage.hot .rl-bulb{fill:#ff3b3b;animation-duration:.12s!important}',
     '.rl-stage.hot.spin .rl-bulb.odd{animation-delay:.06s!important}',
-    '.rl-stage.hot svg{animation:rlFire .35s ease-in-out infinite alternate}',
-    '@keyframes rlFire{from{filter:drop-shadow(0 0 6px rgba(255,60,0,.7))}to{filter:drop-shadow(0 0 22px rgba(255,200,0,.95)) drop-shadow(0 0 8px rgba(255,0,0,.8))}}',
+    '.rl-stage.hot{border-radius:50%;animation:rlFire .35s ease-in-out infinite alternate}',
+    '@keyframes rlFire{from{box-shadow:0 0 10px 2px rgba(255,60,0,.6)}to{box-shadow:0 0 34px 10px rgba(255,200,0,.9),0 0 14px 4px rgba(255,0,0,.7)}}',
     '#rouletteModal .modal-content.rl-hotbox{animation:rlBox .3s ease-in-out infinite alternate}',
     '#rouletteModal .modal-content.rl-hotbox.rl-shake{animation:rlShake .45s linear 2,rlBox .3s ease-in-out infinite alternate}',
     '@keyframes rlBox{from{box-shadow:0 0 0 3px #ff2a2a,0 0 30px rgba(255,40,40,.6)}to{box-shadow:0 0 0 5px #ffd23f,0 0 60px rgba(255,180,0,.9)}}',
@@ -84,7 +88,7 @@
     '@keyframes rlSub{0%{opacity:0;translate:0 10px}20%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0}}',
         '.rl-shake{animation:rlShake .45s linear 2}',
     '@keyframes rlShake{0%,100%{translate:0 0}20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-5px -2px}80%{translate:4px 3px}}',
-    '@media (prefers-reduced-motion:reduce){.rl-stage *,.rl-stage,#rouletteDisplay{animation:none!important}}'
+    '.rl-x{}'
   ].join('\n');
   (document.head || document.documentElement).appendChild(css);
 
@@ -92,11 +96,13 @@
   var ac = null, master = null;
   function audio() {
     try {
+      // iPhone：マナーモード（横のスイッチ）でも鳴るようにする（iOS 17 以降）
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch (e) {}
       if (!ac) {
         ac = new (window.AudioContext || window.webkitAudioContext)();
         master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
       }
-      if (ac.state === 'suspended') ac.resume();
+      if (ac.state !== 'running') ac.resume();
     } catch (e) { ac = null }
     return ac;
   }
@@ -178,7 +184,10 @@
   /* ---------- ブルッ ---------- */
   function vib(p) {
     if (navigator.vibrate) { try { navigator.vibrate(p) } catch (e) {} return }
-    if (window.kbBuzz) window.kbBuzz(); // iPhone は1回だけ（feel.js）
+    // iPhone は振動の長さを決められないので、パターンの「ブルッ」の回数だけ軽く鳴らす（feel.js のしくみ）
+    if (!window.kbBuzz) return;
+    var a = [].concat(p), at = 0;
+    for (var i = 0; i < a.length; i += 2) { (function (d) { setTimeout(function () { window.kbBuzz() }, d) })(at); at += (a[i] || 0) + (a[i + 1] || 0) }
   }
 
   /* ---------- 円盤を作る ---------- */
@@ -215,11 +224,13 @@
     options.forEach(function (o, i) {
       var L = look(o), g = el('g', { class: 'rl-seg' }, wheel);
       var a0 = i * seg - seg / 2, a1 = a0 + seg, p0 = polar(R, a0), p1 = polar(R, a1);
-      el('path', { d: 'M0 0L' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + 'A' + R + ' ' + R + ' 0 0 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + 'Z', style: 'fill:' + L.fill }, g);
+      var dPath = 'M0 0L' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + 'A' + R + ' ' + R + ' 0 0 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + 'Z';
+      el('path', { class: 'rl-bg', d: dPath, style: 'fill:' + L.fill }, g);
       var tg = el('g', { transform: 'rotate(' + (i * seg) + ')' }, g);
       el('text', { class: 'rl-em', y: -80 }, tg).textContent = L.em;
       el('text', { class: 'rl-big', y: -60 }, tg).textContent = L.big;
       if (L.sm) el('text', { class: 'rl-sm', y: -45 }, tg).textContent = L.sm;
+      el('path', { class: 'rl-ov', d: dPath }, g);
       segs.push(g);
     });
     // つやの光
