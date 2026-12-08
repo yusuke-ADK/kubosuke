@@ -60,7 +60,7 @@ a.tile{text-decoration:none;color:inherit}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 .tile.wide b{flex:1}
 .tile[disabled]{opacity:.55;cursor:default}
-/* メニュー（アプリ4つ＋それぞれのマイク・筋トレは「やった！」） */
+/* メニュー（アプリ4つ＋それぞれのマイク・からだ習慣は「やった！」） */
 .hero.sm{flex-direction:row;gap:14px;text-align:left;padding:2px 2px 6px}
 .hero.sm img{width:64px;border-radius:22%;box-shadow:0 3px 0 var(--line)}
 .hero.sm h2{margin:0;font-size:24px}
@@ -114,10 +114,15 @@ body[data-art] .artWin{display:block;height:42vh}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;margin:24px auto 0;min-height:52px;font-size:16px}
 .err{color:#c0392b;font-size:14px;text-align:center;margin:14px 0 0;overflow-wrap:anywhere}
 
-/* 筋トレ */
+/* からだ習慣（筋トレ・ランニング・ダイエットなど） */
 .ic.fit{background:#e0604a}.am.fit svg{color:#e0604a}
-.am.fit.done{background:color-mix(in srgb,#3f9d4a 16%,var(--soft))}.am.fit.done svg{color:#3f9d4a}
+.am.fit.fdone{background:color-mix(in srgb,#3f9d4a 16%,var(--soft))}.am.fit.fdone svg{color:#3f9d4a}
 .appc .big.fitBig{font-size:22px;letter-spacing:-.02em}.fitBig small{font-size:14px;color:var(--sub);font-weight:700}
+.fitTalk{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.fitTalk img{width:46px;height:46px;border-radius:30%;flex:none;box-shadow:0 2px 0 var(--line)}
+.fitTalk p{position:relative;margin:0;flex:1;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:9px 12px;font-size:14.5px;font-weight:700;line-height:1.5}
+.fitTalk p::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;background:var(--sf);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.fitTalk p.pop{animation:kbOpen .35s ease-out}
 .fitP{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;display:grid;gap:10px}
 .fitP.ok{border-color:color-mix(in srgb,#3f9d4a 55%,var(--line));box-shadow:inset 0 0 0 1px color-mix(in srgb,#3f9d4a 35%,transparent)}
 .fitH{display:flex;align-items:center;gap:8px}.fitH b{font-size:17px}
@@ -126,10 +131,13 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitN em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;color:var(--ink);text-align:right}
 .fitWk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
 .fitWk div{display:grid;justify-items:center;gap:3px;font-size:11.5px;color:var(--sub);font-weight:700}
-.fitWk i{width:min(38px,10vw);aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
-.fitWk i.on{border:0;background:var(--c)}.fitWk i.td{outline:2px solid var(--ac);outline-offset:2px}.fitWk i.fu{opacity:.45}
+.fitWk i{width:min(38px,10vw);aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:17px;color:#fff}
+.fitWk i.on{border:0;background:color-mix(in srgb,var(--c) 22%,var(--sf));box-shadow:inset 0 0 0 2px var(--c)}.fitWk i.td{outline:2px solid var(--ac);outline-offset:2px}.fitWk i.fu{opacity:.45}
 .fitS{margin:0;font-size:14px;font-weight:700;color:var(--ac2)}
-.fitCal{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 10px}
+.fitBd{display:flex;align-items:center;gap:6px;width:100%;border:1px dashed var(--line);background:var(--bg);border-radius:12px;padding:6px 10px;min-height:40px;font-size:13px;font-weight:700;color:var(--sub);text-align:left}
+.fitBd span{flex:1;font-size:18px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fitBox{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px;margin-bottom:12px}
+.fitBox h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}.fitBox h3 small{font-size:12px;color:var(--sub);font-weight:500}.fitBox h3 .btn{margin-left:auto;min-height:36px;padding:4px 12px;font-size:13px}
 .fitCal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .fitCal .mh b{font-size:16px}.fitCal .mh button{border:0;background:none;min-width:44px;min-height:40px;font-size:22px;color:var(--ac);font-weight:700}
 .fitCal .mh button:disabled{opacity:.25}
@@ -138,10 +146,29 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitG button{border:0;background:var(--bg);border-radius:10px;min-height:46px;padding:4px 0 3px;display:grid;align-content:space-between;justify-items:center;font-size:14px;font-weight:700;color:var(--ink)}
 .fitG button.td{outline:2px solid var(--ac)}.fitG button:disabled{background:none;color:var(--sub);opacity:.5}
 .fitG button span{display:flex;gap:3px;min-height:9px}.fitG button span i{width:9px;height:9px;border-radius:50%}
-.fitG .y{background:var(--y)}.fitG .u{background:var(--u)}
+.fitG .y,.fitL .y{background:var(--y)}.fitG .u,.fitL .u{background:var(--u)}
 .fitL{display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:12.5px;color:var(--sub);font-weight:700}.fitL span{display:flex;align-items:center;gap:5px}.fitL i{width:9px;height:9px;border-radius:50%}
+.fitLog{display:grid}
+.fitLog>div{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.fitLog>div:first-child{border-top:0}
+.fitLog .av{width:26px;height:26px;font-size:12px}
+.fitLog .tx{flex:1;min-width:0;display:grid;font-size:14px}.fitLog .tx b{font-size:14px}.fitLog .tx small{font-size:12.5px;color:var(--sub);overflow-wrap:anywhere}
+.fitLog .cl{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;min-height:36px;font-size:13px;font-weight:700;color:var(--ink)}
+.fitLog .cl[disabled]{opacity:1;color:var(--sub);border-style:dashed}.fitLog .got{flex:none;font-size:12.5px;font-weight:700;color:var(--ac2)}
+.fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
+.fitChart{position:relative;height:130px;margin-top:8px}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
+.fitChart .lb{position:absolute;right:0;font-size:11px;color:var(--sub);font-weight:700;background:color-mix(in srgb,var(--sf) 80%,transparent);padding:0 3px}
+.fitSet{display:grid;gap:4px}.fitSet label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+.fitSet input{width:22px;height:22px;accent-color:var(--ac)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:42px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.kinds button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.wIn{display:flex;align-items:center;gap:8px}.wIn input{flex:1;text-align:center;font-size:24px!important;font-weight:900}.wIn button{flex:none;width:52px;min-height:48px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-size:15px;font-weight:700;color:var(--ink)}
+.bdL{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.bdL div{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg);border-radius:14px;padding:10px 4px;font-size:12px;font-weight:700;line-height:1.3}
+.bdL div i{font-style:normal;font-size:30px}.bdL div small{font-size:10.5px;color:var(--sub);font-weight:500}
+.bdL div.no{opacity:.4;filter:grayscale(1)}
 .fitDo{width:100%;min-height:58px!important;font-size:18px;font-weight:900;border-radius:16px}
-.fitDo.done{background:var(--sf);border-color:color-mix(in srgb,#3f9d4a 60%,var(--line));color:#2f7d39}
+.fitDo.fdone{background:var(--sf);border-color:color-mix(in srgb,#3f9d4a 60%,var(--line));color:#2f7d39}
 .fitBoom{position:fixed;z-index:40;pointer-events:none;font-size:26px;animation:fitBoom 1s ease-out forwards}
 @keyframes fitBoom{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
 
@@ -377,8 +404,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <button class="am tk" data-mic="tk" aria-label="立替メモのマイク"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>マイク</small></button>
     </div>
     <div class="appc" data-app="fit">
-      <button class="go" data-go="fit"><span class="ic fit"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8.5" y="10.8" width="7" height="2.4"/></svg></span><span class="tx"><b>筋トレ</b><small id="mFit">今週の記録</small></span><span class="big fitBig" id="mFitN"></span></button>
-      <button class="am fit" id="fitQuick" aria-label="今日の筋トレをやったにする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><small id="fitQuickTx">やった！</small></button>
+      <button class="go" data-go="fit"><span class="ic fit"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8.5" y="10.8" width="7" height="2.4"/></svg></span><span class="tx"><b id="mFitT">からだ習慣</b><small id="mFit">今週の記録</small></span><span class="big fitBig" id="mFitN"></span></button>
+      <button class="am fit" id="fitQuick" aria-label="今日の運動をやったにする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><small id="fitQuickTx">やった！</small></button>
     </div>
   </div>
   <div class="links">
@@ -422,7 +449,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 
 <section class="view" id="vFit" hidden>
   <div id="fitBody"></div>
-  <div class="add"><button class="btn pri fitDo" id="fitDo">💪 今日やった！</button><p class="note">カレンダーの日付を押すと、前の日の記録も付けたり消したりできます（自分の分だけ）。</p></div>
+  <div class="add"><button class="btn pri fitDo" id="fitDo">💪 今日やった！</button></div>
 </section>
 
 <section class="view" id="vMic" hidden>
@@ -483,7 +510,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul>
       <li>佑介とうららの2人だけで使うアプリです。Googleアカウントでログインします</li>
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
-      <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・筋トレ）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
+      <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・からだ習慣）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
       <li>テーマや通知のオン・オフは、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
@@ -527,17 +554,25 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ol style="margin:4px 0;padding-left:1.2em"><li>先に<b>金額</b>を入れておくと、「いくらずつ」になるかも出ます</li><li>記録を書く所の右下の「<b>🎲 ｷﾞｬﾝﾌﾞる？</b>」を押します</li><li>払った人を選んで「<b>ルーレットを回す！</b>」</li><li>「<b>この結果をフォームにセット</b>」で割合が入ります。<b>まだ記録されていない</b>ので、最後にいつもどおり「記録を追加する」を押します</li></ol>
     <p class="note">7つの割合（10:0〜0:10）は、どれも同じ確率です。「激アツ!?」が出ても、結果の確率は変わりません。iPhoneでもAndroidと同じ演出になります（マナーモードでも音が鳴ります。音量ボタンで調整してください）。</p>
   </div></details>
-  <details><summary>筋トレ</summary><div class="bd">
-    <p style="margin:0">筋トレをした日に「やった！」を押して、<b>1週間の目標</b>に届いたかを2人で見られます。目標は、佑介が<b>週3回</b>、うららが<b>週1回</b>です。</p>
+  <details><summary>からだ習慣（筋トレ・運動・体重）</summary><div class="bd">
+    <p style="margin:0">筋トレ・ランニング・ウォーキング・ストレッチなど、体を動かした日に「やった！」を押して、<b>1週間の目標</b>に届いたかを2人で見られます。目標は、佑介が<b>週3回</b>、うららが<b>週1回</b>です。</p>
     <h4>記録する</h4>
-    <ul><li>メニューの筋トレの右にある「<b>やった！</b>」を押すだけで、今日の分が付きます（筋トレの画面の「<b>💪 今日やった！</b>」でも同じ）</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」か、もう一度押すと取り消せます</li><li>付け忘れた日は、下のカレンダーの<b>日付を押す</b>と付けられます（もう一度押すと消えます）。付けられるのは<b>自分の分だけ</b>です</li></ul>
+    <ul><li>いちばん手軽なのは、メニューの「からだ習慣」の右の「<b>やった！</b>」。画面を開かずに、<b>前回と同じ種類</b>で今日の分が付きます（もう一度押すと取り消し）</li><li>種類やメモを付けたいときは、画面の下の「<b>💪 今日やった！</b>」→ やったものを選ぶ（いくつでも）→ ひとことメモ（なくてもOK）→「<b>やった！を記録</b>」</li><li>付け忘れた日や、種類・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」</li></ul>
     <h4>見かた</h4>
     <table>
-      <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。月曜になると0から数え直します</td></tr>
-      <tr><td>🔥 ◯週つづけて達成</td><td>目標に届いた週が、何週つづいているかです。今週がまだでも、先週まで届いていれば消えません。今週を逃すと、0からやり直しです</td></tr>
-      <tr><td>カレンダーの点</td><td>青が佑介、紫がうららのやった日です。「‹」「›」で前の月も見られます</td></tr>
+      <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやった種類です</td></tr>
+      <tr><td>🔥 ◯週つづけて達成</td><td>目標に届いた週が、何週つづいているかです。今週がまだでも、先週まで届いていれば消えません</td></tr>
+      <tr><td>バッジ</td><td>「はじめの一歩」「4週つづけて」「合計100回」など16こ。押すと、まだのバッジともらい方が見られます</td></tr>
+      <tr><td>くぼすけの吹き出し</td><td>記録すると、くぼすけがひとこと応援してくれます</td></tr>
+      <tr><td>カレンダーの点</td><td>青が佑介、紫がうららのやった日です</td></tr>
     </table>
-    <ul><li>相手の記録も、自分のスマホにすぐ出ます。メニューの筋トレにも、2人の今週の回数が出ます</li><li>目標は、名前の横の「<b>目標 週◯回</b>」を押すと変えられます（変えると、前の週も新しい目標で数え直します）</li></ul>
+    <h4>👏を送る</h4>
+    <ul><li>「最近の記録」で、相手の記録の「<b>👏 送る</b>」を押すと、相手のスマホに通知が届きます。もらった👏は、自分の記録の右に出ます</li></ul>
+    <h4>体重</h4>
+    <ul><li>「体重」の「<b>記録する</b>」→ 数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて入れます</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替えられます。<b>体重は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <h4>お知らせ（スマホの通知）</h4>
+    <ul><li>相手が「やった！」したときと、👏が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
+    <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
@@ -630,6 +665,7 @@ const firebaseConfig = {
 const MEMBERS = { 'rockbandbocaras@gmail.com': 'y', 'rarara.o29o29@gmail.com': 'u' };
 const NAMES = { y: '佑介', u: 'うらら' };
 const SPACE = 'spaces/kubosuke';
+const FIT_NAME = 'からだ習慣';   // 筋トレ・ランニング・ダイエットなどの記録の名前（ここを変えると、メニューと画面の名前が変わる）
 
 /* ===== 品名の分割・数量・売り場の判定 ===== */
 const CATS=['野菜・果物','お肉・お魚','乳製品・卵','パン・主食','調味料・乾物','冷凍・惣菜','お菓子','飲み物','日用品・雑貨','その他'];
@@ -698,7 +734,7 @@ const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
 const itemsCol = collection(db, SPACE + '/items');
 const metaRef = doc(db, SPACE + '/meta/shop');
-const fitRef = doc(db, SPACE + '/meta/fit');   // 筋トレ：{ goal:{y,u}, y:{'2026-12-08':時刻}, u:{...} }
+const fitRef = doc(db, SPACE + '/meta/fit');   // からだ習慣：{ goal:{y,u}, y:{'2026-12-08':{t,k:[種類],m:メモ}}, u:{...}, w:{y:{日付:体重}}, cl:{y:{日付:👏をもらった時刻}}, set:{y:{notify,nudge}}, n:{y:{at,title,body}}（y あての知らせ。くぼすけ本体が通知にする） }
 
 /* ===== 画面の状態 ===== */
 const $ = id => document.getElementById(id);
@@ -706,7 +742,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], extra: [], order: CATS.slice() };
 let view = 'menu', theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
-const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', fit: '筋トレ', mic: 'マイク', talk: '声での話し方', help: '使い方ガイド' };
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', fit: FIT_NAME, mic: 'マイク', talk: '声での話し方', help: '使い方ガイド' };
 let micMode = 'shop';
 const MICH = { '#mic': 'shop', '#mic-shop': 'shop', '#mic-rem': 'rem', '#mic-tk': 'tk' };
 const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#fit': 'fit', '#help': 'help', '#menu': 'menu' }[h] };
@@ -768,7 +804,7 @@ onAuthStateChanged(auth, user => {
   unsub.push(onSnapshot(alertCol, snap => { alerts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.who === 'both' || a.who === me).sort((a, b) => (a.at || 0) - (b.at || 0)); maybeAlert() }, () => {}));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
-  unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {} }; render() }, fail));
+  unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, set: { y: {}, u: {}, ...d.set } }; render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
     const d = snap.data() || {};
     meta = { learn: d.learn || {}, buy: d.buy || {}, pinned: d.pinned || [], extra: d.extra || [], order: [] };
@@ -1701,41 +1737,119 @@ async function openTk(text, onDone) {
   };
 }
 
-/* ===== 筋トレ：1日1回「やった！」。週の目標（佑介3回・うらら1回）と、目標を達成した週が何週つづいたか ===== */
+/* ===== からだ習慣：やった日を記録（種類・ひとことメモ）、週の目標（佑介3回・うらら1回）、何週つづいたか、
+   体重（自分にだけ表示）、相手への👏、バッジ、くぼすけのひとこと ===== */
 const FIT_GOAL = { y: 3, u: 1 };
-let fit = { goal: { ...FIT_GOAL }, y: {}, u: {} }, fitMon = null;
-const WD = ['月', '火', '水', '木', '金', '土', '日'];
+const FKINDS = [['kin', '筋トレ', '💪'], ['run', 'ランニング', '🏃'], ['walk', 'ウォーキング', '🚶'], ['str', 'ストレッチ', '🤸'], ['yoga', 'ヨガ', '🧘'], ['bike', '自転車', '🚴'], ['swim', '水泳', '🏊'], ['dance', 'ダンス', '💃'], ['etc', 'その他', '✨']];
+const FKIND = Object.fromEntries(FKINDS.map(k => [k[0], k]));
+const FKIND_DEF = { y: ['kin'], u: ['walk'] };
+let fit = { goal: { ...FIT_GOAL }, y: {}, u: {}, w: { y: {}, u: {} }, cl: { y: {}, u: {} }, set: { y: {}, u: {} } }, fitMon = null, fitSay = '', fitSayT = 0, fitWR = 30;
+const WD = ['月', '火', '水', '木', '金', '土', '日'], WDS = ['日', '月', '火', '水', '木', '金', '土'];
 const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const kday = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
+const kmd = k => { const d = kday(k); return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WDS[d.getDay()] + '）' };
 const dayAdd = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const monOf = d => dayAdd(d, -((d.getDay() + 6) % 7));   // その週の月曜日
 const fitGoal = p => Math.min(7, Math.max(1, +fit.goal[p] || FIT_GOAL[p]));
+// 1日の記録。前の版は時刻の数字だけだったので、そのときは種類なしとして読む
+const ent = (p, k) => { const v = fit[p][k]; if (!v) return null; return typeof v === 'object' ? { t: v.t || 0, k: Array.isArray(v.k) ? v.k.filter(x => FKIND[x]) : [], m: v.m || '' } : { t: +v || 0, k: [], m: '' } };
+const kEmo = e => e && e.k.length ? e.k.map(x => FKIND[x][2]).join('') : '✓';
+const kTxt = ks => ks.length ? ks.map(x => FKIND[x][1] + FKIND[x][2]).join('・') : '運動';
 const fitWeek = (p, mon) => { let n = 0; for (let i = 0; i < 7; i++) if (fit[p][dkey(dayAdd(mon, i))]) n++; return n };
+const other = p => p === 'y' ? 'u' : 'y';
+const lastKinds = p => { try { const v = JSON.parse(localStorage.getItem('kubosuke.fitKinds.' + p) || 'null'); if (Array.isArray(v) && v.length) return v.filter(x => FKIND[x]) } catch (e) { } return FKIND_DEF[p] };
+const saveKinds = (p, ks) => { try { localStorage.setItem('kubosuke.fitKinds.' + p, JSON.stringify(ks)) } catch (e) { } };
 function fitStreak(p) {   // 今週がまだでも、先週まで続いていれば数える
   const g = fitGoal(p), now = monOf(new Date()), done = fitWeek(p, now) >= g;
   let s = done ? 1 : 0, m = dayAdd(now, -7);
   while (s < 600 && fitWeek(p, m) >= g) { s++; m = dayAdd(m, -7) }
   return { s, done };
 }
-const other = p => p === 'y' ? 'u' : 'y';
+function fitStats(p) {   // バッジ用：合計・いちばん長く続いた週・種類の数・毎日やった週・はじめての達成
+  const keys = Object.keys(fit[p]).filter(k => fit[p][k]).sort(), g = fitGoal(p), kinds = new Set();
+  keys.forEach(k => ent(p, k).k.forEach(x => kinds.add(x)));
+  let best = 0, cur = 0, ok = false, perfect = false;
+  if (keys.length) for (let m = monOf(kday(keys[0])), end = monOf(new Date()); m <= end; m = dayAdd(m, 7)) {
+    const n = fitWeek(p, m); if (n >= 7) perfect = true;
+    if (n >= g) { cur++; ok = true; best = Math.max(best, cur) } else if (+m !== +end) cur = 0;
+  }
+  return { total: keys.length, best, kinds: kinds.size, ok, perfect, wt: Object.keys(fit.w[p] || {}).length };
+}
+const BADGES = [
+  ['first', '🌱', 'はじめの一歩', '1回目の記録', s => s.total >= 1],
+  ['goal1', '🎯', 'はじめての達成', '週の目標に届いた', s => s.ok],
+  ['t10', '🔟', '10回', '合計10回', s => s.total >= 10],
+  ['t30', '🥉', '30回', '合計30回', s => s.total >= 30],
+  ['t50', '🥈', '50回', '合計50回', s => s.total >= 50],
+  ['t100', '🥇', '100回', '合計100回', s => s.total >= 100],
+  ['t200', '🏆', '200回', '合計200回', s => s.total >= 200],
+  ['s2', '🔥', '2週連続', '目標を2週つづけて達成', s => s.best >= 2],
+  ['s4', '📅', '1か月', '4週つづけて達成', s => s.best >= 4],
+  ['s8', '🌟', '2か月', '8週つづけて達成', s => s.best >= 8],
+  ['s12', '💎', '3か月', '12週つづけて達成', s => s.best >= 12],
+  ['s26', '👑', '半年', '26週つづけて達成', s => s.best >= 26],
+  ['s52', '🏅', '1年', '52週つづけて達成', s => s.best >= 52],
+  ['var3', '🎨', 'いろいろ', '3種類以上やった', s => s.kinds >= 3],
+  ['week7', '⚡', '毎日やった週', '1週間7日ぜんぶ', s => s.perfect],
+  ['wt7', '⚖️', 'はかる習慣', '体重を7回記録', s => s.wt >= 7]
+];
+const fitBadges = p => { const s = fitStats(p); return BADGES.filter(b => b[4](s)) };
+/* くぼすけのひとこと（やったあとに、画面の上の吹き出しに出る） */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const SAY = {
+  gen: ['おつかれさまでした！今日やったことは、ちゃんと体に残っていますよ。', 'やりましたね！この「やった」の積み重ねが、いちばん強いです。', 'えらい！始めるまでがいちばん大変なのに、ちゃんと動けましたね。', 'ナイスです！終わったあとの水分補給も忘れずにどうぞ。', '今日の自分に、花まるをあげてください。くぼすけからも花まるです💮', '少しでも動いた日は、何もしなかった日と全然ちがいます。いい1日でしたね。', 'お見事です！今夜はよく眠れそうですね。', 'その調子です！続けていると、ある日ふっと体が軽くなる日が来ますよ。', 'やった日の記録がまた1つ増えました。カレンダーがにぎやかになってきましたね。', 'がんばりましたね！無理せず、気持ちよく続けていきましょう。'],
+  ach: ['🎉 今週の目標、達成です！ここから先は全部おまけ。気楽にいきましょう。', '🎉 目標達成！今週の自分にごほうびをあげてもいいくらいです。', '🎉 やりきりましたね！来週もこの調子でいきましょう。', '🎉 今週ぶんクリア！続けている人がいちばん強いんです。'],
+  left1: ['あと1回で今週の目標達成です！もうひとふんばり。', 'いい感じです！あと1回やれば、今週も達成ですよ。', 'ゴールが見えてきました。あと1回、どこでやるか決めておくと楽ですよ。'],
+  streak: ['🔥 {n}週つづけて達成中！もう立派な習慣ですね。', '🔥 {n}週連続です！ここまで続けられるの、本当にすごいです。', '🔥 連続{n}週！この記録、どこまでのびるか楽しみです。'],
+  kin: ['筋トレおつかれさまです！筋肉は休んでいる間に育つので、明日はゆっくりでも大丈夫です。', '💪 いい負荷かかりましたね！たんぱく質もとっておくと、さらに効きますよ。'],
+  run: ['🏃 ナイスラン！走ったあとのストレッチもしておくと、次の日が楽です。', '走るのって気持ちいいですよね。今日の景色はどうでしたか？'],
+  walk: ['🚶 歩くのは、いちばん続けやすい運動です。いい選択！', 'ウォーキングおつかれさまです！少し早歩きにすると、効き目がぐんと上がりますよ。'],
+  str: ['🤸 ストレッチで体がほぐれましたね。寝る前にやると、ぐっすり眠れますよ。', '体がやわらかくなると、ケガもしにくくなります。いい習慣です！'],
+  yoga: ['🧘 ヨガで心も体もととのいましたね。深呼吸、気持ちよかったですか？'],
+  bike: ['🚴 自転車おつかれさまです！足腰がしっかりしてきますよ。'],
+  swim: ['🏊 水泳は全身運動！かなり効いていますよ。'],
+  dance: ['💃 ダンスは楽しく体を動かせるのがいいですね！'],
+  idle: ['今日はどんな運動にしますか？ちょっとだけでも「やった！」になりますよ。', '5分のストレッチでも立派な1回です。気軽にどうぞ。', '{who}は今週{n}回やっています。いっしょにがんばりましょう！']
+};
+function sayAfter(p, k, e, wasOk) {
+  const g = fitGoal(p), n = fitWeek(p, monOf(new Date())), st = fitStreak(p), inWeek = k >= dkey(monOf(new Date()));
+  if (inWeek && !wasOk && n >= g) return pick(SAY.ach) + (st.s >= 2 ? ' ' + pick(SAY.streak).replace('{n}', st.s) : '');
+  if (inWeek && g - n === 1) return pick(SAY.left1);
+  const ks = e.k.filter(x => SAY[x]);
+  if (ks.length && Math.random() < .5) return pick(SAY[pick(ks)]);
+  if (st.s >= 2 && Math.random() < .3) return pick(SAY.streak).replace('{n}', st.s);
+  return pick(SAY.gen);
+}
+function sayIdle() {
+  const n = fitWeek(me, monOf(new Date())), g = fitGoal(me), o = other(me);
+  if (fit[me][dkey(new Date())]) return '今日はもう「やった！」済みです。おつかれさまでした！';
+  if (n >= g) return '今週の目標はもう達成！ここからはおまけです。気が向いたらどうぞ。';
+  if (g - n === 1) return pick(SAY.left1);
+  return pick(SAY.idle).replace('{who}', NAMES[o]).replace('{n}', fitWeek(o, monOf(new Date())));
+}
 function fitMenu() {
   const mon = monOf(new Date()), td = !!fit[me][dkey(new Date())];
   const t = p => NAMES[p] + ' ' + fitWeek(p, mon) + '/' + fitGoal(p) + (fitWeek(p, mon) >= fitGoal(p) ? '✓' : '');
+  $('mFitT').textContent = FIT_NAME;
   $('mFit').textContent = '今週 ' + t(me) + '・' + t(other(me));
   $('mFitN').innerHTML = fitWeek(me, mon) + '<small>/' + fitGoal(me) + '</small>';
-  $('fitQuick').classList.toggle('done', td); $('fitQuickTx').textContent = td ? 'やった済' : 'やった！';
-  $('fitDo').classList.toggle('pri', !td); $('fitDo').classList.toggle('done', td);
-  $('fitDo').textContent = td ? '✓ 今日はやった！（押すと取り消し）' : '💪 今日やった！';
+  $('fitQuick').classList.toggle('fdone', td); $('fitQuickTx').textContent = td ? 'やった済' : 'やった！';
+  $('fitDo').classList.toggle('pri', !td); $('fitDo').classList.toggle('fdone', td);
+  $('fitDo').textContent = td ? '✓ 今日はやった！（押すと直せます）' : '💪 今日やった！';
 }
 function renderFit() {
   const now = new Date(), mon = monOf(now), tk = dkey(now);
+  if (!fitSay || Date.now() - fitSayT > 90000) { fitSay = sayIdle(); fitSayT = Date.now() }
   const card = p => {
-    const g = fitGoal(p), n = fitWeek(p, mon), st = fitStreak(p);
+    const g = fitGoal(p), n = fitWeek(p, mon), st = fitStreak(p), bd = fitBadges(p);
     const msg = n >= g ? '🎉 今週の目標達成！' : 'あと' + (g - n) + '回';
     const sTx = st.s ? '🔥 ' + st.s + '週つづけて達成' + (st.done ? '中' : '（今週あと' + (g - n) + '回でのびる）') : '今週達成すると、連続記録がはじまります';
-    const days = WD.map((w, i) => { const d = dayAdd(mon, i), k = dkey(d); return `<div><i class="${fit[p][k] ? 'on' : ''}${k === tk ? ' td' : ''}${d > now ? ' fu' : ''}">${fit[p][k] ? '✓' : ''}</i>${w}</div>` }).join('');
+    const days = WD.map((w, i) => { const d = dayAdd(mon, i), k = dkey(d), e = ent(p, k); return `<div><i class="${e ? 'on' : ''}${k === tk ? ' td' : ''}${d > now ? ' fu' : ''}">${e ? kEmo(e).slice(0, 2) : ''}</i>${w}</div>` }).join('');
     return `<div class="fitP${n >= g ? ' ok' : ''}" style="--c:var(--${p})"><div class="fitH"><span class="av ${p}">${NAMES[p][0]}</span><b>${NAMES[p]}</b><button class="gl" data-goal="${p}">目標 週${g}回</button></div>
-      <div class="fitN"><b>${n}</b><span>/ ${g}回（今週）</span><em>${msg}</em></div><div class="fitWk">${days}</div><p class="fitS">${sTx}</p></div>`;
+      <div class="fitN"><b>${n}</b><span>/ ${g}回（今週）</span><em>${msg}</em></div><div class="fitWk">${days}</div><p class="fitS">${sTx}</p>
+      <button class="fitBd" data-bd="${p}"><span>${bd.length ? bd.map(b => b[1]).join('') : '🔒'}</span>バッジ ${bd.length}/${BADGES.length} ›</button></div>`;
   };
+  // カレンダー
   if (!fitMon) fitMon = new Date(now.getFullYear(), now.getMonth(), 1);
   const y0 = fitMon.getFullYear(), m0 = fitMon.getMonth(), first = new Date(y0, m0, 1), last = new Date(y0, m0 + 1, 0);
   let cells = WD.map(w => `<div class="wd">${w}</div>`).join('') + '<div></div>'.repeat((first.getDay() + 6) % 7);
@@ -1745,9 +1859,50 @@ function renderFit() {
     cells += `<button data-day="${k}"${d > now ? ' disabled' : ''}${k === tk ? ' class="td"' : ''}>${i}<span>${['y', 'u'].map(p => fit[p][k] ? `<i class="${p}"></i>` : '').join('')}</span></button>`;
   }
   const isNow = y0 === now.getFullYear() && m0 === now.getMonth();
-  $('fitBody').innerHTML = card(me) + card(other(me)) + `<div class="fitCal"><div class="mh"><button data-mv="-1" aria-label="前の月">‹</button><b>${y0}年${m0 + 1}月</b><button data-mv="1" aria-label="次の月"${isNow ? ' disabled' : ''}>›</button></div>
-    <div class="fitG">${cells}</div><div class="fitL">${['y', 'u'].map(p => `<span><i class="${p}" style="background:var(--${p})"></i>${NAMES[p]} ${cnt[p]}回</span>`).join('')}</div></div>`;
+  // 最近の記録（2人分、新しい順）と👏
+  const log = [];
+  ['y', 'u'].forEach(p => Object.keys(fit[p]).forEach(k => { if (fit[p][k]) log.push({ p, k, e: ent(p, k) }) }));
+  log.sort((a, b) => b.k.localeCompare(a.k) || b.e.t - a.e.t);
+  const logH = log.slice(0, 12).map(({ p, k, e }) => {
+    const got = fit.cl[p] && fit.cl[p][k];
+    const right = p === me ? (got ? `<span class="got">👏 ${NAMES[other(me)]}から</span>` : '') : `<button class="cl" data-clap="${k}"${got ? ' disabled' : ''}>${got ? '👏 送った' : '👏 送る'}</button>`;
+    return `<div><span class="av ${p}">${NAMES[p][0]}</span><span class="tx"><b>${kmd(k)} ${e.k.length ? esc(kTxt(e.k)) : 'やった！'}</b>${e.m ? `<small>${esc(e.m)}</small>` : ''}</span>${right}</div>`;
+  }).join('') || '<p class="note">まだ記録がありません。下の「💪 今日やった！」から始めましょう。</p>';
+  // 体重（自分の分だけ表示）
+  const wk = Object.keys(fit.w[me] || {}).sort(), wl = wk.length ? wk[wk.length - 1] : null;
+  const wv = k => +fit.w[me][k];
+  let wDiff = '';
+  if (wl) { const ago = wk.filter(k => k <= dkey(dayAdd(kday(wl), -7))).pop(); if (ago) { const d = Math.round((wv(wl) - wv(ago)) * 10) / 10; wDiff = '1週間前より ' + (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d).toFixed(1) + 'kg' } }
+  const s = fit.set[me] || {};
+  $('fitBody').innerHTML = `<div class="fitTalk"><img src="icon-192.png" alt="くぼすけ"><p id="fitSayP">${esc(fitSay)}</p></div>` + card(me) + card(other(me)) +
+    `<div class="fitBox fitCal"><div class="mh"><button data-mv="-1" aria-label="前の月">‹</button><b>${y0}年${m0 + 1}月</b><button data-mv="1" aria-label="次の月"${isNow ? ' disabled' : ''}>›</button></div>
+    <div class="fitG">${cells}</div><div class="fitL">${['y', 'u'].map(p => `<span><i class="${p}"></i>${NAMES[p]} ${cnt[p]}回</span>`).join('')}</div>
+    <p class="note" style="margin-top:6px;text-align:center">日付を押すと、自分の記録を付ける・直す・消すができます</p></div>` +
+    `<div class="fitBox"><h3>最近の記録<small>相手の記録に👏を送れます</small></h3><div class="fitLog">${logH}</div></div>` +
+    `<div class="fitBox fitWt"><h3>体重<small>自分のスマホにだけ出ます</small><button class="btn" id="wAdd">記録する</button></h3>
+    ${wl ? `<div class="now"><b>${wv(wl).toFixed(1)}<small style="font-size:15px">kg</small></b><span>${kmd(wl)}${wDiff ? '・' + wDiff : ''}</span></div>
+    <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
+    <div class="fitChart" id="wC"></div>` : '<p class="note">はかった日に「記録する」を押すと、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}</div>` +
+    `<div class="fitBox fitSet"><h3>自分あてのお知らせ<small>スマホの通知で届きます</small></h3>
+    <label>${NAMES[other(me)]}が「やった！」したとき<input type="checkbox" data-set="notify"${s.notify !== false ? ' checked' : ''}></label>
+    <label>週末に「あと1回で達成」のとき（土・日の夜7時）<input type="checkbox" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label>
+    <p class="note">このスマホで「⚙ このスマホの設定」の「リマインドの通知」をオンにしておくと届きます。</p></div>`;
+  if (wl) drawW();
 }
+function drawW() {   // 体重のグラフ（線と点。いちばん上と下の値を右に出す）
+  const box = $('wC'); if (!box) return;
+  const all = Object.keys(fit.w[me]).sort(), from = fitWR ? dkey(dayAdd(new Date(), -fitWR)) : '';
+  const ks = all.filter(k => k >= from); if (!ks.length) { box.innerHTML = '<p class="note" style="padding-top:40px;text-align:center">この期間の記録はありません</p>'; return }
+  const W = box.clientWidth || 300, H = 130, pad = 14, vs = ks.map(k => +fit.w[me][k]);
+  let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 1) { lo -= .5; hi += .5 }
+  const t0 = +kday(fitWR ? from : ks[0]), t1 = Math.max(+kday(ks[ks.length - 1]), +new Date(new Date().toDateString()));
+  const X = k => pad + (t1 > t0 ? (+kday(k) - t0) / (t1 - t0) : .5) * (W - pad * 2 - 40), Y = v => pad + (hi - v) / (hi - lo) * (H - pad * 2);
+  const pts = ks.map(k => [X(k), Y(+fit.w[me][k])]);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${pad}" x2="${W - 40}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="${pad}" x2="${W - 40}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--sf)" stroke="var(--ac)" stroke-width="2"/>`).join('')}</svg>
+    <span class="lb" style="top:${Y(hi) - 8}px">${hi.toFixed(1)}</span><span class="lb" style="top:${Y(lo) - 8}px">${lo.toFixed(1)}</span>`;
+}
+addEventListener('resize', () => { if (view === 'fit') drawW() });
 function fitBoom(x, y) {
   ['💪', '🎉', '✨', '💪', '⭐', '✨', '🎉', '💪'].forEach((e, i) => {
     const s = document.createElement('span'), a = i / 8 * Math.PI * 2;
@@ -1756,31 +1911,78 @@ function fitBoom(x, y) {
     document.body.appendChild(s); setTimeout(() => s.remove(), 1100);
   });
 }
-function fitSet(k, on, ev) {
-  const before = fitWeek(me, monOf(new Date())), wasOk = before >= fitGoal(me);
-  setDoc(fitRef, { [me]: { [k]: on ? Date.now() : deleteField() } }, { merge: true }).catch(fail);
-  const label = k === dkey(new Date()) ? '今日' : +k.slice(5, 7) + '/' + +k.slice(8);
-  const undo = () => setDoc(fitRef, { [me]: { [k]: on ? deleteField() : Date.now() } }, { merge: true }).catch(fail);
-  if (!on) { toast(label + 'の記録を消しました', undo); return }
+const label = k => k === dkey(new Date()) ? '今日' : kmd(k);
+// 記録を保存する（新しく付けたときは、相手に知らせて、お祝い・バッジ・ひとこと）
+function fitSave(k, e, at) {
+  const old = fit[me][k], isNew = !old, wasOk = fitWeek(me, monOf(new Date())) >= fitGoal(me), bd0 = new Set(fitBadges(me).map(b => b[0]));
+  const data = { [me]: { [k]: { t: (old && ent(me, k).t) || Date.now(), k: e.k, m: e.m } } };
+  const o = other(me);
+  if (isNew && k === dkey(new Date()) && (fit.set[o] || {}).notify !== false)
+    data.n = { [o]: { at: Date.now(), title: FIT_NAME, body: NAMES[me] + 'が' + kTxt(e.k) + 'をやったよ！' + (e.m ? '「' + e.m.slice(0, 40) + '」' : '') + ' 👏を送ろう' } };
+  setDoc(fitRef, data, { merge: true }).catch(fail);
+  saveKinds(me, e.k);
+  const undo = () => setDoc(fitRef, { [me]: { [k]: old || deleteField() } }, { merge: true }).catch(fail);
+  if (!isNew) { toast(label(k) + 'の記録を直しました', undo); return }
   if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
-  if (ev) { const r = ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : null; if (r) fitBoom(r.left + r.width / 2, r.top + r.height / 2) }
+  if (at) fitBoom(at.x, at.y);
   setTimeout(() => {   // 保存がすぐ画面に反映されるので、そのあとで数える
     const wk = monOf(new Date()), inWeek = k >= dkey(wk), n = fitWeek(me, wk), g = fitGoal(me);
+    const nb = fitBadges(me).filter(b => !bd0.has(b[0]));
+    fitSayT = Date.now(); fitSay = sayAfter(me, k, e, wasOk) + (nb.length ? ' 🏅 バッジ「' + nb.map(b => b[1] + b[2]).join('」「') + '」をもらいました！' : '');
     if (inWeek && !wasOk && n >= g) toast('🎉 今週の目標達成！ ' + fitStreak(me).s + '週つづけて達成中', undo);
-    else toast(label + 'やった！' + (inWeek ? ' 今週 ' + n + '/' + g + '回' : ''), undo);
-  }, 60);
+    else if (nb.length) toast('🏅 バッジ「' + nb[0][1] + nb[0][2] + '」をもらいました！', undo);
+    else toast(label(k) + 'やった！' + (inWeek ? ' 今週 ' + n + '/' + g + '回' : ''), undo);
+    if (view === 'fit') { renderFit(); const p = $('fitSayP'); if (p) p.classList.add('pop') }
+  }, 80);
 }
-const fitToday = ev => { const k = dkey(new Date()); fitSet(k, !fit[me][k], ev) };
-$('fitDo').onclick = fitToday;
-$('fitQuick').onclick = ev => { if (appDragged) return; fitToday(ev) };
-$('fitBody').addEventListener('click', ev => {
-  const mv = ev.target.closest('[data-mv]');
-  if (mv) { fitMon = new Date(fitMon.getFullYear(), fitMon.getMonth() + +mv.dataset.mv, 1); renderFit(); return }
-  const d = ev.target.closest('[data-day]');
-  if (d) { const k = d.dataset.day; fitSet(k, !fit[me][k], { currentTarget: d }); return }
-  const g = ev.target.closest('[data-goal]');
-  if (g) fitGoalSheet(g.dataset.goal);
-});
+function fitDel(k) {
+  const old = fit[me][k]; if (!old) return;
+  setDoc(fitRef, { [me]: { [k]: deleteField() } }, { merge: true }).catch(fail);
+  toast(label(k) + 'の記録を消しました', () => setDoc(fitRef, { [me]: { [k]: old } }, { merge: true }).catch(fail));
+}
+const ptOf = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } };
+// 1日の記録の画面（種類・ひとことメモ）
+function fitDaySheet(k, from) {
+  const e = ent(me, k), ks = new Set(e ? e.k : lastKinds(me));
+  sh.innerHTML = `<h3>${label(k)}の記録</h3><p class="note">やったものを選びます（いくつでも）。</p>
+    <div class="kinds" id="dk">${FKINDS.map(([id, n, em]) => `<button data-k="${id}" aria-pressed="${ks.has(id)}">${em} ${n}</button>`).join('')}</div>
+    <label>ひとことメモ（なくてもOK）<input id="dm" maxlength="80" value="${esc(e ? e.m : '')}" placeholder="例：腕立て30回、5km 32分、駅まで歩いた"></label>
+    <div class="acts">${e ? '<button class="btn warn" id="dDel">消す</button>' : ''}<button class="btn" id="dX">閉じる</button><button class="btn pri" id="dOk" style="flex:1">${e ? '保存' : 'やった！を記録'}</button></div>`;
+  openSheet();
+  $('dk').onclick = ev => { const b = ev.target.closest('[data-k]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); on ? ks.add(b.dataset.k) : ks.delete(b.dataset.k) };
+  $('dX').onclick = close;
+  if (e) $('dDel').onclick = () => { close(); fitDel(k) };
+  $('dOk').onclick = () => { const kk = FKINDS.map(x => x[0]).filter(x => ks.has(x)); close(); fitSave(k, { k: kk, m: $('dm').value.trim() }, from ? ptOf(from) : null) };
+}
+function fitWeightSheet() {
+  const all = Object.keys(fit.w[me] || {}).sort(), lastV = all.length ? +fit.w[me][all[all.length - 1]] : 60;
+  let k = dkey(new Date());
+  const cur = () => fit.w[me][k] != null ? +fit.w[me][k] : lastV;
+  sh.innerHTML = `<h3>体重を記録</h3><p class="note">自分のスマホにだけ表示されます（${NAMES[other(me)]}の画面には出ません）。</p>
+    <label>日付<input type="date" id="wd" value="${k}" max="${k}"></label>
+    <div class="wIn"><button data-d="-1">−1</button><button data-d="-0.1">−0.1</button><input id="wv" inputmode="decimal" value="${cur().toFixed(1)}" aria-label="体重（kg）"><button data-d="0.1">＋0.1</button><button data-d="1">＋1</button></div>
+    <p class="note" style="text-align:center">単位はkgです</p>
+    <div class="acts"><button class="btn warn" id="wDel"${fit.w[me][k] == null ? ' hidden' : ''}>この日を消す</button><button class="btn" id="wX">閉じる</button><button class="btn pri" id="wOk" style="flex:1">保存</button></div>`;
+  openSheet();
+  sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const v = parseFloat(toHalf($('wv').value)) || lastV; $('wv').value = Math.max(20, Math.round((v + +b.dataset.d) * 10) / 10).toFixed(1) });
+  $('wd').onchange = () => { k = $('wd').value || dkey(new Date()); $('wv').value = cur().toFixed(1); $('wDel').hidden = fit.w[me][k] == null };
+  $('wX').onclick = close;
+  $('wDel').onclick = () => { setDoc(fitRef, { w: { [me]: { [k]: deleteField() } } }, { merge: true }).catch(fail); close(); toast(kmd(k) + 'の体重を消しました') };
+  $('wOk').onclick = () => {
+    const v = Math.round(parseFloat(toHalf($('wv').value).replace(/[^\d.]/g, '')) * 10) / 10;
+    if (!(v >= 20 && v <= 250)) { toast('体重は数字で入れてください（例：65.4）'); return }
+    const bd0 = new Set(fitBadges(me).map(b => b[0]));
+    setDoc(fitRef, { w: { [me]: { [k]: v } } }, { merge: true }).catch(fail); close();
+    setTimeout(() => { const nb = fitBadges(me).filter(b => !bd0.has(b[0])); toast(nb.length ? '🏅 バッジ「' + nb[0][1] + nb[0][2] + '」をもらいました！' : kmd(k) + ' ' + v.toFixed(1) + 'kg を記録しました') }, 80);
+  };
+}
+function fitBadgeSheet(p) {
+  const s = fitStats(p), got = new Set(fitBadges(p).map(b => b[0]));
+  sh.innerHTML = `<h3>${NAMES[p]}のバッジ（${got.size}/${BADGES.length}）</h3><p class="note">合計 ${s.total}回・いちばん長く続いたのは ${s.best}週</p>
+    <div class="bdL">${BADGES.map(b => `<div class="${got.has(b[0]) ? '' : 'no'}"><i>${b[1]}</i>${b[2]}<small>${b[3]}</small></div>`).join('')}</div>
+    <div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`;
+  openSheet(); $('bX').onclick = close;
+}
 function fitGoalSheet(p) {
   let v = fitGoal(p);
   sh.innerHTML = `<h3>${NAMES[p]}の目標</h3><p class="note">1週間（月曜〜日曜）に、何日やるかを選びます。1日に何回やっても「1回」と数えます。</p>
@@ -1792,6 +1994,26 @@ function fitGoalSheet(p) {
   $('gX').onclick = close;
   $('gOk').onclick = () => { setDoc(fitRef, { goal: { [p]: v } }, { merge: true }).catch(fail); close(); toast(NAMES[p] + 'の目標を週' + v + '回にしました') };
 }
+// メニューの「やった！」：画面を開かずに、前回と同じ種類で今日を記録（もう一度押すと取り消し）
+$('fitQuick').onclick = ev => { if (appDragged) return; const k = dkey(new Date()); if (fit[me][k]) fitDel(k); else fitSave(k, { k: lastKinds(me), m: '' }, ptOf(ev.currentTarget)) };
+$('fitDo').onclick = ev => fitDaySheet(dkey(new Date()), ev.currentTarget);
+$('fitBody').addEventListener('click', ev => {
+  const t = ev.target;
+  const mv = t.closest('[data-mv]'); if (mv) { fitMon = new Date(fitMon.getFullYear(), fitMon.getMonth() + +mv.dataset.mv, 1); renderFit(); return }
+  const d = t.closest('[data-day]'); if (d) { fitDaySheet(d.dataset.day, d); return }
+  const g = t.closest('[data-goal]'); if (g) { fitGoalSheet(g.dataset.goal); return }
+  const bd = t.closest('[data-bd]'); if (bd) { fitBadgeSheet(bd.dataset.bd); return }
+  const c = t.closest('[data-clap]');
+  if (c) {
+    const k = c.dataset.clap, o = other(me), e = ent(o, k);
+    const data = { cl: { [o]: { [k]: Date.now() } } };
+    if ((fit.set[o] || {}).notify !== false) data.n = { [o]: { at: Date.now(), title: FIT_NAME, body: NAMES[me] + 'から👏が届きました（' + kmd(k) + 'の' + (e && e.k.length ? kTxt(e.k) : '運動') + '）' } };
+    setDoc(fitRef, data, { merge: true }).catch(fail); fitBoom(ptOf(c).x, ptOf(c).y); toast(NAMES[o] + 'に👏を送りました'); return;
+  }
+  if (t.id === 'wAdd') { fitWeightSheet(); return }
+  const wr = t.closest('[data-wr]'); if (wr) { fitWR = +wr.dataset.wr; renderFit(); return }
+});
+$('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[data-set]'); if (c) { setDoc(fitRef, { set: { [me]: { [c.dataset.set]: c.checked } } }, { merge: true }).catch(fail); toast(c.checked ? 'お知らせをオンにしました' : 'お知らせをオフにしました') } });
 
 /* ===== メニューの並べ替え（このスマホに保存）：長押しで持ち上げて指でずらす ===== */
 let appDragged = false;
