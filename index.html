@@ -170,9 +170,6 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitDo{width:100%;min-height:58px!important;font-size:18px;font-weight:900;border-radius:16px}
 .fitDo.fdone{background:var(--sf);border-color:color-mix(in srgb,#3f9d4a 60%,var(--line));color:#2f7d39}
 .fitBoom{position:fixed;z-index:40;pointer-events:none;font-size:26px;animation:fitBoom 1s ease-out forwards}
-.fitStamp{position:fixed;left:50%;top:42%;z-index:41;pointer-events:none;display:grid;justify-items:center;transform:translate(-50%,-50%);background:#e0604a;color:#fff;border:4px solid #fff;border-radius:28px;padding:14px 30px 10px;box-shadow:0 14px 40px rgba(0,0,0,.28);animation:fitStamp 1.5s cubic-bezier(.2,1.6,.4,1) forwards}
-.fitStamp b{white-space:nowrap;font-size:40px;font-weight:900;line-height:1.05;letter-spacing:.02em}.fitStamp small{font-size:18px;font-weight:900}
-@keyframes fitStamp{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-12deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(4deg)}30%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}80%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-60%) scale(.9) rotate(-3deg)}}
 .fitMemo{display:block;width:100%;margin-top:6px;border:0;background:none;min-height:36px;font-size:14px;font-weight:700;color:var(--ac);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kinds .kedit{border-style:dashed;color:var(--sub);background:none}
 .mlist{display:grid;gap:6px}
@@ -1928,18 +1925,13 @@ function drawW() {   // 体重のグラフ（線と点。いちばん上と下�
     <span class="lb" style="top:${Y(hi) - 8}px">${hi.toFixed(1)}</span><span class="lb" style="top:${Y(lo) - 8}px">${lo.toFixed(1)}</span>`;
 }
 addEventListener('resize', () => { if (view === 'fit') drawW() });
-function fitBoom(x, y, big) {   // big：やった！のとき。パーンと大きく
-  const em = big ? ['💪', '🎉', '✨', '🔥', '⭐', '🎊', '💥', '🙌', '💪', '🎉', '✨', '⭐', '🎊', '💥', '🔥', '🙌'] : ['👏', '✨', '👏', '⭐', '✨', '👏'];
-  em.forEach((e, i) => {
-    const s = document.createElement('span'), a = i / em.length * Math.PI * 2 + Math.random() * .3, r = (big ? 120 : 80) + Math.random() * (big ? 70 : 20);
-    s.className = 'fitBoom'; s.textContent = e; s.style.left = (x - 13) + 'px'; s.style.top = (y - 13) + 'px'; if (big) s.style.fontSize = (24 + Math.random() * 14) + 'px';
-    s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r - 40 + 'px'); s.style.setProperty('--r', (i % 2 ? 1 : -1) * (30 + Math.random() * 60) + 'deg');
-    document.body.appendChild(s); setTimeout(() => s.remove(), 1200);
+function fitBoom(x, y) {   // 押した所から💪🎉がはじける（2026-12-08：大きいスタンプより、こちらが好み）
+  ['💪', '🎉', '✨', '💪', '⭐', '✨', '🎉', '💪'].forEach((e, i) => {
+    const s = document.createElement('span'), a = i / 8 * Math.PI * 2;
+    s.className = 'fitBoom'; s.textContent = e; s.style.left = (x - 13) + 'px'; s.style.top = (y - 13) + 'px';
+    s.style.setProperty('--dx', Math.cos(a) * 90 + 'px'); s.style.setProperty('--dy', Math.sin(a) * 90 - 30 + 'px'); s.style.setProperty('--r', (i % 2 ? 1 : -1) * 40 + 'deg');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1100);
   });
-  if (!big) return;
-  const st = document.createElement('div'); st.className = 'fitStamp'; st.innerHTML = '<b>やったー！</b><small>' + pick(['イエーイ！', 'ナイス！', 'えらい！', 'よっしゃ！', 'さすが！']) + '</small>';
-  document.body.appendChild(st); setTimeout(() => st.remove(), 1500);
-  if (navigator.vibrate) navigator.vibrate([30, 40, 30, 40, 80]);
 }
 const label = k => k === dkey(new Date()) ? '今日' : kmd(k);
 // 記録を保存する（新しく付けたときは、相手に知らせて、お祝い・バッジ・ひとこと）
@@ -1952,7 +1944,8 @@ function fitSave(k, e, at) {
   setDoc(fitRef, data, { merge: true }).catch(fail);
   const undo = () => setDoc(fitRef, { [me]: { [k]: old || deleteField() } }, { merge: true }).catch(fail);
   if (!isNew) { toast(label(k) + 'の記録を直しました', undo); return }
-  const c = at || { x: innerWidth / 2, y: innerHeight * .55 }; fitBoom(c.x, c.y, true);
+  if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
+  const c = at || { x: innerWidth / 2, y: innerHeight * .55 }; fitBoom(c.x, c.y);
   const more = e.k.length || e.m ? null : { t: '📝 何やった？', fn: () => fitDaySheet(k) };
   setTimeout(() => {   // 保存がすぐ画面に反映されるので、そのあとで数える
     const wk = monOf(new Date()), inWeek = k >= dkey(wk), n = fitWeek(me, wk), g = fitGoal(me);
