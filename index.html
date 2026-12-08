@@ -577,7 +577,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
   <details><summary>ヘルストレーニング（筋トレ・運動・体重）</summary><div class="bd">
     <p style="margin:0">ジムの筋トレ・ランニング・ウォーキング・ストレッチなど、体を動かした日に「やった！」を押して、<b>1週間の目標</b>に届いたかを2人で見られます。目標は、佑介が<b>週3回</b>、うららが<b>週1回</b>です。</p>
     <h4>記録する</h4>
-    <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます。下の画面で押すと、今週の丸がうまる演出になります（演出は5種類で、<b>日によって変わります</b>）。メニューのほうは、もう一度押すと取り消し</li><li>何をやったか残したいときは、記録のあとに出る「<b>📝 何やった？</b>」か、画面の下の「<b>📝 今日やったことも記録する？</b>」→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」</li></ul>
+    <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます。下の画面で押すと、今週の丸がうまる演出になります（演出は5種類で、<b>日によって変わります</b>）。メニューのほうは、もう一度押すと取り消し</li><li>何をやったか残したいときは、画面の下の「<b>📝 今日やったことも記録する？</b>」（メニューで押したときは、記録のあとに出る「<b>📝 何やった？</b>」でも）→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えて押したときは、カレンダーの今日の日付 →「消す」（メニューの「やった済」をもう一度押しても取り消せます）</li></ul>
     <h4>やることボタンを変える</h4>
     <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・左の「<b>≡</b>」をつかんで上下にずらして並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
     <h4>見かた</h4>
@@ -2049,14 +2049,15 @@ function fitSave(k, e, at) {
   const undo = () => setDoc(fitRef, { [me]: { [k]: old || deleteField() } }, { merge: true }).catch(fail);
   if (!isNew) { toast(label(k) + 'の記録を直しました', undo); return }
   if (fx) fitFx(k, c, e, wasOk); else { if (navigator.vibrate) navigator.vibrate([20, 40, 30]); fitBoom(c.x, c.y) }
-  const more = e.k.length || e.m ? null : { t: '📝 何やった？', fn: () => fitDaySheet(k) };
+  // ヘルストレーニングの画面では、お知らせはひとことだけ（やったことは下の「📝 今日やったことも記録する？」から。消すのはカレンダーから）
+  const inFit = view === 'fit', more = inFit || e.k.length || e.m ? null : { t: '📝 何やった？', fn: () => fitDaySheet(k) }, un = inFit ? null : undo;
   setTimeout(() => {   // 保存がすぐ画面に反映されるので、そのあとで数える
     const wk = monOf(new Date()), inWeek = k >= dkey(wk), n = fitWeek(me, wk), g = fitGoal(me);
     const nb = fitBadges(me).filter(b => !bd0.has(b[0]));
     fitSayT = Date.now(); fitSay = sayAfter(me, k, e, wasOk) + (nb.length ? ' 🏅 バッジ「' + nb.map(b => b[1] + b[2]).join('」「') + '」をもらいました！' : '');
-    if (inWeek && !wasOk && n >= g) toast('🎉 今週の目標達成！ ' + fitStreak(me).s + '週つづけて', undo, more);
-    else if (nb.length) toast('🏅 バッジ「' + nb[0][1] + nb[0][2] + '」！', undo, more);
-    else toast(label(k) + 'やった！' + (inWeek ? ' 今週 ' + n + '/' + g : ''), undo, more);
+    if (inWeek && !wasOk && n >= g) toast('🎉 今週の目標達成！ ' + fitStreak(me).s + '週つづけて', un, more);
+    else if (nb.length) toast('🏅 バッジ「' + nb[0][1] + nb[0][2] + '」！', un, more);
+    else toast(label(k) + 'やった！' + (inWeek ? ' 今週 ' + n + '/' + g : ''), un, more);
     if (view === 'fit' && !fitPend) { renderFit(); const p = $('fitSayP'); if (p) p.classList.add('pop') }
   }, fx ? 1500 : 80);
 }
