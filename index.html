@@ -219,7 +219,20 @@ img.deco{object-fit:contain;border-radius:0;box-shadow:none}
 .rrow{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}.rrow input{width:5.5em}
 .pk.wk{gap:4px}.pk.wk button{min-height:42px;padding:0;font-size:15px}
 .ar{display:grid;gap:2px;background:var(--soft);border-radius:14px;padding:8px 10px}
-.arow{display:flex;gap:6px;align-items:center}.arow input[data-k=n]{width:4.2em;flex:none}.arow select{flex:1;min-width:0}.arow input[type=time]{flex:1;min-width:0}
+.arow{display:flex;gap:6px;align-items:center}.arow input[data-k=n]{width:4.2em;flex:none}.arow select{flex:1;min-width:0}.arow .tbtn{flex:1;min-width:0}
+/* 時刻ボタン（押すと、アプリの中の時刻えらびが開く。スマホ本体の時計の画面は使わない） */
+.sh .tbtn{font:inherit;font-size:16px;font-weight:700;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:46px;color:var(--ink);text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tbtn::before{content:attr(value)}
+.tbtn::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translateY(-3px)}
+.tpov{position:fixed;inset:0;z-index:25;background:rgba(20,14,10,.45);display:flex;align-items:flex-end;justify-content:center}
+.tpw{box-sizing:border-box;width:min(440px,100%);max-height:100%;overflow:auto;background:var(--sf);color:var(--ink);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}
+.tpv{text-align:center;font-size:40px;font-weight:900;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums}
+.tpl{margin:4px 2px 0;font-size:13px;font-weight:700;color:var(--sub)}
+.tpg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.tpg button,.tpf button{min-width:0;min-height:42px;padding:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tpg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.tpf{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tpf button{font-size:14px}
+.tpw .acts{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));margin:4px -14px calc(-14px - env(safe-area-inset-bottom,0px));padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sf)}
 .ax{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sf);color:var(--sub);font-size:18px;font-weight:700}
 .aw{font-size:12px;color:var(--sub);padding-left:4px}.aw.bad{color:#c0392b;font-weight:700}
 .gs{margin:0;line-height:1.7}
@@ -462,6 +475,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul><li>リマインド画面のいちばん下の「<b>＋ リマインドを登録</b>」を押して、上から順に選びます。いちばん下に、選んだ内容が文章でまとめて出るので、確かめて「登録」を押します</li><li>横の小さいマイクを押して「明日の朝8時にゴミ出し」と話すと、<b>すぐ登録</b>されます（間違えたら「元に戻す」）</li><li>LINE・Gemini・Siri・Echoからも登録できます（言い方は「声での話し方」）</li></ul>
     <h4>登録の画面で分かりにくいところ</h4>
     <table>
+      <tr><td>時刻</td><td>下の「7:00」「20:00」などを押すのがいちばん早いです。ほかの時刻は、時刻の欄を押すと出る画面で「時」と「分」を押して「<b>決定</b>」。分は5分きざみで、「−1分」「＋1分」で1分ずつも直せます。「前日の夜8時」などの時刻も同じ画面で選びます</td></tr>
       <tr><td>くり返し「毎月」</td><td>先に選んだ<b>日付</b>から「◯日」「第◯◯曜」「最終◯曜」「月末」を選びます。例：12/11を選ぶと「11日」か「第2木曜」。ちがう日にしたいときは、日付のほうを変えます</td></tr>
       <tr><td>くり返し「毎週」</td><td>曜日はいくつでも選べます（例：火と金）。「間かく」で2週ごと・3週ごとにもできます</td></tr>
       <tr><td>終わりの日</td><td>入れると、その日でくり返しが終わります。入れなければずっと続きます</td></tr>
@@ -556,6 +570,13 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 </div>
 
 <div class="ov" id="ov" hidden><div class="sh" id="sh"></div></div>
+<div class="tpov" id="tp" hidden><div class="tpw" role="dialog" aria-label="時刻をえらぶ">
+  <div class="tpv" id="tpV" aria-live="polite">0:00</div>
+  <p class="tpl">時</p><div class="tpg" id="tpHg"></div>
+  <p class="tpl">分</p><div class="tpg" id="tpMg"></div>
+  <div class="tpf"><button type="button" data-tpm="-1">−1分</button><button type="button" data-tpm="1">＋1分</button></div>
+  <div class="acts"><button type="button" class="btn" id="tpX">やめる</button><button type="button" class="btn pri" id="tpO">決定</button></div>
+</div></div>
 <div class="toast" id="toast" hidden><span id="tMsg"></span><button id="tUndo">元に戻す</button></div>
 </div>
 
@@ -726,10 +747,11 @@ onAuthStateChanged(auth, user => {
 
 /* ===== 画面切り替え ===== */
 /* ===== Androidの戻るボタン：開いているシート → 閉じる／機能の画面 → メニューへ ===== */
-let onView = 'menu', sheetPushed = false, ignorePop = false;
+let onView = 'menu', sheetPushed = false, ignorePop = false, tpOpen = false;
 history.replaceState({ k: 'base' }, '');
 window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; return }
+  if (tpOpen) { tpOpen = false; $('tp').hidden = true; return }
   if (sheetPushed) { sheetPushed = false; hideSheet(); return }
   if (onView !== 'menu') setView('menu', true);
 });
@@ -856,6 +878,40 @@ const hideSheet = () => { sh.onclick = null; if (ov.hidden) { sh.innerHTML = '';
 const close = () => { hideSheet(); if (sheetPushed) { sheetPushed = false; ignorePop = true; history.back() } };
 const openSheet = () => { clearTimeout(shT); ov.classList.remove('kb-out'); ov.hidden = false; if (!sheetPushed) { history.pushState({ k: 'sheet' }, ''); sheetPushed = true } };
 ov.addEventListener('click', e => { if (e.target === ov) close() });
+
+/* ===== 時刻えらび（アプリの中で開く） =====
+   スマホ本体の時計の画面（input type=time）は、文字や表示を大きくしている機種だと
+   右がはみ出して「設定」ボタンが押せなくなるので、どのスマホでも画面に収まる自前の画面にした。
+   使い方：<button type="button" class="tbtn" value="20:00"> を置き、押されたら pickTime(ボタン) を呼ぶ。
+   決めると、ボタンの value が変わり、input の合図が出る（ふつうの入力欄と同じように扱える）。 */
+let tpBtn = null, tpH = 0, tpM = 0;
+$('tpHg').innerHTML = Array.from({ length: 24 }, (_, h) => `<button type="button" data-tph="${h}">${h}</button>`).join('');
+$('tpMg').innerHTML = Array.from({ length: 12 }, (_, i) => `<button type="button" data-tpmm="${i * 5}">${String(i * 5).padStart(2, '0')}</button>`).join('');
+const tpDraw = () => {
+  $('tpV').textContent = tpH + ':' + String(tpM).padStart(2, '0');
+  $('tp').querySelectorAll('[data-tph]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tph === tpH));
+  $('tp').querySelectorAll('[data-tpmm]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tpmm === tpM));
+};
+const tpClose = () => { $('tp').hidden = true; if (tpOpen) { tpOpen = false; ignorePop = true; history.back() } if (tpBtn) tpBtn.focus({ preventScroll: true }) };
+function pickTime(btn) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(btn.value || '') || [0, 20, 0];
+  tpBtn = btn; tpH = Math.min(23, +m[1]); tpM = Math.min(59, +m[2]);
+  tpDraw(); $('tp').hidden = false;
+  if (!tpOpen) { history.pushState({ k: 'tp' }, ''); tpOpen = true }
+}
+$('tp').addEventListener('click', e => {
+  if (e.target === $('tp')) { tpClose(); return }
+  const b = e.target.closest('button'); if (!b) return; const ds = b.dataset;
+  if (ds.tph != null) tpH = +ds.tph;
+  else if (ds.tpmm != null) tpM = +ds.tpmm;
+  else if (ds.tpm) { let t = (tpH * 60 + tpM + +ds.tpm + 1440) % 1440; tpH = Math.floor(t / 60); tpM = t % 60 }
+  else if (b.id === 'tpX') { tpClose(); return }
+  else if (b.id === 'tpO') {
+    tpBtn.value = String(tpH).padStart(2, '0') + ':' + String(tpM).padStart(2, '0');
+    tpBtn.dispatchEvent(new Event('input', { bubbles: true })); tpClose(); return;
+  } else return;
+  tpDraw();
+});
 function openEdit(it) {
   sh.innerHTML = `<h3>編集</h3>
   <label>品名<input id="fN" value="${esc(it.name)}"></label>
@@ -1246,7 +1302,7 @@ function remForm(r, seed) {
   const now0 = Date.now(), chipDays = [['今日', 0], ['明日', 1], ['あさって', 2], ['1週間後', 7]];
   sh.innerHTML = `<div class="gf" id="gF"><h3>${isNew ? 'リマインドを登録' : 'リマインドを編集'}</h3>
   <label>内容<input id="gT" value="${esc(r.title)}" placeholder="例：ゴミ出し、歯医者の予約" autocomplete="off" enterkeyhint="done"></label>
-  <div class="two"><label>日付<input type="date" id="gD" value="${ymd(r.at)}"></label><label>時刻<input type="time" id="gH" value="${hhmm(r.at)}"></label></div>
+  <div class="two"><label>日付<input type="date" id="gD" value="${ymd(r.at)}"></label><label>時刻<button type="button" class="tbtn" id="gH" value="${hhmm(r.at)}"></button></label></div>
   <div class="chips gq" id="gQd">${chipDays.map(([l, n]) => `<button type="button" class="chip" data-qd="${n}">${l}</button>`).join('')}</div>
   <div class="chips gq" id="gQt">${['07:00', '08:00', '12:00', '18:00', '20:00', '21:00'].map(t => `<button type="button" class="chip" data-qt="${t}">${t.replace(/^0/, '')}</button>`).join('')}</div>
   <label>くり返し<select id="gR"><option value="">しない（1回だけ）</option><option value="d">毎日</option><option value="wd">平日（月〜金）</option><option value="w">毎週（曜日を選ぶ）</option><option value="m">毎月</option><option value="y">毎年</option><option value="dn">◯日ごと</option></select></label>
@@ -1284,7 +1340,7 @@ function remForm(r, seed) {
   };
   const drawA = () => {
     const at = atNow() || r.at;
-    $('gA').innerHTML = st.al.map((a, i) => `<div class="ar" data-ai="${i}"><div class="arow"><input type="number" inputmode="numeric" min="${a.u === 'd' ? 0 : 1}" max="99" data-k="n" value="${a.n}" aria-label="数"><select data-k="u"><option value="m"${a.u === 'm' ? ' selected' : ''}>分前</option><option value="h"${a.u === 'h' ? ' selected' : ''}>時間前</option><option value="d"${a.u === 'd' ? ' selected' : ''}>日前</option></select>${a.u === 'd' ? `<input type="time" data-k="t" value="${a.t || '20:00'}" aria-label="時刻">` : ''}<button type="button" class="ax" data-adel="${i}" aria-label="このお知らせを消す">×</button></div><small class="aw" data-aw="${i}"></small></div>`).join('');
+    $('gA').innerHTML = st.al.map((a, i) => `<div class="ar" data-ai="${i}"><div class="arow"><input type="number" inputmode="numeric" min="${a.u === 'd' ? 0 : 1}" max="99" data-k="n" value="${a.n}" aria-label="数"><select data-k="u"><option value="m"${a.u === 'm' ? ' selected' : ''}>分前</option><option value="h"${a.u === 'h' ? ' selected' : ''}>時間前</option><option value="d"${a.u === 'd' ? ' selected' : ''}>日前</option></select>${a.u === 'd' ? `<button type="button" class="tbtn" data-k="t" value="${a.t || '20:00'}" aria-label="時刻"></button>` : ''}<button type="button" class="ax" data-adel="${i}" aria-label="このお知らせを消す">×</button></div><small class="aw" data-aw="${i}"></small></div>`).join('');
     $('gAq').innerHTML = st.al.length >= A_MAX ? `<p class="note">前もってのお知らせは${A_MAX}つまでです</p>` : A_QUICK.map(([l], i) => `<button type="button" class="chip" data-aq="${i}">＋${l}</button>`).join('');
     drawAw(at);
   };
@@ -1322,6 +1378,7 @@ function remForm(r, seed) {
   F.onchange = F.oninput;
   F.onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const ds = b.dataset;
+    if (b.classList.contains('tbtn')) { pickTime(b); return }
     if (ds.qd != null) { const d = new Date(); d.setDate(d.getDate() + +ds.qd); $('gD').value = ymd(d.getTime()); drawRx() }
     else if (ds.qt) $('gH').value = ds.qt;
     else if (ds.wk != null) { const i = +ds.wk, s = st.rep.days; st.rep.days = s.includes(i) ? s.filter(x => x !== i) : s.concat(i); b.setAttribute('aria-pressed', st.rep.days.includes(i)) }
