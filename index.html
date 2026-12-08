@@ -150,10 +150,13 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitL{display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:12.5px;color:var(--sub);font-weight:700}.fitL span{display:flex;align-items:center;gap:5px}.fitL i{width:9px;height:9px;border-radius:50%}
 .fitLog{display:grid}
 .fitLog>div{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.fitLog>div:first-child{border-top:0}
-.fitLog .av{width:26px;height:26px;font-size:12px}
-.fitLog .tx{flex:1;min-width:0;display:grid;font-size:14px}.fitLog .tx b{font-size:14px}.fitLog .tx small{font-size:12.5px;color:var(--sub);overflow-wrap:anywhere}
-.fitLog .cl{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;min-height:36px;font-size:13px;font-weight:700;color:var(--ink)}
-.fitLog .cl[disabled]{opacity:1;color:var(--sub);border-style:dashed}.fitLog .got{flex:none;font-size:12.5px;font-weight:700;color:var(--ac2)}
+.fitLog>div{align-items:flex-start}
+.fitLog .ld{flex:none;width:42px;display:grid;justify-items:center;line-height:1.1;padding-top:3px}.fitLog .ld b{font-size:15px;font-weight:900}.fitLog .ld small{font-size:11.5px;color:var(--sub);font-weight:700}
+.fitLog .tx{flex:1;min-width:0;display:grid;justify-items:start;gap:3px}
+.fitLog .stp{display:inline-block;transform:rotate(-3deg);border:2.5px double var(--c);color:var(--c);border-radius:8px;padding:1px 10px;font-size:14px;font-weight:900;letter-spacing:.06em;background:color-mix(in srgb,var(--c) 8%,var(--sf))}
+.fitLog .tx small{font-size:12.5px;color:var(--sub);font-weight:700;line-height:1.35;overflow-wrap:anywhere}.fitLog .tx small.mm{font-weight:500}
+.fitLog .cl{flex:none;align-self:center;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;min-height:36px;font-size:13px;font-weight:700;color:var(--ink)}
+.fitLog .cl[disabled]{opacity:1;color:var(--sub);border-style:dashed}.fitLog .got{flex:none;align-self:center;font-size:12.5px;font-weight:700;color:var(--ac2)}
 .fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
 .fitChart{position:relative;height:130px;margin-top:8px}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
 .fitChart .lb{position:absolute;right:0;font-size:11px;color:var(--sub);font-weight:700;background:color-mix(in srgb,var(--sf) 80%,transparent);padding:0 3px}
@@ -1887,7 +1890,9 @@ function renderFit() {
   const logH = log.slice(0, 12).map(({ p, k, e }) => {
     const got = fit.cl[p] && fit.cl[p][k];
     const right = p === me ? (got ? `<span class="got">👏 ${NAMES[other(me)]}から</span>` : '') : `<button class="cl" data-clap="${k}"${got ? ' disabled' : ''}>${got ? '👏 送った' : '👏 送る'}</button>`;
-    return `<div><span class="av ${p}">${NAMES[p][0]}</span><span class="tx"><b>${kmd(k)} ${e.k.length ? esc(kTxt(p, e.k)) : 'やった！'}</b>${e.m ? `<small>${esc(e.m)}</small>` : ''}</span>${right}</div>`;
+    const d = kday(k), what = e.k.map(n => (emoOf(p, n) || '') + n).join('・');
+    // 左に日付、まん中に「やった！」のスタンプ（色で人が分かる）、その下に小さく何をやったか・メモ、右に👏
+    return `<div style="--c:var(--${p})"><span class="ld"><b>${d.getMonth() + 1}/${d.getDate()}</b><small>${WDS[d.getDay()]}</small></span><span class="tx"><span class="stp">${NAMES[p]} やった！</span>${what ? `<small>${esc(what)}</small>` : ''}${e.m ? `<small class="mm">「${esc(e.m)}」</small>` : ''}</span>${right}</div>`;
   }).join('') || '<p class="note">まだ記録がありません。下の「💪 今日やった！」から始めましょう。</p>';
   // 体重（自分の分だけ表示）
   const wk = Object.keys(fit.w[me] || {}).sort(), wl = wk.length ? wk[wk.length - 1] : null;
