@@ -72,7 +72,7 @@ a.tile{text-decoration:none;color:inherit}
 .appc .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:14px 12px 14px 14px;text-align:left;color:inherit;text-decoration:none;font:inherit}
 .appc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}.appc .ic svg{width:24px;height:24px}
 .ic.shop{background:#3f9d4a}.ic.rem{background:#4a78b0}.ic.tk{background:#dea01e}
-.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px}
+.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px;white-space:nowrap;overflow:hidden}
 .appc .tx small{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appc .big{flex:none;font-size:28px;font-weight:900;color:var(--ac);line-height:1}
 .appc .arw{flex:none;color:var(--sub);font-size:22px}
@@ -187,6 +187,12 @@ body[data-art] .artWin{display:block;height:42vh}
 .grip{flex:none;width:30px;min-height:46px;display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--sub);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mrow.madd{padding-top:8px;border-top:1px dashed var(--line)}.mrow.madd .btn{width:auto;padding:0 14px}
 .fitSet label .btn{min-height:38px;padding:4px 14px;font-size:13px}
+.fitFx{position:fixed;z-index:45;pointer-events:none;left:0;top:0;transform:translate(-50%,-50%)}
+.fitBar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,var(--bg));overflow:hidden;margin-top:-2px}
+.fitBar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 72%,#fff) 8px 16px);background-size:22.6px 22.6px;transition:width .8s cubic-bezier(.3,1.4,.5,1);animation:fitStripe .7s linear infinite}
+.fitP.ok .fitBar i{background:repeating-linear-gradient(-45deg,#3f9d4a 0 8px,#7cc488 8px 16px);background-size:22.6px 22.6px}
+@keyframes fitStripe{to{background-position:22.6px 0}}
+.fitWk{perspective:500px}
 @keyframes fitBoom{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
 
 /* shop */
@@ -575,12 +581,12 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
   <details><summary>ヘルストレーニング（筋トレ・運動・体重）</summary><div class="bd">
     <p style="margin:0">ジムの筋トレ・ランニング・ウォーキング・ストレッチなど、体を動かした日に「やった！」を押して、<b>1週間の目標</b>に届いたかを2人で見られます。目標は、佑介が<b>週3回</b>、うららが<b>週1回</b>です。</p>
     <h4>記録する</h4>
-    <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます（メニューのほうは、もう一度押すと取り消し）</li><li>何をやったか残したいときは、記録のあとに出る「<b>📝 何やった？</b>」か、画面の下の「<b>📝 今日やったことも記録する？</b>」→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」</li></ul>
+    <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます。下の画面で押すと、今週の丸がうまる演出になります（演出は5種類で、<b>日によって変わります</b>）。メニューのほうは、もう一度押すと取り消し</li><li>何をやったか残したいときは、記録のあとに出る「<b>📝 何やった？</b>」か、画面の下の「<b>📝 今日やったことも記録する？</b>」→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」</li></ul>
     <h4>やることボタンを変える</h4>
     <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・左の「<b>≡</b>」をつかんで上下にずらして並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
     <h4>見かた</h4>
     <table>
-      <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやったことの絵文字です（記録していない日は✓）</td></tr>
+      <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやったことの絵文字です（記録していない日は✓）。丸の下のしましまのゲージは、目標までどれだけ進んだかです</td></tr>
       <tr><td>🔥 ◯週つづけて達成</td><td>目標に届いた週が、何週つづいているかです。今週がまだでも、先週まで届いていれば消えません</td></tr>
       <tr><td>バッジ</td><td>「はじめの一歩」「4週つづけて」「合計100回」など16こ。押すと、まだのバッジともらい方が見られます</td></tr>
       <tr><td>くぼすけの吹き出し</td><td>記録すると、くぼすけがひとこと応援してくれます</td></tr>
@@ -1872,12 +1878,14 @@ function renderFit() {
   const now = new Date(), mon = monOf(now), tk = dkey(now);
   if (!fitSay || Date.now() - fitSayT > 90000) { fitSay = sayIdle(); fitSayT = Date.now() }
   const card = p => {
-    const g = fitGoal(p), n = fitWeek(p, mon), st = fitStreak(p), bd = fitBadges(p);
+    const pend = p === me && fitPend && fit[me][fitPend] && fitPend >= dkey(mon) ? fitPend : null;   // 演出中は、うまる前の見た目のまま
+    const g = fitGoal(p), n = fitWeek(p, mon) - (pend ? 1 : 0), st = fitStreak(p), bd = fitBadges(p);
+    const pct = Math.min(100, n / g * 100), from = p === me && fitBarFrom != null ? fitBarFrom : pct;
     const msg = n >= g ? '🎉 今週の目標達成！' : 'あと' + (g - n) + '回';
     const sTx = st.s ? '🔥 ' + st.s + '週つづけて達成' + (st.done ? '中' : '（今週あと' + (g - n) + '回でのびる）') : '今週達成すると、連続記録がはじまります';
-    const days = WD.map((w, i) => { const d = dayAdd(mon, i), k = dkey(d), e = ent(p, k); return `<div><i class="${e ? 'on' : ''}${k === tk ? ' td' : ''}${d > now ? ' fu' : ''}">${e ? esc(kEmo(p, e)) : ''}</i>${w}</div>` }).join('');
-    return `<div class="fitP${n >= g ? ' ok' : ''}" style="--c:var(--${p})"><div class="fitH"><span class="av ${p}">${NAMES[p][0]}</span><b>${NAMES[p]}</b><button class="gl" data-goal="${p}">目標 週${g}回</button></div>
-      <div class="fitN"><b>${n}</b><span>/ ${g}回（今週）</span><em>${msg}</em></div><div class="fitWk">${days}</div><p class="fitS">${sTx}</p>
+    const days = WD.map((w, i) => { const d = dayAdd(mon, i), k = dkey(d), e = k === pend ? null : ent(p, k); return `<div><i data-wk="${k}" class="${e ? 'on' : ''}${k === tk ? ' td' : ''}${d > now ? ' fu' : ''}">${e ? esc(kEmo(p, e)) : ''}</i>${w}</div>` }).join('');
+    return `<div class="fitP${n >= g ? ' ok' : ''}${p === me ? ' mine' : ''}" style="--c:var(--${p})"><div class="fitH"><span class="av ${p}">${NAMES[p][0]}</span><b>${NAMES[p]}</b><button class="gl" data-goal="${p}">目標 週${g}回</button></div>
+      <div class="fitN"><b>${n}</b><span>/ ${g}回（今週）</span><em>${msg}</em></div><div class="fitWk">${days}</div><div class="fitBar"><i style="width:${from}%" data-to="${pct}"></i></div><p class="fitS">${sTx}</p>
       <button class="fitBd" data-bd="${p}"><span>${bd.length ? bd.map(b => b[1]).join('') : '🔒'}</span>バッジ ${bd.length}/${BADGES.length} ›</button></div>`;
   };
   // カレンダー
@@ -1924,6 +1932,7 @@ function renderFit() {
     <label>週末に「あと1回で達成」のとき（土・日の夜7時）<input type="checkbox" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label>
     <p class="note">このスマホで「⚙ このスマホの設定」の「リマインドの通知」をオンにしておくと届きます。</p></div>`;
   if (wl) drawW();
+  if (fitBarFrom != null) { fitBarFrom = null; requestAnimationFrame(() => requestAnimationFrame(() => $('fitBody').querySelectorAll('.fitBar i').forEach(b => b.style.width = b.dataset.to + '%'))) }
 }
 function drawW() {   // 体重のグラフ（線と点。いちばん上と下の値を右に出す）
   const box = $('wC'); if (!box) return;
@@ -1939,6 +1948,13 @@ function drawW() {   // 体重のグラフ（線と点。いちばん上と下�
     <span class="lb" style="top:${Y(hi) - 8}px">${hi.toFixed(1)}</span><span class="lb" style="top:${Y(lo) - 8}px">${lo.toFixed(1)}</span>`;
 }
 addEventListener('resize', () => { if (view === 'fit') drawW() });
+// メニューの名前は1行におさめる（はみ出すときだけ、文字を小さくする）
+function fitTitle(b) {
+  b.style.fontSize = ''; const w = b.clientWidth; if (!w || b.scrollWidth <= w) return;
+  b.style.fontSize = Math.max(11, Math.floor(18 * w / b.scrollWidth * 10) / 10) + 'px';
+}
+{ const ro = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fitTitle(e.target.querySelector('b'))));
+  document.querySelectorAll('.appc .tx').forEach(t => { if (ro) ro.observe(t); fitTitle(t.querySelector('b')) }); }
 function fitBoom(x, y) {   // 押した所から💪🎉がはじける（2026-12-08：大きいスタンプより、こちらが好み）
   ['💪', '🎉', '✨', '💪', '⭐', '✨', '🎉', '💪'].forEach((e, i) => {
     const s = document.createElement('span'), a = i / 8 * Math.PI * 2;
@@ -1948,6 +1964,82 @@ function fitBoom(x, y) {   // 押した所から💪🎉がはじける（2026-1
   });
 }
 const label = k => k === dkey(new Date()) ? '今日' : kmd(k);
+/* ===== 「やった！」の演出：今週の丸がうまる。5種類あって、日によって変わる（同じ日はずっと同じ） =====
+   ボタンから丸へ何かが飛んでいく → 丸がうまる → 下のゲージがのびる。目標に届いた日は、さらに特別な演出 */
+const FX_LIST = ['shoot', 'star', 'hanko', 'coin', 'rocket'];
+const fxOfDay = k => { let h = 7; for (const ch of k + me) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return FX_LIST[h % FX_LIST.length] };
+let fitPend = null, fitBarFrom = null;   // 演出中の日付・ゲージをのばす前の長さ
+const fxEl = (tag, css, html) => { const e = document.createElement(tag); e.className = 'fitFx'; Object.assign(e.style, css); if (html != null) e.textContent = html; document.body.appendChild(e); return e };
+const fxBuzz = pt => { try { navigator.vibrate && navigator.vibrate(pt) } catch (x) { } };
+const fxCtr = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] };
+function fxFly(from, to, txt, css, dur, arc, spin) {
+  return new Promise(res => {
+    const s = fxEl('div', Object.assign({ left: from[0] + 'px', top: from[1] + 'px' }, css), txt), dx = to[0] - from[0], dy = to[1] - from[1];
+    const ks = [0, .2, .4, .6, .8, 1].map(t => ({ transform: `translate(-50%,-50%) translate(${dx * t}px,${dy * t - arc * 4 * t * (1 - t)}px) scale(${1 + .5 * Math.sin(t * Math.PI)}) rotate(${(spin || 0) * t}deg)` }));
+    s.animate(ks, { duration: dur, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' }).onfinish = () => { s.remove(); res() };
+  });
+}
+function fxBurst(x, y, em, dist = 60, size = 22) {
+  em.forEach((e, i) => { const a = i / em.length * Math.PI * 2 + Math.random() * .4, d = dist * (.7 + Math.random() * .6), s = fxEl('span', { left: x + 'px', top: y + 'px', fontSize: size + 'px' }, e);
+    s.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(1.1) rotate(${(Math.random() - .5) * 120}deg)`, opacity: 0 }], { duration: 750, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => s.remove() });
+}
+function fxRing(x, y, color, size = 120, delay = 0) {
+  const r = fxEl('i', { left: x + 'px', top: y + 'px', width: size + 'px', height: size + 'px', borderRadius: '50%', border: '4px solid ' + color, opacity: 0 });
+  r.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 600, delay, easing: 'ease-out' }).onfinish = () => r.remove();
+}
+function fxConfetti(x, y, n = 22, spread = 110) {
+  const cs = ['#e0604a', '#f2b632', '#3f9d4a', '#4a78b0', '#8a5cc7', '#ff8fb1'];
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = spread * (.4 + Math.random() * .8), c = fxEl('i', { left: x + 'px', top: y + 'px', width: '7px', height: '11px', borderRadius: '2px', background: cs[i % cs.length] });
+    c.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d}px,${Math.sin(a) * d * .7 - 30}px) rotate(${(Math.random() - .5) * 540}deg)`, opacity: 1, offset: .6 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d * 1.1}px,${Math.sin(a) * d * .7 + 60}px) rotate(${(Math.random() - .5) * 900}deg)`, opacity: 0 }], { duration: 1100 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)' }).onfinish = () => c.remove() }
+}
+const fxTrail = (from, to, arc, n, mk) => { for (let i = 0; i < n; i++) setTimeout(() => { const t = i / n, x = from[0] + (to[0] - from[0]) * t, y = from[1] + (to[1] - from[1]) * t - arc * 4 * t * (1 - t), d = mk(x, y); d.animate([{ opacity: .9, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.2)' }], { duration: 520 }).onfinish = () => d.remove() }, i * 30) };
+// 飛んでいくところ（丸がうまる前）
+const FX_GO = {
+  async shoot(from, to, e) { fxBuzz([15, 30, 40]); const em = (e.k.length && emoOf(me, e.k[0])) || '💪'; fxTrail(from, to, 150, 12, (x, y) => fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '18px', opacity: .6 }, em)); await fxFly(from, to, em, { fontSize: '34px' }, 620, 150, 360); return em },
+  async star(from, to) { fxBuzz([20, 40, 60]); fxTrail(from, to, 110, 16, (x, y) => fxEl('i', { left: x + 'px', top: y + 'px', width: '9px', height: '9px', borderRadius: '50%', background: '#ffd166', boxShadow: '0 0 12px #ffd166' })); await fxFly(from, to, '⭐', { fontSize: '30px', filter: 'drop-shadow(0 0 8px #ffd166)' }, 560, 110, 300) },
+  async hanko(from, to) { const h = fxEl('div', { left: to[0] + 'px', top: to[1] + 'px', width: '50px', height: '50px', borderRadius: '50%', border: '4px double #d33b2c', color: '#d33b2c', fontWeight: 900, fontSize: '24px', display: 'grid', placeItems: 'center', background: 'rgba(255,250,243,.92)' }, '済');
+    await h.animate([{ transform: 'translate(-50%,-50%) translateY(-160px) scale(3) rotate(-25deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) translateY(-120px) scale(2.6) rotate(-20deg)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(.9) rotate(-10deg)', opacity: 1, offset: .85 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-10deg)', opacity: 1 }], { duration: 560, easing: 'ease-in' }).finished;
+    fxBuzz([60]); for (let i = 0; i < 9; i++) { const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 30, dot = fxEl('i', { left: to[0] + 'px', top: to[1] + 'px', width: '7px', height: '7px', borderRadius: '50%', background: '#d33b2c' }); dot.animate([{ transform: 'translate(-50%,-50%)', opacity: .9 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.5)`, opacity: 0 }], { duration: 500 }).onfinish = () => dot.remove() }
+    h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 650, fill: 'forwards' }).onfinish = () => h.remove() },
+  async coin(from, to) { fxBuzz([20, 30, 20, 30]); fxTrail(from, to, 130, 8, (x, y) => fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '14px' }, '✨')); await fxFly(from, to, '🪙', { fontSize: '34px' }, 650, 130, 720) },
+  async rocket(from, to) { fxBuzz([10, 20, 10, 20, 10, 20]); const ang = Math.atan2(to[1] - from[1], to[0] - from[0]) * 180 / Math.PI + 45;
+    fxTrail(from, to, 0, 10, (x, y) => fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '20px' }, '💨'));
+    const r = fxEl('div', { left: from[0] + 'px', top: from[1] + 'px', fontSize: '36px' }, '🚀'), dx = to[0] - from[0], dy = to[1] - from[1];
+    await r.animate([{ transform: `translate(-50%,-50%) rotate(${ang}deg) scale(.8)` }, { transform: `translate(-50%,-50%) translate(${dx * .1}px,${dy * .1 + 10}px) rotate(${ang}deg) scale(1)`, offset: .3 }, { transform: `translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(${ang}deg) scale(1.2)` }], { duration: 640, easing: 'cubic-bezier(.6,0,.9,.6)' }).finished; r.remove() }
+};
+// 丸がうまったところ
+const FX_LAND = {
+  shoot(el, x, y, em) { el.animate([{ transform: 'scale(.5)' }, { transform: 'scale(1.7)' }, { transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'ease-out' }); fxRing(x, y, 'var(--c)', 110); fxRing(x, y, '#f2b632', 160, 120); fxBurst(x, y, [em, '✨', '🎉', em, '⭐', '✨', em, '🎉', '✨', em, '⭐', '🎉'], 80); fxBuzz([50]) },
+  star(el, x, y) { el.animate([{ boxShadow: '0 0 0 0 #ffd166, inset 0 0 0 2px var(--c)', transform: 'scale(1.5)' }, { boxShadow: '0 0 0 18px rgba(255,209,102,0), inset 0 0 0 2px var(--c)', transform: 'scale(1)' }], { duration: 700, easing: 'ease-out' }); fxRing(x, y, '#ffd166', 140); fxRing(x, y, '#ffd166', 220, 150); fxBurst(x, y, ['✨', '🌟', '✨', '⭐', '✨', '🌟', '✨', '⭐', '✨', '🌟'], 90, 20);
+    const card = el.closest('.fitP'), r = card.getBoundingClientRect(); for (let i = 0; i < 10; i++) { const sp = fxEl('span', { left: r.left + Math.random() * r.width + 'px', top: r.top + Math.random() * r.height + 'px', fontSize: '14px', opacity: 0 }, '✨'); sp.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }], { duration: 700, delay: 100 + Math.random() * 400 }).onfinish = () => sp.remove() } fxBuzz([30, 30, 30]) },
+  hanko(el) { const card = el.closest('.fitP'); card.animate([{ transform: 'translate(0)' }, { transform: 'translate(-5px,2px) rotate(-.6deg)' }, { transform: 'translate(5px,-2px) rotate(.6deg)' }, { transform: 'translate(-3px,1px)' }, { transform: 'translate(0)' }], { duration: 380 }); el.animate([{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 300 });
+    card.querySelectorAll('.fitWk i').forEach((o, j) => o.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-9px)' }, { transform: 'translateY(0)' }], { duration: 300, delay: 120 + j * 50, easing: 'ease-out' })) },
+  coin(el, x, y) { el.animate([{ transform: 'rotateY(0) scale(1.2)' }, { transform: 'rotateY(540deg) scale(1.3)', offset: .7 }, { transform: 'rotateY(720deg) scale(1)' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.3,1)' }); fxBurst(x, y, ['💰', '✨', '🪙', '✨', '💰', '✨', '🪙', '✨'], 70); fxRing(x, y, '#f2b632', 130); fxBuzz([30, 40, 60]) },
+  rocket(el, x, y) { const b = fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '54px' }, '💥'); b.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 1, offset: .4 }, { transform: 'translate(-50%,-50%) scale(1.8)', opacity: 0 }], { duration: 550 }).onfinish = () => b.remove();
+    el.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, delay: 120, easing: 'ease-out' }); fxConfetti(x, y, 26, 120); fxRing(x, y, '#e0604a', 150); fxBuzz([80, 40, 40]) }
+};
+// 今週の目標に届いたとき：丸が順番に光って、上から紙ふぶき、「今週の目標達成！」
+function fxGoal(card) {
+  fxBuzz([30, 50, 30, 50, 90]);
+  card.querySelectorAll('.fitWk i.on').forEach((s, j) => s.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)', boxShadow: '0 0 0 7px #ffd166, inset 0 0 0 2px var(--c)' }, { transform: 'scale(1)' }], { duration: 480, delay: j * 130 }));
+  const r = card.getBoundingClientRect(), cs = ['#e0604a', '#f2b632', '#3f9d4a', '#4a78b0', '#8a5cc7', '#ff8fb1'];
+  for (let i = 0; i < 36; i++) { const c = fxEl('i', { left: r.left + Math.random() * r.width + 'px', top: r.top - 10 + 'px', width: '7px', height: '11px', borderRadius: '2px', background: cs[i % 6] }); c.animate([{ transform: 'translate(-50%,0) rotate(0)', opacity: 1 }, { transform: `translate(-50%,0) translate(${(Math.random() - .5) * 80}px,${r.height + 60}px) rotate(${(Math.random() - .5) * 900}deg)`, opacity: 0 }], { duration: 1400 + Math.random() * 700, delay: 200 + Math.random() * 400, easing: 'ease-in' }).onfinish = () => c.remove() }
+  const b = fxEl('div', { left: r.left + r.width / 2 + 'px', top: r.top + 54 + 'px', background: '#3f9d4a', color: '#fff', fontWeight: 900, fontSize: '18px', padding: '7px 18px', borderRadius: '999px', boxShadow: '0 8px 20px rgba(0,0,0,.22)', whiteSpace: 'nowrap', opacity: 0 }, '🎉 今週の目標達成！');
+  b.animate([{ opacity: 0, transform: 'translate(-50%,10px) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1.1)', offset: .18 }, { opacity: 1, transform: 'translate(-50%,0) scale(1)', offset: .82 }, { opacity: 0, transform: 'translate(-50%,-10px)' }], { duration: 2000, delay: 300 }).onfinish = () => b.remove();
+}
+async function fitFx(k, at, e, wasOk, kind) {
+  kind = kind || fxOfDay(dkey(new Date()));
+  const q = () => $('fitBody').querySelector(`.fitP.mine [data-wk="${k}"]`);
+  const g = fitGoal(me), before = fitWeek(me, monOf(new Date())) - 1;
+  let el = q(); if (!el) { fitPend = null; fitBoom(at.x, at.y); return }
+  const em = await FX_GO[kind]([at.x, at.y], fxCtr(el), e);
+  fitBarFrom = Math.min(100, before / g * 100); fitPend = null; renderFit();
+  el = q(); if (!el) return;
+  const [x, y] = fxCtr(el); FX_LAND[kind](el, x, y, em);
+  const nb = $('fitBody').querySelector('.fitP.mine .fitN b'); if (nb) nb.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'translateY(-4px) scale(1.25)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'ease-out' });
+  if (!wasOk && before + 1 >= g) setTimeout(() => fxGoal(el.closest('.fitP')), 450);
+  const p = $('fitSayP'); if (p) p.classList.add('pop');
+}
 // 記録を保存する（新しく付けたときは、相手に知らせて、お祝い・バッジ・ひとこと）
 function fitSave(k, e, at) {
   const old = fit[me][k], isNew = !old, wasOk = fitWeek(me, monOf(new Date())) >= fitGoal(me), bd0 = new Set(fitBadges(me).map(b => b[0]));
@@ -1955,11 +2047,14 @@ function fitSave(k, e, at) {
   const o = other(me);
   if (isNew && k === dkey(new Date()) && (fit.set[o] || {}).notify !== false)
     data.n = { [o]: { at: Date.now(), title: FIT_NAME, body: NAMES[me] + 'が' + (e.k.length ? kTxt(me, e.k) + 'を' : '今日の運動を') + 'やったよ！' + (e.m ? '「' + e.m.slice(0, 40) + '」' : '') + ' 👏を送ろう' } };
+  const c = at || { x: innerWidth / 2, y: innerHeight * .55 };
+  // ヘルストレーニングの画面で、今週の分を付けたときは「丸がうまる」演出（日によって5種類から変わる）。それ以外は、はじけるだけ
+  const fx = isNew && view === 'fit' && k >= dkey(monOf(new Date())) && $('fitBody').querySelector(`.fitP.mine [data-wk="${k}"]`);
+  if (fx) { fitPend = k; fitBarFrom = null }
   setDoc(fitRef, data, { merge: true }).catch(fail);
   const undo = () => setDoc(fitRef, { [me]: { [k]: old || deleteField() } }, { merge: true }).catch(fail);
   if (!isNew) { toast(label(k) + 'の記録を直しました', undo); return }
-  if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
-  const c = at || { x: innerWidth / 2, y: innerHeight * .55 }; fitBoom(c.x, c.y);
+  if (fx) fitFx(k, c, e, wasOk); else { if (navigator.vibrate) navigator.vibrate([20, 40, 30]); fitBoom(c.x, c.y) }
   const more = e.k.length || e.m ? null : { t: '📝 何やった？', fn: () => fitDaySheet(k) };
   setTimeout(() => {   // 保存がすぐ画面に反映されるので、そのあとで数える
     const wk = monOf(new Date()), inWeek = k >= dkey(wk), n = fitWeek(me, wk), g = fitGoal(me);
@@ -1968,8 +2063,8 @@ function fitSave(k, e, at) {
     if (inWeek && !wasOk && n >= g) toast('🎉 今週の目標達成！ ' + fitStreak(me).s + '週つづけて', undo, more);
     else if (nb.length) toast('🏅 バッジ「' + nb[0][1] + nb[0][2] + '」！', undo, more);
     else toast(label(k) + 'やった！' + (inWeek ? ' 今週 ' + n + '/' + g : ''), undo, more);
-    if (view === 'fit') { renderFit(); const p = $('fitSayP'); if (p) p.classList.add('pop') }
-  }, 80);
+    if (view === 'fit' && !fitPend) { renderFit(); const p = $('fitSayP'); if (p) p.classList.add('pop') }
+  }, fx ? 1500 : 80);
 }
 function fitDel(k) {
   const old = fit[me][k]; if (!old) return;
