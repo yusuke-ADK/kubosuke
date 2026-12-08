@@ -60,7 +60,7 @@ a.tile{text-decoration:none;color:inherit}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 .tile.wide b{flex:1}
 .tile[disabled]{opacity:.55;cursor:default}
-/* メニュー（アプリ3つ＋それぞれのマイク） */
+/* メニュー（アプリ4つ＋それぞれのマイク・ヘルストレーニングは「やった！」） */
 .hero.sm{flex-direction:row;gap:14px;text-align:left;padding:2px 2px 6px}
 .hero.sm img{width:64px;border-radius:22%;box-shadow:0 3px 0 var(--line)}
 .hero.sm h2{margin:0;font-size:24px}
@@ -72,7 +72,7 @@ a.tile{text-decoration:none;color:inherit}
 .appc .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:14px 12px 14px 14px;text-align:left;color:inherit;text-decoration:none;font:inherit}
 .appc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}.appc .ic svg{width:24px;height:24px}
 .ic.shop{background:#3f9d4a}.ic.rem{background:#4a78b0}.ic.tk{background:#dea01e}
-.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px}
+.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px;white-space:nowrap;overflow:hidden}
 .appc .tx small{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appc .big{flex:none;font-size:28px;font-weight:900;color:var(--ac);line-height:1}
 .appc .arw{flex:none;color:var(--sub);font-size:22px}
@@ -113,6 +113,83 @@ body[data-art] .artWin{display:block;height:42vh}
 .login{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:40px 24px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;margin:24px auto 0;min-height:52px;font-size:16px}
 .err{color:#c0392b;font-size:14px;text-align:center;margin:14px 0 0;overflow-wrap:anywhere}
+
+/* ヘルストレーニング（筋トレ・ランニング・ダイエットなど） */
+.ic.fit{background:#e0604a}.am.fit svg{color:#e0604a}
+.am.fit.fdone{background:color-mix(in srgb,#3f9d4a 16%,var(--soft))}.am.fit.fdone svg{color:#3f9d4a}
+.appc .big.fitBig{font-size:22px;letter-spacing:-.02em}.fitBig small{font-size:14px;color:var(--sub);font-weight:700}
+.fitTalk{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.fitTalk img{width:46px;height:46px;border-radius:30%;flex:none;box-shadow:0 2px 0 var(--line)}
+.fitTalk p{position:relative;margin:0;flex:1;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:9px 12px;font-size:14.5px;font-weight:700;line-height:1.5}
+.fitTalk p::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;background:var(--sf);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.fitTalk p.pop{animation:kbOpen .35s ease-out}
+.fitP{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;display:grid;gap:10px}
+.fitP.ok{border-color:color-mix(in srgb,#3f9d4a 55%,var(--line));box-shadow:inset 0 0 0 1px color-mix(in srgb,#3f9d4a 35%,transparent)}
+.fitH{display:flex;align-items:center;gap:8px}.fitH b{font-size:17px}
+.fitH .gl{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;min-height:34px;font-size:13px;font-weight:700;color:var(--sub)}
+.fitN{display:flex;align-items:baseline;gap:6px}.fitN b{font-size:34px;font-weight:900;line-height:1;color:var(--ac)}.fitN span{font-size:15px;font-weight:700;color:var(--sub)}
+.fitN em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;color:var(--ink);text-align:right}
+.fitWk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.fitWk div{display:grid;justify-items:center;gap:3px;font-size:11.5px;color:var(--sub);font-weight:700}
+.fitWk i{width:min(38px,10vw);aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:17px;color:#fff}
+.fitWk i.on{border:0;background:color-mix(in srgb,var(--c) 22%,var(--sf));box-shadow:inset 0 0 0 2px var(--c)}.fitWk i.td{outline:2px solid var(--ac);outline-offset:2px}.fitWk i.fu{opacity:.45}
+.fitS{margin:0;font-size:14px;font-weight:700;color:var(--ac2)}
+.fitBd{display:flex;align-items:center;gap:6px;width:100%;border:1px dashed var(--line);background:var(--bg);border-radius:12px;padding:6px 10px;min-height:40px;font-size:13px;font-weight:700;color:var(--sub);text-align:left}
+.fitBd span{flex:1;font-size:18px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fitBox{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px;margin-bottom:12px}
+.fitBox h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}.fitBox h3 small{font-size:12px;color:var(--sub);font-weight:500}.fitBox h3 .btn{margin-left:auto;min-height:36px;padding:4px 12px;font-size:13px}
+.fitCal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fitCal .mh b{font-size:16px}.fitCal .mh button{border:0;background:none;min-width:44px;min-height:40px;font-size:22px;color:var(--ac);font-weight:700}
+.fitCal .mh button:disabled{opacity:.25}
+.fitG{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.fitG .wd{font-size:11.5px;color:var(--sub);font-weight:700;padding-bottom:2px}
+.fitG button{border:0;background:var(--bg);border-radius:10px;min-height:46px;padding:4px 0 3px;display:grid;align-content:space-between;justify-items:center;font-size:14px;font-weight:700;color:var(--ink)}
+.fitG button.td{outline:2px solid var(--ac)}.fitG button:disabled{background:none;color:var(--sub);opacity:.5}
+.fitG button span{display:flex;gap:3px;min-height:9px}.fitG button span i{width:9px;height:9px;border-radius:50%}
+.fitG .y,.fitL .y{background:var(--y)}.fitG .u,.fitL .u{background:var(--u)}
+.fitL{display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:12.5px;color:var(--sub);font-weight:700}.fitL span{display:flex;align-items:center;gap:5px}.fitL i{width:9px;height:9px;border-radius:50%}
+.fitLog{display:grid}
+.fitLog>div{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.fitLog>div:first-child{border-top:0}
+.fitLog>div{align-items:flex-start}
+.fitLog .ld{flex:none;width:42px;display:grid;justify-items:center;line-height:1.1;padding-top:3px}.fitLog .ld b{font-size:15px;font-weight:900}.fitLog .ld small{font-size:11.5px;color:var(--sub);font-weight:700}
+.fitLog .tx{flex:1;min-width:0;display:grid;justify-items:start;gap:3px}
+.fitLog .stp{display:inline-block;transform:rotate(-3deg);border:2.5px double var(--c);color:var(--c);border-radius:8px;padding:1px 10px;font-size:14px;font-weight:900;letter-spacing:.06em;background:color-mix(in srgb,var(--c) 8%,var(--sf))}
+.fitLog .tx small{font-size:12.5px;color:var(--sub);font-weight:700;line-height:1.35;overflow-wrap:anywhere}.fitLog .tx small.mm{font-weight:500}
+.fitLog .fbtns{flex:none;align-self:center;display:flex;flex-direction:column;gap:4px}
+.fitLog .ib{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:14px;padding:0;display:grid;place-items:center}
+.fitLog .ib.on{background:color-mix(in srgb,var(--st) 22%,var(--sf));border-color:var(--st);opacity:1}
+.fitLog .got{flex:none;align-self:center;font-size:18px}
+.fitLog .tx small.lt{font-weight:500;color:var(--ink);background:var(--bg);border-radius:8px;padding:2px 8px}
+.sh textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;color:var(--ink);resize:vertical}
+.fitLog .ib[disabled]{opacity:1}
+.fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
+.fitChart{position:relative;height:130px;margin-top:8px}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
+.fitChart .lb{position:absolute;right:0;font-size:11px;color:var(--sub);font-weight:700;background:color-mix(in srgb,var(--sf) 80%,transparent);padding:0 3px}
+.fitSet{display:grid;gap:4px}.fitSet label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:14px;font-weight:700}
+.fitSet input{width:22px;height:22px;accent-color:var(--ac)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:42px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.kinds button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.wIn{display:flex;align-items:center;gap:8px}.wIn input{flex:1;text-align:center;font-size:24px!important;font-weight:900}.wIn button{flex:none;width:52px;min-height:48px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-size:15px;font-weight:700;color:var(--ink)}
+.bdL{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.bdL div{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg);border-radius:14px;padding:10px 4px;font-size:12px;font-weight:700;line-height:1.3}
+.bdL div i{font-style:normal;font-size:30px}.bdL div small{font-size:10.5px;color:var(--sub);font-weight:500}
+.bdL div.no{opacity:.4;filter:grayscale(1)}
+.fitDo{width:100%;min-height:58px!important;font-size:18px;font-weight:900;border-radius:16px}
+.fitDo.fdone{background:var(--sf);border-color:color-mix(in srgb,#3f9d4a 60%,var(--line));color:#2f7d39}
+.fitBoom{position:fixed;z-index:40;pointer-events:none;font-size:26px;animation:fitBoom 1s ease-out forwards}
+.fitMemo{display:block;width:100%;margin-top:6px;border:0;background:none;min-height:36px;font-size:14px;font-weight:700;color:var(--ac);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kinds .kedit{border-style:dashed;color:var(--sub);background:none}
+.mlist{display:grid;gap:6px}
+.mrow{display:flex;gap:6px;align-items:center}.mrow input{flex:1;min-width:0}.mrow input.me{flex:none;width:58px;text-align:center;padding:10px 4px}
+.mrow button{flex:none;width:44px;min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-weight:900;color:var(--ink)}.mrow button:disabled{opacity:.3}
+.mlist{position:relative}.mrow{border-radius:12px}.mrow.lift{position:relative;z-index:5;background:var(--sf);box-shadow:0 10px 24px rgba(0,0,0,.22);outline:2px solid var(--ac);scale:1.02}
+.grip{flex:none;width:30px;min-height:46px;display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--sub);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mrow.madd{padding-top:8px;border-top:1px dashed var(--line)}.mrow.madd .btn{width:auto;padding:0 14px}
+.fitSet label .btn{min-height:38px;padding:4px 14px;font-size:13px}
+.fitFx{position:fixed;z-index:45;pointer-events:none;left:0;top:0;transform:translate(-50%,-50%)}
+.fitWk{perspective:500px}
+@keyframes fitBoom{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
 
 /* shop */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
@@ -184,6 +261,7 @@ input.livein{color:#e0394a!important;font-weight:700}
 .toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);z-index:30;width:min(520px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;font-size:14px}
 .toast span{flex:1}
 .toast button{border:0;background:none;color:var(--bg);font-weight:900;text-decoration:underline;min-height:40px;padding:0 8px}
+#tMore{flex:none;background:var(--bg);color:var(--ink);text-decoration:none;border-radius:10px;padding:0 10px;white-space:nowrap}
 /* テーマ（着せかえ）：色はJSでCSS変数に入れる。柄は --pat、文字の形は --font */
 body{background-color:var(--bg);background-image:none;font-family:var(--font,"Zen Maru Gothic"),"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
 button,input,select{font-family:inherit}
@@ -345,6 +423,10 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <a class="go" href="tatekae/"><span class="ic tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 7 5-7M12 11v9M8 13h8M8 16.5h8"/></svg></span><span class="tx"><b>立替メモ</b><small>ふたりの立て替えを記録・精算</small></span><span class="arw">›</span></a>
       <button class="am tk" data-mic="tk" aria-label="立替メモのマイク"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>マイク</small></button>
     </div>
+    <div class="appc" data-app="fit">
+      <button class="go" data-go="fit"><span class="ic fit"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8.5" y="10.8" width="7" height="2.4"/></svg></span><span class="tx"><b id="mFitT">ヘルストレーニング</b><small id="mFit">今週の記録</small></span><span class="big fitBig" id="mFitN"></span></button>
+      <button class="am fit" id="fitQuick" aria-label="今日の運動をやったにする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><small id="fitQuickTx">やった！</small></button>
+    </div>
   </div>
   <div class="links">
     <button class="lk" data-go="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>声での話し方</button>
@@ -383,6 +465,11 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 <section class="view" id="vRemind" hidden>
   <div id="rlist"></div>
   <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm" class="rbar"><input id="rIn" placeholder="聞いています…" autocomplete="off" enterkeyhint="done" tabindex="-1" aria-hidden="true"><button type="button" class="btn pri rnew" id="rNew"><span>＋ リマインドを登録</span></button><button type="button" class="btn mic" id="rMicBtn" aria-label="声で登録" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form><p class="note">マイクを押して「明日の朝8時にゴミ出し」のように話しても、すぐ登録できます。</p></div>
+</section>
+
+<section class="view" id="vFit" hidden>
+  <div id="fitBody"></div>
+  <div class="add"><button class="btn pri fitDo" id="fitDo">💪 今日やった！</button><button class="fitMemo" id="fitMemo" hidden></button></div>
 </section>
 
 <section class="view" id="vMic" hidden>
@@ -443,7 +530,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul>
       <li>佑介とうららの2人だけで使うアプリです。Googleアカウントでログインします</li>
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
-      <li>メニューの3つ（買い出しメモ・リマインド・立替メモ）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
+      <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
       <li>テーマや通知のオン・オフは、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
@@ -487,6 +574,28 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ol style="margin:4px 0;padding-left:1.2em"><li>先に<b>金額</b>を入れておくと、「いくらずつ」になるかも出ます</li><li>記録を書く所の右下の「<b>🎲 ｷﾞｬﾝﾌﾞる？</b>」を押します</li><li>払った人を選んで「<b>ルーレットを回す！</b>」</li><li>「<b>この結果をフォームにセット</b>」で割合が入ります。<b>まだ記録されていない</b>ので、最後にいつもどおり「記録を追加する」を押します</li></ol>
     <p class="note">7つの割合（10:0〜0:10）は、どれも同じ確率です。「激アツ!?」が出ても、結果の確率は変わりません。iPhoneでもAndroidと同じ演出になります（マナーモードでも音が鳴ります。音量ボタンで調整してください）。</p>
   </div></details>
+  <details><summary>ヘルストレーニング（筋トレ・運動・体重）</summary><div class="bd">
+    <p style="margin:0">ジムの筋トレ・ランニング・ウォーキング・ストレッチなど、体を動かした日に「やった！」を押して、<b>1週間の目標</b>に届いたかを2人で見られます。目標は、佑介が<b>週3回</b>、うららが<b>週1回</b>です。</p>
+    <h4>記録する</h4>
+    <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます。下の画面で押すと、今週の丸がうまる演出になります（演出は5種類で、<b>日によって変わります</b>）。メニューのほうは、もう一度押すと取り消し</li><li>何をやったか残したいときは、画面の下の「<b>📝 今日やったことも記録する？</b>」（メニューで押したときは、記録のあとに出る「<b>📝 何やった？</b>」でも）→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えて押したときは、カレンダーの今日の日付 →「消す」（メニューの「やった済」をもう一度押しても取り消せます）</li></ul>
+    <h4>やることボタンを変える</h4>
+    <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・左の「<b>≡</b>」をつかんで上下にずらして並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
+    <h4>見かた</h4>
+    <table>
+      <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやったことの絵文字です（記録していない日は✓）</td></tr>
+      <tr><td>🔥 ◯週つづけて達成</td><td>目標に届いた週が、何週つづいているかです。今週がまだでも、先週まで届いていれば消えません</td></tr>
+      <tr><td>バッジ</td><td>「はじめの一歩」「4週つづけて」「合計100回」など16こ。押すと、まだのバッジともらい方が見られます</td></tr>
+      <tr><td>くぼすけの吹き出し</td><td>記録すると、くぼすけがひとこと応援してくれます</td></tr>
+      <tr><td>カレンダーの点</td><td>青が佑介、紫がうららのやった日です</td></tr>
+    </table>
+    <h4>👏・✉️を送る</h4>
+    <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
+    <h4>体重</h4>
+    <ul><li>「体重」の「<b>記録する</b>」→ 数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて入れます</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替えられます。<b>体重は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <h4>お知らせ（スマホの通知）</h4>
+    <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
+    <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
+  </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
     <ul><li>LINEで「くぼすけ通知」を友だち追加します（ID：<b>@982efdyt</b>）。「あなたはどちらですか？」と聞かれたら、自分の名前を押します</li></ul>
@@ -503,7 +612,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     </table>
   </div></details>
   <details><summary>マイク</summary><div class="bd">
-    <ul><li>メニューの3つの機能の右にある「<b>マイク</b>」を押して、大きなボタンを押して話します。話し終わって少しすると、自動で入ります</li><li>買い出しメモとリマインドは<b>すぐ入ります</b>。立替メモは確認の画面で直してから入ります</li><li><b>iPhone</b>は、話し終わってから「文字にしています…」と出て、1〜2秒で文字になります</li><li>初めてのときに「マイクの使用を許可しますか？」と出たら「<b>許可</b>」を押します</li></ul>
+    <ul><li>メニューの買い出しメモ・リマインド・立替メモの右にある「<b>マイク</b>」を押して、大きなボタンを押して話します。話し終わって少しすると、自動で入ります</li><li>買い出しメモとリマインドは<b>すぐ入ります</b>。立替メモは確認の画面で直してから入ります</li><li><b>iPhone</b>は、話し終わってから「文字にしています…」と出て、1〜2秒で文字になります</li><li>初めてのときに「マイクの使用を許可しますか？」と出たら「<b>許可</b>」を押します</li></ul>
   </div></details>
   <details><summary>ホーム画面に置く（ショートカット）</summary><div class="bd">
     <p style="margin:0">メニューの「<b>ホーム画面に置く</b>」から、買い出しメモ・リマインド・立替メモと、それぞれのマイクを、専用のアイコンとしてホーム画面に置けます。</p>
@@ -556,7 +665,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 </div>
 
 <div class="ov" id="ov" hidden><div class="sh" id="sh"></div></div>
-<div class="toast" id="toast" hidden><span id="tMsg"></span><button id="tUndo">元に戻す</button></div>
+<div class="toast" id="toast" hidden><span id="tMsg"></span><button id="tMore" hidden></button><button id="tUndo">元に戻す</button></div>
 </div>
 
 <script src="themes.js"></script>
@@ -578,6 +687,7 @@ const firebaseConfig = {
 const MEMBERS = { 'yusuke@example.invalid': 'y', 'urara@example.invalid': 'u' };
 const NAMES = { y: '佑介', u: 'うらら' };
 const SPACE = 'spaces/kubosuke';
+const FIT_NAME = 'ヘルストレーニング';   // 筋トレ・ランニング・ダイエットなどの記録の名前（ここを変えると、メニューと画面の名前が変わる）
 
 /* ===== 品名の分割・数量・売り場の判定 ===== */
 const CATS=['野菜・果物','お肉・お魚','乳製品・卵','パン・主食','調味料・乾物','冷凍・惣菜','お菓子','飲み物','日用品・雑貨','その他'];
@@ -646,6 +756,7 @@ const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
 const itemsCol = collection(db, SPACE + '/items');
 const metaRef = doc(db, SPACE + '/meta/shop');
+const fitRef = doc(db, SPACE + '/meta/fit');   // ヘルストレーニング：{ goal:{y,u}, y:{'2026-12-08':{t,k:[やったことの名前],m:メモ}}, menu:{y:[{n:名前,e:絵文字}]}, u:{...}, w:{y:{日付:体重}}, cl:{y:{日付:👏をもらった時刻}}, set:{y:{notify,nudge}}, n:{y:{at,title,body}}（y あての知らせ。くぼすけ本体が通知にする） }
 
 /* ===== 画面の状態 ===== */
 const $ = id => document.getElementById(id);
@@ -653,10 +764,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], extra: [], order: CATS.slice() };
 let view = 'menu', theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
-const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', mic: 'マイク', talk: '声での話し方', help: '使い方ガイド' };
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', fit: FIT_NAME, mic: 'マイク', talk: '声での話し方', help: '使い方ガイド' };
 let micMode = 'shop';
 const MICH = { '#mic': 'shop', '#mic-shop': 'shop', '#mic-rem': 'rem', '#mic-tk': 'tk' };
-const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#help': 'help', '#menu': 'menu' }[h] };
+const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#fit': 'fit', '#help': 'help', '#menu': 'menu' }[h] };
 { const hv = hashView(location.hash); if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
 window.addEventListener('hashchange', () => { const hv = hashView(location.hash); if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
 let fromCache = false, pending = false, unsub = [];
@@ -666,11 +777,15 @@ function screen(id) { ['vLoad', 'vLogin', 'vDenied', 'vMain'].forEach(v => $(v).
 
 /* ===== トースト（元に戻す付き） ===== */
 let undoFn = null, tTimer = 0;
-function toast(msg, undo) {
+let moreFn = null;
+// more：{ t: ボタンの文字, fn: 押したとき }（ヘルストレーニングの「📝 何やった？」など。なくてもよい）
+function toast(msg, undo, more) {
   $('tMsg').textContent = msg; undoFn = undo || null; $('tUndo').hidden = !undo; $('toast').hidden = false;
-  clearTimeout(tTimer); tTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null }, 4500);
+  moreFn = more ? more.fn : null; $('tMore').hidden = !more; $('tMore').textContent = more ? more.t : '';
+  clearTimeout(tTimer); tTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null; moreFn = null }, more ? 7000 : 4500);
 }
 $('tUndo').onclick = () => { if (undoFn) undoFn(); undoFn = null; $('toast').hidden = true };
+$('tMore').onclick = () => { const f = moreFn; moreFn = null; $('toast').hidden = true; if (f) f() };
 function fail(e) { console.error(e); toast('保存できませんでした：' + (e.code === 'permission-denied' ? '権限がありません（ルールを確認）' : e.message)) }
 
 // 指定したアイテムの「今の状態」を覚えておき、あとで元に戻せるようにする
@@ -715,6 +830,7 @@ onAuthStateChanged(auth, user => {
   unsub.push(onSnapshot(alertCol, snap => { alerts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.who === 'both' || a.who === me).sort((a, b) => (a.at || 0) - (b.at || 0)); maybeAlert() }, () => {}));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
+  unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, lt: { y: {}, u: {}, ...d.lt }, set: { y: {}, u: {}, ...d.set }, menu: d.menu || {} }; render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
     const d = snap.data() || {};
     meta = { learn: d.learn || {}, buy: d.buy || {}, pinned: d.pinned || [], extra: d.extra || [], order: [] };
@@ -750,7 +866,7 @@ $('back').onclick = () => setView('menu');
 // 下にスクロールしたら、上のバーにうすい影
 addEventListener('scroll', () => document.querySelector('.hd').classList.toggle('kb-sc', scrollY > 4), { passive: true });
 /* 着せかえの絵があるテーマでは、設定が画面の上のほうへ行くほど、そっと薄くして後ろの絵を見せる。
-   アプリ3つと「声での話し方」などは、いつも濃いまま */
+   アプリ4つと「声での話し方」などは、いつも濃いまま */
 let fadeReq = 0;
 function fadeSet() {
   if (fadeReq) return;
@@ -781,6 +897,7 @@ function render() {
   $('mRem').textContent = rems.length; $('mNext').textContent = act[0] ? '次：' + md(act[0].at) + ' ' + act[0].title : '';
   if (view === 'shop') renderShop(todo);
   if (view === 'remind') renderRem();
+  fitMenu(); if (view === 'fit') renderFit();
 }
 window.addEventListener('online', render); window.addEventListener('offline', render);
 
@@ -852,7 +969,7 @@ $('list').addEventListener('click', e => {
 const ov = $('ov'), sh = $('sh');
 // 閉じる時は、シートが下へ下がってから消す（0.2秒）
 let shT = 0;
-const hideSheet = () => { sh.onclick = null; if (ov.hidden) { sh.innerHTML = ''; return } ov.classList.add('kb-out'); clearTimeout(shT); shT = setTimeout(() => { ov.hidden = true; ov.classList.remove('kb-out'); sh.innerHTML = '' }, 200) };
+const hideSheet = () => { sh.onclick = sh.onpointerdown = null; if (ov.hidden) { sh.innerHTML = ''; return } ov.classList.add('kb-out'); clearTimeout(shT); shT = setTimeout(() => { ov.hidden = true; ov.classList.remove('kb-out'); sh.innerHTML = '' }, 200) };
 const close = () => { hideSheet(); if (sheetPushed) { sheetPushed = false; ignorePop = true; history.back() } };
 const openSheet = () => { clearTimeout(shT); ov.classList.remove('kb-out'); ov.hidden = false; if (!sheetPushed) { history.pushState({ k: 'sheet' }, ''); sheetPushed = true } };
 ov.addEventListener('click', e => { if (e.target === ov) close() });
@@ -1645,6 +1762,453 @@ async function openTk(text, onDone) {
     } catch (e) { $('tO').disabled = false; fail(e) }
   };
 }
+
+/* ===== ヘルストレーニング：やった日を記録（種類・ひとことメモ）、週の目標（佑介3回・うらら1回）、何週つづいたか、
+   体重（自分にだけ表示）、相手への👏、バッジ、くぼすけのひとこと ===== */
+const FIT_GOAL = { y: 3, u: 1 };
+// やることボタン（1人ずつ、設定で変えられる）。記録には名前で残すので、ボタンを消しても前の記録はそのまま
+const DEF_MENU = {
+  y: [['レッグプレス', '🦵'], ['ラットプルダウン', '🏋️'], ['アブベンチ', '🍫'], ['マシンピラティス', '🧘'], ['トレッドミル', '🏃'], ['腹筋ローラー', '🌀'], ['腕立て伏せ', '💪'], ['脱毛', '✨']],
+  u: [['ウォーキング', '🚶'], ['ストレッチ', '🤸'], ['ヨガ', '🧘'], ['筋トレ', '💪'], ['ランニング', '🏃'], ['ダンス', '💃'], ['その他', '✨']]
+};
+const OLD_K = { kin: ['筋トレ', '💪'], run: ['ランニング', '🏃'], walk: ['ウォーキング', '🚶'], str: ['ストレッチ', '🤸'], yoga: ['ヨガ', '🧘'], bike: ['自転車', '🚴'], swim: ['水泳', '🏊'], dance: ['ダンス', '💃'], etc: ['その他', '✨'] };   // 前の版の記録
+const menuOf = p => { const m = fit.menu && fit.menu[p]; return Array.isArray(m) && m.length ? m.filter(x => x && x.n).map(x => [String(x.n), String(x.e || '')]) : DEF_MENU[p] };
+const emoOf = (p, n) => { const f = menuOf(p).find(x => x[0] === n) || DEF_MENU.y.concat(DEF_MENU.u, Object.values(OLD_K)).find(x => x[0] === n); return f ? f[1] : '' };
+let fit = { goal: { ...FIT_GOAL }, y: {}, u: {}, w: { y: {}, u: {} }, cl: { y: {}, u: {} }, set: { y: {}, u: {} }, menu: {} }, fitMon = null, fitSay = '', fitSayT = 0, fitWR = 30;
+const WD = ['月', '火', '水', '木', '金', '土', '日'], WDS = ['日', '月', '火', '水', '木', '金', '土'];
+const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const kday = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
+const kmd = k => { const d = kday(k); return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WDS[d.getDay()] + '）' };
+const dayAdd = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const monOf = d => dayAdd(d, -((d.getDay() + 6) % 7));   // その週の月曜日
+const fitGoal = p => Math.min(7, Math.max(1, +fit.goal[p] || FIT_GOAL[p]));
+// 1日の記録。前の版は時刻の数字だけだったので、そのときは種類なしとして読む
+const ent = (p, k) => { const v = fit[p][k]; if (!v) return null; if (typeof v !== 'object') return { t: +v || 0, k: [], m: '' }; return { t: v.t || 0, k: (Array.isArray(v.k) ? v.k : []).map(x => OLD_K[x] ? OLD_K[x][0] : String(x)).filter(Boolean), m: v.m || '' } };
+const kEmo = (p, e) => { const em = e && e.k.map(n => emoOf(p, n)).find(Boolean); return em || '✓' };
+const kTxt = (p, ks) => ks.map(n => n + emoOf(p, n)).join('・');
+const fitWeek = (p, mon) => { let n = 0; for (let i = 0; i < 7; i++) if (fit[p][dkey(dayAdd(mon, i))]) n++; return n };
+const other = p => p === 'y' ? 'u' : 'y';
+function fitStreak(p) {   // 今週がまだでも、先週まで続いていれば数える
+  const g = fitGoal(p), now = monOf(new Date()), done = fitWeek(p, now) >= g;
+  let s = done ? 1 : 0, m = dayAdd(now, -7);
+  while (s < 600 && fitWeek(p, m) >= g) { s++; m = dayAdd(m, -7) }
+  return { s, done };
+}
+function fitStats(p) {   // バッジ用：合計・いちばん長く続いた週・種類の数・毎日やった週・はじめての達成
+  const keys = Object.keys(fit[p]).filter(k => fit[p][k]).sort(), g = fitGoal(p), kinds = new Set();
+  keys.forEach(k => ent(p, k).k.forEach(x => kinds.add(x)));
+  let best = 0, cur = 0, ok = false, perfect = false;
+  if (keys.length) for (let m = monOf(kday(keys[0])), end = monOf(new Date()); m <= end; m = dayAdd(m, 7)) {
+    const n = fitWeek(p, m); if (n >= 7) perfect = true;
+    if (n >= g) { cur++; ok = true; best = Math.max(best, cur) } else if (+m !== +end) cur = 0;
+  }
+  return { total: keys.length, best, kinds: kinds.size, ok, perfect, wt: Object.keys(fit.w[p] || {}).length };
+}
+const BADGES = [
+  ['first', '🌱', 'はじめの一歩', '1回目の記録', s => s.total >= 1],
+  ['goal1', '🎯', 'はじめての達成', '週の目標に届いた', s => s.ok],
+  ['t10', '🔟', '10回', '合計10回', s => s.total >= 10],
+  ['t30', '🥉', '30回', '合計30回', s => s.total >= 30],
+  ['t50', '🥈', '50回', '合計50回', s => s.total >= 50],
+  ['t100', '🥇', '100回', '合計100回', s => s.total >= 100],
+  ['t200', '🏆', '200回', '合計200回', s => s.total >= 200],
+  ['s2', '🔥', '2週連続', '目標を2週つづけて達成', s => s.best >= 2],
+  ['s4', '📅', '1か月', '4週つづけて達成', s => s.best >= 4],
+  ['s8', '🌟', '2か月', '8週つづけて達成', s => s.best >= 8],
+  ['s12', '💎', '3か月', '12週つづけて達成', s => s.best >= 12],
+  ['s26', '👑', '半年', '26週つづけて達成', s => s.best >= 26],
+  ['s52', '🏅', '1年', '52週つづけて達成', s => s.best >= 52],
+  ['var3', '🎨', 'いろいろ', '3種類以上やった', s => s.kinds >= 3],
+  ['week7', '⚡', '毎日やった週', '1週間7日ぜんぶ', s => s.perfect],
+  ['wt7', '⚖️', 'はかる習慣', '体重を7回記録', s => s.wt >= 7]
+];
+const fitBadges = p => { const s = fitStats(p); return BADGES.filter(b => b[4](s)) };
+/* くぼすけのひとこと（やったあとに、画面の上の吹き出しに出る） */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const SAY = {
+  gen: ['おつかれさまでした！今日やったことは、ちゃんと体に残っていますよ。', 'やりましたね！この「やった」の積み重ねが、いちばん強いです。', 'えらい！始めるまでがいちばん大変なのに、ちゃんと動けましたね。', 'ナイスです！終わったあとの水分補給も忘れずにどうぞ。', '今日の自分に、花まるをあげてください。くぼすけからも花まるです💮', '少しでも動いた日は、何もしなかった日と全然ちがいます。いい1日でしたね。', 'お見事です！今夜はよく眠れそうですね。', 'その調子です！続けていると、ある日ふっと体が軽くなる日が来ますよ。', 'やった日の記録がまた1つ増えました。カレンダーがにぎやかになってきましたね。', 'がんばりましたね！無理せず、気持ちよく続けていきましょう。'],
+  ach: ['🎉 今週の目標、達成です！ここから先は全部おまけ。気楽にいきましょう。', '🎉 目標達成！今週の自分にごほうびをあげてもいいくらいです。', '🎉 やりきりましたね！来週もこの調子でいきましょう。', '🎉 今週ぶんクリア！続けている人がいちばん強いんです。'],
+  left1: ['あと1回で今週の目標達成です！もうひとふんばり。', 'いい感じです！あと1回やれば、今週も達成ですよ。', 'ゴールが見えてきました。あと1回、どこでやるか決めておくと楽ですよ。'],
+  streak: ['🔥 {n}週つづけて達成中！もう立派な習慣ですね。', '🔥 {n}週連続です！ここまで続けられるの、本当にすごいです。', '🔥 連続{n}週！この記録、どこまでのびるか楽しみです。'],
+  kin: ['筋トレおつかれさまです！筋肉は休んでいる間に育つので、明日はゆっくりでも大丈夫です。', '💪 いい負荷かかりましたね！たんぱく質もとっておくと、さらに効きますよ。'],
+  run: ['🏃 ナイスラン！走ったあとのストレッチもしておくと、次の日が楽です。', '走るのって気持ちいいですよね。今日の景色はどうでしたか？'],
+  walk: ['🚶 歩くのは、いちばん続けやすい運動です。いい選択！', 'ウォーキングおつかれさまです！少し早歩きにすると、効き目がぐんと上がりますよ。'],
+  str: ['🤸 ストレッチで体がほぐれましたね。寝る前にやると、ぐっすり眠れますよ。', '体がやわらかくなると、ケガもしにくくなります。いい習慣です！'],
+  yoga: ['🧘 ヨガで心も体もととのいましたね。深呼吸、気持ちよかったですか？'],
+  bike: ['🚴 自転車おつかれさまです！足腰がしっかりしてきますよ。'],
+  swim: ['🏊 水泳は全身運動！かなり効いていますよ。'],
+  dance: ['💃 ダンスは楽しく体を動かせるのがいいですね！'],
+  care: ['✨ 自分のメンテナンスもえらい！体を大事にする時間ですね。', '✨ おつかれさまです！自分をととのえる日も立派な1回です。'],
+  idle: ['今日はどんな運動にしますか？ちょっとだけでも「やった！」になりますよ。', '5分のストレッチでも立派な1回です。気軽にどうぞ。', '{who}は今週{n}回やっています。いっしょにがんばりましょう！']
+};
+// やることの名前から、くぼすけのひとことの種類を選ぶ
+const catOf = n => /ラン|トレッドミル|ジョグ|走/.test(n) ? 'run' : /ウォーキング|散歩|歩/.test(n) ? 'walk' : /ストレッチ|柔軟/.test(n) ? 'str' : /ヨガ|ピラティス/.test(n) ? 'yoga' : /自転車|バイク|サイクリング/.test(n) ? 'bike' : /水泳|泳|プール/.test(n) ? 'swim' : /ダンス|踊/.test(n) ? 'dance' : /脱毛|エステ|マッサージ|サウナ/.test(n) ? 'care' : /腹筋|プレス|プル|腕立て|スクワット|筋トレ|ベンチ|デッド|ローラー|ダンベル|懸垂|マシン/.test(n) ? 'kin' : '';
+function sayAfter(p, k, e, wasOk) {
+  const g = fitGoal(p), n = fitWeek(p, monOf(new Date())), st = fitStreak(p), inWeek = k >= dkey(monOf(new Date()));
+  if (inWeek && !wasOk && n >= g) return pick(SAY.ach) + (st.s >= 2 ? ' ' + pick(SAY.streak).replace('{n}', st.s) : '');
+  if (inWeek && g - n === 1) return pick(SAY.left1);
+  const ks = e.k.map(catOf).filter(Boolean);
+  if (ks.length && Math.random() < .5) return pick(SAY[pick(ks)]);
+  if (st.s >= 2 && Math.random() < .3) return pick(SAY.streak).replace('{n}', st.s);
+  return pick(SAY.gen);
+}
+function sayIdle() {
+  const n = fitWeek(me, monOf(new Date())), g = fitGoal(me), o = other(me);
+  if (fit[me][dkey(new Date())]) return '今日はもう「やった！」済みです。おつかれさまでした！';
+  if (n >= g) return '今週の目標はもう達成！ここからはおまけです。気が向いたらどうぞ。';
+  if (g - n === 1) return pick(SAY.left1);
+  return pick(SAY.idle).replace('{who}', NAMES[o]).replace('{n}', fitWeek(o, monOf(new Date())));
+}
+function fitMenu() {
+  const mon = monOf(new Date()), td = !!fit[me][dkey(new Date())];
+  const t = p => NAMES[p] + ' ' + fitWeek(p, mon) + '/' + fitGoal(p) + (fitWeek(p, mon) >= fitGoal(p) ? '✓' : '');
+  $('mFitT').textContent = FIT_NAME;
+  $('mFit').textContent = '今週 ' + t(me) + '・' + t(other(me));
+  $('mFitN').innerHTML = fitWeek(me, mon) + '<small>/' + fitGoal(me) + '</small>';
+  $('fitQuick').classList.toggle('fdone', td); $('fitQuickTx').textContent = td ? 'やった済' : 'やった！';
+  $('fitDo').classList.toggle('pri', !td); $('fitDo').classList.toggle('fdone', td);
+  $('fitDo').textContent = td ? '🎉 今日はやった！' : '💪 今日やった！';
+  const te = ent(me, dkey(new Date())); $('fitMemo').hidden = !te; $('fitMemo').textContent = te && (te.k.length || te.m) ? '📝 今日やったこと：' + (te.k.length ? te.k.join('・') : te.m) + '（直す）' : '📝 今日やったことも記録する？';
+}
+function renderFit() {
+  const now = new Date(), mon = monOf(now), tk = dkey(now);
+  if (!fitSay || Date.now() - fitSayT > 90000) { fitSay = sayIdle(); fitSayT = Date.now() }
+  const card = p => {
+    const pend = p === me && fitPend && fit[me][fitPend] && fitPend >= dkey(mon) ? fitPend : null;   // 演出中は、うまる前の見た目のまま
+    const g = fitGoal(p), n = fitWeek(p, mon) - (pend ? 1 : 0), st = fitStreak(p), bd = fitBadges(p);
+    const msg = n >= g ? '🎉 今週の目標達成！' : 'あと' + (g - n) + '回';
+    const sTx = st.s ? '🔥 ' + st.s + '週つづけて達成' + (st.done ? '中' : '（今週あと' + (g - n) + '回でのびる）') : '今週達成すると、連続記録がはじまります';
+    const days = WD.map((w, i) => { const d = dayAdd(mon, i), k = dkey(d), e = k === pend ? null : ent(p, k); return `<div><i data-wk="${k}" class="${e ? 'on' : ''}${k === tk ? ' td' : ''}${d > now ? ' fu' : ''}">${e ? esc(kEmo(p, e)) : ''}</i>${w}</div>` }).join('');
+    return `<div class="fitP${n >= g ? ' ok' : ''}${p === me ? ' mine' : ''}" style="--c:var(--${p})"><div class="fitH"><span class="av ${p}">${NAMES[p][0]}</span><b>${NAMES[p]}</b><button class="gl" data-goal="${p}">目標 週${g}回</button></div>
+      <div class="fitN"><b>${n}</b><span>/ ${g}回（今週）</span><em>${msg}</em></div><div class="fitWk">${days}</div><p class="fitS">${sTx}</p>
+      <button class="fitBd" data-bd="${p}"><span>${bd.length ? bd.map(b => b[1]).join('') : '🔒'}</span>バッジ ${bd.length}/${BADGES.length} ›</button></div>`;
+  };
+  // カレンダー
+  if (!fitMon) fitMon = new Date(now.getFullYear(), now.getMonth(), 1);
+  const y0 = fitMon.getFullYear(), m0 = fitMon.getMonth(), first = new Date(y0, m0, 1), last = new Date(y0, m0 + 1, 0);
+  let cells = WD.map(w => `<div class="wd">${w}</div>`).join('') + '<div></div>'.repeat((first.getDay() + 6) % 7);
+  const cnt = { y: 0, u: 0 };
+  for (let i = 1; i <= last.getDate(); i++) {
+    const d = new Date(y0, m0, i), k = dkey(d); ['y', 'u'].forEach(p => { if (fit[p][k]) cnt[p]++ });
+    cells += `<button data-day="${k}"${d > now ? ' disabled' : ''}${k === tk ? ' class="td"' : ''}>${i}<span>${['y', 'u'].map(p => fit[p][k] ? `<i class="${p}"></i>` : '').join('')}</span></button>`;
+  }
+  const isNow = y0 === now.getFullYear() && m0 === now.getMonth();
+  // 最近の記録（2人分、新しい順）と👏
+  const log = [];
+  ['y', 'u'].forEach(p => Object.keys(fit[p]).forEach(k => { if (fit[p][k]) log.push({ p, k, e: ent(p, k) }) }));
+  log.sort((a, b) => b.k.localeCompare(a.k) || b.e.t - a.e.t);
+  const logH = log.slice(0, 12).map(({ p, k, e }) => {
+    const got = fit.cl[p] && fit.cl[p][k];
+    // 相手の記録には、小さい👏と✉️のボタン。自分の記録には、もらった👏の印
+    const right = p === me ? (got ? `<span class="got" title="${NAMES[other(me)]}から👏">👏</span>` : '') : `<span class="fbtns"><button class="ib${got ? ' on' : ''}" data-clap="${k}"${got ? ' disabled' : ''} aria-label="👏を送る">👏</button><button class="ib" data-letter="${k}" aria-label="手紙を送る">✉️</button></span>`;
+    const lts = Object.values((fit.lt[p] || {})[k] || {}).filter(x => x && x.b).sort((a, b) => (a.t || 0) - (b.t || 0));
+    const d = kday(k), what = e.k.map(n => (emoOf(p, n) || '') + n).join('・');
+    // 左に日付、まん中に「やった！」のスタンプ（色で人が分かる）、その下に小さく何をやったか・メモ、右に👏
+    return `<div style="--c:var(--${p})"><span class="ld"><b>${d.getMonth() + 1}/${d.getDate()}</b><small>${WDS[d.getDay()]}</small></span><span class="tx"><span class="stp">${NAMES[p]} やった！</span>${what ? `<small>${esc(what)}</small>` : ''}${e.m ? `<small class="mm">「${esc(e.m)}」</small>` : ''}${lts.map(x => `<small class="lt">✉️ ${NAMES[x.f] || ''}「${esc(x.b)}」</small>`).join('')}</span>${right}</div>`;
+  }).join('') || '<p class="note">まだ記録がありません。下の「💪 今日やった！」から始めましょう。</p>';
+  // 体重（自分の分だけ表示）
+  const wk = Object.keys(fit.w[me] || {}).sort(), wl = wk.length ? wk[wk.length - 1] : null;
+  const wv = k => +fit.w[me][k];
+  let wDiff = '';
+  if (wl) { const ago = wk.filter(k => k <= dkey(dayAdd(kday(wl), -7))).pop(); if (ago) { const d = Math.round((wv(wl) - wv(ago)) * 10) / 10; wDiff = '1週間前より ' + (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d).toFixed(1) + 'kg' } }
+  const s = fit.set[me] || {};
+  $('fitBody').innerHTML = `<div class="fitTalk"><img src="icon-192.png" alt="くぼすけ"><p id="fitSayP">${esc(fitSay)}</p></div>` + card(me) + card(other(me)) +
+    `<div class="fitBox fitCal"><div class="mh"><button data-mv="-1" aria-label="前の月">‹</button><b>${y0}年${m0 + 1}月</b><button data-mv="1" aria-label="次の月"${isNow ? ' disabled' : ''}>›</button></div>
+    <div class="fitG">${cells}</div><div class="fitL">${['y', 'u'].map(p => `<span><i class="${p}"></i>${NAMES[p]} ${cnt[p]}回</span>`).join('')}</div>
+    <p class="note" style="margin-top:6px;text-align:center">日付を押すと、自分の記録を付ける・直す・消すができます</p></div>` +
+    `<div class="fitBox"><h3>最近の記録<small>相手の記録に👏を送れます</small></h3><div class="fitLog">${logH}</div></div>` +
+    `<div class="fitBox fitWt"><h3>体重<small>自分のスマホにだけ出ます</small><button class="btn" id="wAdd">記録する</button></h3>
+    ${wl ? `<div class="now"><b>${wv(wl).toFixed(1)}<small style="font-size:15px">kg</small></b><span>${kmd(wl)}${wDiff ? '・' + wDiff : ''}</span></div>
+    <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
+    <div class="fitChart" id="wC"></div>` : '<p class="note">はかった日に「記録する」を押すと、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}</div>` +
+    `<div class="fitBox fitSet"><h3>設定</h3><label>やることボタン（自分の分）<button class="btn" id="mEdit" type="button">編集する</button></label>
+    <p class="note" style="margin-top:6px"><b>自分あてのお知らせ</b>（スマホの通知）</p>
+    <label>${NAMES[other(me)]}が「やった！」したとき<input type="checkbox" data-set="notify"${s.notify !== false ? ' checked' : ''}></label>
+    <label>週末に「あと1回で達成」のとき（土・日の夜7時）<input type="checkbox" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label>
+    <p class="note">このスマホで「⚙ このスマホの設定」の「リマインドの通知」をオンにしておくと届きます。</p></div>`;
+  if (wl) drawW();
+}
+function drawW() {   // 体重のグラフ（線と点。いちばん上と下の値を右に出す）
+  const box = $('wC'); if (!box) return;
+  const all = Object.keys(fit.w[me]).sort(), from = fitWR ? dkey(dayAdd(new Date(), -fitWR)) : '';
+  const ks = all.filter(k => k >= from); if (!ks.length) { box.innerHTML = '<p class="note" style="padding-top:40px;text-align:center">この期間の記録はありません</p>'; return }
+  const W = box.clientWidth || 300, H = 130, pad = 14, vs = ks.map(k => +fit.w[me][k]);
+  let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 1) { lo -= .5; hi += .5 }
+  const t0 = +kday(fitWR ? from : ks[0]), t1 = Math.max(+kday(ks[ks.length - 1]), +new Date(new Date().toDateString()));
+  const X = k => pad + (t1 > t0 ? (+kday(k) - t0) / (t1 - t0) : .5) * (W - pad * 2 - 40), Y = v => pad + (hi - v) / (hi - lo) * (H - pad * 2);
+  const pts = ks.map(k => [X(k), Y(+fit.w[me][k])]);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${pad}" x2="${W - 40}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="${pad}" x2="${W - 40}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--sf)" stroke="var(--ac)" stroke-width="2"/>`).join('')}</svg>
+    <span class="lb" style="top:${Y(hi) - 8}px">${hi.toFixed(1)}</span><span class="lb" style="top:${Y(lo) - 8}px">${lo.toFixed(1)}</span>`;
+}
+addEventListener('resize', () => { if (view === 'fit') drawW() });
+// メニューの名前は1行におさめる（はみ出すときだけ、文字を小さくする）
+function fitTitle(b) {
+  b.style.fontSize = ''; const w = b.clientWidth; if (!w || b.scrollWidth <= w) return;
+  b.style.fontSize = Math.max(11, Math.floor(18 * w / b.scrollWidth * 10) / 10) + 'px';
+}
+{ const ro = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fitTitle(e.target.querySelector('b'))));
+  document.querySelectorAll('.appc .tx').forEach(t => { if (ro) ro.observe(t); fitTitle(t.querySelector('b')) }); }
+function fitBoom(x, y) {   // 押した所から💪🎉がはじける（2026-12-08：大きいスタンプより、こちらが好み）
+  ['💪', '🎉', '✨', '💪', '⭐', '✨', '🎉', '💪'].forEach((e, i) => {
+    const s = document.createElement('span'), a = i / 8 * Math.PI * 2;
+    s.className = 'fitBoom'; s.textContent = e; s.style.left = (x - 13) + 'px'; s.style.top = (y - 13) + 'px';
+    s.style.setProperty('--dx', Math.cos(a) * 90 + 'px'); s.style.setProperty('--dy', Math.sin(a) * 90 - 30 + 'px'); s.style.setProperty('--r', (i % 2 ? 1 : -1) * 40 + 'deg');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1100);
+  });
+}
+const label = k => k === dkey(new Date()) ? '今日' : kmd(k);
+/* ===== 「やった！」の演出：今週の丸がうまる。5種類あって、日によって変わる（同じ日はずっと同じ） =====
+   ボタンから丸へ何かが飛んでいく → 丸がうまる → 下のゲージがのびる。目標に届いた日は、さらに特別な演出 */
+const FX_LIST = ['shoot', 'star', 'hanko', 'coin', 'rocket'];
+const fxOfDay = k => { let h = 7; for (const ch of k + me) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return FX_LIST[h % FX_LIST.length] };
+let fitPend = null;   // 演出中の日付（うまる前の見た目で描くため）
+const fxEl = (tag, css, html) => { const e = document.createElement(tag); e.className = 'fitFx'; Object.assign(e.style, css); if (html != null) e.textContent = html; document.body.appendChild(e); return e };
+const fxBuzz = pt => { try { navigator.vibrate && navigator.vibrate(pt) } catch (x) { } };
+const fxCtr = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] };
+function fxFly(from, to, txt, css, dur, arc, spin) {
+  return new Promise(res => {
+    const s = fxEl('div', Object.assign({ left: from[0] + 'px', top: from[1] + 'px' }, css), txt), dx = to[0] - from[0], dy = to[1] - from[1];
+    const ks = [0, .2, .4, .6, .8, 1].map(t => ({ transform: `translate(-50%,-50%) translate(${dx * t}px,${dy * t - arc * 4 * t * (1 - t)}px) scale(${1 + .5 * Math.sin(t * Math.PI)}) rotate(${(spin || 0) * t}deg)` }));
+    s.animate(ks, { duration: dur, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' }).onfinish = () => { s.remove(); res() };
+  });
+}
+function fxBurst(x, y, em, dist = 60, size = 22) {
+  em.forEach((e, i) => { const a = i / em.length * Math.PI * 2 + Math.random() * .4, d = dist * (.7 + Math.random() * .6), s = fxEl('span', { left: x + 'px', top: y + 'px', fontSize: size + 'px' }, e);
+    s.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(1.1) rotate(${(Math.random() - .5) * 120}deg)`, opacity: 0 }], { duration: 750, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => s.remove() });
+}
+function fxRing(x, y, color, size = 120, delay = 0) {
+  const r = fxEl('i', { left: x + 'px', top: y + 'px', width: size + 'px', height: size + 'px', borderRadius: '50%', border: '4px solid ' + color, opacity: 0 });
+  r.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: .9 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 600, delay, easing: 'ease-out' }).onfinish = () => r.remove();
+}
+function fxConfetti(x, y, n = 22, spread = 110) {
+  const cs = ['#e0604a', '#f2b632', '#3f9d4a', '#4a78b0', '#8a5cc7', '#ff8fb1'];
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = spread * (.4 + Math.random() * .8), c = fxEl('i', { left: x + 'px', top: y + 'px', width: '7px', height: '11px', borderRadius: '2px', background: cs[i % cs.length] });
+    c.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d}px,${Math.sin(a) * d * .7 - 30}px) rotate(${(Math.random() - .5) * 540}deg)`, opacity: 1, offset: .6 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d * 1.1}px,${Math.sin(a) * d * .7 + 60}px) rotate(${(Math.random() - .5) * 900}deg)`, opacity: 0 }], { duration: 1100 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.4,1)' }).onfinish = () => c.remove() }
+}
+const fxTrail = (from, to, arc, n, mk) => { for (let i = 0; i < n; i++) setTimeout(() => { const t = i / n, x = from[0] + (to[0] - from[0]) * t, y = from[1] + (to[1] - from[1]) * t - arc * 4 * t * (1 - t), d = mk(x, y); d.animate([{ opacity: .9, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.2)' }], { duration: 520 }).onfinish = () => d.remove() }, i * 30) };
+// 飛んでいくところ（丸がうまる前）
+const FX_GO = {
+  async shoot(from, to, e) { fxBuzz([15, 30, 40]); const em = (e.k.length && emoOf(me, e.k[0])) || '💪'; fxTrail(from, to, 150, 12, (x, y) => fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '18px', opacity: .6 }, em)); await fxFly(from, to, em, { fontSize: '34px' }, 620, 150, 360); return em },
+  async star(from, to) { fxBuzz([20, 40, 60]); fxTrail(from, to, 110, 16, (x, y) => fxEl('i', { left: x + 'px', top: y + 'px', width: '9px', height: '9px', borderRadius: '50%', background: '#ffd166', boxShadow: '0 0 12px #ffd166' })); await fxFly(from, to, '⭐', { fontSize: '30px', filter: 'drop-shadow(0 0 8px #ffd166)' }, 560, 110, 300) },
+  async hanko(from, to) { const h = fxEl('div', { left: to[0] + 'px', top: to[1] + 'px', width: '50px', height: '50px', borderRadius: '50%', border: '4px double #d33b2c', color: '#d33b2c', fontWeight: 900, fontSize: '24px', display: 'grid', placeItems: 'center', background: 'rgba(255,250,243,.92)' }, '済');
+    await h.animate([{ transform: 'translate(-50%,-50%) translateY(-160px) scale(3) rotate(-25deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) translateY(-120px) scale(2.6) rotate(-20deg)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(.9) rotate(-10deg)', opacity: 1, offset: .85 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-10deg)', opacity: 1 }], { duration: 560, easing: 'ease-in' }).finished;
+    fxBuzz([60]); for (let i = 0; i < 9; i++) { const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 30, dot = fxEl('i', { left: to[0] + 'px', top: to[1] + 'px', width: '7px', height: '7px', borderRadius: '50%', background: '#d33b2c' }); dot.animate([{ transform: 'translate(-50%,-50%)', opacity: .9 }, { transform: `translate(-50%,-50%) translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.5)`, opacity: 0 }], { duration: 500 }).onfinish = () => dot.remove() }
+    h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 650, fill: 'forwards' }).onfinish = () => h.remove() },
+  async coin(from, to) { fxBuzz([20, 30, 20, 30]); fxTrail(from, to, 130, 8, (x, y) => fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '14px' }, '✨')); await fxFly(from, to, '🪙', { fontSize: '34px' }, 650, 130, 720) },
+  async rocket(from, to) { fxBuzz([10, 20, 10, 20, 10, 20]); const ang = Math.atan2(to[1] - from[1], to[0] - from[0]) * 180 / Math.PI + 45;
+    fxTrail(from, to, 0, 10, (x, y) => fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '20px' }, '💨'));
+    const r = fxEl('div', { left: from[0] + 'px', top: from[1] + 'px', fontSize: '36px' }, '🚀'), dx = to[0] - from[0], dy = to[1] - from[1];
+    await r.animate([{ transform: `translate(-50%,-50%) rotate(${ang}deg) scale(.8)` }, { transform: `translate(-50%,-50%) translate(${dx * .1}px,${dy * .1 + 10}px) rotate(${ang}deg) scale(1)`, offset: .3 }, { transform: `translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(${ang}deg) scale(1.2)` }], { duration: 640, easing: 'cubic-bezier(.6,0,.9,.6)' }).finished; r.remove() }
+};
+// 丸がうまったところ
+const FX_LAND = {
+  shoot(el, x, y, em) { el.animate([{ transform: 'scale(.5)' }, { transform: 'scale(1.7)' }, { transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'ease-out' }); fxRing(x, y, 'var(--c)', 110); fxRing(x, y, '#f2b632', 160, 120); fxBurst(x, y, [em, '✨', '🎉', em, '⭐', '✨', em, '🎉', '✨', em, '⭐', '🎉'], 80); fxBuzz([50]) },
+  star(el, x, y) { el.animate([{ boxShadow: '0 0 0 0 #ffd166, inset 0 0 0 2px var(--c)', transform: 'scale(1.5)' }, { boxShadow: '0 0 0 18px rgba(255,209,102,0), inset 0 0 0 2px var(--c)', transform: 'scale(1)' }], { duration: 700, easing: 'ease-out' }); fxRing(x, y, '#ffd166', 140); fxRing(x, y, '#ffd166', 220, 150); fxBurst(x, y, ['✨', '🌟', '✨', '⭐', '✨', '🌟', '✨', '⭐', '✨', '🌟'], 90, 20);
+    const card = el.closest('.fitP'), r = card.getBoundingClientRect(); for (let i = 0; i < 10; i++) { const sp = fxEl('span', { left: r.left + Math.random() * r.width + 'px', top: r.top + Math.random() * r.height + 'px', fontSize: '14px', opacity: 0 }, '✨'); sp.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.2)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }], { duration: 700, delay: 100 + Math.random() * 400 }).onfinish = () => sp.remove() } fxBuzz([30, 30, 30]) },
+  hanko(el) { const card = el.closest('.fitP'); card.animate([{ transform: 'translate(0)' }, { transform: 'translate(-5px,2px) rotate(-.6deg)' }, { transform: 'translate(5px,-2px) rotate(.6deg)' }, { transform: 'translate(-3px,1px)' }, { transform: 'translate(0)' }], { duration: 380 }); el.animate([{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 300 });
+    card.querySelectorAll('.fitWk i').forEach((o, j) => o.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-9px)' }, { transform: 'translateY(0)' }], { duration: 300, delay: 120 + j * 50, easing: 'ease-out' })) },
+  coin(el, x, y) { el.animate([{ transform: 'rotateY(0) scale(1.2)' }, { transform: 'rotateY(540deg) scale(1.3)', offset: .7 }, { transform: 'rotateY(720deg) scale(1)' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.3,1)' }); fxBurst(x, y, ['💰', '✨', '🪙', '✨', '💰', '✨', '🪙', '✨'], 70); fxRing(x, y, '#f2b632', 130); fxBuzz([30, 40, 60]) },
+  rocket(el, x, y) { const b = fxEl('span', { left: x + 'px', top: y + 'px', fontSize: '54px' }, '💥'); b.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 1, offset: .4 }, { transform: 'translate(-50%,-50%) scale(1.8)', opacity: 0 }], { duration: 550 }).onfinish = () => b.remove();
+    el.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, delay: 120, easing: 'ease-out' }); fxConfetti(x, y, 26, 120); fxRing(x, y, '#e0604a', 150); fxBuzz([80, 40, 40]) }
+};
+// 今週の目標に届いたとき：丸が順番に光って、上から紙ふぶき、「今週の目標達成！」
+function fxGoal(card) {
+  fxBuzz([30, 50, 30, 50, 90]);
+  card.querySelectorAll('.fitWk i.on').forEach((s, j) => s.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)', boxShadow: '0 0 0 7px #ffd166, inset 0 0 0 2px var(--c)' }, { transform: 'scale(1)' }], { duration: 480, delay: j * 130 }));
+  const r = card.getBoundingClientRect(), cs = ['#e0604a', '#f2b632', '#3f9d4a', '#4a78b0', '#8a5cc7', '#ff8fb1'];
+  for (let i = 0; i < 36; i++) { const c = fxEl('i', { left: r.left + Math.random() * r.width + 'px', top: r.top - 10 + 'px', width: '7px', height: '11px', borderRadius: '2px', background: cs[i % 6] }); c.animate([{ transform: 'translate(-50%,0) rotate(0)', opacity: 1 }, { transform: `translate(-50%,0) translate(${(Math.random() - .5) * 80}px,${r.height + 60}px) rotate(${(Math.random() - .5) * 900}deg)`, opacity: 0 }], { duration: 1400 + Math.random() * 700, delay: 200 + Math.random() * 400, easing: 'ease-in' }).onfinish = () => c.remove() }
+  const b = fxEl('div', { left: r.left + r.width / 2 + 'px', top: r.top + 54 + 'px', background: '#3f9d4a', color: '#fff', fontWeight: 900, fontSize: '18px', padding: '7px 18px', borderRadius: '999px', boxShadow: '0 8px 20px rgba(0,0,0,.22)', whiteSpace: 'nowrap', opacity: 0 }, '🎉 今週の目標達成！');
+  b.animate([{ opacity: 0, transform: 'translate(-50%,10px) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1.1)', offset: .18 }, { opacity: 1, transform: 'translate(-50%,0) scale(1)', offset: .82 }, { opacity: 0, transform: 'translate(-50%,-10px)' }], { duration: 2000, delay: 300 }).onfinish = () => b.remove();
+}
+async function fitFx(k, at, e, wasOk, kind) {
+  kind = kind || fxOfDay(dkey(new Date()));
+  const q = () => $('fitBody').querySelector(`.fitP.mine [data-wk="${k}"]`);
+  const g = fitGoal(me), before = fitWeek(me, monOf(new Date())) - 1;
+  let el = q(); if (!el) { fitPend = null; fitBoom(at.x, at.y); return }
+  const em = await FX_GO[kind]([at.x, at.y], fxCtr(el), e);
+  fitPend = null; renderFit();
+  el = q(); if (!el) return;
+  const [x, y] = fxCtr(el); FX_LAND[kind](el, x, y, em);
+  const nb = $('fitBody').querySelector('.fitP.mine .fitN b'); if (nb) nb.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'translateY(-4px) scale(1.25)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'ease-out' });
+  if (!wasOk && before + 1 >= g) setTimeout(() => fxGoal(el.closest('.fitP')), 450);
+  const p = $('fitSayP'); if (p) p.classList.add('pop');
+}
+// 記録を保存する（新しく付けたときは、相手に知らせて、お祝い・バッジ・ひとこと）
+function fitSave(k, e, at) {
+  const old = fit[me][k], isNew = !old, wasOk = fitWeek(me, monOf(new Date())) >= fitGoal(me), bd0 = new Set(fitBadges(me).map(b => b[0]));
+  const data = { [me]: { [k]: { t: (old && ent(me, k).t) || Date.now(), k: e.k, m: e.m } } };
+  const o = other(me);
+  if (isNew && k === dkey(new Date()) && (fit.set[o] || {}).notify !== false)
+    data.n = { [o]: { at: Date.now(), title: FIT_NAME, body: NAMES[me] + 'が' + (e.k.length ? kTxt(me, e.k) + 'を' : '今日の運動を') + 'やったよ！' + (e.m ? '「' + e.m.slice(0, 40) + '」' : '') + ' 👏を送ろう' } };
+  const c = at || { x: innerWidth / 2, y: innerHeight * .55 };
+  // ヘルストレーニングの画面で、今週の分を付けたときは「丸がうまる」演出（日によって5種類から変わる）。それ以外は、はじけるだけ
+  const fx = isNew && view === 'fit' && k >= dkey(monOf(new Date())) && $('fitBody').querySelector(`.fitP.mine [data-wk="${k}"]`);
+  if (fx) { fitPend = k }
+  setDoc(fitRef, data, { merge: true }).catch(fail);
+  const undo = () => setDoc(fitRef, { [me]: { [k]: old || deleteField() } }, { merge: true }).catch(fail);
+  if (!isNew) { toast(label(k) + 'の記録を直しました', undo); return }
+  if (fx) fitFx(k, c, e, wasOk); else { if (navigator.vibrate) navigator.vibrate([20, 40, 30]); fitBoom(c.x, c.y) }
+  // ヘルストレーニングの画面では、お知らせはひとことだけ（やったことは下の「📝 今日やったことも記録する？」から。消すのはカレンダーから）
+  const inFit = view === 'fit', more = inFit || e.k.length || e.m ? null : { t: '📝 何やった？', fn: () => fitDaySheet(k) }, un = inFit ? null : undo;
+  setTimeout(() => {   // 保存がすぐ画面に反映されるので、そのあとで数える
+    const wk = monOf(new Date()), inWeek = k >= dkey(wk), n = fitWeek(me, wk), g = fitGoal(me);
+    const nb = fitBadges(me).filter(b => !bd0.has(b[0]));
+    fitSayT = Date.now(); fitSay = sayAfter(me, k, e, wasOk) + (nb.length ? ' 🏅 バッジ「' + nb.map(b => b[1] + b[2]).join('」「') + '」をもらいました！' : '');
+    if (inWeek && !wasOk && n >= g) toast('🎉 今週の目標達成！ ' + fitStreak(me).s + '週つづけて', un, more);
+    else if (nb.length) toast('🏅 バッジ「' + nb[0][1] + nb[0][2] + '」！', un, more);
+    else toast(label(k) + 'やった！' + (inWeek ? ' 今週 ' + n + '/' + g : ''), un, more);
+    if (view === 'fit' && !fitPend) { renderFit(); const p = $('fitSayP'); if (p) p.classList.add('pop') }
+  }, fx ? 1500 : 80);
+}
+function fitDel(k) {
+  const old = fit[me][k]; if (!old) return;
+  setDoc(fitRef, { [me]: { [k]: deleteField() } }, { merge: true }).catch(fail);
+  toast(label(k) + 'の記録を消しました', () => setDoc(fitRef, { [me]: { [k]: old } }, { merge: true }).catch(fail));
+}
+const ptOf = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } };
+// 1日の記録の画面（やったこと・ひとことメモ）。「やった！」のあとに開いて、あとから付け足す
+function fitDaySheet(k, from) {
+  const e = ent(me, k), ks = new Set(e ? e.k : []);
+  const names = menuOf(me).concat([...ks].filter(n => !menuOf(me).some(x => x[0] === n)).map(n => [n, emoOf(me, n)]));
+  sh.innerHTML = `<h3>${label(k)}${e ? 'やったこと' : 'の記録'}</h3><p class="note">やったものを押して選びます（いくつでも・なくてもOK）。</p>
+    <div class="kinds" id="dk">${names.map(([n, em]) => `<button data-k="${esc(n)}" aria-pressed="${ks.has(n)}">${esc(em)} ${esc(n)}</button>`).join('')}<button class="kedit" id="dEd">✏️ ボタンを編集</button></div>
+    <label>ひとことメモ（なくてもOK）<input id="dm" maxlength="80" value="${esc(e ? e.m : '')}" placeholder="例：レッグプレス80kg×10、トレッドミル20分"></label>
+    <div class="acts">${e ? '<button class="btn warn" id="dDel">消す</button>' : ''}<button class="btn" id="dX">閉じる</button><button class="btn pri" id="dOk" style="flex:1">${e ? '保存' : 'やった！を記録'}</button></div>`;
+  openSheet();
+  $('dk').onclick = ev => { const b = ev.target.closest('[data-k]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); on ? ks.add(b.dataset.k) : ks.delete(b.dataset.k) };
+  $('dEd').onclick = () => fitMenuSheet(() => fitDaySheet(k, from));
+  $('dX').onclick = close;
+  if (e) $('dDel').onclick = () => { close(); fitDel(k) };
+  $('dOk').onclick = () => { const kk = names.map(x => x[0]).filter(x => ks.has(x)); close(); fitSave(k, { k: kk, m: $('dm').value.trim() }, from ? ptOf(from) : null) };
+}
+// やることボタンの設定（自分の分。並べ替え・名前と絵を変える・消す・足す）
+function fitMenuSheet(back) {
+  let list = menuOf(me).map(x => x.slice());
+  const draw = () => {
+    sh.innerHTML = `<h3>やることボタンの設定</h3><p class="note">${NAMES[me]}のボタンです（${NAMES[other(me)]}のボタンは${NAMES[other(me)]}が決めます）。左の「≡」をつかんで上下にずらすと並べ替えできます。消しても、前の記録はそのまま残ります。</p>
+      <div class="mlist">${list.map(([n, em], i) => `<div class="mrow"><span class="grip" data-grip="${i}" aria-label="ドラッグで並べ替え">≡</span><input class="me" data-i="${i}" data-f="e" value="${esc(em)}" aria-label="絵文字"><input data-i="${i}" data-f="n" value="${esc(n)}" maxlength="20" aria-label="名前"><button data-rm="${i}" aria-label="消す">×</button></div>`).join('')}</div>
+      <div class="mrow madd"><input class="me" id="mnE" placeholder="🏋️" aria-label="新しい絵文字"><input id="mnN" placeholder="例：スクワット" maxlength="20" aria-label="新しい名前"><button id="mnAdd" class="btn pri">追加</button></div>
+      <p class="note">絵文字はなくてもOK。キーボードの絵文字から選べます。</p>
+      <div class="acts"><button class="btn" id="mR">最初のボタンに戻す</button><button class="btn" id="mX">やめる</button><button class="btn pri" id="mOk" style="flex:1">保存</button></div>`;
+  };
+  const sync = () => sh.querySelectorAll('.mlist input').forEach(inp => { list[+inp.dataset.i][inp.dataset.f === 'e' ? 1 : 0] = inp.value.trim() });
+  draw(); openSheet();
+  // 並べ替え：「≡」をつかんで指をすべらせ、線が出た所で離す（メニューの並べ替えと同じ感じ）
+  sh.onpointerdown = ev => {
+    const g = ev.target.closest('[data-grip]'); if (!g) return;
+    ev.preventDefault(); sync();
+    const box = sh.querySelector('.mlist'), row = g.closest('.mrow'), from = +g.dataset.grip, line = document.createElement('i');
+    line.className = 'appLine'; box.appendChild(line); row.classList.add('lift'); if (navigator.vibrate) navigator.vibrate(15);
+    let y0 = ev.clientY, to = from, raf = 0;
+    const place = y => {
+      row.style.transform = `translateY(${y - y0}px)`;
+      const others = [...box.querySelectorAll('.mrow')].filter(r => r !== row); to = 0;
+      others.forEach(r => { const b = r.getBoundingClientRect(); if (y > b.top + b.height / 2) to++ });
+      const lr = box.getBoundingClientRect();
+      line.style.top = (to < others.length ? others[to].getBoundingClientRect().top - lr.top - 3 + 7 : others[others.length - 1].getBoundingClientRect().bottom - lr.top + 3 + 7) + 'px';
+      cancelAnimationFrame(raf); const sr = sh.getBoundingClientRect(), sp = y < sr.top + 60 ? -8 : y > sr.bottom - 60 ? 8 : 0;
+      if (sp) raf = requestAnimationFrame(() => { const b4 = sh.scrollTop; sh.scrollTop += sp; y0 -= sh.scrollTop - b4; place(y) });
+    };
+    const mv = e => place(e.clientY);
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); cancelAnimationFrame(raf); if (to !== from) list.splice(to, 0, list.splice(from, 1)[0]); draw() };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); place(ev.clientY);
+  };
+  sh.onclick = ev => {
+    const t = ev.target;
+    if (t.dataset.rm) { sync(); list.splice(+t.dataset.rm, 1); draw(); return }
+    if (t.id === 'mnAdd') { sync(); const n = $('mnN').value.trim(); if (!n) { $('mnN').focus(); return } if (!list.some(x => x[0] === n)) list.push([n, $('mnE').value.trim()]); draw(); $('mnN').focus(); return }
+    if (t.id === 'mR') { list = DEF_MENU[me].map(x => x.slice()); draw(); return }
+    if (t.id === 'mX') { sh.onclick = sh.onpointerdown = null; back ? back() : close(); return }
+    if (t.id === 'mOk') {
+      sync(); const seen = new Set(), out = list.filter(x => x[0] && !seen.has(x[0]) && seen.add(x[0])).map(([n, e]) => ({ n, e: [...e].slice(0, 4).join('') }));
+      if (!out.length) { toast('ボタンを1つ以上にしてください'); return }
+      setDoc(fitRef, { menu: { [me]: out } }, { merge: true }).catch(fail); toast('やることボタンを保存しました');
+      sh.onclick = sh.onpointerdown = null; setTimeout(() => back ? back() : close(), 60);
+    }
+  };
+}
+function fitWeightSheet() {
+  const all = Object.keys(fit.w[me] || {}).sort(), lastV = all.length ? +fit.w[me][all[all.length - 1]] : 60;
+  let k = dkey(new Date());
+  const cur = () => fit.w[me][k] != null ? +fit.w[me][k] : lastV;
+  sh.innerHTML = `<h3>体重を記録</h3><p class="note">自分のスマホにだけ表示されます（${NAMES[other(me)]}の画面には出ません）。</p>
+    <label>日付<input type="date" id="wd" value="${k}" max="${k}"></label>
+    <div class="wIn"><button data-d="-1">−1</button><button data-d="-0.1">−0.1</button><input id="wv" inputmode="decimal" value="${cur().toFixed(1)}" aria-label="体重（kg）"><button data-d="0.1">＋0.1</button><button data-d="1">＋1</button></div>
+    <p class="note" style="text-align:center">単位はkgです</p>
+    <div class="acts"><button class="btn warn" id="wDel"${fit.w[me][k] == null ? ' hidden' : ''}>この日を消す</button><button class="btn" id="wX">閉じる</button><button class="btn pri" id="wOk" style="flex:1">保存</button></div>`;
+  openSheet();
+  sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const v = parseFloat(toHalf($('wv').value)) || lastV; $('wv').value = Math.max(20, Math.round((v + +b.dataset.d) * 10) / 10).toFixed(1) });
+  $('wd').onchange = () => { k = $('wd').value || dkey(new Date()); $('wv').value = cur().toFixed(1); $('wDel').hidden = fit.w[me][k] == null };
+  $('wX').onclick = close;
+  $('wDel').onclick = () => { setDoc(fitRef, { w: { [me]: { [k]: deleteField() } } }, { merge: true }).catch(fail); close(); toast(kmd(k) + 'の体重を消しました') };
+  $('wOk').onclick = () => {
+    const v = Math.round(parseFloat(toHalf($('wv').value).replace(/[^\d.]/g, '')) * 10) / 10;
+    if (!(v >= 20 && v <= 250)) { toast('体重は数字で入れてください（例：65.4）'); return }
+    const bd0 = new Set(fitBadges(me).map(b => b[0]));
+    setDoc(fitRef, { w: { [me]: { [k]: v } } }, { merge: true }).catch(fail); close();
+    setTimeout(() => { const nb = fitBadges(me).filter(b => !bd0.has(b[0])); toast(nb.length ? '🏅 バッジ「' + nb[0][1] + nb[0][2] + '」をもらいました！' : kmd(k) + ' ' + v.toFixed(1) + 'kg を記録しました') }, 80);
+  };
+}
+// ✉️ 相手の記録に、ひとこと手紙を送る（相手のスマホに通知。記録の下に小さく残る）
+const LETTER_EX = ['すごい！', 'おつかれさま！', 'えらすぎる💪', 'かっこいい！', '私もがんばる！', '無理しないでね', 'ナイスファイト！', 'ごほうびに何か食べよう🍰'];
+function fitLetterSheet(k) {
+  const o = other(me), e = ent(o, k);
+  sh.innerHTML = `<h3>✉️ ${NAMES[o]}に手紙</h3><p class="note">${kmd(k)}の${e && e.k.length ? esc(kTxt(o, e.k)) : '運動'}へのひとことです。押すと入ります。</p>
+    <div class="kinds" id="lq">${LETTER_EX.map(x => `<button data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <label>メッセージ<textarea id="lb" maxlength="100" rows="3" placeholder="自由に書けます"></textarea></label>
+    <div class="acts"><button class="btn" id="lX">閉じる</button><button class="btn pri" id="lOk" style="flex:1">✉️ 送る</button></div>`;
+  openSheet();
+  $('lq').onclick = ev => { const b = ev.target.closest('[data-q]'); if (!b) return; const ta = $('lb'); ta.value = ta.value ? ta.value + ' ' + b.dataset.q : b.dataset.q };
+  $('lX').onclick = close;
+  $('lOk').onclick = () => {
+    const b = $('lb').value.trim(); if (!b) { $('lb').focus(); return }
+    const ts = Date.now(), data = { lt: { [o]: { [k]: { ['m' + ts]: { f: me, b, t: ts } } } } };
+    if ((fit.set[o] || {}).notify !== false) data.n = { [o]: { at: ts, title: NAMES[me] + 'から手紙が届きました ✉️', body: b } };
+    setDoc(fitRef, data, { merge: true }).catch(fail); close(); toast(NAMES[o] + 'に手紙を送りました ✉️');
+  };
+}
+function fitBadgeSheet(p) {
+  const s = fitStats(p), got = new Set(fitBadges(p).map(b => b[0]));
+  sh.innerHTML = `<h3>${NAMES[p]}のバッジ（${got.size}/${BADGES.length}）</h3><p class="note">合計 ${s.total}回・いちばん長く続いたのは ${s.best}週</p>
+    <div class="bdL">${BADGES.map(b => `<div class="${got.has(b[0]) ? '' : 'no'}"><i>${b[1]}</i>${b[2]}<small>${b[3]}</small></div>`).join('')}</div>
+    <div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`;
+  openSheet(); $('bX').onclick = close;
+}
+function fitGoalSheet(p) {
+  let v = fitGoal(p);
+  sh.innerHTML = `<h3>${NAMES[p]}の目標</h3><p class="note">1週間（月曜〜日曜）に、何日やるかを選びます。1日に何回やっても「1回」と数えます。</p>
+    <div class="pk" id="gk">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button data-n="${n}" aria-pressed="${n === v}">${n}</button>`).join('')}</div>
+    <p class="note">目標を変えると、前の週の「達成したかどうか」も新しい目標で数え直します。</p>
+    <div class="acts"><button class="btn" id="gX">閉じる</button><button class="btn pri" id="gOk" style="flex:1">週<span id="gV">${v}</span>回にする</button></div>`;
+  openSheet();
+  $('gk').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; v = +b.dataset.n; $('gk').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('gV').textContent = v };
+  $('gX').onclick = close;
+  $('gOk').onclick = () => { setDoc(fitRef, { goal: { [p]: v } }, { merge: true }).catch(fail); close(); toast(NAMES[p] + 'の目標を週' + v + '回にしました') };
+}
+// 「やった！」はワンタップで記録してお祝い。やったことは、あとから「📝 何やった？」で付け足す（メニューのはもう一度押すと取り消し）
+$('fitQuick').onclick = ev => { if (appDragged) return; const k = dkey(new Date()); if (fit[me][k]) fitDel(k); else fitSave(k, { k: [], m: '' }, ptOf(ev.currentTarget)) };
+$('fitDo').onclick = ev => { const k = dkey(new Date()); if (fit[me][k]) fitDaySheet(k); else fitSave(k, { k: [], m: '' }, ptOf(ev.currentTarget)) };
+$('fitMemo').onclick = () => fitDaySheet(dkey(new Date()));
+$('fitBody').addEventListener('click', ev => {
+  const t = ev.target;
+  const mv = t.closest('[data-mv]'); if (mv) { fitMon = new Date(fitMon.getFullYear(), fitMon.getMonth() + +mv.dataset.mv, 1); renderFit(); return }
+  const d = t.closest('[data-day]'); if (d) { fitDaySheet(d.dataset.day, d); return }
+  const g = t.closest('[data-goal]'); if (g) { fitGoalSheet(g.dataset.goal); return }
+  const bd = t.closest('[data-bd]'); if (bd) { fitBadgeSheet(bd.dataset.bd); return }
+  const lb = t.closest('[data-letter]'); if (lb) { fitLetterSheet(lb.dataset.letter); return }
+  const c = t.closest('[data-clap]');
+  if (c) {
+    const k = c.dataset.clap, o = other(me), e = ent(o, k);
+    const data = { cl: { [o]: { [k]: Date.now() } } };
+    if ((fit.set[o] || {}).notify !== false) data.n = { [o]: { at: Date.now(), title: FIT_NAME, body: NAMES[me] + 'から👏が届きました（' + kmd(k) + 'の' + (e && e.k.length ? kTxt(o, e.k) : '運動') + '）' } };
+    setDoc(fitRef, data, { merge: true }).catch(fail); fitBoom(ptOf(c).x, ptOf(c).y); toast(NAMES[o] + 'に👏を送りました'); return;
+  }
+  if (t.id === 'wAdd') { fitWeightSheet(); return }
+  if (t.id === 'mEdit') { fitMenuSheet(); return }
+  const wr = t.closest('[data-wr]'); if (wr) { fitWR = +wr.dataset.wr; renderFit(); return }
+});
+$('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[data-set]'); if (c) { setDoc(fitRef, { set: { [me]: { [c.dataset.set]: c.checked } } }, { merge: true }).catch(fail); toast(c.checked ? 'お知らせをオンにしました' : 'お知らせをオフにしました') } });
 
 /* ===== メニューの並べ替え（このスマホに保存）：長押しで持ち上げて指でずらす ===== */
 let appDragged = false;
