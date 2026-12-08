@@ -60,7 +60,7 @@ a.tile{text-decoration:none;color:inherit}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 .tile.wide b{flex:1}
 .tile[disabled]{opacity:.55;cursor:default}
-/* メニュー（アプリ4つ＋それぞれのマイク・からだ習慣は「やった！」） */
+/* メニュー（アプリ4つ＋それぞれのマイク・ヘルストレーニングは「やった！」） */
 .hero.sm{flex-direction:row;gap:14px;text-align:left;padding:2px 2px 6px}
 .hero.sm img{width:64px;border-radius:22%;box-shadow:0 3px 0 var(--line)}
 .hero.sm h2{margin:0;font-size:24px}
@@ -114,7 +114,7 @@ body[data-art] .artWin{display:block;height:42vh}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;margin:24px auto 0;min-height:52px;font-size:16px}
 .err{color:#c0392b;font-size:14px;text-align:center;margin:14px 0 0;overflow-wrap:anywhere}
 
-/* からだ習慣（筋トレ・ランニング・ダイエットなど） */
+/* ヘルストレーニング（筋トレ・ランニング・ダイエットなど） */
 .ic.fit{background:#e0604a}.am.fit svg{color:#e0604a}
 .am.fit.fdone{background:color-mix(in srgb,#3f9d4a 16%,var(--soft))}.am.fit.fdone svg{color:#3f9d4a}
 .appc .big.fitBig{font-size:22px;letter-spacing:-.02em}.fitBig small{font-size:14px;color:var(--sub);font-weight:700}
@@ -415,7 +415,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <button class="am tk" data-mic="tk" aria-label="立替メモのマイク"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><small>マイク</small></button>
     </div>
     <div class="appc" data-app="fit">
-      <button class="go" data-go="fit"><span class="ic fit"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8.5" y="10.8" width="7" height="2.4"/></svg></span><span class="tx"><b id="mFitT">からだ習慣</b><small id="mFit">今週の記録</small></span><span class="big fitBig" id="mFitN"></span></button>
+      <button class="go" data-go="fit"><span class="ic fit"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8.5" y="10.8" width="7" height="2.4"/></svg></span><span class="tx"><b id="mFitT">ヘルストレーニング</b><small id="mFit">今週の記録</small></span><span class="big fitBig" id="mFitN"></span></button>
       <button class="am fit" id="fitQuick" aria-label="今日の運動をやったにする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><small id="fitQuickTx">やった！</small></button>
     </div>
   </div>
@@ -521,7 +521,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul>
       <li>佑介とうららの2人だけで使うアプリです。Googleアカウントでログインします</li>
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
-      <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・からだ習慣）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
+      <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
       <li>テーマや通知のオン・オフは、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
@@ -565,10 +565,10 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ol style="margin:4px 0;padding-left:1.2em"><li>先に<b>金額</b>を入れておくと、「いくらずつ」になるかも出ます</li><li>記録を書く所の右下の「<b>🎲 ｷﾞｬﾝﾌﾞる？</b>」を押します</li><li>払った人を選んで「<b>ルーレットを回す！</b>」</li><li>「<b>この結果をフォームにセット</b>」で割合が入ります。<b>まだ記録されていない</b>ので、最後にいつもどおり「記録を追加する」を押します</li></ol>
     <p class="note">7つの割合（10:0〜0:10）は、どれも同じ確率です。「激アツ!?」が出ても、結果の確率は変わりません。iPhoneでもAndroidと同じ演出になります（マナーモードでも音が鳴ります。音量ボタンで調整してください）。</p>
   </div></details>
-  <details><summary>からだ習慣（筋トレ・運動・体重）</summary><div class="bd">
+  <details><summary>ヘルストレーニング（筋トレ・運動・体重）</summary><div class="bd">
     <p style="margin:0">ジムの筋トレ・ランニング・ウォーキング・ストレッチなど、体を動かした日に「やった！」を押して、<b>1週間の目標</b>に届いたかを2人で見られます。目標は、佑介が<b>週3回</b>、うららが<b>週1回</b>です。</p>
     <h4>記録する</h4>
-    <ul><li>メニューの「からだ習慣」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます（メニューのほうは、もう一度押すと取り消し）</li><li>何をやったか残したいときは、記録のあとに出る「<b>📝 何やった？</b>」か、画面の下の「<b>📝 今日やったことも記録する？</b>」→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」</li></ul>
+    <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます（メニューのほうは、もう一度押すと取り消し）</li><li>何をやったか残したいときは、記録のあとに出る「<b>📝 何やった？</b>」か、画面の下の「<b>📝 今日やったことも記録する？</b>」→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」</li></ul>
     <h4>やることボタンを変える</h4>
     <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・「↑」で並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
     <h4>見かた</h4>
@@ -678,7 +678,7 @@ const firebaseConfig = {
 const MEMBERS = { 'rockbandbocaras@gmail.com': 'y', 'rarara.o29o29@gmail.com': 'u' };
 const NAMES = { y: '佑介', u: 'うらら' };
 const SPACE = 'spaces/kubosuke';
-const FIT_NAME = 'からだ習慣';   // 筋トレ・ランニング・ダイエットなどの記録の名前（ここを変えると、メニューと画面の名前が変わる）
+const FIT_NAME = 'ヘルストレーニング';   // 筋トレ・ランニング・ダイエットなどの記録の名前（ここを変えると、メニューと画面の名前が変わる）
 
 /* ===== 品名の分割・数量・売り場の判定 ===== */
 const CATS=['野菜・果物','お肉・お魚','乳製品・卵','パン・主食','調味料・乾物','冷凍・惣菜','お菓子','飲み物','日用品・雑貨','その他'];
@@ -747,7 +747,7 @@ const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
 const itemsCol = collection(db, SPACE + '/items');
 const metaRef = doc(db, SPACE + '/meta/shop');
-const fitRef = doc(db, SPACE + '/meta/fit');   // からだ習慣：{ goal:{y,u}, y:{'2026-12-08':{t,k:[やったことの名前],m:メモ}}, menu:{y:[{n:名前,e:絵文字}]}, u:{...}, w:{y:{日付:体重}}, cl:{y:{日付:👏をもらった時刻}}, set:{y:{notify,nudge}}, n:{y:{at,title,body}}（y あての知らせ。くぼすけ本体が通知にする） }
+const fitRef = doc(db, SPACE + '/meta/fit');   // ヘルストレーニング：{ goal:{y,u}, y:{'2026-12-08':{t,k:[やったことの名前],m:メモ}}, menu:{y:[{n:名前,e:絵文字}]}, u:{...}, w:{y:{日付:体重}}, cl:{y:{日付:👏をもらった時刻}}, set:{y:{notify,nudge}}, n:{y:{at,title,body}}（y あての知らせ。くぼすけ本体が通知にする） }
 
 /* ===== 画面の状態 ===== */
 const $ = id => document.getElementById(id);
@@ -769,7 +769,7 @@ function screen(id) { ['vLoad', 'vLogin', 'vDenied', 'vMain'].forEach(v => $(v).
 /* ===== トースト（元に戻す付き） ===== */
 let undoFn = null, tTimer = 0;
 let moreFn = null;
-// more：{ t: ボタンの文字, fn: 押したとき }（からだ習慣の「📝 何やった？」など。なくてもよい）
+// more：{ t: ボタンの文字, fn: 押したとき }（ヘルストレーニングの「📝 何やった？」など。なくてもよい）
 function toast(msg, undo, more) {
   $('tMsg').textContent = msg; undoFn = undo || null; $('tUndo').hidden = !undo; $('toast').hidden = false;
   moreFn = more ? more.fn : null; $('tMore').hidden = !more; $('tMore').textContent = more ? more.t : '';
@@ -1754,7 +1754,7 @@ async function openTk(text, onDone) {
   };
 }
 
-/* ===== からだ習慣：やった日を記録（種類・ひとことメモ）、週の目標（佑介3回・うらら1回）、何週つづいたか、
+/* ===== ヘルストレーニング：やった日を記録（種類・ひとことメモ）、週の目標（佑介3回・うらら1回）、何週つづいたか、
    体重（自分にだけ表示）、相手への👏、バッジ、くぼすけのひとこと ===== */
 const FIT_GOAL = { y: 3, u: 1 };
 // やることボタン（1人ずつ、設定で変えられる）。記録には名前で残すので、ボタンを消しても前の記録はそのまま
