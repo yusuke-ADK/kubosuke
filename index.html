@@ -188,10 +188,6 @@ body[data-art] .artWin{display:block;height:42vh}
 .mrow.madd{padding-top:8px;border-top:1px dashed var(--line)}.mrow.madd .btn{width:auto;padding:0 14px}
 .fitSet label .btn{min-height:38px;padding:4px 14px;font-size:13px}
 .fitFx{position:fixed;z-index:45;pointer-events:none;left:0;top:0;transform:translate(-50%,-50%)}
-.fitBar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,var(--bg));overflow:hidden;margin-top:-2px}
-.fitBar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 72%,#fff) 8px 16px);background-size:22.6px 22.6px;transition:width .8s cubic-bezier(.3,1.4,.5,1);animation:fitStripe .7s linear infinite}
-.fitP.ok .fitBar i{background:repeating-linear-gradient(-45deg,#3f9d4a 0 8px,#7cc488 8px 16px);background-size:22.6px 22.6px}
-@keyframes fitStripe{to{background-position:22.6px 0}}
 .fitWk{perspective:500px}
 @keyframes fitBoom{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
 
@@ -586,7 +582,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・左の「<b>≡</b>」をつかんで上下にずらして並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
     <h4>見かた</h4>
     <table>
-      <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやったことの絵文字です（記録していない日は✓）。丸の下のしましまのゲージは、目標までどれだけ進んだかです</td></tr>
+      <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやったことの絵文字です（記録していない日は✓）</td></tr>
       <tr><td>🔥 ◯週つづけて達成</td><td>目標に届いた週が、何週つづいているかです。今週がまだでも、先週まで届いていれば消えません</td></tr>
       <tr><td>バッジ</td><td>「はじめの一歩」「4週つづけて」「合計100回」など16こ。押すと、まだのバッジともらい方が見られます</td></tr>
       <tr><td>くぼすけの吹き出し</td><td>記録すると、くぼすけがひとこと応援してくれます</td></tr>
@@ -1880,12 +1876,11 @@ function renderFit() {
   const card = p => {
     const pend = p === me && fitPend && fit[me][fitPend] && fitPend >= dkey(mon) ? fitPend : null;   // 演出中は、うまる前の見た目のまま
     const g = fitGoal(p), n = fitWeek(p, mon) - (pend ? 1 : 0), st = fitStreak(p), bd = fitBadges(p);
-    const pct = Math.min(100, n / g * 100), from = p === me && fitBarFrom != null ? fitBarFrom : pct;
     const msg = n >= g ? '🎉 今週の目標達成！' : 'あと' + (g - n) + '回';
     const sTx = st.s ? '🔥 ' + st.s + '週つづけて達成' + (st.done ? '中' : '（今週あと' + (g - n) + '回でのびる）') : '今週達成すると、連続記録がはじまります';
     const days = WD.map((w, i) => { const d = dayAdd(mon, i), k = dkey(d), e = k === pend ? null : ent(p, k); return `<div><i data-wk="${k}" class="${e ? 'on' : ''}${k === tk ? ' td' : ''}${d > now ? ' fu' : ''}">${e ? esc(kEmo(p, e)) : ''}</i>${w}</div>` }).join('');
     return `<div class="fitP${n >= g ? ' ok' : ''}${p === me ? ' mine' : ''}" style="--c:var(--${p})"><div class="fitH"><span class="av ${p}">${NAMES[p][0]}</span><b>${NAMES[p]}</b><button class="gl" data-goal="${p}">目標 週${g}回</button></div>
-      <div class="fitN"><b>${n}</b><span>/ ${g}回（今週）</span><em>${msg}</em></div><div class="fitWk">${days}</div><div class="fitBar"><i style="width:${from}%" data-to="${pct}"></i></div><p class="fitS">${sTx}</p>
+      <div class="fitN"><b>${n}</b><span>/ ${g}回（今週）</span><em>${msg}</em></div><div class="fitWk">${days}</div><p class="fitS">${sTx}</p>
       <button class="fitBd" data-bd="${p}"><span>${bd.length ? bd.map(b => b[1]).join('') : '🔒'}</span>バッジ ${bd.length}/${BADGES.length} ›</button></div>`;
   };
   // カレンダー
@@ -1932,7 +1927,6 @@ function renderFit() {
     <label>週末に「あと1回で達成」のとき（土・日の夜7時）<input type="checkbox" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label>
     <p class="note">このスマホで「⚙ このスマホの設定」の「リマインドの通知」をオンにしておくと届きます。</p></div>`;
   if (wl) drawW();
-  if (fitBarFrom != null) { fitBarFrom = null; requestAnimationFrame(() => requestAnimationFrame(() => $('fitBody').querySelectorAll('.fitBar i').forEach(b => b.style.width = b.dataset.to + '%'))) }
 }
 function drawW() {   // 体重のグラフ（線と点。いちばん上と下の値を右に出す）
   const box = $('wC'); if (!box) return;
@@ -1968,7 +1962,7 @@ const label = k => k === dkey(new Date()) ? '今日' : kmd(k);
    ボタンから丸へ何かが飛んでいく → 丸がうまる → 下のゲージがのびる。目標に届いた日は、さらに特別な演出 */
 const FX_LIST = ['shoot', 'star', 'hanko', 'coin', 'rocket'];
 const fxOfDay = k => { let h = 7; for (const ch of k + me) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return FX_LIST[h % FX_LIST.length] };
-let fitPend = null, fitBarFrom = null;   // 演出中の日付・ゲージをのばす前の長さ
+let fitPend = null;   // 演出中の日付（うまる前の見た目で描くため）
 const fxEl = (tag, css, html) => { const e = document.createElement(tag); e.className = 'fitFx'; Object.assign(e.style, css); if (html != null) e.textContent = html; document.body.appendChild(e); return e };
 const fxBuzz = pt => { try { navigator.vibrate && navigator.vibrate(pt) } catch (x) { } };
 const fxCtr = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] };
@@ -2033,7 +2027,7 @@ async function fitFx(k, at, e, wasOk, kind) {
   const g = fitGoal(me), before = fitWeek(me, monOf(new Date())) - 1;
   let el = q(); if (!el) { fitPend = null; fitBoom(at.x, at.y); return }
   const em = await FX_GO[kind]([at.x, at.y], fxCtr(el), e);
-  fitBarFrom = Math.min(100, before / g * 100); fitPend = null; renderFit();
+  fitPend = null; renderFit();
   el = q(); if (!el) return;
   const [x, y] = fxCtr(el); FX_LAND[kind](el, x, y, em);
   const nb = $('fitBody').querySelector('.fitP.mine .fitN b'); if (nb) nb.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'translateY(-4px) scale(1.25)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'ease-out' });
@@ -2050,7 +2044,7 @@ function fitSave(k, e, at) {
   const c = at || { x: innerWidth / 2, y: innerHeight * .55 };
   // ヘルストレーニングの画面で、今週の分を付けたときは「丸がうまる」演出（日によって5種類から変わる）。それ以外は、はじけるだけ
   const fx = isNew && view === 'fit' && k >= dkey(monOf(new Date())) && $('fitBody').querySelector(`.fitP.mine [data-wk="${k}"]`);
-  if (fx) { fitPend = k; fitBarFrom = null }
+  if (fx) { fitPend = k }
   setDoc(fitRef, data, { merge: true }).catch(fail);
   const undo = () => setDoc(fitRef, { [me]: { [k]: old || deleteField() } }, { merge: true }).catch(fail);
   if (!isNew) { toast(label(k) + 'の記録を直しました', undo); return }
