@@ -155,8 +155,13 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitLog .tx{flex:1;min-width:0;display:grid;justify-items:start;gap:3px}
 .fitLog .stp{display:inline-block;transform:rotate(-3deg);border:2.5px double var(--c);color:var(--c);border-radius:8px;padding:1px 10px;font-size:14px;font-weight:900;letter-spacing:.06em;background:color-mix(in srgb,var(--c) 8%,var(--sf))}
 .fitLog .tx small{font-size:12.5px;color:var(--sub);font-weight:700;line-height:1.35;overflow-wrap:anywhere}.fitLog .tx small.mm{font-weight:500}
-.fitLog .cl{flex:none;align-self:center;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;min-height:36px;font-size:13px;font-weight:700;color:var(--ink)}
-.fitLog .cl[disabled]{opacity:1;color:var(--sub);border-style:dashed}.fitLog .got{flex:none;align-self:center;font-size:12.5px;font-weight:700;color:var(--ac2)}
+.fitLog .fbtns{flex:none;align-self:center;display:flex;gap:6px}
+.fitLog .ib{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:17px;padding:0;display:grid;place-items:center}
+.fitLog .ib.on{background:color-mix(in srgb,var(--st) 22%,var(--sf));border-color:var(--st);opacity:1}
+.fitLog .got{flex:none;align-self:center;font-size:18px}
+.fitLog .tx small.lt{font-weight:500;color:var(--ink);background:var(--bg);border-radius:8px;padding:2px 8px}
+.sh textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;color:var(--ink);resize:vertical}
+.fitLog .ib[disabled]{opacity:1}
 .fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
 .fitChart{position:relative;height:130px;margin-top:8px}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
 .fitChart .lb{position:absolute;right:0;font-size:11px;color:var(--sub);font-weight:700;background:color-mix(in srgb,var(--sf) 80%,transparent);padding:0 3px}
@@ -821,7 +826,7 @@ onAuthStateChanged(auth, user => {
   unsub.push(onSnapshot(alertCol, snap => { alerts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.who === 'both' || a.who === me).sort((a, b) => (a.at || 0) - (b.at || 0)); maybeAlert() }, () => {}));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
-  unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, set: { y: {}, u: {}, ...d.set }, menu: d.menu || {} }; render() }, fail));
+  unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, lt: { y: {}, u: {}, ...d.lt }, set: { y: {}, u: {}, ...d.set }, menu: d.menu || {} }; render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
     const d = snap.data() || {};
     meta = { learn: d.learn || {}, buy: d.buy || {}, pinned: d.pinned || [], extra: d.extra || [], order: [] };
@@ -1889,10 +1894,12 @@ function renderFit() {
   log.sort((a, b) => b.k.localeCompare(a.k) || b.e.t - a.e.t);
   const logH = log.slice(0, 12).map(({ p, k, e }) => {
     const got = fit.cl[p] && fit.cl[p][k];
-    const right = p === me ? (got ? `<span class="got">👏 ${NAMES[other(me)]}から</span>` : '') : `<button class="cl" data-clap="${k}"${got ? ' disabled' : ''}>${got ? '👏 送った' : '👏 送る'}</button>`;
+    // 相手の記録には、小さい👏と✉️のボタン。自分の記録には、もらった👏の印
+    const right = p === me ? (got ? `<span class="got" title="${NAMES[other(me)]}から👏">👏</span>` : '') : `<span class="fbtns"><button class="ib${got ? ' on' : ''}" data-clap="${k}"${got ? ' disabled' : ''} aria-label="👏を送る">👏</button><button class="ib" data-letter="${k}" aria-label="手紙を送る">✉️</button></span>`;
+    const lts = Object.values((fit.lt[p] || {})[k] || {}).filter(x => x && x.b).sort((a, b) => (a.t || 0) - (b.t || 0));
     const d = kday(k), what = e.k.map(n => (emoOf(p, n) || '') + n).join('・');
     // 左に日付、まん中に「やった！」のスタンプ（色で人が分かる）、その下に小さく何をやったか・メモ、右に👏
-    return `<div style="--c:var(--${p})"><span class="ld"><b>${d.getMonth() + 1}/${d.getDate()}</b><small>${WDS[d.getDay()]}</small></span><span class="tx"><span class="stp">${NAMES[p]} やった！</span>${what ? `<small>${esc(what)}</small>` : ''}${e.m ? `<small class="mm">「${esc(e.m)}」</small>` : ''}</span>${right}</div>`;
+    return `<div style="--c:var(--${p})"><span class="ld"><b>${d.getMonth() + 1}/${d.getDate()}</b><small>${WDS[d.getDay()]}</small></span><span class="tx"><span class="stp">${NAMES[p]} やった！</span>${what ? `<small>${esc(what)}</small>` : ''}${e.m ? `<small class="mm">「${esc(e.m)}」</small>` : ''}${lts.map(x => `<small class="lt">✉️ ${NAMES[x.f] || ''}「${esc(x.b)}」</small>`).join('')}</span>${right}</div>`;
   }).join('') || '<p class="note">まだ記録がありません。下の「💪 今日やった！」から始めましょう。</p>';
   // 体重（自分の分だけ表示）
   const wk = Object.keys(fit.w[me] || {}).sort(), wl = wk.length ? wk[wk.length - 1] : null;
@@ -2032,6 +2039,24 @@ function fitWeightSheet() {
     setTimeout(() => { const nb = fitBadges(me).filter(b => !bd0.has(b[0])); toast(nb.length ? '🏅 バッジ「' + nb[0][1] + nb[0][2] + '」をもらいました！' : kmd(k) + ' ' + v.toFixed(1) + 'kg を記録しました') }, 80);
   };
 }
+// ✉️ 相手の記録に、ひとこと手紙を送る（相手のスマホに通知。記録の下に小さく残る）
+const LETTER_EX = ['すごい！', 'おつかれさま！', 'えらすぎる💪', 'かっこいい！', '私もがんばる！', '無理しないでね', 'ナイスファイト！', 'ごほうびに何か食べよう🍰'];
+function fitLetterSheet(k) {
+  const o = other(me), e = ent(o, k);
+  sh.innerHTML = `<h3>✉️ ${NAMES[o]}に手紙</h3><p class="note">${kmd(k)}の${e && e.k.length ? esc(kTxt(o, e.k)) : '運動'}へのひとことです。押すと入ります。</p>
+    <div class="kinds" id="lq">${LETTER_EX.map(x => `<button data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <label>メッセージ<textarea id="lb" maxlength="100" rows="3" placeholder="自由に書けます"></textarea></label>
+    <div class="acts"><button class="btn" id="lX">閉じる</button><button class="btn pri" id="lOk" style="flex:1">✉️ 送る</button></div>`;
+  openSheet();
+  $('lq').onclick = ev => { const b = ev.target.closest('[data-q]'); if (!b) return; const ta = $('lb'); ta.value = ta.value ? ta.value + ' ' + b.dataset.q : b.dataset.q };
+  $('lX').onclick = close;
+  $('lOk').onclick = () => {
+    const b = $('lb').value.trim(); if (!b) { $('lb').focus(); return }
+    const ts = Date.now(), data = { lt: { [o]: { [k]: { ['m' + ts]: { f: me, b, t: ts } } } } };
+    if ((fit.set[o] || {}).notify !== false) data.n = { [o]: { at: ts, title: NAMES[me] + 'から手紙が届きました ✉️', body: b } };
+    setDoc(fitRef, data, { merge: true }).catch(fail); close(); toast(NAMES[o] + 'に手紙を送りました ✉️');
+  };
+}
 function fitBadgeSheet(p) {
   const s = fitStats(p), got = new Set(fitBadges(p).map(b => b[0]));
   sh.innerHTML = `<h3>${NAMES[p]}のバッジ（${got.size}/${BADGES.length}）</h3><p class="note">合計 ${s.total}回・いちばん長く続いたのは ${s.best}週</p>
@@ -2060,6 +2085,7 @@ $('fitBody').addEventListener('click', ev => {
   const d = t.closest('[data-day]'); if (d) { fitDaySheet(d.dataset.day, d); return }
   const g = t.closest('[data-goal]'); if (g) { fitGoalSheet(g.dataset.goal); return }
   const bd = t.closest('[data-bd]'); if (bd) { fitBadgeSheet(bd.dataset.bd); return }
+  const lb = t.closest('[data-letter]'); if (lb) { fitLetterSheet(lb.dataset.letter); return }
   const c = t.closest('[data-clap]');
   if (c) {
     const k = c.dataset.clap, o = other(me), e = ent(o, k);
