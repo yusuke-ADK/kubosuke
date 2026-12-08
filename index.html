@@ -183,6 +183,8 @@ body[data-art] .artWin{display:block;height:42vh}
 .mlist{display:grid;gap:6px}
 .mrow{display:flex;gap:6px;align-items:center}.mrow input{flex:1;min-width:0}.mrow input.me{flex:none;width:58px;text-align:center;padding:10px 4px}
 .mrow button{flex:none;width:44px;min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-weight:900;color:var(--ink)}.mrow button:disabled{opacity:.3}
+.mlist{position:relative}.mrow{border-radius:12px}.mrow.lift{position:relative;z-index:5;background:var(--sf);box-shadow:0 10px 24px rgba(0,0,0,.22);outline:2px solid var(--ac);scale:1.02}
+.grip{flex:none;width:30px;min-height:46px;display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--sub);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mrow.madd{padding-top:8px;border-top:1px dashed var(--line)}.mrow.madd .btn{width:auto;padding:0 14px}
 .fitSet label .btn{min-height:38px;padding:4px 14px;font-size:13px}
 @keyframes fitBoom{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
@@ -575,7 +577,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>記録する</h4>
     <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます（メニューのほうは、もう一度押すと取り消し）</li><li>何をやったか残したいときは、記録のあとに出る「<b>📝 何やった？</b>」か、画面の下の「<b>📝 今日やったことも記録する？</b>」→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li>1日に何回押しても「1回」です。間違えたら、すぐ出る「<b>元に戻す</b>」</li></ul>
     <h4>やることボタンを変える</h4>
-    <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・「↑」で並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
+    <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・左の「<b>≡</b>」をつかんで上下にずらして並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
     <h4>見かた</h4>
     <table>
       <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやったことの絵文字です（記録していない日は✓）</td></tr>
@@ -965,7 +967,7 @@ $('list').addEventListener('click', e => {
 const ov = $('ov'), sh = $('sh');
 // 閉じる時は、シートが下へ下がってから消す（0.2秒）
 let shT = 0;
-const hideSheet = () => { sh.onclick = null; if (ov.hidden) { sh.innerHTML = ''; return } ov.classList.add('kb-out'); clearTimeout(shT); shT = setTimeout(() => { ov.hidden = true; ov.classList.remove('kb-out'); sh.innerHTML = '' }, 200) };
+const hideSheet = () => { sh.onclick = sh.onpointerdown = null; if (ov.hidden) { sh.innerHTML = ''; return } ov.classList.add('kb-out'); clearTimeout(shT); shT = setTimeout(() => { ov.hidden = true; ov.classList.remove('kb-out'); sh.innerHTML = '' }, 200) };
 const close = () => { hideSheet(); if (sheetPushed) { sheetPushed = false; ignorePop = true; history.back() } };
 const openSheet = () => { clearTimeout(shT); ov.classList.remove('kb-out'); ov.hidden = false; if (!sheetPushed) { history.pushState({ k: 'sheet' }, ''); sheetPushed = true } };
 ov.addEventListener('click', e => { if (e.target === ov) close() });
@@ -1994,26 +1996,45 @@ function fitDaySheet(k, from) {
 function fitMenuSheet(back) {
   let list = menuOf(me).map(x => x.slice());
   const draw = () => {
-    sh.innerHTML = `<h3>やることボタンの設定</h3><p class="note">${NAMES[me]}のボタンです（${NAMES[other(me)]}のボタンは${NAMES[other(me)]}が決めます）。消しても、前の記録はそのまま残ります。</p>
-      <div class="mlist">${list.map(([n, em], i) => `<div class="mrow"><input class="me" data-i="${i}" data-f="e" value="${esc(em)}" aria-label="絵文字"><input data-i="${i}" data-f="n" value="${esc(n)}" maxlength="20" aria-label="名前"><button data-up="${i}" aria-label="上へ"${i ? '' : ' disabled'}>↑</button><button data-rm="${i}" aria-label="消す">×</button></div>`).join('')}</div>
+    sh.innerHTML = `<h3>やることボタンの設定</h3><p class="note">${NAMES[me]}のボタンです（${NAMES[other(me)]}のボタンは${NAMES[other(me)]}が決めます）。左の「≡」をつかんで上下にずらすと並べ替えできます。消しても、前の記録はそのまま残ります。</p>
+      <div class="mlist">${list.map(([n, em], i) => `<div class="mrow"><span class="grip" data-grip="${i}" aria-label="ドラッグで並べ替え">≡</span><input class="me" data-i="${i}" data-f="e" value="${esc(em)}" aria-label="絵文字"><input data-i="${i}" data-f="n" value="${esc(n)}" maxlength="20" aria-label="名前"><button data-rm="${i}" aria-label="消す">×</button></div>`).join('')}</div>
       <div class="mrow madd"><input class="me" id="mnE" placeholder="🏋️" aria-label="新しい絵文字"><input id="mnN" placeholder="例：スクワット" maxlength="20" aria-label="新しい名前"><button id="mnAdd" class="btn pri">追加</button></div>
       <p class="note">絵文字はなくてもOK。キーボードの絵文字から選べます。</p>
       <div class="acts"><button class="btn" id="mR">最初のボタンに戻す</button><button class="btn" id="mX">やめる</button><button class="btn pri" id="mOk" style="flex:1">保存</button></div>`;
   };
   const sync = () => sh.querySelectorAll('.mlist input').forEach(inp => { list[+inp.dataset.i][inp.dataset.f === 'e' ? 1 : 0] = inp.value.trim() });
   draw(); openSheet();
+  // 並べ替え：「≡」をつかんで指をすべらせ、線が出た所で離す（メニューの並べ替えと同じ感じ）
+  sh.onpointerdown = ev => {
+    const g = ev.target.closest('[data-grip]'); if (!g) return;
+    ev.preventDefault(); sync();
+    const box = sh.querySelector('.mlist'), row = g.closest('.mrow'), from = +g.dataset.grip, line = document.createElement('i');
+    line.className = 'appLine'; box.appendChild(line); row.classList.add('lift'); if (navigator.vibrate) navigator.vibrate(15);
+    let y0 = ev.clientY, to = from, raf = 0;
+    const place = y => {
+      row.style.transform = `translateY(${y - y0}px)`;
+      const others = [...box.querySelectorAll('.mrow')].filter(r => r !== row); to = 0;
+      others.forEach(r => { const b = r.getBoundingClientRect(); if (y > b.top + b.height / 2) to++ });
+      const lr = box.getBoundingClientRect();
+      line.style.top = (to < others.length ? others[to].getBoundingClientRect().top - lr.top - 3 + 7 : others[others.length - 1].getBoundingClientRect().bottom - lr.top + 3 + 7) + 'px';
+      cancelAnimationFrame(raf); const sr = sh.getBoundingClientRect(), sp = y < sr.top + 60 ? -8 : y > sr.bottom - 60 ? 8 : 0;
+      if (sp) raf = requestAnimationFrame(() => { const b4 = sh.scrollTop; sh.scrollTop += sp; y0 -= sh.scrollTop - b4; place(y) });
+    };
+    const mv = e => place(e.clientY);
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); cancelAnimationFrame(raf); if (to !== from) list.splice(to, 0, list.splice(from, 1)[0]); draw() };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); place(ev.clientY);
+  };
   sh.onclick = ev => {
     const t = ev.target;
-    if (t.dataset.up) { sync(); const i = +t.dataset.up; [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); return }
     if (t.dataset.rm) { sync(); list.splice(+t.dataset.rm, 1); draw(); return }
     if (t.id === 'mnAdd') { sync(); const n = $('mnN').value.trim(); if (!n) { $('mnN').focus(); return } if (!list.some(x => x[0] === n)) list.push([n, $('mnE').value.trim()]); draw(); $('mnN').focus(); return }
     if (t.id === 'mR') { list = DEF_MENU[me].map(x => x.slice()); draw(); return }
-    if (t.id === 'mX') { sh.onclick = null; back ? back() : close(); return }
+    if (t.id === 'mX') { sh.onclick = sh.onpointerdown = null; back ? back() : close(); return }
     if (t.id === 'mOk') {
       sync(); const seen = new Set(), out = list.filter(x => x[0] && !seen.has(x[0]) && seen.add(x[0])).map(([n, e]) => ({ n, e: [...e].slice(0, 4).join('') }));
       if (!out.length) { toast('ボタンを1つ以上にしてください'); return }
       setDoc(fitRef, { menu: { [me]: out } }, { merge: true }).catch(fail); toast('やることボタンを保存しました');
-      sh.onclick = null; setTimeout(() => back ? back() : close(), 60);
+      sh.onclick = sh.onpointerdown = null; setTimeout(() => back ? back() : close(), 60);
     }
   };
 }
