@@ -167,7 +167,7 @@ body[data-art] .artWin{display:block;height:42vh}
 .bT{display:grid;gap:1px;text-align:left;padding:7px 9px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 .bT small{font-size:11px;color:var(--sub);font-weight:700}.bT b{font-size:19px;font-weight:900;line-height:1.15}.bT b i{font-style:normal;font-size:11px;margin-left:2px;color:var(--sub)}.bT em{font-style:normal;font-size:11px;color:var(--sub);font-weight:700}
 .bT[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--sf))}.bT[aria-pressed=true] b{color:var(--ac)}
-.bSrc{margin:2px 0 4px}.bList .ib{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;padding:0;display:grid;place-items:center}.bList{margin-top:10px}.bList summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0}
+.bSrc{margin:2px 0 4px}.bRead{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0 4px}.bRead>div{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}.bRead span{color:var(--sub)}.bList .ib{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;padding:0;display:grid;place-items:center}.bList{margin-top:10px}.bList summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0}
 .bList>div>div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.bList>div>div>span{flex:1;display:grid;gap:2px;min-width:0}.bList b{font-size:13px}.bList small{font-size:11.5px;color:var(--sub);line-height:1.5}
 .fitChart{position:relative;height:148px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
 .fitChart .dt{position:absolute;bottom:0;font-size:10.5px;color:var(--sub);font-weight:700;opacity:.8}
@@ -609,7 +609,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
     <h4>からだの記録（体重・体脂肪など）</h4>
-    <ul><li><b>体重計に乗るだけ</b>で、体重・体脂肪率・除脂肪体重・骨量・基礎代謝などが自動で入ります（はじめに「体重計とつなぐ」の設定が1回いります）。届くまで、<b>数分〜1時間くらい</b>かかることがあります</li><li>四角い項目を押すと、その<b>グラフ</b>に切り替わります。項目の下の「±」は<b>1週間前とくらべた差</b>です。体脂肪量とBMIは、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつ何をはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます。ほかの人が乗ってしまったときなどは、🗑で消せます</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：体重計に乗るだけで、体重・体脂肪率・除脂肪体重・BMIが自動で入ります（はじめに「体重計とつなぐ」の設定が1回いります。届くまで数分〜1時間くらい）</li><li>四角い項目を押すと、その<b>グラフ</b>に切り替わります。項目の下の「±」は<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつ何をはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます。ほかの人が乗ってしまったときなどは、🗑で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
@@ -649,12 +649,14 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <p class="note">受け口のURLは合言葉入りなので、ここにはのせていません。佑介に聞いてください。ほかの人には教えないでください。</p>
   </div></details>
   <details><summary>体重計とつなぐ（最初に1回だけ）</summary><div class="bd">
-    <p style="margin:0">体重計 → FitDays → スマホの健康アプリ → くぼすけ、の順に自動で届きます。どれも無料です。設定に使う<b>アドレス</b>は、自分のスマホのくぼすけの「からだの記録」にある「<b>📋 体重計用のアドレスをコピー</b>」でコピーします（自分用のアドレスが出ます。ほかの人には教えないでください）。</p>
+    <p style="margin:0"><b>iPhone</b>は、体重計 → FitDays → ヘルスケア → くぼすけ、の順に自動で届きます。設定に使う<b>アドレス</b>は、くぼすけの「からだの記録」にある「<b>📋 体重計用のアドレスをコピー</b>」でコピーします（自分用のアドレスが出ます。ほかの人には教えないでください）。<b>Android</b>は、はかったあとにFitDaysの「共有」でくぼすけに送ります（下へ）。どれも無料です。</p>
     <h4>iPhone（うらら）</h4>
     <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>で、「ヘルスケア（Apple Health）」との連携をオンにして、体重・体脂肪率などを<b>すべて許可</b>します</li><li>「ショートカット」アプリで「<b>＋</b>」→「<b>ヘルスケアサンプルを検索</b>」を追加。種類を「<b>体重</b>」、並べ替えを「<b>開始日</b>」「<b>新しい順</b>」、「制限」をオンにして<b>1</b>にします</li><li>同じものをあと3つ追加して、種類を「<b>体脂肪率</b>」「<b>除脂肪体重</b>」「<b>ボディマス指数</b>」にします（並べ替えと制限は2と同じ）</li><li>「<b>URLの内容を取得</b>」を追加。URLは、くぼすけの「ヘルストレーニング」→「からだの記録」の「<b>📋 体重計用のアドレスをコピー</b>」でコピーしたものを貼り付けます。「方法」は<b>POST</b>、「本文を要求」は<b>JSON</b></li><li>JSONの「新規フィールドを追加」→「テキスト」で、次の5つを作ります。キー「<b>w</b>」の値は体重のサンプルを押して「<b>値</b>」、「<b>f</b>」は体脂肪率の「値」、「<b>l</b>」は除脂肪体重の「値」、「<b>bmi</b>」はボディマス指数の「値」、「<b>at</b>」は体重のサンプルの「<b>開始日</b>」</li><li>名前を「<b>体重計くぼすけ</b>」にして、一度▶︎で動かします。「許可しますか？」は「<b>常に許可</b>」</li><li>下の「<b>オートメーション</b>」→「＋」→「<b>時刻</b>」で、毎日 朝9時（はかったあとの時間）→「<b>すぐに実行</b>」→ ショートカット「体重計くぼすけ」。夜にもはかるなら、夜の時刻でもう1つ作ります</li></ol>
     <h4>Android（佑介）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>の「システム設定」→「<b>Samsung Health</b>」でつないで、体重・体脂肪などを<b>すべて許可</b>します（FitDaysにはヘルスコネクトの項目がないので、Samsung Healthを通します）</li><li><b>Samsung Health</b>の「設定」→「<b>ヘルスコネクト</b>」で、体重・体脂肪などの書き込みをオンにします。スマホの「設定」→「ヘルスコネクト」→「データとアクセス」に体重が入っていればOK</li><li>橋渡しアプリ「<b>HC Webhook</b>」を、GitHubのページ（Releases）からapkで入れます（Playストア版は有料なので使いません）</li><li>HC Webhookで「Grant Permissions」→ <b>Weight・Body Fat・Lean Body Mass・Bone Mass・Basal Metabolic Rate・Height</b> を許可します</li><li>くぼすけの「ヘルストレーニング」→「からだの記録」の「<b>📋 体重計用のアドレスをコピー</b>」を押します → HC Webhookの「<b>Webhook</b>」タブの「新しい Webhook URL」に貼り付けて「<b>Webhook の追加</b>」→「<b>Webhookをテスト</b>」で「テスト成功」ならOK（形式はJSONのまま）</li><li>同期は「<b>Interval（間隔）</b>」で<b>30分</b>にして保存し、「<b>Sync Now</b>」で一度送ります</li><li>スマホの「設定」→「アプリ」→「HC Webhook」→「バッテリー」を「<b>制限なし</b>」にします（止められないように）</li></ol>
-    <p class="note">うまくいくと、ヘルストレーニングの「からだの記録」に「最後に届いた：〇〇」と出ます。</p>
+    <p style="margin:0">設定はいりません。FitDaysの「共有」を使います。</p>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>くぼすけアプリは、<b>ホーム画面のくぼすけアイコン</b>（アプリとして入れたもの）を使います</li><li>体重計に乗って、FitDaysに結果が出たら「<b>共有</b>」を押します</li><li>出てきたアプリの中から「<b>くぼすけアプリ</b>」を選びます（はじめは「その他」や右にずらした所にあることがあります。長押しで「固定」すると、次から先頭に出ます）</li><li>くぼすけが開いて数字を読み取り、「<b>✅ 記録しました</b>」と出たら完了です</li></ol>
+    <p class="note">共有の中に「くぼすけアプリ」が出てこないときは、くぼすけを一度開き直してから1日待つか、ホーム画面のくぼすけアイコンを長押し →「削除（アンインストール）」→ Chromeでくぼすけのページを開いて「アプリをインストール」で入れ直してください（ログインや記録はそのまま残ります）。</p>
+    <p class="note">iPhoneでうまくいくと、ヘルストレーニングの「からだの記録」に「最後に届いた：〇〇」と出ます。</p>
   </div></details>
   <details><summary>Geminiの設定（最初に1回だけ）</summary><div class="bd">
     <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します（佑介が作って、うららに共有しています）</li><li>Geminiアプリで、右上の自分のアイコン →「Personal Intelligence」→「Instructions for Gemini」（Geminiへの指示）を開きます</li><li>「追加」を押して、下の「<b>この文をコピーする</b>」でコピーした文を貼り付けて保存します。前の文が入っているときは、消してから貼り付けてください</li><li><b>iPhoneの場合</b>は、ロック画面を長押し →「カスタマイズ」→「ロック画面」→ 時計の下の枠を押して、「Gemini」の「<b>マイクを開く</b>」を置いておくと、ワンタップで話しかけられます（iPhoneは「OK Google」では呼び出せません）</li></ol>
@@ -685,7 +687,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>立替メモに入らない（Gemini）</td><td>くぼすけアプリを開くと「登録できなかったものがあります」と出るので、「入れ直す」→ 直して「これで追加」。何も出ないときは佑介に伝えてください</td></tr>
       <tr><td>Siriで「家族アプリ」が動かない</td><td>ショートカットの名前が「家族アプリ」か確認します。似た名前のショートカットが動いたら、そちらの名前を変えてください。「1度だけ許可」を選んでしまったときは、ショートカットアプリで▶を押して「常に許可」を選び直します</td></tr>
       <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（「Siriの設定」の5と6）。5分以上たつと最初からやり直しです</td></tr>
-      <tr><td>体重計の記録が届かない</td><td>まずFitDaysに入っているか、次にスマホの健康アプリ（iPhoneは「ヘルスケア」、Androidは「ヘルスコネクト」）に入っているかを見ます。そこまで入っていれば、iPhoneはショートカット「体重計くぼすけ」を▶︎で動かす、AndroidはHC Webhookの「Sync Now」を押します。Androidで止まりがちなら、HC Webhookのバッテリーを「制限なし」に</td></tr>
+      <tr><td>体重計の記録が届かない</td><td>iPhone：まずFitDaysに入っているか、次に「ヘルスケア」に入っているかを見ます。そこまで入っていれば、ショートカット「体重計くぼすけ」を▶︎で動かします。Android：FitDaysの「共有」→「くぼすけアプリ」で送ります。共有の中にくぼすけが出ないときは、使い方ガイドの「体重計とつなぐ」のAndroidの下の説明へ</td></tr>
+      <tr><td>「読み取れませんでした」と出た</td><td>FitDaysの結果の画面で「共有」を押して出てくる画像（数字の一覧）を、そのまま送ってください。スクリーンショットを切り取ったものだと読めないことがあります。電波が弱いときも失敗するので、場所を変えてもう一度</td></tr>
       <tr><td>iPhoneのマイクで「文字にできませんでした」</td><td>電波を確かめて、もう一度話します。続くときはアプリを開き直してください</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
       <tr><td>どれでも直らない</td><td>佑介に伝えてください</td></tr>
@@ -854,7 +857,7 @@ onAuthStateChanged(auth, user => {
   if (!me) { $('deniedMsg').textContent = email + ' は登録されていません。佑介かうららのGoogleアカウントでログインしてください。'; screen('vDenied'); return }
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
-  screen('vMain'); setView(view); pushStatus().catch(() => {});
+  screen('vMain'); setView(view); pushStatus().catch(() => {}); bodyShare();
   fetchArt(user);
   unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
     items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1959,8 +1962,8 @@ function renderFit() {
     <p class="note" style="margin-top:6px;text-align:center">日付を押すと、自分の記録を付ける・直す・消すができます</p></div>` +
     `<div class="fitBox"><h3>最近の記録<small>相手の記録に👏を送れます</small></h3><div class="fitLog">${logH}</div></div>` +
     `<div class="fitBox fitWt"><h3>からだの記録<small>自分だけに表示</small><button class="btn" id="wAdd">体重を記録</button></h3>
-    <p class="note bSrc">${bl ? `⚖️ 体重計から自動で届きます（最後に届いた：${eD(bl.at)}）` : '⚖️ 体重計に乗るだけで入るようにできます。やり方は使い方ガイドの「体重計とつなぐ」へ'}</p>
-    <button class="btn" id="bUrl" style="width:100%;margin:0 0 6px">📋 体重計用のアドレスをコピー</button>
+    <p class="note bSrc">${/iPhone|iPad|iPod/.test(navigator.userAgent) ? (bl ? `⚖️ 体重計から自動で届きます（最後に届いた：${eD(bl.at)}）` : '⚖️ 体重計に乗るだけで入るようにできます。やり方は使い方ガイドの「体重計とつなぐ」へ') : `⚖️ FitDaysではかったら「共有」→「くぼすけアプリ」で全部の項目が入ります${bl ? `（最後に入った：${eD(bl.at)}）` : ''}`}</p>
+    ${/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<button class="btn" id="bUrl" style="width:100%;margin:0 0 6px">📋 体重計用のアドレスをコピー</button>' : ''}
     ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押した項目のグラフが出ます。「±」は1週間前とくらべた差です</p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
     <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
@@ -1979,7 +1982,7 @@ function drawW() {   // 体重のグラフ（線と点。いちばん上と下�
   const all = [...S.keys()], from = fitWR ? dkey(dayAdd(new Date(), -fitWR)) : '';
   const ks = all.filter(k => k >= from); if (!ks.length) { box.innerHTML = '<p class="note" style="padding-top:40px;text-align:center">この期間の記録はありません</p>'; return }
   const W = box.clientWidth || 300, H = 130, pad = 14, vs = ks.map(k => S.get(k));
-  const mn = { w: 1, f: 1, fm: 1, l: 1, bone: .2, bmr: 20, bmi: .4 }[M[0]] || 1;
+  const mn = { w: 1, f: 1, fm: 1, l: 1, bone: .2, bmr: 20, bmi: .4, vf: 1, mm: 1, sm: 1, mr: 1, sf: 1, bw: 1, pr: .5, age: 2 }[M[0]] || 1;
   let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < mn) { lo -= mn / 2; hi += mn / 2 }
   const t0 = +kday(fitWR ? from : ks[0]), t1 = Math.max(+kday(ks[ks.length - 1]), +new Date(new Date().toDateString()));
   const X = k => pad + (t1 > t0 ? (+kday(k) - t0) / (t1 - t0) : .5) * (W - pad * 2 - 40), Y = v => pad + (hi - v) / (hi - lo) * (H - pad * 2);
@@ -2007,7 +2010,9 @@ function drawW() {   // 体重のグラフ（線と点。いちばん上と下�
 }
 const wmd = k => +k.slice(5, 7) + '/' + +k.slice(8, 10);
 // からだの記録の項目：[id, 名前, 単位, 小数のけた]
-const BODY_M = [['w', '体重', 'kg', 1], ['f', '体脂肪率', '%', 1], ['fm', '体脂肪量', 'kg', 1], ['l', '除脂肪体重', 'kg', 1], ['bone', '骨量', 'kg', 1], ['bmr', '基礎代謝', 'kcal', 0], ['bmi', 'BMI', '', 1]];
+// （内臓脂肪〜体内年齢は、FitDaysの「共有」で送ったときだけ入る）
+const BODY_M = [['w', '体重', 'kg', 1], ['f', '体脂肪率', '%', 1], ['fm', '体脂肪量', 'kg', 1], ['vf', '内臓脂肪', '', 1], ['mm', '筋肉量', 'kg', 1], ['sm', '骨格筋率', '%', 1], ['mr', '筋肉率', '%', 1],
+  ['l', '除脂肪体重', 'kg', 1], ['sf', '皮下脂肪', '%', 1], ['bw', '体水分率', '%', 1], ['bone', '骨量', 'kg', 1], ['pr', 'タンパク質', '%', 1], ['bmr', '基礎代謝', 'kcal', 0], ['age', '体内年齢', '歳', 0], ['bmi', 'BMI', '', 1]];
 function bodyVal(e, id) {   // 1回分の記録から項目の値（体脂肪量・BMIは計算でも出す）
   if (!e) return null;
   if (id === 'fm') return e.w != null && e.f != null ? e.w * e.f / 100 : null;
@@ -2026,7 +2031,7 @@ async function copyBodyUrl() {   // 体重計用のアドレス（合言葉入�
     const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/body-url', { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
     const j = r.ok ? await r.json() : {};
     if (!j.url) throw 0;
-    try { await navigator.clipboard.writeText(j.url); toast('📋 ' + NAMES[me] + '用のアドレスをコピーしました。HC Webhook（iPhoneはショートカット）に貼り付けてください') }
+    try { await navigator.clipboard.writeText(j.url); toast('📋 ' + NAMES[me] + '用のアドレスをコピーしました。ショートカットの「URLの内容を取得」に貼り付けてください') }
     catch (e) { sh.innerHTML = `<h3>体重計用のアドレス</h3><p class="note">下の文字を長押しして、全部コピーしてください。ほかの人には教えないでください。</p><textarea readonly rows="4" style="width:100%">${esc(j.url)}</textarea><div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`; openSheet(); $('bX').onclick = close }
   } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください') }
 }
@@ -2037,7 +2042,50 @@ function bodyDelSheet(k) {
     <div class="acts"><button class="btn" id="bX" style="flex:1">やめる</button><button class="btn warn" id="bOk" style="flex:1">消す</button></div>`;
   openSheet();
   $('bX').onclick = close;
-  $('bOk').onclick = () => { setDoc(bodyRef, { [me]: { [k]: deleteField() } }, { merge: true }).catch(fail); close(); toast('記録を消しました') };
+  $('bOk').onclick = () => { bodyDel([k]); close(); toast('記録を消しました') };
+}
+function bodyDel(keys) {   // 体重計の記録を消す。グラフに入っているその日の体重も、残りの記録に合わせて直す（手で入れた体重はそのまま）
+  const mine = body[me] || {}, fw = {}, days = new Set();
+  keys.forEach(k => { const e = mine[k]; if (e && e.w != null) days.add(dkey(new Date(e.t))) });
+  days.forEach(d => {
+    const cur = (fit.w[me] || {})[d]; if (cur == null) return;
+    if (!keys.some(k => mine[k] && mine[k].w != null && dkey(new Date(mine[k].t)) === d && Math.abs(+mine[k].w - +cur) < .05)) return;   // 手で入れた体重
+    const rest = Object.entries(mine).filter(([k, e]) => !keys.includes(k) && e && e.w != null && e.t && dkey(new Date(e.t)) === d).sort((a, b) => b[1].t - a[1].t)[0];
+    fw[d] = rest ? +rest[1].w : deleteField();
+  });
+  setDoc(bodyRef, { [me]: Object.fromEntries(keys.map(k => [k, deleteField()])) }, { merge: true }).catch(fail);
+  if (Object.keys(fw).length) setDoc(fitRef, { w: { [me]: fw } }, { merge: true }).catch(fail);
+}
+/* ===== FitDaysの「共有」→ くぼすけ：画像の数字をくぼすけ本体（AI）で読み取って記録する ===== */
+async function bodyShare() {
+  if (!/[?&]share=body/.test(location.search)) return;
+  history.replaceState(history.state, '', location.pathname);
+  let blob = null;
+  try { const c = await caches.open('share-kubosuke'), u = new URL('shared-body-img', location.href).href; const r = await c.match(u); if (r) { blob = await r.blob(); await c.delete(u) } } catch (e) {}
+  if (!blob) { toast('画像を受け取れませんでした。もう一度「共有」からくぼすけを選んでください'); return }
+  setView('fit');
+  sh.innerHTML = `<h3>⚖️ 体重計の記録を読み取っています…</h3><p class="note">数秒〜20秒ほどかかります。画像は数字を読むだけで、どこにも保存しません。</p>`; openSheet();
+  try {
+    // 文字が読める大きさのまま、小さくしてから送る
+    const bmp = await createImageBitmap(blob), sc = Math.min(1, 900 / bmp.width), cv = document.createElement('canvas');
+    cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc); cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    const img = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88));
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/body-img', { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'content-type': 'image/jpeg' }, body: img });
+    const j = await r.json().catch(() => ({}));
+    if (!j.ok) throw j;
+    const v = j.vals || {}, at = j.at ? new Date(j.at) : null;
+    const rows = BODY_M.filter(m => v[m[0]] != null).map(([id, nm, u, dg]) => `<div><span>${nm}</span><b>${(+v[id]).toFixed(dg)}${u}</b></div>`).join('');
+    sh.innerHTML = `<h3>✅ 記録しました</h3><p class="note">${at ? `${at.getMonth() + 1}/${at.getDate()}（${WDS[at.getDay()]}）${at.getHours()}:${String(at.getMinutes()).padStart(2, '0')} にはかった分` : '今はかった分'}です。数字がちがうときは「取り消す」を押してください。</p>
+      <div class="bRead">${rows}</div>
+      <div class="acts"><button class="btn warn" id="bUn">取り消す</button><button class="btn pri" id="bX" style="flex:1">OK</button></div>`;
+    $('bX').onclick = close;
+    $('bUn').onclick = () => { if (j.keys && j.keys.length) bodyDel(j.keys); close(); toast('取り消しました') };
+    fitM = 'w'; render();
+  } catch (e) {
+    console.error(e);
+    sh.innerHTML = `<h3>読み取れませんでした</h3><p class="note">${e && e.error === 'login' ? 'ログインが切れているようです。くぼすけを開き直してから、もう一度ためしてください。' : e && e.error === 'read' ? '画像から体重が見つかりませんでした。FitDaysの「共有」で出てくる画像（数字の一覧）をそのまま送ってください。' : '電波を確かめて、FitDaysの「共有」からもう一度ためしてください。'}</p><div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+    $('bX').onclick = close;
+  }
 }
 addEventListener('resize', () => { if (view === 'fit') drawW() });
 // メニューの名前は1行におさめる（はみ出すときだけ、文字を小さくする）
