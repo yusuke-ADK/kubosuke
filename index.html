@@ -718,7 +718,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 <script src="themes.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
-import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, deleteDoc, getDoc, query, orderBy, limit, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
 /* ===== 設定 ===== */
@@ -1746,14 +1746,9 @@ function showAlerts() {
 }
 
 /* ===== 立替メモ（声で追加。立替メモ用のFirebaseに書き込む） ===== */
-const PAIR_CFG = { apiKey: 'AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU', authDomain: 'pair-app-61a15.firebaseapp.com', projectId: 'pair-app-61a15', storageBucket: 'pair-app-61a15.firebasestorage.app', messagingSenderId: '547054744435', appId: '1:547054744435:web:8988a8932afaf118e10b06' };
-let pairP = null;
-function pair() {
-  if (!pairP) pairP = (async () => { const app = initializeApp(PAIR_CFG, 'pair'); await signInAnonymously(getAuth(app)); return initializeFirestore(app, {}) })();
-  return pairP;
-}
-const TK_DEF = ['食費', '外食代', '日用品', '家賃', '光熱水費', '交通費', '娯楽・レジャー', '旅行', 'その他'];
-async function tkCats() { try { const db2 = await pair(); const d = await getDoc(doc(db2, 'settings/categories')); const l = d.exists() && d.data().list; return (l && l.length ? l : TK_DEF).filter(c => c && c !== '指定なし') } catch (e) { return TK_DEF } }
+// 立替メモの置き場所（くぼすけのFirebaseの中。2026-12 に前の pair-app から引っ越し）
+const TK_PATH = SPACE + '/tk_';
+async function tkCats() { try { const d = await getDoc(doc(db, TK_PATH + 'settings/categories')); const l = d.exists() && d.data().list; return (l && l.length ? l : TK_DEF).filter(c => c && c !== '指定なし') } catch (e) { return TK_DEF } }
 const KNUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
 function yenOf(t) {
   let m = t.match(/(\d[\d,]*)\s*円/); if (m) return { n: +m[1].replace(/,/g, ''), s: m[0] };
@@ -1827,7 +1822,7 @@ async function openTk(text, onDone) {
     const data = { payer, category, memo, amount, title: memo ? `${category}（${memo}）` : category, splitType: split, ratioY: 1, ratioU: 1, personalItems: [], date: date.replace(/-/g, '/'), rawDate: date, createdAt: Date.now() };
     $('tO').disabled = true;
     try {
-      const db2 = await pair(), ref = doc(collection(db2, 'transactions')); await setDoc(ref, data); close();
+      const ref = doc(collection(db, TK_PATH + 'transactions')); await setDoc(ref, data); close();
       const msg = `立替メモに追加しました：${+date.slice(5, 7)}/${+date.slice(8)} ${payer === 'ゆうすけ' ? '佑介' : 'うらら'}が払った ${amount.toLocaleString()}円 ${category}${memo ? '（' + memo + '）' : ''} ${split === 'PAY_ALL' ? '全額立て替え' : '折半'}`;
       $('heard').textContent = msg; toast('立替メモに追加しました', () => deleteDoc(ref).catch(fail)); if (onDone) onDone();
     } catch (e) { $('tO').disabled = false; fail(e) }

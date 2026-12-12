@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800;900&display=swap">
 
   <!-- Firebase (SDK) -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-auth-compat.js"></script>
 
   <style>
     :root {
@@ -1942,36 +1942,74 @@
   <div class="app-footer" id="appFooter"></div>
 
   <script>
+    // 立替メモの記録は、くぼすけのFirebase（kubosuke-app）の spaces/kubosuke/tk_〜 にある。
+    // 2人のGoogleログインだけで読み書きできる（くぼすけアプリでログインしていれば、そのまま使える）
     const firebaseConfig = {
-      apiKey: "AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU",
-      authDomain: "pair-app-61a15.firebaseapp.com",
-      databaseURL: "https://pair-app-61a15-default-rtdb.firebaseio.com",
-      projectId: "pair-app-61a15",
-      storageBucket: "pair-app-61a15.firebasestorage.app",
-      messagingSenderId: "547054744435",
-      appId: "1:547054744435:web:8988a8932afaf118e10b06"
+      apiKey: "AIzaSyDds2pgCDFnYpuHYNx1_zAIrmSHYM69OdY",
+      authDomain: "kubosuke-app.firebaseapp.com",
+      projectId: "kubosuke-app",
+      storageBucket: "kubosuke-app.firebasestorage.app",
+      messagingSenderId: "229140343149",
+      appId: "1:229140343149:web:ded3bcf333590a45b5d264"
     };
-
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
+    const TK_PATH = 'spaces/kubosuke/tk_';
+    const tkCol = name => db.collection(TK_PATH + name);
 
     // オフライン時もデータを見たり記録したりできるようにする（電波が悪い場所でも記録だけはできて、復帰時に自動同期される）
     db.enablePersistence({ synchronizeTabs: true }).catch((err) => {
-      if (err.code === 'failed-precondition') {
-        // 複数タブで開いている場合など、1タブでしか有効化できない
-        console.warn('オフライン保存は他のタブで有効化されています:', err.code);
-      } else if (err.code === 'unimplemented') {
-        // このブラウザはオフライン保存に対応していない
-        console.warn('このブラウザはオフライン保存に対応していません:', err.code);
-      } else {
-        console.error('オフライン保存の有効化に失敗しました:', err);
-      }
+      console.warn('オフライン保存を使えませんでした:', err.code || err);
     });
 
-    // 匿名サインイン（これが通らないとFirestoreにアクセスできないようにする）
-    firebase.auth().signInAnonymously().catch((error) => {
-      console.error("サインイン失敗:", error.code, error.message);
-    });
+    // 2人かどうか：メールアドレスを暗号のような文字（SHA-256）に変えて比べる（くぼすけアプリと同じ）
+    const MEMBER_HASH = { 'a3bfed54001a2defc9edaf464af728578863a9cee0d67aee8ba0302f91cd5281': 'y', 'a9b32d39e97843c53f717524cfb6ae9e93381377520d38e677ea8b6e20bbfdd1': 'u' };
+    async function memberOf(email) {
+      if (!email || !crypto.subtle) return null;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kubosuke:' + email.toLowerCase()));
+      return MEMBER_HASH[[...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')] || null;
+    }
+    function showLoginNeeded(msg) {
+      let el = document.getElementById('tkLoginNeed');
+      if (!el) {
+        el = document.createElement('div'); el.id = 'tkLoginNeed'; el.className = 'kbdlg-wrap';
+        el.innerHTML = '<div class="kbdlg"><p class="kbdlg-msg"></p><div class="kbdlg-acts"><a class="kbdlg-btn kbdlg-ok" href="../" style="display:grid;place-items:center;text-decoration:none">くぼすけアプリを開く</a></div></div>';
+        document.body.appendChild(el);
+      }
+      el.querySelector('.kbdlg-msg').textContent = msg;
+    }
+
+    /* ===== 引っ越し（1回だけ）：前の立替メモの場所（pair-app）から、くぼすけのFirebaseへ記録を写す =====
+       写すだけで、前の場所の記録は消さない。どちらかのスマホで1回成功すれば、もう動かない */
+    const PAIR_OLD = { apiKey: 'AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU', authDomain: 'pair-app-61a15.firebaseapp.com', projectId: 'pair-app-61a15', appId: '1:547054744435:web:8988a8932afaf118e10b06' };
+    async function tkMove() {
+      const mark = db.doc('spaces/kubosuke/meta/tkMove');
+      const m = await mark.get({ source: 'server' }).catch(() => null);
+      if (!m || m.exists) return;   // 電波がないとき・引っ越しずみ
+      showSyncBanner('立替メモを新しい場所へ引っ越しています…（すぐ終わります）');
+      try {
+        const old = firebase.apps.find(a => a.name === 'pairOld') || firebase.initializeApp(PAIR_OLD, 'pairOld');
+        await old.auth().signInAnonymously();
+        const odb = old.firestore(), n = {};
+        for (const c of ['transactions', 'settledGroups', 'fixedCosts', 'settings']) {
+          const snap = await odb.collection(c).get();
+          const have = new Set((await tkCol(c).get({ source: 'server' })).docs.map(d => d.id));
+          let batch = db.batch(), k = 0; n[c] = snap.size;
+          for (const d of snap.docs) {
+            if (have.has(d.id)) continue;
+            batch.set(tkCol(c).doc(d.id), d.data());
+            if (++k % 400 === 0) { await batch.commit(); batch = db.batch() }
+          }
+          if (k % 400) await batch.commit();
+        }
+        await mark.set({ at: Date.now(), n });
+        await old.auth().signOut().catch(() => {});
+        hideSyncBanner();
+      } catch (e) {
+        console.error('引っ越しに失敗:', e);
+        showSyncBanner('立替メモの引っ越しが、まだ終わっていません。電波のよい所で開き直してください');
+      }
+    }
 
     // 「指定なし」：項目を決めたくない時の既定カテゴリー（削除・名前変更不可、フォームの初期値）
     const NONE_CATEGORY = "指定なし";
@@ -2862,7 +2900,7 @@
     }
 
     function initRealtimeSync() {
-      db.collection('transactions').onSnapshot(snapshot => {
+      tkCol('transactions').onSnapshot(snapshot => {
         transactions = [];
         snapshot.forEach(doc => transactions.push({ id: doc.id, ...doc.data() }));
         updateView();
@@ -2872,7 +2910,7 @@
         showSyncBanner('同期エラーが発生しています。最新の内容が反映されていない可能性があります');
       });
 
-      db.collection('settledGroups').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+      tkCol('settledGroups').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
         settledGroups = [];
         snapshot.forEach(doc => settledGroups.push({ id: doc.id, ...doc.data() }));
         updateView();
@@ -2882,14 +2920,14 @@
         showSyncBanner('同期エラーが発生しています。最新の内容が反映されていない可能性があります');
       });
 
-      db.collection('settings').doc('categories').onSnapshot(doc => {
+      tkCol('settings').doc('categories').onSnapshot(doc => {
         const data = doc.exists ? doc.data() : {};
         let list = data.list ? data.list : defaultCategories;
         // 既存データに「指定なし」が無い場合は先頭に追加して保存する（1回だけ。保存後は含まれるので再実行されない）
         if (!list.includes(NONE_CATEGORY)) {
           list = [NONE_CATEGORY, ...list];
           if (doc.exists) {
-            db.collection('settings').doc('categories').set({ list: list }, { merge: true });
+            tkCol('settings').doc('categories').set({ list: list }, { merge: true });
           }
         }
         categories = list;
@@ -2899,7 +2937,7 @@
           quickCategories = defaultQuickCategories;
         }
         if (!doc.exists) {
-          db.collection('settings').doc('categories').set({ list: defaultCategories, quickList: defaultQuickCategories });
+          tkCol('settings').doc('categories').set({ list: defaultCategories, quickList: defaultQuickCategories });
         }
         updateCategorySelect();
         renderQuickCategoryButtons();
@@ -2916,7 +2954,7 @@
         showSyncBanner('同期エラーが発生しています。最新の内容が反映されていない可能性があります');
       });
 
-      db.collection('fixedCosts').onSnapshot(snapshot => {
+      tkCol('fixedCosts').onSnapshot(snapshot => {
         templates = [];
         snapshot.forEach(doc => templates.push({ id: doc.id, ...doc.data() }));
         templates.sort((a, b) => (a.order ?? a.createdAt) - (b.order ?? b.createdAt));
@@ -3159,7 +3197,7 @@
         const [moved] = newCategories.splice(fromIndex, 1);
         newCategories.splice(toIndex, 0, moved);
         categories = newCategories;
-        await db.collection('settings').doc('categories').set({ list: newCategories }, { merge: true });
+        await tkCol('settings').doc('categories').set({ list: newCategories }, { merge: true });
       });
     }
 
@@ -3169,7 +3207,7 @@
       if (!name) return;
       if (categories.includes(name)) return kbAlert('すでに存在する項目です');
       const newCategories = [...categories, name];
-      await db.collection('settings').doc('categories').set({ list: newCategories }, { merge: true });
+      await tkCol('settings').doc('categories').set({ list: newCategories }, { merge: true });
       input.value = '';
     }
     async function deleteCategory(index) {
@@ -3179,7 +3217,7 @@
       if (await kbConfirm(`「${target}」を削除しますか？`)) {
         const newCategories = categories.filter((_, i) => i !== index);
         const newQuickList = quickCategories.filter(c => c !== target);
-        await db.collection('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
+        await tkCol('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
       }
     }
 
@@ -3196,7 +3234,7 @@
       const newCategories = [...categories];
       newCategories[index] = newName;
       const newQuickList = quickCategories.map(c => c === oldName ? newName : c);
-      await db.collection('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
+      await tkCol('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
     }
 
     /* ワンタッチボタン（クイックカテゴリー）の設定切り替え。最大3つまで */
@@ -3212,7 +3250,7 @@
         newQuickList = [...quickCategories, cat];
       }
       quickCategories = newQuickList;
-      await db.collection('settings').doc('categories').set({ quickList: newQuickList }, { merge: true });
+      await tkCol('settings').doc('categories').set({ quickList: newQuickList }, { merge: true });
       renderCategoryModalList();
     }
 
@@ -3248,7 +3286,7 @@
 
         const formattedDate = dateVal.replace(/-/g, '/');
 
-        await db.collection('transactions').add({
+        await tkCol('transactions').add({
           payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
           date: formattedDate, rawDate: dateVal, createdAt: Date.now()
         });
@@ -3397,7 +3435,7 @@
 
         if (editModalMode === 'copy') {
           // コピーして追加：新しい記録として登録する
-          await db.collection('transactions').add({
+          await tkCol('transactions').add({
             payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
             date: formattedDate, rawDate: dateVal, createdAt: Date.now()
           });
@@ -3415,7 +3453,7 @@
             return kbAlert('保存に失敗しました。もう一度お試しください。');
           }
         } else {
-          await db.collection('transactions').doc(id).update({
+          await tkCol('transactions').doc(id).update({
             payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
             date: formattedDate, rawDate: dateVal
           });
@@ -3615,7 +3653,7 @@
     }
 
     async function updateSettledItem(gid, idx, changes) {
-      const ref = db.collection('settledGroups').doc(gid);
+      const ref = tkCol('settledGroups').doc(gid);
       await db.runTransaction(async (tx) => {
         const snap = await tx.get(ref);
         if (!snap.exists) throw new Error('精算履歴が見つかりません');
@@ -3635,7 +3673,7 @@
         : 'この記録を精算済みの履歴から削除しますか？\n\nこの精算の金額も再計算されます。（復元はできません）';
       if (!await kbConfirm(msg)) return;
       try {
-        const ref = db.collection('settledGroups').doc(gid);
+        const ref = tkCol('settledGroups').doc(gid);
         await db.runTransaction(async (tx) => {
           const snap = await tx.get(ref);
           if (!snap.exists) return;
@@ -3656,7 +3694,7 @@
 
     async function deleteTransaction(id) {
       if (await kbConfirm('この記録を削除しますか？')) {
-        await db.collection('transactions').doc(id).delete();
+        await tkCol('transactions').doc(id).delete();
       }
     }
 
@@ -3774,7 +3812,7 @@
 
         const formattedDate = dateVal.replace(/-/g, '/');
 
-        await db.collection('transactions').add({
+        await tkCol('transactions').add({
           payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
           date: formattedDate, rawDate: dateVal, createdAt: Date.now()
         });
@@ -3844,7 +3882,7 @@
 
         const batch = db.batch();
         templates.forEach((t, idx) => {
-          const ref = db.collection('fixedCosts').doc(t.id);
+          const ref = tkCol('fixedCosts').doc(t.id);
           batch.update(ref, { order: idx });
         });
         await batch.commit();
@@ -3876,7 +3914,7 @@
 
       const nextOrder = templates.length > 0 ? (templates[templates.length - 1].order ?? Date.now()) + 1 : Date.now();
 
-      await db.collection('fixedCosts').add({
+      await tkCol('fixedCosts').add({
         payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
         createdAt: Date.now(), order: nextOrder
       });
@@ -3942,7 +3980,7 @@
         return kbAlert(`個人分の合計（${personalTotal.toLocaleString()}円）が目安の金額（${amount.toLocaleString()}円）を超えています。`);
       }
 
-      await db.collection('fixedCosts').doc(id).update({
+      await tkCol('fixedCosts').doc(id).update({
         payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems
       });
 
@@ -3951,7 +3989,7 @@
 
     async function deleteTemplate(id) {
       if (await kbConfirm('このテンプレートを削除しますか？')) {
-        await db.collection('fixedCosts').doc(id).delete();
+        await tkCol('fixedCosts').doc(id).delete();
       }
     }
 
@@ -3959,7 +3997,7 @@
     async function deleteSettledGroup(id, event) {
       event.stopPropagation();
       if (await kbConfirm('この精算履歴を削除しますか？（復元はできません）')) {
-        await db.collection('settledGroups').doc(id).delete();
+        await tkCol('settledGroups').doc(id).delete();
       }
     }
 
@@ -4010,7 +4048,7 @@
           const itemsToSave = [...transactions].sort((a, b) => a.createdAt - b.createdAt);
           const count = itemsToSave.length;
 
-          await db.collection('settledGroups').add({
+          await tkCol('settledGroups').add({
             date: settledDate,
             items: itemsToSave,
             summaryText: summaryText,
@@ -4019,7 +4057,7 @@
 
           const batch = db.batch();
           transactions.forEach(t => {
-            const ref = db.collection('transactions').doc(t.id);
+            const ref = tkCol('transactions').doc(t.id);
             batch.delete(ref);
           });
           await batch.commit();
@@ -4543,7 +4581,7 @@
       const footer = document.getElementById('appFooter');
       if (!footer) return;
       try {
-        const res = await fetch('https://api.github.com/repos/yusuke-ADK/pair-app/commits?path=index.html&per_page=1');
+        const res = await fetch('https://api.github.com/repos/yusuke-ADK/kubosuke/commits?path=tatekae/index.html&per_page=1');
         if (!res.ok) throw new Error('GitHub API error');
         const data = await res.json();
         if (data && data[0] && data[0].commit && data[0].commit.committer) {
@@ -4565,10 +4603,15 @@
     loadLastUpdated();
 
     // サインインが完了してからデータの読み込みを開始する
-    firebase.auth().onAuthStateChanged((user) => {
-      if (user) {
-        initRealtimeSync();
-      }
+    // くぼすけアプリと同じGoogleログイン。2人のどちらかなら、引っ越し（1回だけ）をしてから記録を読みこむ
+    let tkStarted = false;
+    firebase.auth().onAuthStateChanged(async (user) => {
+      if (!user) { showLoginNeeded('立替メモを見るには、くぼすけアプリでGoogleログインしてください。ログインしたら、もう一度ここを開きます。'); return; }
+      if (!(await memberOf(user.email || ''))) { showLoginNeeded('このアカウントでは使えません。くぼすけアプリで、佑介かうららのGoogleアカウントでログインし直してください。'); return; }
+      const el = document.getElementById('tkLoginNeed'); if (el) el.remove();
+      if (tkStarted) return; tkStarted = true;
+      await tkMove();
+      initRealtimeSync();
     });
   </script>
 </body>
