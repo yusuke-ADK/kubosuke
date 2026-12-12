@@ -1,0 +1,15 @@
+# 合体の前に、見た目の部品の名前（CSSのクラス名）がぶつかっていないかを自動で調べる（無料）
+name: 部品の名前のぶつかりチェック
+on:
+  pull_request:
+    paths: ['index.html', 'tatekae/index.html']
+permissions:
+  contents: read
+jobs:
+  css-names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/check_css_names.py "origin/${{ github.base_ref }}"
