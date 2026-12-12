@@ -1318,7 +1318,7 @@ function addRemText(text) {
   if (!r) return { ok: false, msg: 'いつ・何をお知らせするか読み取れませんでした' };
   if (!r.found) return { ok: false, msg: `「${r.title}」をいつお知らせするか聞き取れませんでした。「明日の朝8時に${r.title}」のように、日時も一緒に話してください` };
   if (rems.some(x => x.title === r.title && x.at === r.at)) return { ok: false, msg: '同じリマインドがもう登録されています' };
-  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true }, by: me, created: Date.now(), fired: false });
   const ref = doc(remCol);
   setDoc(ref, data).catch(fail);
   const msg = '登録しました：' + full(r.at) + (r.repeat ? '（' + repLabel(r.repeat, r.at) + '）' : '') + ' ' + r.title;
@@ -1330,7 +1330,7 @@ $('rForm').onsubmit = e => {
   const r = parseRem($('rIn').value);
   if (!r) { toast('いつ・何をお知らせするか読み取れませんでした'); return }
   if (rems.some(x => x.title === r.title && x.at === r.at)) { toast('同じリマインドがもう登録されています'); return }
-  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true }, by: me, created: Date.now(), fired: false });
   const ref = doc(remCol);
   setDoc(ref, data).catch(fail);
   $('rIn').value = ''; $('rprev').hidden = true;
@@ -1426,7 +1426,7 @@ function remForm(r, seed) {
   const isNew = !r;
   if (!r) {
     let at = seed && seed.at; if (!at) { const d = new Date(Date.now() + 3600000); d.setMinutes(0, 0, 0); at = d.getTime() }
-    r = { title: (seed && seed.title) || '', at, repeat: (seed && seed.repeat) || null, to: (seed && seed.to) || 'both', alerts: seed && seed.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], app: true, ch: { line: true, echo: false, app: false } };
+    r = { title: (seed && seed.title) || '', at, repeat: (seed && seed.repeat) || null, to: (seed && seed.to) || 'both', alerts: seed && seed.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], app: true, ch: { line: true } };
   }
   const st = { rep: repToUi(r.repeat), al: alertsOf(r).map(a => ({ ...a })), line: !(r.ch && r.ch.line === false), app: r.app !== false, to: r.to || 'both' };
   if (r.until) st.rep.until = ymd(r.until);
