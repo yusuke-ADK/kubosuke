@@ -163,10 +163,10 @@ body[data-art] .artWin{display:block;height:42vh}
 .sh textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;color:var(--ink);resize:vertical}
 .fitLog .ib[disabled]{opacity:1}
 .fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
-.bTs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:6px}
-.bT{display:grid;gap:1px;text-align:left;padding:7px 9px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
-.bT small{font-size:11px;color:var(--sub);font-weight:700}.bT b{font-size:19px;font-weight:900;line-height:1.15}.bT b i{font-style:normal;font-size:11px;margin-left:2px;color:var(--sub)}.bT em{font-style:normal;font-size:11px;color:var(--sub);font-weight:700}
-.bT[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--sf))}.bT[aria-pressed=true] b{color:var(--ac)}
+.bTs{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;margin-top:6px;border-top:1px solid var(--line)}
+.bT{display:flex;align-items:baseline;gap:4px;text-align:left;padding:6px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;min-width:0}
+.bT small{flex:1;font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bT b{font-size:14px;font-weight:900;white-space:nowrap}.bT b i{font-style:normal;font-size:10.5px;margin-left:1px;color:var(--sub);font-weight:700}.bT em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:700;min-width:2.6em;text-align:right;white-space:nowrap}
+.bT[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 14%,var(--sf));border-radius:6px}.bT[aria-pressed=true] small,.bT[aria-pressed=true] b{color:var(--ac)}
 .bSrc{margin:2px 0 4px}.bRead{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0 4px}.bRead>div{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}.bRead span{color:var(--sub)}.bList .ib{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;padding:0;display:grid;place-items:center}.bList{margin-top:10px}.bList summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0}
 .bList>div>div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.bList>div>div>span{flex:1;display:grid;gap:2px;min-width:0}.bList b{font-size:13px}.bList small{font-size:11.5px;color:var(--sub);line-height:1.5}
 .fitChart{position:relative;height:148px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
@@ -609,7 +609,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
     <h4>からだの記録（体重・体脂肪など）</h4>
-    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：体重計に乗るだけで、体重・体脂肪率・除脂肪体重・BMIが自動で入ります（はじめに「体重計とつなぐ」の設定が1回いります。届くまで数分〜1時間くらい）</li><li>四角い項目を押すと、その<b>グラフ</b>に切り替わります。項目の下の「±」は<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつ何をはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます。ほかの人が乗ってしまったときなどは、🗑で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：体重計に乗るだけで、体重・体脂肪率・除脂肪体重・BMIが自動で入ります（はじめに「体重計とつなぐ」の設定が1回いります。届くまで数分〜1時間くらい）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつ何をはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます。ほかの人が乗ってしまったときなどは、🗑で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
@@ -1950,7 +1950,7 @@ function renderFit() {
   const tiles = BODY_M.map(([id, nm, u, dg]) => { const q = bodySeries(id); if (!q.length) return '';
     const [k, v] = q[q.length - 1], ago = q.filter(x => x[0] <= dkey(dayAdd(kday(k), -7))).pop();
     const d = ago ? Math.round((v - ago[1]) * 10 ** dg) / 10 ** dg : null;
-    return `<button class="bT" data-bm="${id}" aria-pressed="${id === fitM}"><small>${nm}</small><b>${v.toFixed(dg)}<i>${u}</i></b>${d != null ? `<em>${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toFixed(dg)}</em>` : ''}</button>` }).join('');
+    return `<button class="bT" data-bm="${id}" aria-pressed="${id === fitM}"><small>${nm}</small><b>${v.toFixed(dg)}<i>${u}</i></b><em>${d != null ? `${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toFixed(dg)}` : ''}</em></button>` }).join('');
   const bl = (body.last || {})[me], ents = Object.entries(body[me] || {}).filter(([, e]) => e && e.t).sort((a, b) => b[1].t - a[1].t);
   const eTx = e => BODY_M.filter(m => m[0] !== 'fm').map(([id, nm, u, dg]) => { const v = bodyVal(e, id); return v == null ? '' : `${nm} ${v.toFixed(dg)}${u}` }).filter(Boolean).join('・');
   const eD = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}（${WDS[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` };
@@ -1964,7 +1964,7 @@ function renderFit() {
     `<div class="fitBox fitWt"><h3>からだの記録<small>自分だけに表示</small><button class="btn" id="wAdd">体重を記録</button></h3>
     <p class="note bSrc">${/iPhone|iPad|iPod/.test(navigator.userAgent) ? (bl ? `⚖️ 体重計から自動で届きます（最後に届いた：${eD(bl.at)}）` : '⚖️ 体重計に乗るだけで入るようにできます。やり方は使い方ガイドの「体重計とつなぐ」へ') : `⚖️ FitDaysではかったら「共有」→「くぼすけアプリ」で全部の項目が入ります${bl ? `（最後に入った：${eD(bl.at)}）` : ''}`}</p>
     ${/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<button class="btn" id="bUrl" style="width:100%;margin:0 0 6px">📋 体重計用のアドレスをコピー</button>' : ''}
-    ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押した項目のグラフが出ます。「±」は1週間前とくらべた差です</p>
+    ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">項目を押すと、下にその項目のグラフが出ます。右のはしの数字は1週間前とくらべた差です</p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
     <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
     ${ents.length ? `<details class="bList"${bodyAll || bodyOpen ? ' open' : ''}><summary>体重計の記録の一覧（${ents.length}回）</summary><div>${listH}</div>${ents.length > 10 && !bodyAll ? '<button class="btn" id="bMore" style="width:100%;margin-top:6px">ぜんぶ見る</button>' : ''}</details>` : ''}</div>` +
