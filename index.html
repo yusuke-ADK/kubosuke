@@ -164,11 +164,16 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitLog .ib[disabled]{opacity:1}
 .fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
 .bTs{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;margin-top:6px;border-top:1px solid var(--line)}
-.bT{display:flex;align-items:baseline;gap:4px;text-align:left;padding:6px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;min-width:0}
+.bT{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:baseline;gap:4px;text-align:left;padding:6px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;min-width:0}
 .bT small{flex:1;font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bT b{font-size:14px;font-weight:900;white-space:nowrap}.bT b i{font-style:normal;font-size:10.5px;margin-left:1px;color:var(--sub);font-weight:700}.bT em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:700;min-width:2.6em;text-align:right;white-space:nowrap}
 .bT[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 14%,var(--sf));border-radius:6px}.bT[aria-pressed=true] small,.bT[aria-pressed=true] b{color:var(--ac)}
 .bSrc{margin:2px 0 4px}.bRead{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0 4px}.bRead>div{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}.bRead span{color:var(--sub)}.bList .ib{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;padding:0;display:grid;place-items:center}.bList{margin-top:10px}.bList summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0}
 .bDup{display:block;width:100%;margin-top:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;text-align:left}.bAsk{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.bAsk>b{display:block;font-size:13.5px;margin-bottom:6px}.bAsk .btn small{font-weight:500;font-size:11.5px}
+.lk{border:0;background:none;color:var(--ac);font:inherit;font-size:12px;font-weight:700;padding:2px 0;text-decoration:underline;display:block;margin-top:2px}
+.gBar{position:relative;display:flex;height:16px;border-radius:8px;overflow:hidden;margin:0 0 4px}.gBar>i{flex:1;display:block}.gBar>i.ok{box-shadow:inset 0 0 0 2px var(--ink)}
+.gWrap{position:relative;padding-top:32px}.gPin{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:900;white-space:nowrap;text-align:center;line-height:1.1}.gPin::after{content:'▼';display:block;font-size:11px}
+.gLb{display:flex;font-size:10.5px;color:var(--sub);font-weight:700}.gLb>span{flex:1;text-align:center;line-height:1.3;white-space:nowrap;letter-spacing:-.02em}.gNum{display:flex;justify-content:space-between;font-size:10px;color:var(--sub);margin-top:1px}.gNum span{flex:1;text-align:right}.gNum span:last-child{visibility:hidden}
+.gNow{font-size:15px;font-weight:900;margin:6px 0 2px}.gNow em{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;margin-left:6px;color:#fff;vertical-align:2px}
 .bRow{display:flex;align-items:baseline;gap:10px;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.bRow b{font-size:13px;white-space:nowrap}.bRow small{flex:1;font-size:12px;color:var(--sub);line-height:1.5}.bRow i{font-style:normal;color:var(--sub)}
 .fitChart{position:relative;height:148px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
 .fitChart .dt{position:absolute;bottom:0;font-size:10.5px;color:var(--sub);font-weight:700;opacity:.8}
@@ -610,7 +615,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
     <h4>からだの記録（体重・体脂肪など）</h4>
-    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）</li><li>数字の表の項目を<b>長押し</b>すると、その数字が何なのかと、<b>目安</b>（やせ・標準・高めなどの横のグラフと、いまの自分の位置。黒いわくが「いい感じ」の範囲）が出ます。自分に合わせるため、はじめに「<b>目安のための登録</b>」で性別・生まれた年・身長を入れておきます（一般的な目安で、病院の診断ではありません）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
@@ -869,7 +874,7 @@ onAuthStateChanged(auth, user => {
   unsub.push(onSnapshot(alertCol, snap => { alerts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.who === 'both' || a.who === me).sort((a, b) => (a.at || 0) - (b.at || 0)); maybeAlert() }, () => {}));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
-  unsub.push(onSnapshot(bodyRef, snap => { const d = snap.data() || {}; body = { y: d.y || {}, u: d.u || {}, h: d.h || {}, last: d.last || {} }; if (view === 'fit') render() }, () => {}));
+  unsub.push(onSnapshot(bodyRef, snap => { const d = snap.data() || {}; body = { y: d.y || {}, u: d.u || {}, h: d.h || {}, last: d.last || {}, prof: d.prof || {} }; if (view === 'fit') render() }, () => {}));
   unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, lt: { y: {}, u: {}, ...d.lt }, set: { y: {}, u: {}, ...d.set }, menu: d.menu || {} }; render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
     const d = snap.data() || {};
@@ -1815,7 +1820,7 @@ const OLD_K = { kin: ['筋トレ', '💪'], run: ['ランニング', '🏃'], wa
 const menuOf = p => { const m = fit.menu && fit.menu[p]; return Array.isArray(m) && m.length ? m.filter(x => x && x.n).map(x => [String(x.n), String(x.e || '')]) : DEF_MENU[p] };
 const emoOf = (p, n) => { const f = menuOf(p).find(x => x[0] === n) || DEF_MENU.y.concat(DEF_MENU.u, Object.values(OLD_K)).find(x => x[0] === n); return f ? f[1] : '' };
 let fit = { goal: { ...FIT_GOAL }, y: {}, u: {}, w: { y: {}, u: {} }, cl: { y: {}, u: {} }, set: { y: {}, u: {} }, menu: {} }, fitMon = null, fitSay = '', fitSayT = 0, fitWR = 30;
-let body = { y: {}, u: {}, h: {}, last: {} }, fitM = 'w', bodyAll = false, bodyOpen = false;
+let body = { y: {}, u: {}, h: {}, last: {}, prof: {} }, fitM = 'w', bodyAll = false, bodyOpen = false;
 const WD = ['月', '火', '水', '木', '金', '土', '日'], WDS = ['日', '月', '火', '水', '木', '金', '土'];
 const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const kday = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
@@ -1970,7 +1975,7 @@ function renderFit() {
     `<div class="fitBox fitWt"><h3>からだの記録<small>自分だけに表示</small><button class="btn" id="wAdd">体重を記録</button></h3>
     <p class="note bSrc">⚖️ FitDaysではかったら「共有」→「${/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'くぼすけに記録' : 'くぼすけアプリ'}」で全部の項目が入ります${bl ? `（最後に入った：${eD(bl.at)}）` : /iPhone|iPad|iPod/.test(navigator.userAgent) ? '（はじめに使い方ガイドの「体重計とつなぐ」の設定を1回）' : ''}</p>
     ${/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<button class="btn" id="bUrl" style="width:100%;margin:0 0 6px">📋 体重計用のアドレスをコピー</button>' : ''}
-    ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">項目を押すと、下にその項目のグラフが出ます。右のはしの数字は1週間前とくらべた差です</p>
+    ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押すと下にその項目のグラフ、<b>長押し</b>でその数字の目安が出ます。右のはしの数字は1週間前とくらべた差です<button class="lk" id="bProf" type="button">目安のための登録（身長・年齢など）</button></p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
     <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
     ${dupH}${ents.length ? `<details class="bList"${bodyAll || bodyOpen ? ' open' : ''}><summary>体重計の記録の一覧（${ents.length}回）</summary><div>${listH}</div>${ents.length > 10 && !bodyAll ? '<button class="btn" id="bMore" style="width:100%;margin-top:6px">ぜんぶ見る</button>' : ''}</details>` : ''}</div>` +
@@ -2041,6 +2046,102 @@ async function copyBodyUrl() {   // 体重計用のアドレス（合言葉入�
     catch (e) { sh.innerHTML = `<h3>体重計用のアドレス</h3><p class="note">下の文字を長押しして、全部コピーしてください。ほかの人には教えないでください。</p><textarea readonly rows="4" style="width:100%">${esc(j.url)}</textarea><div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`; openSheet(); $('bX').onclick = close }
   } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください') }
 }
+/* ===== 数字の目安（長押し）。一般的な目安で、医療の診断ではない。FitDaysの判定に近くなるように合わせている ===== */
+let bmLong = false;
+function bodyProf() {   // { sex:'m'|'f', age, h(m) }。身長は登録がなければBMIと体重から計算
+  const pf = (body.prof || {})[me] || {}, sex = pf.sex || (me === 'u' ? 'f' : 'm');
+  const age = pf.by ? new Date().getFullYear() - +pf.by : null;
+  let h = +pf.h || +(body.h || {})[me] || 0;
+  if (!h) { const e = Object.values(body[me] || {}).filter(x => x && x.w && x.bmi).sort((a, b) => b.t - a.t)[0]; if (e) h = Math.round(Math.sqrt(e.w / e.bmi) * 100) / 100 }
+  return { sex, age, h, set: !!(pf.sex && pf.by) };
+}
+const GC = ['#7fb3d5', '#76c7a0', '#5aa469', '#f0c05a', '#e8925a', '#d9534f'];   // 色：少ない → 多い
+// 区切り：[[上限, 名前, 色の番号, 理想ならtrue], …]（最後の上限は Infinity）
+function bodyGuide(id, P, cur) {
+  const m = P.sex !== 'f', a = P.age || 30, h = P.h, w = cur.w;
+  const B = (arr) => arr;
+  switch (id) {
+    case 'bmi': return { what: '体重(kg)÷身長(m)÷身長(m)。太りぐあいの目安で、22がいちばん病気になりにくいと言われます。日本人などアジアの人は、23をこえると少しずつ気をつけたほうがいい目安です。',
+      bands: B([[18.5, 'やせ', 0], [23, '標準', 2, 1], [25, 'やや高め', 3], [30, '高い', 4], [Infinity, 'とても高い', 5]]), lo: 15, hi: 33 };
+    case 'w': if (!h) return null; { const f = x => Math.round(x * h * h * 10) / 10;
+      return { what: `身長${(h * 100).toFixed(0)}cmの人の、BMIから見た体重の目安です。日本の基準（BMI18.5〜25）で見ていて、いちばんいいと言われるBMI22だと ${f(22)}kg。1日の中でも1〜2kgは動くので、毎日同じ時間（朝起きてトイレのあとなど）にはかるのがおすすめです。`,
+      bands: [[f(18.5), 'やせ', 0], [f(25), '標準', 2, 1], [f(30), '太りぎみ', 4], [Infinity, '肥満', 5]], lo: f(15), hi: f(33) } }
+    case 'f': { const o = a >= 40 ? 1 : 0, t = m ? [11, 17, 22, 27] : [21, 26, 31, 36];
+      return { what: '体の重さのうち、脂肪がしめる割合です。少なすぎても体に悪く、ほどよくあるのが健康。筋トレをすると、体重が同じでも下がっていきます。', bands: [[t[0] + o, '低い', 0], [t[1] + o, '引きしまり', 1, 1], [t[2] + o, '標準', 2, 1], [t[3] + o, 'やや高め', 3], [Infinity, '高い', 4]], lo: m ? 5 : 14, hi: m ? 35 : 44 } }
+    case 'fm': { if (!w) return null; const t = (m ? [11, 22, 27] : [21, 31, 36]).map(x => Math.round(w * x) / 100);
+      return { what: '体の中の脂肪の重さ（体重×体脂肪率）。今の体重のときの目安です。', bands: [[t[0], '低い', 0], [t[1], '標準', 2, 1], [t[2], 'やや高め', 3], [Infinity, '高い', 4]], lo: Math.round(w * (m ? 5 : 14)) / 100, hi: Math.round(w * (m ? 35 : 44)) / 100 } }
+    case 'vf': return { what: 'おなかの内臓のまわりにつく脂肪の多さ（レベル）。生活習慣病にいちばん関係が深いと言われます。9までが標準で、運動と食事で下がりやすい脂肪です。', bands: [[9.5, '標準', 2, 1], [14.5, 'やや高め', 3], [Infinity, '高い', 4]], lo: 1, hi: 20 };
+    case 'sf': { const t = m ? [8.6, 16.7, 20.7] : [18.5, 26.7, 30.8];
+      return { what: '皮ふのすぐ下につく脂肪の割合。つまめるおなかやお尻の脂肪です。体温を保つ役目もあるので、少なすぎなくてOK。', bands: [[t[0], '低い', 0], [t[1], '標準', 2, 1], [t[2], 'やや高め', 3], [Infinity, '高い', 4]], lo: m ? 4 : 12, hi: m ? 26 : 36 } }
+    case 'mm': { let r; if (m) r = h && h < 1.6 ? [38.5, 46.5] : h && h > 1.7 ? [49.4, 59.4] : [44, 52.4]; else r = h && h < 1.5 ? [29.1, 34.7] : h && h > 1.6 ? [36.5, 42.5] : [32.9, 37.5];
+      return { what: `体の筋肉の重さ（内臓の筋肉なども入る）。身長${h ? (h * 100).toFixed(0) + 'cm' : ''}の${m ? '男性' : '女性'}の目安です。多いほど基礎代謝が上がって、太りにくくなります。`, bands: [[r[0], '少ない', 0], [r[1], '標準', 2, 1], [Infinity, '多い（優）', 1, 1]], lo: r[0] - 8, hi: r[1] + 8 } }
+    case 'mr': { const t = m ? [72, 80] : [62, 72];
+      return { what: '体重のうち、筋肉がしめる割合。高いほど引きしまった体です。', bands: [[t[0], '少ない', 0], [t[1], '標準', 2, 1], [Infinity, '多い（優）', 1, 1]], lo: t[0] - 10, hi: t[1] + 8 } }
+    case 'sm': { const t = m ? [49, 59] : [40, 50];
+      return { what: '体重のうち、自分で動かせる筋肉（腕・足・おなかなど）がしめる割合。筋トレで増やせる筋肉です。', bands: [[t[0], '少ない', 0], [t[1], '標準', 2, 1], [Infinity, '多い（優）', 1, 1]], lo: t[0] - 8, hi: t[1] + 8 } }
+    case 'l': { if (!w) return null; const t = (m ? [78, 83, 89] : [64, 69, 79]).map(x => Math.round(w * x) / 100);
+      return { what: '体重から脂肪をのぞいた重さ（筋肉・骨・内臓・水分）。今の体重のときの目安で、多いほど引きしまっています。', bands: [[t[0], '少ない', 3], [t[1], '標準', 2, 1], [t[2], '引きしまり', 1, 1], [Infinity, 'とても多い', 0]], lo: Math.round(w * (m ? 70 : 56)) / 100, hi: Math.round(w * (m ? 95 : 86)) / 100 } }
+    case 'bw': { const t = m ? [55, 65] : [45, 60];
+      return { what: '体重のうち、水分がしめる割合。筋肉には水分が多いので、筋肉が多い人ほど高めになります。はかる時間や、お風呂・飲み物の後かでも変わります。', bands: [[t[0], '低い', 3], [t[1], '標準', 2, 1], [Infinity, '高い', 1]], lo: t[0] - 10, hi: t[1] + 8 } }
+    case 'bone': { const s = m ? (w < 60 ? 2.5 : w < 75 ? 2.9 : 3.2) : (w < 45 ? 1.8 : w < 60 ? 2.2 : 2.5);
+      return { what: `骨の中のミネラル（カルシウムなど）の重さの推定。体重${w ? w.toFixed(0) + 'kg' : ''}の${m ? '男性' : '女性'}だと${s}kgくらいが目安。すぐには変わらない数字です。`, bands: [[s - 0.15, '少なめ', 3], [s + 0.15, '標準', 2, 1], [Infinity, '多め', 1, 1]], lo: s - 1, hi: s + 1 } }
+    case 'pr': return { what: '体重のうち、タンパク質（筋肉や内臓の材料）がしめる割合。肉・魚・卵・大豆を食べて、筋肉が多いと高くなります。', bands: [[16, '低い', 3], [18, '標準', 2, 1], [20, 'やや高め', 1, 1], [Infinity, '高い', 0]], lo: 12, hi: 23 };
+    case 'bmr': { if (!w) return null; const k = m ? (a < 30 ? 23.7 : a < 50 ? 22.5 : a < 70 ? 21.8 : 21.5) : (a < 30 ? 22.1 : a < 50 ? 21.9 : a < 70 ? 20.7 : 20.7), s = Math.round(k * w);
+      return { what: `何もしなくても1日に使うエネルギー。${P.age ? a + '歳' : '30歳くらい'}・体重${w.toFixed(0)}kgの${m ? '男性' : '女性'}のふつうは約${s}kcal（国の基準）。筋肉が増えると上がり、やせやすい体になります。`, bands: [[Math.round(s * .9), '低い', 3], [s, '標準', 2, 1], [Infinity, '高い（優）', 1, 1]], lo: Math.round(s * .75), hi: Math.round(s * 1.2) } }
+    case 'age': { if (!P.age) return { what: '体の数字から計算した「体の年齢」。実際の年齢より低いほど若い体です。目安を出すには、下の「目安のための登録」で生まれた年を入れてください。', bands: null };
+      return { what: `体の数字から計算した「体の年齢」。実際の年齢（${a}歳）より低いほど若い体です。`, bands: [[a - 5, 'とても若い', 1, 1], [a, '若い', 2, 1], [a + 5, 'ふつう', 3], [Infinity, '年上', 4]], lo: Math.max(10, a - 15), hi: a + 15 } }
+  }
+  return null;
+}
+function bodyGuideSheet(id) {
+  const M = BODY_M.find(x => x[0] === id); if (!M) return;
+  const q = bodySeries(id); if (!q.length) return;
+  const v = q[q.length - 1][1], P = bodyProf();
+  const last = Object.values(body[me] || {}).filter(e => e && e.t).sort((a, b) => b.t - a.t)[0] || {};
+  const cur = { w: bodySeries('w').length ? bodySeries('w').slice(-1)[0][1] : last.w };
+  const G = bodyGuide(id, P, cur), fx = n => (+n).toFixed(M[3]);
+  let bar = '';
+  if (G && G.bands) {
+    const bs = G.bands, lo = Math.min(G.lo, bs[0][0] - 1e-9, v), hi = Math.max(G.hi, v), edges = [lo].concat(bs.slice(0, -1).map(b => b[0]), [hi]);
+    const W = i => Math.max(0, Math.min(hi, edges[i + 1]) - Math.max(lo, edges[i])), tot = hi - lo || 1;
+    const pos = Math.min(98, Math.max(2, (v - lo) / tot * 100)), now = bs.find(b => v < b[0]) || bs[bs.length - 1];
+    bar = `<div class="gNow">いまの${M[1]}：${fx(v)}${M[2]}<em style="background:${GC[now[2]]}">${now[1]}</em></div>
+      <div class="gWrap"><span class="gPin" style="left:${pos}%">${fx(v)}</span>
+      <div class="gBar">${bs.map((b, i) => `<i class="${b[3] ? 'ok' : ''}" style="flex:${W(i) / tot};background:${GC[b[2]]}"></i>`).join('')}</div>
+      <div class="gLb">${bs.map((b, i) => `<span style="flex:${W(i) / tot}">${b[1]}</span>`).join('')}</div>
+      <div class="gNum">${bs.map((b, i) => `<span style="flex:${W(i) / tot}">${isFinite(b[0]) ? fx(b[0]) : ''}</span>`).join('')}</div></div>
+      <p class="note" style="margin-top:8px">黒いわくの中が「いい感じ」の目安です。${bs.filter(b => b[3]).length ? 'ここ：' + bs.map((b, i) => b[3] ? `${b[1]}（${i ? fx(bs[i - 1][0]) : ''}〜${isFinite(b[0]) ? fx(b[0]) : ''}）` : '').filter(Boolean).join('、') : ''}</p>`;
+  } else if (!G) bar = '<p class="note">この項目の目安は、体重と身長がわかると出せます。</p>';
+  sh.innerHTML = `<h3>${M[1]}ってなに？</h3><p style="margin:4px 0 6px;line-height:1.7">${G ? G.what : ''}</p>${bar}
+    <p class="note" style="margin-top:8px">${P.sex === 'm' ? '男性' : '女性'}${P.age ? '・' + P.age + '歳' : ''}${P.h ? '・身長' + (P.h * 100).toFixed(0) + 'cm' : ''}として出しています${P.set ? '' : '（まだ登録していないので仮の値です）'}。一般的な目安で、病院の診断ではありません。</p>
+    <div class="acts"><button class="btn" id="bPf">目安のための登録</button><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+  openSheet(); $('bX').onclick = close; $('bPf').onclick = bodyProfSheet;
+}
+function bodyProfSheet() {
+  const P = bodyProf(), pf = (body.prof || {})[me] || {};
+  sh.innerHTML = `<h3>目安のための登録</h3><p class="note">数字の目安（長押しで出るもの）を、自分に合わせるために使います。自分のスマホにだけ表示されます。</p>
+    <label>性別<select id="pSex"><option value="m"${P.sex === 'm' ? ' selected' : ''}>男性</option><option value="f"${P.sex === 'f' ? ' selected' : ''}>女性</option></select></label>
+    <label>生まれた年<input id="pBy" inputmode="numeric" placeholder="例：1995" value="${pf.by || ''}"></label>
+    <label>身長（cm）<input id="pH" inputmode="decimal" placeholder="例：158" value="${P.h ? (P.h * 100).toFixed(0) : ''}"></label>
+    <div class="acts"><button class="btn" id="bX">閉じる</button><button class="btn pri" id="pOk" style="flex:1">保存</button></div>`;
+  openSheet(); $('bX').onclick = close;
+  $('pOk').onclick = () => {
+    const by = parseInt(toHalf($('pBy').value)), hc = parseFloat(toHalf($('pH').value)), y = new Date().getFullYear();
+    if (!(by > y - 110 && by < y - 5)) { toast('生まれた年を4けたで入れてください（例：1995）'); return }
+    if (!(hc > 100 && hc < 230)) { toast('身長をcmで入れてください（例：158）'); return }
+    setDoc(bodyRef, { prof: { [me]: { sex: $('pSex').value, by, h: Math.round(hc) / 100 } } }, { merge: true }).catch(fail); close(); toast('登録しました。項目を長押しすると目安が出ます');
+  };
+}
+// 表の項目の長押し → 目安
+document.addEventListener('pointerdown', ev => {
+  const b = ev.target.closest && ev.target.closest('[data-bm]'); if (!b) return;
+  bmLong = false; clearTimeout(b._lt); const x0 = ev.clientX, y0 = ev.clientY;
+  const cancel = () => { clearTimeout(b._lt); removeEventListener('pointerup', cancel); removeEventListener('pointercancel', cancel); removeEventListener('pointermove', mv) };
+  const mv = e2 => { if (Math.abs(e2.clientX - x0) > 10 || Math.abs(e2.clientY - y0) > 10) cancel() };
+  addEventListener('pointerup', cancel); addEventListener('pointercancel', cancel); addEventListener('pointermove', mv);
+  b._lt = setTimeout(() => { cancel(); bmLong = true; if (navigator.vibrate) navigator.vibrate(15); bodyGuideSheet(b.dataset.bm) }, 480);
+});
+document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('[data-bm]')) ev.preventDefault() });
 const eHM = e => `${new Date(e.t).getHours()}:${String(new Date(e.t).getMinutes()).padStart(2, '0')}${e.w != null ? ' ' + (+e.w).toFixed(1) + 'kg' : ''}`;
 function bodyPickSheet(day) {   // 同じ日に何回もはかったとき：残す1回を選ぶ
   const list = Object.entries(body[me] || {}).filter(([, e]) => e && e.t && dkey(new Date(e.t)) === day).sort((a, b) => a[1].t - b[1].t);
@@ -2390,7 +2491,8 @@ $('fitBody').addEventListener('click', ev => {
     setDoc(fitRef, data, { merge: true }).catch(fail); fitBoom(ptOf(c).x, ptOf(c).y); toast(NAMES[o] + 'に👏を送りました'); return;
   }
   if (t.id === 'wAdd') { fitWeightSheet(); return }
-  const bm = t.closest('[data-bm]'); if (bm) { fitM = bm.dataset.bm; renderFit(); return }
+  const bm = t.closest('[data-bm]'); if (bm) { if (bmLong) { bmLong = false; return } fitM = bm.dataset.bm; renderFit(); return }
+  if (t.id === 'bProf') { bodyProfSheet(); return }
   const bdt = t.closest('[data-bdet]'); if (bdt) { bodyDetSheet(bdt.dataset.bdet); return }
   const bpk = t.closest('[data-bpick]'); if (bpk) { bodyPickSheet(bpk.dataset.bpick); return }
   if (t.id === 'bMore') { bodyAll = true; renderFit(); return }
