@@ -728,8 +728,13 @@ const firebaseConfig = {
   messagingSenderId: "229140343149",
   appId: "1:229140343149:web:ded3bcf333590a45b5d264"
 };
-// Firestoreのルールと同じ2人。キーはメールアドレス、値は y=佑介 / u=うらら
-const MEMBERS = { 'rockbandbocaras@gmail.com': 'y', 'rarara.o29o29@gmail.com': 'u' };
+// Firestoreのルールと同じ2人。公開の場所にメールアドレスを書かないよう、アドレスを暗号のような文字（SHA-256）に変えたものと比べる。値は y=佑介 / u=うらら
+const MEMBER_HASH = { 'a3bfed54001a2defc9edaf464af728578863a9cee0d67aee8ba0302f91cd5281': 'y', 'a9b32d39e97843c53f717524cfb6ae9e93381377520d38e677ea8b6e20bbfdd1': 'u' };
+async function memberOf(email) {
+  if (!email || !crypto.subtle) return null;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kubosuke:' + email));
+  return MEMBER_HASH[[...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')] || null;
+}
 const NAMES = { y: '佑介', u: 'うらら' };
 const SPACE = 'spaces/kubosuke';
 const FIT_NAME = 'ヘルストレーニング';   // 筋トレ・ランニング・ダイエットなどの記録の名前（ここを変えると、メニューと画面の名前が変わる）
@@ -860,11 +865,14 @@ const doLogout = () => { unsub.forEach(f => f()); unsub = []; signOut(auth) };
 $('logout').onclick = doLogout;
 $('deniedOut').onclick = doLogout;
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   unsub.forEach(f => f()); unsub = [];
   if (!user) { me = null; screen('vLogin'); return }
   const email = (user.email || '').toLowerCase();
-  me = MEMBERS[email];
+  const who = await memberOf(email);
+  if (auth.currentUser !== user) return;   // 調べているあいだに、ログインが変わったとき
+  unsub.forEach(f => f()); unsub = [];
+  me = who;
   if (!me) { $('deniedMsg').textContent = email + ' は登録されていません。佑介かうららのGoogleアカウントでログインしてください。'; screen('vDenied'); return }
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
