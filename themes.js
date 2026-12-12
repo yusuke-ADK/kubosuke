@@ -73,6 +73,9 @@ THEMES.push({"id": "grampus", "name": "グランパスくんファミリー", "i
 /* 着せかえ「フォトフレンド」（ベージュと白のワンちゃん。絵はChatGPTが描いたもの。グランパスくんと同じく、絵は非公開のくぼすけ本体から受け取る） */
 THEMES.push({"id": "photofriend", "name": "フォトフレンド", "ill": 1, "v": ["#FFF5EC", "#FFFFFF", "#292321", "#75645B", "#BD4C38", "#8F352B", "#EBD5C7", "#A85B32", "#F8E7DC"], "onac": "#FFFFFF", "css": ".appc,.card,.panel,.tile,.gd details,.lk,.inst{border-radius:18px;border:1.5px solid #EBD5C7;box-shadow:0 2px 6px rgba(200,120,100,.16)}.hd{border-bottom:3px solid #BD4C38}.btn{border-radius:999px}.btn.pri{box-shadow:0 2px 0 #8F352B}.appc .big{color:#8F352B}", "art": 1});
 
+/* 着せかえ「うさぎのおさんぽ」（白いうさぎとオランダカラー。絵は佑介が用意したもの。グランパスくんと同じく、絵は非公開のくぼすけ本体から受け取る） */
+THEMES.push({"id": "rabbitday", "name": "うさぎのおさんぽ", "ill": 1, "font": "Zen Maru Gothic", "v": ["#FFF7D6", "#FFFEF8", "#29221E", "#6B594B", "#075A9C", "#064575", "#E8D49A", "#B84412", "#F8E8A5"], "onac": "#FFFFFF", "css": ".appc,.card,.panel,.tile,.gd details,.lk,.inst{border-radius:18px;border:1.5px solid #E8D49A;box-shadow:0 2px 6px rgba(120,90,20,.14)}.hd{border-bottom:3px solid #B84412}.btn{border-radius:999px}.btn.pri{box-shadow:0 2px 0 #064575}.appc .big{color:#064575}", "art": 1});
+
 /* 2人だけの絵（art のあるテーマ）：このスマホに保存してある絵をつなぐ。立替メモの画面でも使う */
 function kbArtLoad() {
   THEMES.forEach(t => {
