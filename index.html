@@ -103,7 +103,24 @@ a.tile{text-decoration:none;color:inherit}
 .setT .chev{flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .setT[aria-expanded=true] .chev{transform:translateY(2px) rotate(-135deg)}
 .setT[aria-expanded=true] small{visibility:hidden}
-body[data-art] #setP{background:color-mix(in srgb,var(--sf) 95%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* 設定の中身：見出しごとに、角の丸いカードにまとめた行（左に絵、まん中に名前と小さい説明、右にボタンか ›）。ヘルストレーニングの設定も同じ形 */
+.set-pn{display:grid;gap:6px}
+.set-h{margin:8px 4px 0;font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.set-pn>.set-h:first-child{margin-top:0}
+.set-grp{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+body[data-art] .set-grp{background:color-mix(in srgb,var(--sf) 95%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.set-row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left}
+.set-row+.set-row{border-top:1px solid var(--line)}
+button.set-row:active{background:color-mix(in srgb,var(--ac) 8%,transparent)}
+.set-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:18px;background:color-mix(in srgb,var(--ac) 14%,var(--sf))}
+.set-tx{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.35}
+.set-tx b{color:var(--ac2);font-size:14px}
+.set-tx small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--sub);line-height:1.45}
+.set-go{flex:none;width:8px;height:8px;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:rotate(-45deg);margin-right:4px;font-style:normal}
+.set-row .btn{flex:none;min-height:38px;padding:4px 12px;font-size:13px}
+.set-sw{flex:none;appearance:none;-webkit-appearance:none;width:48px;height:28px;margin:0;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.set-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.set-sw:checked{background:var(--ac)}.set-sw:checked::after{transform:translateX(20px)}
 .artWin{display:none}
 body[data-art] .artWin{display:block;height:42vh}
 .panel{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:14px}
@@ -182,8 +199,6 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitChart .dt{position:absolute;bottom:0;font-size:10.5px;color:var(--sub);font-weight:700;opacity:.8}
 .fitChart .tip{position:absolute;top:-6px;transform:translateX(-50%);background:var(--ink);color:var(--sf);font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:2}
 .fitChart .lb{position:absolute;right:0;font-size:11px;color:var(--sub);font-weight:700;background:color-mix(in srgb,var(--sf) 80%,transparent);padding:0 3px}
-.fitSet{display:grid;gap:4px}.fitSet label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:14px;font-weight:700}
-.fitSet input{width:22px;height:22px;accent-color:var(--ac)}
 .kinds{display:flex;flex-wrap:wrap;gap:8px}
 .kinds button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:42px;font-size:14.5px;font-weight:700;color:var(--ink)}
 .kinds button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
@@ -203,7 +218,6 @@ body[data-art] .artWin{display:block;height:42vh}
 .mlist{position:relative}.mrow{border-radius:12px}.mrow.lift{position:relative;z-index:5;background:var(--sf);box-shadow:0 10px 24px rgba(0,0,0,.22);outline:2px solid var(--ac);scale:1.02}
 .grip{flex:none;width:30px;min-height:46px;display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--sub);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mrow.madd{padding-top:8px;border-top:1px dashed var(--line)}.mrow.madd .btn{width:auto;padding:0 14px}
-.fitSet label .btn{min-height:38px;padding:4px 14px;font-size:13px}
 .fitFx{position:fixed;z-index:45;pointer-events:none;left:0;top:0;transform:translate(-50%,-50%)}
 .fitWk{perspective:500px}
 @keyframes fitBoom{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
@@ -452,15 +466,27 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <button class="lk" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2zM22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/></svg><span>使い方ガイド</span></button>
     <button class="lk" id="homeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>ホーム画面に置く</span></button>
   </div>
-  <p class="warnTx" id="pushLost" hidden style="margin:16px 2px -8px">⚠ このスマホのリマインドの通知が、いつの間にかオフになっています。下の「通知をオンにする」を押してください。押しても戻らないときは、使い方ガイドの「困ったとき」の「通知がいつの間にかオフになる」を見てください。</p>
+  <p class="warnTx" id="pushLost" hidden style="margin:16px 2px -8px">⚠ このスマホのリマインドの通知が、いつの間にかオフになっています。下の「このスマホの設定」の「リマインドの通知」の「オンにする」を押してください。押しても戻らないときは、使い方ガイドの「困ったとき」の「通知がいつの間にかオフになる」を見てください。</p>
   <div class="setw" id="setW">
   <button class="setT" id="setT" aria-expanded="false" aria-controls="setP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>このスマホの設定</span><small id="setSum"></small><i class="chev" aria-hidden="true"></i></button>
-  <div class="panel" id="setP" hidden>
-    <div class="row"><span>テーマ <b id="themeName" style="color:var(--ac2)"></b></span><button class="btn" id="themeBtn">テーマを選ぶ</button></div>
-    <div><div class="row"><span>リマインドの通知 <b id="pushState" style="color:var(--ac2)"></b></span><button class="btn" id="pushBtn">通知をオンにする</button></div><p class="note" id="pushNote" style="margin-top:6px">このスマホに、リマインドの時間に通知を出します。</p></div>
-    <div><div class="row"><span>LINEのお知らせ <b id="lqState" style="color:var(--ac2)">…</b></span></div><p class="note" id="lqNote" style="margin-top:6px">LINEは無料で月200通まで（2人のグループあては1回で2通）。使い切ると、その月はアプリの通知だけで知らせます。</p></div>
-    <div><div class="row"><span>声・体重計の設定用アドレス</span><button class="btn" id="gateBtn">見る</button></div><p class="note" style="margin-top:6px">Siri・Echo・iPhoneの体重計ショートカット・点検ページに貼る、合言葉入りのアドレスです。</p></div>
-    <div class="row"><span id="acct"></span><button class="btn" id="logout">ログアウト</button></div>
+  <div class="set-pn" id="setP" hidden>
+    <p class="set-h">見た目</p>
+    <div class="set-grp">
+      <button class="set-row" id="themeBtn"><i class="set-ic">🎨</i><span class="set-tx">テーマ<small id="themeName"></small></span><i class="set-go" aria-hidden="true"></i></button>
+    </div>
+    <p class="set-h">お知らせ</p>
+    <div class="set-grp">
+      <div class="set-row"><i class="set-ic">🔔</i><span class="set-tx">リマインドの通知 <b id="pushState"></b><small id="pushNote">時間になったら、このスマホに知らせます</small></span><button class="btn" id="pushBtn">オンにする</button></div>
+      <div class="set-row"><i class="set-ic">💬</i><span class="set-tx">LINEのお知らせ <b id="lqState">…</b><small>無料は月200通まで。使い切った月はアプリの通知だけ</small></span></div>
+    </div>
+    <p class="set-h">声・体重計とつなぐ</p>
+    <div class="set-grp">
+      <button class="set-row" id="gateBtn"><i class="set-ic">🔑</i><span class="set-tx">設定用アドレス<small>Siri・Echo・体重計・点検ページに貼ります</small></span><i class="set-go" aria-hidden="true"></i></button>
+    </div>
+    <p class="set-h">アカウント</p>
+    <div class="set-grp">
+      <div class="set-row"><i class="set-ic">👤</i><span class="set-tx" id="acct"></span><button class="btn warn" id="logout">ログアウト</button></div>
+    </div>
   </div>
   </div>
   <div class="artWin" aria-hidden="true"></div>
@@ -591,7 +617,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>あとから直す・消す</h4>
     <ul><li>一覧のリマインドを<b>タップ</b>すると、登録のときと同じ画面で何でも直せます。「削除」もここです</li><li>右の✓で完了。完了したものは、一番下の「完了済み」から元に戻したり、まとめて削除したりできます</li></ul>
     <h4>スマホの通知をオンにする（スマホごとに1回）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押して開きます</li><li>「リマインドの通知」の「<b>通知をオンにする</b>」を押します</li><li>「通知を許可しますか？」と出たら「<b>許可</b>」を押します。「オン」と出ればOKです</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押して開きます</li><li>「お知らせ」の「リマインドの通知」の右の「<b>オンにする</b>」を押します</li><li>「通知を許可しますか？」と出たら「<b>許可</b>」を押します。「オン」と出ればOKです</li></ol>
     <p class="note">iPhoneは、ホーム画面に置いたアイコンから開いたときだけ、通知が使えます。アプリを消して入れ直したときは、もう一度オンにしてください。</p>
     <div class="tip">LINEで送れるお知らせは、無料の範囲で月200通までです。2人のグループに送ると1回で2通分なので、月100回くらいが目安です。今月の数は「⚙ このスマホの設定」で見られます。使い切ったときは、その月はアプリの通知だけで知らせます（残り20通になったときと、使い切ったときに、スマホに知らせが来ます）。</div>
   </div></details>
@@ -608,7 +634,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>記録する</h4>
     <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます。下の画面で押すと、今週の丸がうまる演出になります（演出は5種類で、<b>日によって変わります</b>）。メニューのほうは、もう一度押すと取り消し</li><li>何をやったか残したいときは、画面の下の「<b>📝 今日やったことも記録する？</b>」（メニューで押したときは、記録のあとに出る「<b>📝 何やった？</b>」でも）→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li><b>Gemini</b>に「家族アプリで、今日筋トレやったよ」「家族アプリで、今日の体重72.4キロ」のように話しても記録できます（くわしくは「声での話し方」）</li><li>1日に何回押しても「1回」です。間違えて押したときは、カレンダーの今日の日付 →「消す」（メニューの「やった済」をもう一度押しても取り消せます）</li></ul>
     <h4>やることボタンを変える</h4>
-    <ul><li>画面のいちばん下の「設定」の「やることボタン」の「<b>編集する</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・左の「<b>≡</b>」をつかんで上下にずらして並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
+    <ul><li>画面のいちばん下の「<b>⚙ 設定</b>」→「<b>やることボタン</b>」（やったことを選ぶ画面の「✏️ ボタンを編集」でも同じ）。名前と絵文字を変える・左の「<b>≡</b>」をつかんで上下にずらして並べ替え・「×」で消す・下の欄で<b>追加</b>して「保存」</li><li>ボタンは<b>1人ずつ別々</b>です。消しても、前の記録はそのまま残ります</li></ul>
     <h4>見かた</h4>
     <table>
       <tr><td>2 / 3回（今週）</td><td>今週（<b>月曜〜日曜</b>）にやった日数と、目標の回数です。丸の中の絵は、その日にやったことの絵文字です（記録していない日は✓）</td></tr>
@@ -620,10 +646,10 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
     <h4>からだの記録（体重・体脂肪など）</h4>
-    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が、確認なしでそのまま入ります（下に「✅ 体重計の記録を入れました」と出ます。まちがえたときは、そこの「元に戻す」か、一覧から消す）</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）。うららの画面は、うららのFitDaysと同じ名前・並び（重さ・体脂肪・骨格筋・体の水分・BMR・水の重量・理想体重など）で出ます</li><li>数字の表の項目を<b>長押し</b>すると、その数字が何なのかと、<b>目安</b>（やせ・標準・高めなどの横のグラフと、いまの自分の位置。黒いわくが「いい感じ」の範囲）が出ます。自分に合わせるため、はじめに「<b>目安のための登録</b>」で性別・生まれた年・身長を入れておきます（一般的な目安で、病院の診断ではありません）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が、確認なしでそのまま入ります（下に「✅ 体重計の記録を入れました」と出ます。まちがえたときは、そこの「元に戻す」か、一覧から消す）</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）。うららの画面は、うららのFitDaysと同じ名前・並び（重さ・体脂肪・骨格筋・体の水分・BMR・水の重量・理想体重など）で出ます</li><li>数字の表の項目を<b>長押し</b>すると、その数字が何なのかと、<b>目安</b>（やせ・標準・高めなどの横のグラフと、いまの自分の位置。黒いわくが「いい感じ」の範囲）が出ます。自分に合わせるため、はじめに画面のいちばん下の「⚙ 設定」→「<b>目安のための登録</b>」で性別・生まれた年・身長を入れておきます（一般的な目安で、病院の診断ではありません）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
-    <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
-    <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
+    <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「⚙ 設定」の「<b>自分あてのお知らせ</b>」で、右のスイッチを押してオフにします（色が消えたらオフ）</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
+    <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」か、「⚙ 設定」の「<b>自分の目標</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
@@ -653,17 +679,17 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <p class="note">iPhoneでは、置いたアイコンを最初に開いたときだけ、Googleでのログインがいります。</p>
   </div></details>
   <details><summary>テーマ（着せかえ）</summary><div class="bd">
-    <ul><li>「<b>⚙ このスマホの設定</b>」→「<b>テーマを選ぶ</b>」で変えます。立替メモの見た目も一緒に変わります</li><li>テーマはスマホごとに別々です（相手には影響しません）</li><li>「グランパスくんファミリー」「フォトフレンド」「うさぎのおさんぽ」の絵は、2人のスマホにだけ届く特別な絵です。最初の1回はインターネットにつながっている必要があります。絵が出ないときは、つながった所でアプリを開き直してください</li><li>着せかえの絵は、メニューを上にスクロールすると、まるごと見えます</li></ul>
+    <ul><li>「<b>⚙ このスマホの設定</b>」→「<b>テーマ</b>」を押して選びます。立替メモの見た目も一緒に変わります</li><li>テーマはスマホごとに別々です（相手には影響しません）</li><li>「グランパスくんファミリー」「フォトフレンド」「うさぎのおさんぽ」の絵は、2人のスマホにだけ届く特別な絵です。最初の1回はインターネットにつながっている必要があります。絵が出ないときは、つながった所でアプリを開き直してください</li><li>着せかえの絵は、メニューを上にスクロールすると、まるごと見えます</li></ul>
   </div></details>
   <details><summary>Siriの設定（iPhone・最初に1回だけ）</summary><div class="bd">
-    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を貼ります（「⚙ このスマホの設定」→「声・体重計の設定用アドレス」の「Siri」の「<b>コピー</b>」で手に入ります）。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を貼ります（「⚙ このスマホの設定」→「声・体重計とつなぐ」の「<b>設定用アドレス</b>」→「Siri」の「<b>コピー</b>」で手に入ります）。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
     <p class="note">受け口のURLは合言葉入りなので、ほかの人には教えないでください。</p>
   </div></details>
   <details><summary>体重計とつなぐ（最初に1回だけ）</summary><div class="bd">
     <p style="margin:0">はかったあとに、FitDaysの「<b>共有</b>」でくぼすけに送ると、FitDaysに出る<b>全部の項目</b>が入ります。<b>Android</b>は設定いらず、<b>iPhone</b>はショートカットを1回作ります。どれも無料です。</p>
     <h4>iPhone（うらら）</h4>
     <p style="margin:0">iPhoneのくぼすけは「共有」の一覧に出られないので、「ショートカット」アプリで受け取り役を1回作ります。</p>
-    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>に自分（うらら）を登録して、体重計ではかれるようにしておきます</li><li>くぼすけの「ヘルストレーニング」→「からだの記録」の「<b>📋 体重計用のアドレスをコピー</b>」を押します</li><li>「<b>ショートカット</b>」アプリで右上の「<b>＋</b>」→ 下の「ⓘ」（または名前の横の「∨」→「詳細」）→「<b>共有シートに表示</b>」をオンにして「完了」</li><li>いちばん上に「<b>共有シートから 任意 を受け取る</b>」が出るので、「任意」を押して、<b>イメージ</b>だけにチェックします</li><li>「<b>画像のサイズを変更</b>」を追加して、幅を <b>900</b>（高さは自動のまま）にします</li><li>「<b>画像を変換</b>」を追加して、形式を <b>JPEG</b> にします</li><li>「<b>URLの内容を取得</b>」を追加。URLに2でコピーしたアドレスを貼り付け、「方法」は <b>POST</b>、「本文を要求」は <b>ファイル</b>、「ファイル」は <b>変換されたイメージ</b> にします</li><li>「<b>結果を表示</b>」を追加します（中身は「URLの内容」）</li><li>名前を「<b>くぼすけに記録</b>」にして保存します</li><li>FitDaysではかったら「<b>共有</b>」→「<b>くぼすけに記録</b>」。はじめに「送信を許可しますか？」と出たら「<b>常に許可</b>」。「✅ くぼすけに記録しました」と出たら完了です</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>に自分（うらら）を登録して、体重計ではかれるようにしておきます</li><li>くぼすけの「ヘルストレーニング」の、いちばん下の「⚙ 設定」→「<b>📋 体重計用のアドレスをコピー</b>」を押します</li><li>「<b>ショートカット</b>」アプリで右上の「<b>＋</b>」→ 下の「ⓘ」（または名前の横の「∨」→「詳細」）→「<b>共有シートに表示</b>」をオンにして「完了」</li><li>いちばん上に「<b>共有シートから 任意 を受け取る</b>」が出るので、「任意」を押して、<b>イメージ</b>だけにチェックします</li><li>「<b>画像のサイズを変更</b>」を追加して、幅を <b>900</b>（高さは自動のまま）にします</li><li>「<b>画像を変換</b>」を追加して、形式を <b>JPEG</b> にします</li><li>「<b>URLの内容を取得</b>」を追加。URLに2でコピーしたアドレスを貼り付け、「方法」は <b>POST</b>、「本文を要求」は <b>ファイル</b>、「ファイル」は <b>変換されたイメージ</b> にします</li><li>「<b>結果を表示</b>」を追加します（中身は「URLの内容」）</li><li>名前を「<b>くぼすけに記録</b>」にして保存します</li><li>FitDaysではかったら「<b>共有</b>」→「<b>くぼすけに記録</b>」。はじめに「送信を許可しますか？」と出たら「<b>常に許可</b>」。「✅ くぼすけに記録しました」と出たら完了です</li></ol>
     <p class="note">「くぼすけに記録」が共有の一覧に見えないときは、一覧の右はしの「その他」から探して、「よく使う項目」に入れておくと次から前に出ます。</p>
     <h4>Android（佑介）</h4>
     <p style="margin:0">設定はいりません。FitDaysの「共有」を使います。</p>
@@ -689,8 +715,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>相手の追加が出てこない</td><td>電波を確認して、アプリを開き直してください</td></tr>
       <tr><td>間違えて消した</td><td>すぐに出る「元に戻す」を押します。リマインドは「完了済み」からも戻せます</td></tr>
       <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認します。自分だけあてのものは、1対1のトークに届きます。「アプリだけ」の印があれば、タップして「お知らせ方法」の「LINE」を選んでください。「⚙ このスマホの設定」の「LINEのお知らせ」が「残り0通」なら、その月はアプリの通知だけになります</td></tr>
-      <tr><td>スマホに通知が来ない</td><td>「⚙ このスマホの設定」で、「リマインドの通知」が「オン」か確認します。「オフ」なら「通知をオンにする」→「許可」。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可します。iPhoneはホーム画面のアイコンから開いているかも確認します。そのリマインドだけ来ないときは、タップして「お知らせ方法」の「アプリの通知」に色が付いているか確認します</td></tr>
-      <tr><td>通知がいつの間にかオフになる（Android）</td><td>「ホーム画面に置く」で置いたアイコンも、Androidでは別のアプリとして扱われます。スマホの「設定」→「アプリ」で、置いたアイコンの名前（「立替マイク」など）を選び、「通知」をオンにしてから、くぼすけアプリで「通知をオンにする」を押してください</td></tr>
+      <tr><td>スマホに通知が来ない</td><td>「⚙ このスマホの設定」で、「リマインドの通知」が「オン」か確認します。「オフ」なら「オンにする」→「許可」。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可します。iPhoneはホーム画面のアイコンから開いているかも確認します。そのリマインドだけ来ないときは、タップして「お知らせ方法」の「アプリの通知」に色が付いているか確認します</td></tr>
+      <tr><td>通知がいつの間にかオフになる（Android）</td><td>「ホーム画面に置く」で置いたアイコンも、Androidでは別のアプリとして扱われます。スマホの「設定」→「アプリ」で、置いたアイコンの名前（「立替マイク」など）を選び、「通知」をオンにしてから、くぼすけアプリの「⚙ このスマホの設定」で「リマインドの通知」の「オンにする」を押してください</td></tr>
       <tr><td>Echoが「ティルン♪」と鳴る</td><td>「家族アプリで」を区切ってゆっくり、言い終わりの「追加して」まではっきり言い直してください</td></tr>
       <tr><td>Echoに「誰にリマインドしますか？」と聞かれた</td><td>Alexaのリマインダーのほうです。「キャンセル」と言って、「アレクサ、家族アプリで、明日の朝8時にゴミ出しを追加して」のように、「リマインド」「登録」を言わずに言い直してください</td></tr>
       <tr><td>Echoのリマインドが買い出しメモに入った</td><td>日時が聞き取れなかったときです。買い出しメモから消して、日時を先にはっきり言い直すか、アプリやLINEで登録してください</td></tr>
@@ -878,7 +904,7 @@ onAuthStateChanged(auth, async user => {
   me = who;
   if (!me) { $('deniedMsg').textContent = email + ' は登録されていません。佑介かうららのGoogleアカウントでログインしてください。'; screen('vDenied'); return }
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
-  $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
+  $('acct').textContent = NAMES[me] + 'でログイン中'; $('acct').append(Object.assign(document.createElement('small'), { textContent: email }));
   screen('vMain'); setView(view); pushStatus().catch(() => {}); bodyShare();
   if (!$('setP').hidden) { lqAt = 0; lineQuotaShow() }
   fetchArt(user);
@@ -1997,16 +2023,21 @@ function renderFit() {
     `<div class="fitBox"><h3>最近の記録<small>相手の記録に👏を送れます</small></h3><div class="fitLog">${logH}</div></div>` +
     `<div class="fitBox fitWt"><h3>からだの記録<small>自分だけに表示</small><button class="btn" id="wAdd">体重を記録</button></h3>
     <p class="note bSrc">⚖️ FitDaysではかったら「共有」→「${/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'くぼすけに記録' : 'くぼすけアプリ'}」で全部の項目が入ります${bl ? `（最後に入った：${eD(bl.at)}）` : /iPhone|iPad|iPod/.test(navigator.userAgent) ? '（はじめに使い方ガイドの「体重計とつなぐ」の設定を1回）' : ''}</p>
-    ${/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<button class="btn" id="bUrl" style="width:100%;margin:0 0 6px">📋 体重計用のアドレスをコピー</button>' : ''}
-    ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押すと下にその項目のグラフ、<b>長押し</b>でその数字の目安が出ます。右のはしの数字は1週間前とくらべた差です<button class="lkTx" id="bProf" type="button">目安のための登録（身長・年齢など）</button></p>
+    ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押すと下にその項目のグラフ、<b>長押し</b>でその数字の目安が出ます。右のはしの数字は1週間前とくらべた差です</p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
     <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
     ${dupH}${ents.length ? `<details class="bList"${bodyAll || bodyOpen ? ' open' : ''}><summary>体重計の記録の一覧（${ents.length}回）</summary><div>${listH}</div>${ents.length > 10 && !bodyAll ? '<button class="btn" id="bMore" style="width:100%;margin-top:6px">ぜんぶ見る</button>' : ''}</details>` : ''}</div>` +
-    `<div class="fitBox fitSet"><h3>設定</h3><label>やることボタン（自分の分）<button class="btn" id="mEdit" type="button">編集する</button></label>
-    <p class="note" style="margin-top:6px"><b>自分あてのお知らせ</b>（スマホの通知）</p>
-    <label>${NAMES[other(me)]}が「やった！」したとき<input type="checkbox" data-set="notify"${s.notify !== false ? ' checked' : ''}></label>
-    <label>週末に「あと1回で達成」のとき（土・日の夜7時）<input type="checkbox" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label>
-    <p class="note">このスマホで「⚙ このスマホの設定」の「リマインドの通知」をオンにしておくと届きます。</p></div>`;
+    `<div class="fitBox fitSet"><h3>⚙ 設定</h3>
+    <p class="set-h">記録</p><div class="set-grp">
+      <button class="set-row" id="mEdit" type="button"><i class="set-ic">💪</i><span class="set-tx">やることボタン<small>自分の分の名前・絵文字・並び順</small></span><i class="set-go"></i></button>
+      <button class="set-row" data-goal="${me}" type="button"><i class="set-ic">🎯</i><span class="set-tx">自分の目標 <b>週${fitGoal(me)}回</b><small>1週間に何日やるか</small></span><i class="set-go"></i></button></div>
+    <p class="set-h">からだの記録</p><div class="set-grp">
+      <button class="set-row" id="bProf" type="button"><i class="set-ic">📏</i><span class="set-tx">目安のための登録<small>性別・生まれた年・身長</small></span><i class="set-go"></i></button>
+      ${/iPhone|iPad|iPod/.test(navigator.userAgent) ? '<button class="set-row" id="bUrl" type="button"><i class="set-ic">📋</i><span class="set-tx">体重計用のアドレスをコピー<small>ショートカット「くぼすけに記録」に貼ります</small></span><i class="set-go"></i></button>' : ''}</div>
+    <p class="set-h">自分あてのお知らせ（スマホの通知）</p><div class="set-grp">
+      <label class="set-row"><i class="set-ic">🙌</i><span class="set-tx">${NAMES[other(me)]}の「やった！」<small>👏や手紙が届いたときも</small></span><input type="checkbox" class="set-sw" data-set="notify"${s.notify !== false ? ' checked' : ''}></label>
+      <label class="set-row"><i class="set-ic">📅</i><span class="set-tx">週末の「あと1回」<small>土・日の夜7時、目標まであと1回のとき</small></span><input type="checkbox" class="set-sw" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label></div>
+    <p class="note" style="margin:8px 4px 0">届くのは、メニューの「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです。</p></div>`;
   if (wl) drawW();
   const bLi = $('fitBody').querySelector('.bList'); if (bLi) bLi.ontoggle = () => { bodyOpen = bLi.open };
 }
@@ -2578,12 +2609,12 @@ $('fitBody').addEventListener('click', ev => {
   }
   if (t.id === 'wAdd') { fitWeightSheet(); return }
   const bm = t.closest('[data-bm]'); if (bm) { if (bmLong) { bmLong = false; return } fitM = bm.dataset.bm; renderFit(); return }
-  if (t.id === 'bProf') { bodyProfSheet(); return }
+  if (t.closest('#bProf')) { bodyProfSheet(); return }
   const bdt = t.closest('[data-bdet]'); if (bdt) { bodyDetSheet(bdt.dataset.bdet); return }
   const bpk = t.closest('[data-bpick]'); if (bpk) { bodyPickSheet(bpk.dataset.bpick); return }
   if (t.id === 'bMore') { bodyAll = true; renderFit(); return }
-  if (t.id === 'bUrl') { copyBodyUrl(); return }
-  if (t.id === 'mEdit') { fitMenuSheet(); return }
+  if (t.closest('#bUrl')) { copyBodyUrl(); return }
+  if (t.closest('#mEdit')) { fitMenuSheet(); return }
   const wr = t.closest('[data-wr]'); if (wr) { fitWR = +wr.dataset.wr; renderFit(); return }
 });
 $('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[data-set]'); if (c) { setDoc(fitRef, { set: { [me]: { [c.dataset.set]: c.checked } } }, { merge: true }).catch(fail); toast(c.checked ? 'お知らせをオンにしました' : 'お知らせをオフにしました') } });
@@ -2673,13 +2704,13 @@ async function pushStatus() {
   $('pushLost').hidden = !(wanted && !on);
   if (wanted && !on && $('setP').hidden) openSet(true);
   $('pushState').textContent = on ? 'オン' : Notification.permission === 'denied' ? 'ブロック中' : 'オフ';
-  $('pushBtn').textContent = on ? 'オフにする' : '通知をオンにする';
-  $('pushNote').textContent = Notification.permission === 'denied' ? 'スマホの設定で、くぼすけアプリ（またはブラウザ）の通知を「許可」にしてから、もう一度押してください。' : 'このスマホに、リマインドの時間に通知を出します。スマホごとに設定します。';
+  $('pushBtn').textContent = on ? 'オフにする' : 'オンにする';
+  $('pushNote').textContent = Notification.permission === 'denied' ? 'スマホの設定で、くぼすけアプリ（またはブラウザ）の通知を「許可」にしてから、もう一度押してください。' : '時間になったら、このスマホに知らせます（スマホごとの設定）';
   if (on) setDoc(doc(subCol, subId(sub.endpoint)), { ...sub.toJSON(), who: me, ua: navigator.userAgent.slice(0, 120), at: Date.now() }).catch(() => {});
 }
 function pushHelp() {   // 許可の画面が出ずに断られたとき（入れ直した直後のAndroidなど）：スマホ側の直し方を出す
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  sh.innerHTML = `<h3>通知が止められています</h3><p class="note">スマホの設定で、くぼすけの通知が止まっているため、許可の画面が出せませんでした。${ios ? '' : 'くぼすけを入れ直した直後によく起きます。'}次の順に直してから、もう一度「通知をオンにする」を押してください。</p>
+  sh.innerHTML = `<h3>通知が止められています</h3><p class="note">スマホの設定で、くぼすけの通知が止まっているため、許可の画面が出せませんでした。${ios ? '' : 'くぼすけを入れ直した直後によく起きます。'}次の順に直してから、もう一度「⚙ このスマホの設定」の「リマインドの通知」の「オンにする」を押してください。</p>
     <ol style="margin:6px 0;padding-left:1.3em;line-height:1.7">${ios ? '<li>iPhoneの「設定」→「通知」→「くぼすけアプリ」→「通知を許可」をオン</li>' : '<li>スマホの「設定」→「アプリ」→「<b>くぼすけアプリ</b>」→「<b>通知</b>」をオン</li><li>それでもだめなとき：Chrome →「⋮」→「設定」→「サイトの設定」→「通知」→「<b>yusuke-adk.github.io</b>」→「許可」</li>'}</ol>
     <div class="acts"><button class="btn pri" id="bX" style="flex:1">わかった</button></div>`;
   openSheet(); $('bX').onclick = close;
