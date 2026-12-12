@@ -1,6 +1,6 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v55';
+const CACHE = 'kubosuke-v56';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './sc-mic.png', './sc-shop.png', './sc-remind.png', './sc-tatekae.png', './themes.js', './tatekae/', './tatekae/index.html', './tatekae/roulette.js', './tatekae/gamble-comments.js', './addhome.js', './feel.js'];
 
 self.addEventListener('install', e => {
@@ -26,8 +26,20 @@ function cacheFirst(req) {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // FitDaysなどの「共有」でくぼすけを選んだとき：画像をいったんスマホの中にしまって、アプリを開き直す（画像はサーバーに保存しない）
+  if (req.method === 'POST' && url.origin === location.origin && url.pathname.endsWith('/share-body')) {
+    e.respondWith((async () => {
+      try {
+        const fd = await req.formData();
+        const f = fd.getAll('img').find(v => v && v.size) || [...fd.values()].find(v => v && typeof v === 'object' && v.size);
+        if (f) await (await caches.open('share-kubosuke')).put(new URL('shared-body-img', self.registration.scope).href, new Response(f, { headers: { 'content-type': f.type || 'image/jpeg' } }));
+      } catch (x) {}
+      return Response.redirect(new URL('./?share=body#fit', self.registration.scope).href, 303);
+    })());
+    return;
+  }
+  if (req.method !== 'GET') return;
 
   // アプリ本体：ネット優先（更新がすぐ届く）、圏外ならキャッシュ
   if (url.origin === location.origin) {
