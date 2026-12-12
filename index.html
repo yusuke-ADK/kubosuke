@@ -168,6 +168,7 @@ body[data-art] .artWin{display:block;height:42vh}
 .bT small{flex:1;font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bT b{font-size:14px;font-weight:900;white-space:nowrap}.bT b i{font-style:normal;font-size:10.5px;margin-left:1px;color:var(--sub);font-weight:700}.bT em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:700;min-width:2.6em;text-align:right;white-space:nowrap}
 .bT[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 14%,var(--sf));border-radius:6px}.bT[aria-pressed=true] small,.bT[aria-pressed=true] b{color:var(--ac)}
 .bSrc{margin:2px 0 4px}.bRead{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0 4px}.bRead>div{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}.bRead span{color:var(--sub)}.bList .ib{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;padding:0;display:grid;place-items:center}.bList{margin-top:10px}.bList summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0}
+.bDup{display:block;width:100%;margin-top:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;text-align:left}.bAsk{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.bAsk>b{display:block;font-size:13.5px;margin-bottom:6px}.bAsk .btn small{font-weight:500;font-size:11.5px}
 .bRow{display:flex;align-items:baseline;gap:10px;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.bRow b{font-size:13px;white-space:nowrap}.bRow small{flex:1;font-size:12px;color:var(--sub);line-height:1.5}.bRow i{font-style:normal;color:var(--sub)}
 .fitChart{position:relative;height:148px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
 .fitChart .dt{position:absolute;bottom:0;font-size:10.5px;color:var(--sub);font-weight:700;opacity:.8}
@@ -609,7 +610,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
     <h4>からだの記録（体重・体脂肪など）</h4>
-    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
@@ -1957,6 +1958,8 @@ function renderFit() {
   const eD = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}（${WDS[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` };
   // 一覧は「いつ」と代表の数字だけ。押すと全部の数字が出る
   const eKey = e => [['w', '', 'kg', 1], ['f', '体脂肪 ', '%', 1], ['vf', '内臓脂肪 ', '', 1], ['mm', '筋肉 ', 'kg', 1]].map(([id, nm, u, dg]) => { const v = bodyVal(e, id); return v == null ? '' : `${nm}${v.toFixed(dg)}${u}` }).filter(Boolean).join('・');
+  const dupD = [...new Set(ents.map(([, e]) => dkey(new Date(e.t))).filter((d, i, a) => a.indexOf(d) !== i))].sort().reverse();
+  const dupH = dupD.slice(0, 3).map(d => `<button class="bDup" data-bpick="${d}">⚠ ${kmd(d)} は${ents.filter(([, e]) => dkey(new Date(e.t)) === d).length}回はかっています。残す1回を選ぶ ›</button>`).join('');
   const listH = ents.slice(0, bodyAll ? 400 : 10).map(([k, e]) => `<button class="bRow" data-bdet="${k}"><b>${eD(e.t)}</b><small>${esc(eKey(e))}</small><i>›</i></button>`).join('');
   const s = fit.set[me] || {};
   $('fitBody').innerHTML = `<div class="fitTalk"><img src="icon-192.png" alt="くぼすけ"><p id="fitSayP">${esc(fitSay)}</p></div>` + card(me) + card(other(me)) +
@@ -1970,7 +1973,7 @@ function renderFit() {
     ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">項目を押すと、下にその項目のグラフが出ます。右のはしの数字は1週間前とくらべた差です</p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
     <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
-    ${ents.length ? `<details class="bList"${bodyAll || bodyOpen ? ' open' : ''}><summary>体重計の記録の一覧（${ents.length}回）</summary><div>${listH}</div>${ents.length > 10 && !bodyAll ? '<button class="btn" id="bMore" style="width:100%;margin-top:6px">ぜんぶ見る</button>' : ''}</details>` : ''}</div>` +
+    ${dupH}${ents.length ? `<details class="bList"${bodyAll || bodyOpen ? ' open' : ''}><summary>体重計の記録の一覧（${ents.length}回）</summary><div>${listH}</div>${ents.length > 10 && !bodyAll ? '<button class="btn" id="bMore" style="width:100%;margin-top:6px">ぜんぶ見る</button>' : ''}</details>` : ''}</div>` +
     `<div class="fitBox fitSet"><h3>設定</h3><label>やることボタン（自分の分）<button class="btn" id="mEdit" type="button">編集する</button></label>
     <p class="note" style="margin-top:6px"><b>自分あてのお知らせ</b>（スマホの通知）</p>
     <label>${NAMES[other(me)]}が「やった！」したとき<input type="checkbox" data-set="notify"${s.notify !== false ? ' checked' : ''}></label>
@@ -2038,6 +2041,16 @@ async function copyBodyUrl() {   // 体重計用のアドレス（合言葉入�
     catch (e) { sh.innerHTML = `<h3>体重計用のアドレス</h3><p class="note">下の文字を長押しして、全部コピーしてください。ほかの人には教えないでください。</p><textarea readonly rows="4" style="width:100%">${esc(j.url)}</textarea><div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`; openSheet(); $('bX').onclick = close }
   } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください') }
 }
+const eHM = e => `${new Date(e.t).getHours()}:${String(new Date(e.t).getMinutes()).padStart(2, '0')}${e.w != null ? ' ' + (+e.w).toFixed(1) + 'kg' : ''}`;
+function bodyPickSheet(day) {   // 同じ日に何回もはかったとき：残す1回を選ぶ
+  const list = Object.entries(body[me] || {}).filter(([, e]) => e && e.t && dkey(new Date(e.t)) === day).sort((a, b) => a[1].t - b[1].t);
+  if (list.length < 2) return;
+  sh.innerHTML = `<h3>${kmd(day)} は${list.length}回はかっています</h3><p class="note">残す1回を選んでください。ほかの回は消えます。</p>
+    <div style="display:grid;gap:6px;margin:8px 0">${list.map(([k, e]) => `<button class="btn" data-keep="${k}">${eHM(e)} を残す</button>`).join('')}</div>
+    <div class="acts"><button class="btn" id="bX" style="flex:1">このまま（全部残す）</button></div>`;
+  openSheet(); $('bX').onclick = close;
+  sh.querySelectorAll('[data-keep]').forEach(b => b.onclick = () => { bodyDel(list.map(x => x[0]).filter(k => k !== b.dataset.keep)); close(); toast('1回にしました') });
+}
 function bodyDetSheet(k) {   // 一覧の1回分を押したとき：全部の数字
   const e = (body[me] || {})[k]; if (!e) return;
   const d = new Date(e.t);
@@ -2094,6 +2107,19 @@ async function bodyShare() {
     $('bX').onclick = close;
     $('bUn').onclick = () => { if (j.keys && j.keys.length) bodyDel(j.keys); close(); toast('取り消しました') };
     fitM = 'w'; render();
+    // 同じ日にもう記録があるときは、どちらを残すか聞く（1日1回にする）
+    const day = dkey(at || new Date()), keys = j.keys || [];
+    const others = Object.entries(body[me] || {}).filter(([k, e]) => !keys.includes(k) && e && e.t && dkey(new Date(e.t)) === day);
+    if (others.length && keys.length) {
+      const cur = { t: +(at || new Date()), w: v.w };
+      const ow = others.sort((a, b) => b[1].t - a[1].t)[0][1];
+      sh.querySelector('.acts').outerHTML = `<div class="bAsk"><b>この日は、もう ${eHM(ow)} の記録があります。どちらを残しますか？</b>
+        <div class="acts"><button class="btn" id="bKeepOld" style="flex:1">前の<br><small>${eHM(ow)}</small></button><button class="btn pri" id="bKeepNew" style="flex:1">今回の<br><small>${eHM(cur)}</small></button></div>
+        <button class="btn" id="bKeepBoth" style="width:100%;margin-top:6px">両方残す</button></div>`;
+      $('bKeepOld').onclick = () => { bodyDel(keys); close(); toast('前の記録を残しました') };
+      $('bKeepNew').onclick = () => { bodyDel(others.map(o => o[0])); close(); toast('今回の記録を残しました') };
+      $('bKeepBoth').onclick = close;
+    }
   } catch (e) {
     console.error(e);
     sh.innerHTML = `<h3>読み取れませんでした</h3><p class="note">${e && e.error === 'login' ? 'ログインが切れているようです。くぼすけを開き直してから、もう一度ためしてください。' : e && e.error === 'read' ? '画像から体重が見つかりませんでした。FitDaysの「共有」で出てくる画像（数字の一覧）をそのまま送ってください。' : '電波を確かめて、FitDaysの「共有」からもう一度ためしてください。'}</p><div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
@@ -2366,6 +2392,7 @@ $('fitBody').addEventListener('click', ev => {
   if (t.id === 'wAdd') { fitWeightSheet(); return }
   const bm = t.closest('[data-bm]'); if (bm) { fitM = bm.dataset.bm; renderFit(); return }
   const bdt = t.closest('[data-bdet]'); if (bdt) { bodyDetSheet(bdt.dataset.bdet); return }
+  const bpk = t.closest('[data-bpick]'); if (bpk) { bodyPickSheet(bpk.dataset.bpick); return }
   if (t.id === 'bMore') { bodyAll = true; renderFit(); return }
   if (t.id === 'bUrl') { copyBodyUrl(); return }
   if (t.id === 'mEdit') { fitMenuSheet(); return }
