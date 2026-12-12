@@ -459,6 +459,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <div class="row"><span>テーマ <b id="themeName" style="color:var(--ac2)"></b></span><button class="btn" id="themeBtn">テーマを選ぶ</button></div>
     <div><div class="row"><span>リマインドの通知 <b id="pushState" style="color:var(--ac2)"></b></span><button class="btn" id="pushBtn">通知をオンにする</button></div><p class="note" id="pushNote" style="margin-top:6px">このスマホに、リマインドの時間に通知を出します。</p></div>
     <div><div class="row"><span>LINEのお知らせ <b id="lqState" style="color:var(--ac2)">…</b></span></div><p class="note" id="lqNote" style="margin-top:6px">LINEは無料で月200通まで（2人のグループあては1回で2通）。使い切ると、その月はアプリの通知だけで知らせます。</p></div>
+    <div><div class="row"><span>声・体重計の設定用アドレス</span><button class="btn" id="gateBtn">見る</button></div><p class="note" style="margin-top:6px">Siri・Echo・iPhoneの体重計ショートカット・点検ページに貼る、合言葉入りのアドレスです。</p></div>
     <div class="row"><span id="acct"></span><button class="btn" id="logout">ログアウト</button></div>
   </div>
   </div>
@@ -2071,6 +2072,30 @@ async function copyBodyUrl() {   // 体重計用のアドレス（合言葉入�
     catch (e) { sh.innerHTML = `<h3>体重計用のアドレス</h3><p class="note">下の文字を長押しして、全部コピーしてください。ほかの人には教えないでください。</p><textarea readonly rows="4" style="width:100%">${esc(j.url)}</textarea><div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`; openSheet(); $('bX').onclick = close }
   } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください') }
 }
+/* ===== 声・体重計の設定用アドレス（入口ごとに別の合言葉） ===== */
+const GATE_ITEMS = [
+  ['siri', 'Siri（iPhoneのショートカット「家族アプリ」）', 'ショートカットの「URLの内容を取得」のURLを、これに貼りかえます'],
+  ['body', '体重計（iPhoneのショートカット「くぼすけに記録」）', 'ショートカットの「URLの内容を取得」のURLを、これに貼りかえます（自分用のアドレスです）'],
+  ['echo', 'Echo（Alexaスキルのエンドポイント）', 'Alexaの開発者コンソールの「エンドポイント」に貼りかえます'],
+  ['check', '点検ページ', 'ブラウザで開いて、ブックマークし直します']];
+const GATE_NAME = { siri: 'Siri', body: '体重計', echo: 'Echo', admin: '点検ページ' };
+async function gateSheet(off) {
+  let j;
+  try {
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/' + (off ? 'old-key-off' : 'my-urls'), { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
+    j = r.ok ? await r.json() : {}; if (!j.siri) throw 0;
+  } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください'); return }
+  const used = Object.entries(j.oldUsed || {}).sort((a, b) => b[1] - a[1]).map(([k, t]) => `${GATE_NAME[k] || k}（${full(t)}）`).join('、');
+  sh.innerHTML = `<h3>声・体重計の設定用アドレス</h3><p class="note">合言葉入りなので、ほかの人には教えないでください。「コピー」を押して、それぞれの設定に貼りかえます。</p>
+  ${GATE_ITEMS.map(([k, t, d]) => `<div class="hs" style="display:grid;gap:6px;margin-top:10px"><b>${esc(t)}</b><small class="note">${esc(d)}</small><button class="btn" data-gc="${k}">コピー</button></div>`).join('')}
+  <div class="hs" style="margin-top:14px">${j.oldOff ? '<p class="note">古い合言葉は止めてあります。</p>' : `<p class="note">前の合言葉も、まだ使えます。${used ? 'まだ前の合言葉で届いているもの：<b>' + esc(used) + '</b>。' : '前の合言葉で届いたものは、まだありません。'}全部を貼りかえて、ここに何も出なくなったら、下のボタンで止めます。</p><button class="btn warn" id="gateOff">古い合言葉を止める</button>`}</div>
+  <div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+  openSheet();
+  sh.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { const u = j[b.dataset.gc]; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('コピーしました'), () => { b.outerHTML = `<textarea readonly rows="3" style="width:100%">${esc(u)}</textarea>` }) });
+  if ($('gateOff')) $('gateOff').onclick = () => { if (confirm('古い合言葉を止めますか？まだ貼りかえていない所は、動かなくなります。')) gateSheet(true) };
+  $('bX').onclick = close;
+}
+$('gateBtn').onclick = () => gateSheet(false);
 /* ===== 数字の目安（長押し）。一般的な目安で、医療の診断ではない。FitDaysの判定に近くなるように合わせている ===== */
 let bmLong = false;
 function bodyProf() {   // { sex:'m'|'f', age, h(m) }。身長は登録がなければBMIと体重から計算
