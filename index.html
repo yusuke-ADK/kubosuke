@@ -164,6 +164,7 @@ body[data-art] .artWin{display:block;height:42vh}
 .fitLog .ib[disabled]{opacity:1}
 .fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
 .bTs{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;margin-top:6px;border-top:1px solid var(--line)}
+.ov.kb-hold,.ov.kb-hold *{pointer-events:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 .bT{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:baseline;gap:4px;text-align:left;padding:6px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;min-width:0}
 .bT small{flex:1;font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bT b{font-size:14px;font-weight:900;white-space:nowrap}.bT b i{font-style:normal;font-size:10.5px;margin-left:1px;color:var(--sub);font-weight:700}.bT em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:700;min-width:2.6em;text-align:right;white-space:nowrap}
 .bT[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 14%,var(--sf));border-radius:6px}.bT[aria-pressed=true] small,.bT[aria-pressed=true] b{color:var(--ac)}
@@ -2139,8 +2140,22 @@ document.addEventListener('pointerdown', ev => {
   const cancel = () => { clearTimeout(b._lt); removeEventListener('pointerup', cancel); removeEventListener('pointercancel', cancel); removeEventListener('pointermove', mv) };
   const mv = e2 => { if (Math.abs(e2.clientX - x0) > 10 || Math.abs(e2.clientY - y0) > 10) cancel() };
   addEventListener('pointerup', cancel); addEventListener('pointercancel', cancel); addEventListener('pointermove', mv);
-  b._lt = setTimeout(() => { cancel(); bmLong = true; if (navigator.vibrate) navigator.vibrate(15); bodyGuideSheet(b.dataset.bm) }, 480);
+  b._lt = setTimeout(() => { cancel(); bmLong = true; if (navigator.vibrate) navigator.vibrate(15); holdGuard(); bodyGuideSheet(b.dataset.bm) }, 480);
 });
+// 長押しで目安シートが開いたあと、指を離すまではシートに触れても反応しない（文字の選択やメニューが出ないように。Android・iPhone共通）
+function holdGuard() {
+  ov.classList.add('kb-hold');
+  const noMenu = e => e.preventDefault();
+  const release = () => {
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(t => removeEventListener(t, release, true));
+    removeEventListener('contextmenu', noMenu, true); clearTimeout(t9);
+    try { const s = getSelection(); if (s && !s.isCollapsed) s.removeAllRanges() } catch (e) {}
+    setTimeout(() => ov.classList.remove('kb-hold'), 60);   // 指を離した直後のタップも拾わない
+  };
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(t => addEventListener(t, release, true));
+  addEventListener('contextmenu', noMenu, true);
+  const t9 = setTimeout(release, 8000);   // 念のため：離したことが分からなくても8秒で元に戻す
+}
 document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('[data-bm]')) ev.preventDefault() });
 const eHM = e => `${new Date(e.t).getHours()}:${String(new Date(e.t).getMinutes()).padStart(2, '0')}${e.w != null ? ' ' + (+e.w).toFixed(1) + 'kg' : ''}`;
 function bodyPickSheet(day) {   // 同じ日に何回もはかったとき：残す1回を選ぶ
