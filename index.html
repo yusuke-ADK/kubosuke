@@ -458,6 +458,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
   <div class="panel" id="setP" hidden>
     <div class="row"><span>テーマ <b id="themeName" style="color:var(--ac2)"></b></span><button class="btn" id="themeBtn">テーマを選ぶ</button></div>
     <div><div class="row"><span>リマインドの通知 <b id="pushState" style="color:var(--ac2)"></b></span><button class="btn" id="pushBtn">通知をオンにする</button></div><p class="note" id="pushNote" style="margin-top:6px">このスマホに、リマインドの時間に通知を出します。</p></div>
+    <div><div class="row"><span>LINEのお知らせ <b id="lqState" style="color:var(--ac2)">…</b></span></div><p class="note" id="lqNote" style="margin-top:6px">LINEは無料で月200通まで（2人のグループあては1回で2通）。使い切ると、その月はアプリの通知だけで知らせます。</p></div>
     <div class="row"><span id="acct"></span><button class="btn" id="logout">ログアウト</button></div>
   </div>
   </div>
@@ -877,6 +878,7 @@ onAuthStateChanged(auth, async user => {
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
   screen('vMain'); setView(view); pushStatus().catch(() => {}); bodyShare();
+  if (!$('setP').hidden) { lqAt = 0; lineQuotaShow() }
   fetchArt(user);
   unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
     items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -937,7 +939,19 @@ function fadeSet() {
 addEventListener('scroll', fadeSet, { passive: true }); addEventListener('resize', fadeSet);
 $('setW').addEventListener('focusin', () => { $('setW').style.opacity = '' });
 /* ===== このスマホの設定：たためる（開け閉めはこのスマホに覚えておく） ===== */
-function openSet(open) { $('setT').setAttribute('aria-expanded', open); $('setP').hidden = !open; ls.set('setOpen', open ? '1' : '0'); fadeSet() }
+function openSet(open) { $('setT').setAttribute('aria-expanded', open); $('setP').hidden = !open; ls.set('setOpen', open ? '1' : '0'); fadeSet(); if (open) lineQuotaShow() }
+// 今月のLINEのお知らせの数（くぼすけ本体に聞く）
+let lqAt = 0;
+async function lineQuotaShow() {
+  if (!auth.currentUser || Date.now() - lqAt < 60000) return; lqAt = Date.now();
+  try {
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/line-quota', { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
+    const q = await r.json(); if (q.error || q.used == null) throw 0;
+    const left = q.limit == null ? null : Math.max(0, q.limit - q.used);
+    $('lqState').textContent = left == null ? `今月 ${q.used}通` : `今月 ${q.used}／${q.limit}通（残り${left}通）`;
+    $('lqState').style.color = left != null && left <= 20 ? 'var(--warn, #c0392b)' : 'var(--ac2)';
+  } catch (e) { lqAt = 0; $('lqState').textContent = '（読み取れませんでした）' }
+}
 $('setT').onclick = () => openSet($('setP').hidden);
 openSet(ls.get('setOpen', '0') === '1');
 
