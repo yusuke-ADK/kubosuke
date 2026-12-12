@@ -268,7 +268,9 @@ input.livein{color:#e0394a!important;font-weight:700}
 body{background-color:var(--bg);background-image:none;font-family:var(--font,"Zen Maru Gothic"),"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
 button,input,select{font-family:inherit}
 .hd,.add{background-color:color-mix(in srgb,var(--bg) 84%,transparent);background-image:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);background-image:var(--pat,none),var(--scene,none);background-size:auto,cover;background-position:0 0,center bottom;background-repeat:repeat,no-repeat}
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);background-image:var(--scene,none);background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+/* 背景の絵があるテーマは、うすい模様が絵にかぶらないよう、下のほうで模様を消す（高さは themes.js の PATCUT） */
+#scene::before{content:"";position:absolute;inset:0;background-image:var(--pat,none);-webkit-mask-image:var(--patmask,none);mask-image:var(--patmask,none)}
 .hd .deco{height:34px;width:auto;max-width:64px;object-fit:contain}
 .hd h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .deco{height:70px;width:auto;margin-top:10px;border-radius:0;box-shadow:none}
@@ -1094,7 +1096,7 @@ function applyTheme() {
   TV.forEach((k, i) => st.setProperty('--' + k, t.v[i]));
   st.setProperty('--onac', t.onac || (t.dark ? '#1b1408' : '#ffffff')); st.setProperty('--y', t.dark ? '#7fa8dd' : '#4a78b0'); st.setProperty('--u', t.dark ? '#b99af0' : '#8a5cc7');
   st.colorScheme = t.dark ? 'dark' : 'light';
-  st.setProperty('--pat', t.pat ? TA.pat[t.pat] : 'none'); st.setProperty('--scene', sceneUrl(t));
+  st.setProperty('--pat', t.pat ? TA.pat[t.pat] : 'none'); st.setProperty('--patmask', patMask(t)); st.setProperty('--scene', sceneUrl(t));
   st.setProperty('--font', t.font ? `"${t.font}"` : '"Zen Maru Gothic"');
   $('themeCss').textContent = t.css || '';
   document.querySelector('meta[name=theme-color]').content = t.v[0];

@@ -1226,7 +1226,9 @@
       --text-main:var(--ink);--text-sub:var(--sub);--card-bg:var(--sf);--card-border:var(--line);
       --kb-neutral:color-mix(in srgb,var(--soft) 85%,transparent)}
     body{background:var(--bg)!important;font-family:var(--font,"Zen Maru Gothic"),"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif!important}
-    #kbScene{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);background-image:var(--pat,none),var(--scene,none);background-size:auto,cover;background-position:0 0,center bottom;background-repeat:repeat,no-repeat}
+    #kbScene{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg);background-image:var(--scene,none);background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+    /* 背景の絵があるテーマは、うすい模様が絵にかぶらないよう、下のほうで模様を消す（高さは themes.js の PATCUT） */
+    #kbScene::before{content:"";position:absolute;inset:0;background-image:var(--pat,none);-webkit-mask-image:var(--patmask,none);mask-image:var(--patmask,none)}
     .screen-overlay{background:var(--bg)!important;background-image:var(--pat,none)!important}
     input[type="text"],input[type="number"],input[type="date"],select{background:var(--sf)!important;border-color:var(--line)!important;color:var(--ink)!important}
     input[type="text"]:focus,input[type="number"]:focus,input[type="date"]:focus{background:var(--sf)!important;border-color:var(--ac)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)!important}
@@ -1269,7 +1271,7 @@
       TV.forEach(function(k, i){ st.setProperty('--' + k, t.v[i]) });
       st.setProperty('--onac', t.onac || (t.dark ? '#1b1408' : '#ffffff'));
       st.colorScheme = t.dark ? 'dark' : 'light';
-      st.setProperty('--pat', t.pat ? TA.pat[t.pat] : 'none'); st.setProperty('--scene', sceneUrl(t));
+      st.setProperty('--pat', t.pat ? TA.pat[t.pat] : 'none'); st.setProperty('--patmask', patMask(t)); st.setProperty('--scene', sceneUrl(t));
       st.setProperty('--font', t.font ? '"' + t.font + '"' : '"Zen Maru Gothic"');
       var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.v[0];
     }
