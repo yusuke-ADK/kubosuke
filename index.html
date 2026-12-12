@@ -72,8 +72,9 @@ a.tile{text-decoration:none;color:inherit}
 .appc .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:14px 12px 14px 14px;text-align:left;color:inherit;text-decoration:none;font:inherit}
 .appc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}.appc .ic svg{width:24px;height:24px}
 .ic.shop{background:#3f9d4a}.ic.rem{background:#4a78b0}.ic.tk{background:#dea01e}
-.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px;white-space:nowrap;overflow:hidden}
-.appc .tx small{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px;white-space:nowrap;overflow:hidden;line-height:1.25}
+.appc .tx small{font-size:12.5px;color:var(--sub);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.appTight .appc .go{gap:8px;padding:12px 6px 12px 10px}.appTight .appc .ic{width:34px;height:34px}.appTight .appc .ic svg{width:19px;height:19px}.appTight .appc .am{width:50px}.appTight .appc .big{font-size:24px}.appTight .appc .am small{font-size:9.5px;white-space:nowrap}
 .appc .big{flex:none;font-size:28px;font-weight:900;color:var(--ac);line-height:1}
 .appc .arw{flex:none;color:var(--sub);font-size:22px}
 .appc .am{flex:none;width:62px;border:0;border-left:1.5px dashed var(--line);background:var(--soft);display:grid;place-content:center;justify-items:center;gap:2px;color:var(--ink);font:inherit}
@@ -2241,13 +2242,26 @@ async function bodyShare() {
   }
 }
 addEventListener('resize', () => { if (view === 'fit') drawW() });
-// メニューの名前は1行におさめる（はみ出すときだけ、文字を小さくする）
-function fitTitle(b) {
-  b.style.fontSize = ''; const w = b.clientWidth; if (!w || b.scrollWidth <= w) return;
-  b.style.fontSize = Math.max(11, Math.floor(18 * w / b.scrollWidth * 10) / 10) + 'px';
+// メニューの名前は1行におさめる（はみ出すときだけ、4つとも同じ大きさにそろえて小さくする。小さくしすぎるときは2行にする）
+let fitRaf = 0;
+function fitTitles() {
+  const bs = [...document.querySelectorAll('.appc .tx b')]; if (!bs.length) return;
+  const ratio = () => { let k = 1; bs.forEach(b => { const w = b.clientWidth; if (w && b.scrollWidth > w) k = Math.min(k, w / b.scrollWidth) }); return k };
+  bs.forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = '' });
+  document.querySelectorAll('.appc .tx small').forEach(sm => sm.style.fontSize = '');
+  document.body.classList.remove('appTight');
+  let k = ratio(); if (k >= 1) return;
+  // 文字が大きいスマホ：丸い絵とマイクの幅を少しせまくして、名前の場所を広げる
+  if (k < .9) { document.body.classList.add('appTight'); k = ratio(); if (k >= 1) return }
+  const base = parseFloat(getComputedStyle(bs[0]).fontSize) || 18;
+  const px = Math.max(base * 0.62, Math.floor(base * k * 10) / 10);
+  bs.forEach(b => { b.style.fontSize = px + 'px'; if (b.scrollWidth > b.clientWidth + 1) b.style.whiteSpace = 'normal' });
+  // 説明の文字は、名前より大きくならないように
+  document.querySelectorAll('.appc .tx small').forEach(sm => sm.style.fontSize = Math.min(parseFloat(getComputedStyle(sm).fontSize), px * .74) + 'px');
 }
-{ const ro = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fitTitle(e.target.querySelector('b'))));
-  document.querySelectorAll('.appc .tx').forEach(t => { if (ro) ro.observe(t); fitTitle(t.querySelector('b')) }); }
+const fitTitle = () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitTitles) };
+{ const ro = window.ResizeObserver && new ResizeObserver(fitTitle);
+  document.querySelectorAll('.appc .tx').forEach(t => { if (ro) ro.observe(t) }); fitTitle(); }
 // メニュー下の小さいボタン（ホーム画面に置く など）も、文字が大きいスマホで2行に落ちないよう縮める
 function fitLk(sp) { sp.style.fontSize = ''; const w = sp.parentNode.clientWidth - 8; if (!w || sp.scrollWidth <= w) return;
   sp.style.fontSize = Math.max(9, Math.floor(parseFloat(getComputedStyle(sp).fontSize) * w / sp.scrollWidth * 10) / 10) + 'px'; }
