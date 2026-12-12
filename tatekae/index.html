@@ -2010,6 +2010,11 @@
     function personalBase(prefix) { return prefix ? `${prefix}Personal` : 'personal'; }
     function amountInputIdForPrefix(prefix) { return prefix ? `${prefix}Amount` : 'amount'; }
 
+    // 画面に出す文字の「<」「&」などを、ただの文字にする（メモに記号が入っても画面が崩れない・悪用されない）
+    function escH(str) {
+      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function escapeAttr(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -2129,7 +2134,7 @@
             <button type="button" class="personal-remove-btn" onclick="removePersonalItemRow('${prefix}','${row.rowId}')" aria-label="この行を削除">✕</button>
           </div>
           <div class="personal-item-mid">
-            <input type="number" class="personal-amount-input" id="${amountInputId}" placeholder="金額" value="${row.amount}" oninput="onPersonalAmountInput('${prefix}','${row.rowId}', this.value)">
+            <input type="number" class="personal-amount-input" id="${amountInputId}" placeholder="金額" value="${escapeAttr(row.amount)}" oninput="onPersonalAmountInput('${prefix}','${row.rowId}', this.value)">
             <button type="button" class="btn-calc personal-calc-btn" onclick="openCalculator('${amountInputId}')" aria-label="電卓を開く">🧮</button>
             <select class="personal-tax-select" onchange="onPersonalTaxInput('${prefix}','${row.rowId}', this.value)">
               <option value="IN" ${row.taxMode === 'IN' ? 'selected' : ''}>税込</option>
@@ -2257,7 +2262,7 @@
       const parts = list.map(p => {
         const incl = p.amountIncl !== undefined ? p.amountIncl : (Number(p.amount) || 0);
         const ownerShort = p.owner === 'うらら' ? 'う' : 'ゆ';
-        return `${ownerShort}${incl.toLocaleString()}${p.memo ? '(' + p.memo + ')' : ''}`;
+        return `${ownerShort}${incl.toLocaleString()}${p.memo ? '(' + escH(p.memo) + ')' : ''}`;
       });
       return `個人 ${parts.join('・')}`;
     }
@@ -3101,7 +3106,7 @@
         li.innerHTML = `
           <div style="display: flex; align-items: center; gap: 8px;">
             <span class="drag-handle">☰</span>
-            <span style="font-weight: bold; color: var(--text-main);">${cat}</span>
+            <span style="font-weight: bold; color: var(--text-main);">${escH(cat)}</span>
           </div>
           <div class="btn-action-group">
             <button class="btn-quick-star" title="ワンタッチボタンに表示" onclick="toggleQuickCategory(${index})">${isQuick ? '⭐' : '☆'}</button>
@@ -3654,10 +3659,10 @@
         const personalTag = (item.personalItems && item.personalItems.length > 0) ? ' / 🛒個人分あり' : '';
         li.innerHTML = `
           <div class="item-info">
-            <div class="item-title">${item.title} (${amtText})</div>
-            <div class="item-sub">${item.payer}が支払い / ${typeText}${personalTag}</div>
+            <div class="item-title">${escH(item.title)} (${amtText})</div>
+            <div class="item-sub">${escH(item.payer)}が支払い / ${typeText}${personalTag}</div>
           </div>
-          <button class="btn-select-tmpl" onclick="selectTemplateToUse('${item.id}')">選択</button>
+          <button class="btn-select-tmpl" onclick="selectTemplateToUse('${escH(item.id)}')">選択</button>
         `;
         list.appendChild(li);
       });
@@ -3782,12 +3787,12 @@
         li.innerHTML = `
           <span class="drag-handle">☰</span>
           <div class="item-info">
-            <div class="item-title">${item.title} (${amtText})</div>
-            <div class="item-sub">${item.payer}が支払い / ${typeText}${personalTag}</div>
+            <div class="item-title">${escH(item.title)} (${amtText})</div>
+            <div class="item-sub">${escH(item.payer)}が支払い / ${typeText}${personalTag}</div>
           </div>
           <div class="btn-action-group">
-            <button class="btn-edit" onclick="openTemplateEditModal('${item.id}')">編集</button>
-            <button class="btn-delete" onclick="deleteTemplate('${item.id}')">削除</button>
+            <button class="btn-edit" onclick="openTemplateEditModal('${escH(item.id)}')">編集</button>
+            <button class="btn-delete" onclick="deleteTemplate('${escH(item.id)}')">削除</button>
           </div>
         `;
         list.appendChild(li);
@@ -4039,7 +4044,7 @@
         const emptyMsg = historySearchText
           ? '検索に一致する未精算の記録はありません'
           : (categoryFilter && categoryFilter !== 'すべて')
-            ? `「${categoryFilter}」の未精算の記録はありません`
+            ? `「${escH(categoryFilter)}」の未精算の記録はありません`
             : '未精算の記録はありません';
         historyList.innerHTML = `<li style="justify-content: center; color: var(--text-sub);">${emptyMsg}</li>`;
       }
@@ -4061,8 +4066,8 @@
         li.dataset.id = t.id;
         li.innerHTML = `
           <div class="item-info">
-            <div class="item-title">${t.title} - ${t.amount.toLocaleString()}円</div>
-            <div class="item-sub">${t.date} / ${t.payer}が支払い (${typeText})${personalTag} / ${payText}</div>
+            <div class="item-title">${escH(t.title)} - ${(+t.amount || 0).toLocaleString()}円</div>
+            <div class="item-sub">${escH(t.date)} / ${escH(t.payer)}が支払い (${typeText})${personalTag} / ${payText}</div>
           </div>
         `;
         historyList.appendChild(li);
@@ -4091,7 +4096,7 @@
       }
       const latest = settledGroups[0]; // createdAt desc で購読済み
       const itemCount = settledGroups.reduce((sum, g) => sum + ((g.items && g.items.length) || 0), 0);
-      teaser.innerHTML = `<strong>${settledGroups.length}回</strong>の精算・${itemCount}件の記録${latest ? `<br>直近：${latest.date}（${latest.summaryText}）` : ''}`;
+      teaser.innerHTML = `<strong>${settledGroups.length}回</strong>の精算・${itemCount}件の記録${latest ? `<br>直近：${escH(latest.date)}（${escH(latest.summaryText)}）` : ''}`;
     }
 
     /* ===== 精算済みの過去履歴：全画面 ===== */
@@ -4389,17 +4394,17 @@
       } else if (item.payer === 'うらら') {
         payText = s.amt > 0 ? `ゆうすけ→うらら ${s.amt.toLocaleString()}円` : '支払いなし（0円）';
       }
-      const memoRow = item.memo ? `<div class="item-sub">📝 ${item.memo}</div>` : '';
+      const memoRow = item.memo ? `<div class="item-sub">📝 ${escH(item.memo)}</div>` : '';
       const createdAtStr = item.createdAt
         ? new Date(item.createdAt).toLocaleString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
         : '不明';
-      const settledTag = settledDateLabel ? ` ・ 📅${settledDateLabel} 精算分` : '';
+      const settledTag = settledDateLabel ? ` ・ 📅${escH(settledDateLabel)} 精算分` : '';
       return `
-        <li class="settled-item-detailed"${item.__gid !== undefined ? ` data-sgid="${item.__gid}" data-sidx="${item.__idx}"` : ''}>
+        <li class="settled-item-detailed"${item.__gid !== undefined ? ` data-sgid="${escH(item.__gid)}" data-sidx="${escH(item.__idx)}"` : ''}>
           <div class="item-info">
-            <div class="item-title">🏷️ ${item.category || ''} - ${(item.amount || 0).toLocaleString()}円</div>
+            <div class="item-title">🏷️ ${escH(item.category || '')} - ${(+item.amount || 0).toLocaleString()}円</div>
             ${memoRow}
-            <div class="item-sub">📅 ${item.date} / 👤 ${item.payer}が支払い (${ratioStr})${personalStr}</div>
+            <div class="item-sub">📅 ${escH(item.date)} / 👤 ${escH(item.payer)}が支払い (${ratioStr})${personalStr}</div>
             <div class="item-sub settled-pay">🔄 ${payText}</div>
             <div class="item-sub settled-meta">🕒登録 ${createdAtStr}${settledTag}</div>
           </div>
@@ -4449,19 +4454,19 @@
           itemCount += items.length;
           html += `
             <div class="settlement-block">
-              <div class="settlement-header" onclick="toggleAccordion('${group.id}')">
+              <div class="settlement-header" onclick="toggleAccordion('${escH(group.id)}')">
                 <div class="settlement-title-info">
-                  <span class="accordion-icon" id="icon-${group.id}">▶</span>
+                  <span class="accordion-icon" id="icon-${escH(group.id)}">▶</span>
                   <div>
-                    <div>${group.date} の精算</div>
+                    <div>${escH(group.date)} の精算</div>
                     <div style="font-size: 0.8em; color: var(--primary-color); font-weight: normal; margin-top: 2px;">
-                      ${group.summaryText}
+                      ${escH(group.summaryText)}
                     </div>
                   </div>
                 </div>
-                <button class="btn-delete" onclick="deleteSettledGroup('${group.id}', event)">削除</button>
+                <button class="btn-delete" onclick="deleteSettledGroup('${escH(group.id)}', event)">削除</button>
               </div>
-              <div class="settlement-details" id="details-${group.id}">
+              <div class="settlement-details" id="details-${escH(group.id)}">
                 <ul style="margin: 0; padding: 0;">
                   ${items.map(it => renderSettledItemDetailed(it)).join('')}
                 </ul>
@@ -4472,7 +4477,7 @@
 
         if (groupCount === 0) {
           const emptyMsg = settledCategoryFilter !== 'すべて'
-            ? `「${settledCategoryFilter}」の精算済みの記録はありません`
+            ? `「${escH(settledCategoryFilter)}」の精算済みの記録はありません`
             : '精算済みの履歴はありません';
           listEl.innerHTML = `<div class="settled-empty">${emptyMsg}</div>`;
           summaryEl.textContent = '';
