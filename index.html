@@ -84,6 +84,7 @@ a.tile{text-decoration:none;color:inherit}
 .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .lk{display:grid;justify-items:center;gap:4px;border:1px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 4px;min-height:64px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.25}
 .lk svg{width:20px;height:20px;color:var(--ac)}
+.lk span{white-space:nowrap;max-width:100%}
 /* 立替メモの確認・ホーム画面に置く */
 .lbl{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:-6px}
 .pk{display:flex;gap:8px}.pk button{flex:1;min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-weight:700;font-size:15px;color:var(--ink)}
@@ -446,9 +447,9 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     </div>
   </div>
   <div class="links">
-    <button class="lk" data-go="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>声での話し方</button>
-    <button class="lk" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-3a3 3 0 0 0-3 3"/></svg>使い方ガイド</button>
-    <button class="lk" id="homeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>ホーム画面に置く</button>
+    <button class="lk" data-go="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>声での話し方</span></button>
+    <button class="lk" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2zM22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/></svg><span>使い方ガイド</span></button>
+    <button class="lk" id="homeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>ホーム画面に置く</span></button>
   </div>
   <p class="warnTx" id="pushLost" hidden style="margin:16px 2px -8px">⚠ このスマホのリマインドの通知が、いつの間にかオフになっています。下の「通知をオンにする」を押してください。押しても戻らないときは、使い方ガイドの「困ったとき」の「通知がいつの間にかオフになる」を見てください。</p>
   <div class="setw" id="setW">
@@ -2247,6 +2248,11 @@ function fitTitle(b) {
 }
 { const ro = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fitTitle(e.target.querySelector('b'))));
   document.querySelectorAll('.appc .tx').forEach(t => { if (ro) ro.observe(t); fitTitle(t.querySelector('b')) }); }
+// メニュー下の小さいボタン（ホーム画面に置く など）も、文字が大きいスマホで2行に落ちないよう縮める
+function fitLk(sp) { sp.style.fontSize = ''; const w = sp.parentNode.clientWidth - 8; if (!w || sp.scrollWidth <= w) return;
+  sp.style.fontSize = Math.max(9, Math.floor(parseFloat(getComputedStyle(sp).fontSize) * w / sp.scrollWidth * 10) / 10) + 'px'; }
+{ const ro = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fitLk(e.target.querySelector('span'))));
+  document.querySelectorAll('.links .lk').forEach(t => { if (ro) ro.observe(t); fitLk(t.querySelector('span')) }); }
 function fitBoom(x, y) {   // 押した所から💪🎉がはじける（2026-12-08：大きいスタンプより、こちらが好み）
   ['💪', '🎉', '✨', '💪', '⭐', '✨', '🎉', '💪'].forEach((e, i) => {
     const s = document.createElement('span'), a = i / 8 * Math.PI * 2;
