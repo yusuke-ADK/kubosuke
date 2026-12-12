@@ -649,11 +649,11 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <p class="note">受け口のURLは合言葉入りなので、ここにはのせていません。佑介に聞いてください。ほかの人には教えないでください。</p>
   </div></details>
   <details><summary>体重計とつなぐ（最初に1回だけ）</summary><div class="bd">
-    <p style="margin:0">体重計 → FitDays → スマホの健康アプリ → くぼすけ、の順に自動で届きます。どれも無料です。設定に使う<b>合言葉入りのアドレス</b>は、Siriのショートカットと同じものです（ここにはのせていません。佑介に聞いてください）。</p>
+    <p style="margin:0">体重計 → FitDays → スマホの健康アプリ → くぼすけ、の順に自動で届きます。どれも無料です。設定に使う<b>アドレス</b>は、自分のスマホのくぼすけの「からだの記録」にある「<b>📋 体重計用のアドレスをコピー</b>」でコピーします（自分用のアドレスが出ます。ほかの人には教えないでください）。</p>
     <h4>iPhone（うらら）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>で、「ヘルスケア（Apple Health）」との連携をオンにして、体重・体脂肪率などを<b>すべて許可</b>します</li><li>「ショートカット」アプリで「<b>＋</b>」→「<b>ヘルスケアサンプルを検索</b>」を追加。種類を「<b>体重</b>」、並べ替えを「<b>開始日</b>」「<b>新しい順</b>」、「制限」をオンにして<b>1</b>にします</li><li>同じものをあと3つ追加して、種類を「<b>体脂肪率</b>」「<b>除脂肪体重</b>」「<b>ボディマス指数</b>」にします（並べ替えと制限は2と同じ）</li><li>「<b>URLの内容を取得</b>」を追加。URLは、Siriのショートカットのアドレスの「<b>/siri</b>」を「<b>/body</b>」に変えたもの（最後に「<b>&amp;who=u</b>」がなければ足します）です。「方法」は<b>POST</b>、「本文を要求」は<b>JSON</b></li><li>JSONの「新規フィールドを追加」→「テキスト」で、次の5つを作ります。キー「<b>w</b>」の値は体重のサンプルを押して「<b>値</b>」、「<b>f</b>」は体脂肪率の「値」、「<b>l</b>」は除脂肪体重の「値」、「<b>bmi</b>」はボディマス指数の「値」、「<b>at</b>」は体重のサンプルの「<b>開始日</b>」</li><li>名前を「<b>体重計くぼすけ</b>」にして、一度▶︎で動かします。「許可しますか？」は「<b>常に許可</b>」</li><li>下の「<b>オートメーション</b>」→「＋」→「<b>時刻</b>」で、毎日 朝9時（はかったあとの時間）→「<b>すぐに実行</b>」→ ショートカット「体重計くぼすけ」。夜にもはかるなら、夜の時刻でもう1つ作ります</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>で、「ヘルスケア（Apple Health）」との連携をオンにして、体重・体脂肪率などを<b>すべて許可</b>します</li><li>「ショートカット」アプリで「<b>＋</b>」→「<b>ヘルスケアサンプルを検索</b>」を追加。種類を「<b>体重</b>」、並べ替えを「<b>開始日</b>」「<b>新しい順</b>」、「制限」をオンにして<b>1</b>にします</li><li>同じものをあと3つ追加して、種類を「<b>体脂肪率</b>」「<b>除脂肪体重</b>」「<b>ボディマス指数</b>」にします（並べ替えと制限は2と同じ）</li><li>「<b>URLの内容を取得</b>」を追加。URLは、くぼすけの「ヘルストレーニング」→「からだの記録」の「<b>📋 体重計用のアドレスをコピー</b>」でコピーしたものを貼り付けます。「方法」は<b>POST</b>、「本文を要求」は<b>JSON</b></li><li>JSONの「新規フィールドを追加」→「テキスト」で、次の5つを作ります。キー「<b>w</b>」の値は体重のサンプルを押して「<b>値</b>」、「<b>f</b>」は体脂肪率の「値」、「<b>l</b>」は除脂肪体重の「値」、「<b>bmi</b>」はボディマス指数の「値」、「<b>at</b>」は体重のサンプルの「<b>開始日</b>」</li><li>名前を「<b>体重計くぼすけ</b>」にして、一度▶︎で動かします。「許可しますか？」は「<b>常に許可</b>」</li><li>下の「<b>オートメーション</b>」→「＋」→「<b>時刻</b>」で、毎日 朝9時（はかったあとの時間）→「<b>すぐに実行</b>」→ ショートカット「体重計くぼすけ」。夜にもはかるなら、夜の時刻でもう1つ作ります</li></ol>
     <h4>Android（佑介）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>の「システム設定」→「<b>Samsung Health</b>」でつないで、体重・体脂肪などを<b>すべて許可</b>します（FitDaysにはヘルスコネクトの項目がないので、Samsung Healthを通します）</li><li><b>Samsung Health</b>の「設定」→「<b>ヘルスコネクト</b>」で、体重・体脂肪などの書き込みをオンにします。スマホの「設定」→「ヘルスコネクト」→「データとアクセス」に体重が入っていればOK</li><li>橋渡しアプリ「<b>HC Webhook</b>」を、GitHubのページ（Releases）からapkで入れます（Playストア版は有料なので使いません）</li><li>HC Webhookで「Grant Permissions」→ <b>Weight・Body Fat・Lean Body Mass・Bone Mass・Basal Metabolic Rate・Height</b> を許可します</li><li>Webhookに、Siriと同じアドレスの「<b>/siri</b>」を「<b>/body</b>」に変えたもの（最後に「<b>&amp;who=y</b>」がなければ足します）を入れます（形式はJSON）。送る種類も上の6つにします</li><li>同期は「<b>Interval（間隔）</b>」で<b>30分</b>にして保存し、「<b>Sync Now</b>」で一度送ります</li><li>スマホの「設定」→「アプリ」→「HC Webhook」→「バッテリー」を「<b>制限なし</b>」にします（止められないように）</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>の「システム設定」→「<b>Samsung Health</b>」でつないで、体重・体脂肪などを<b>すべて許可</b>します（FitDaysにはヘルスコネクトの項目がないので、Samsung Healthを通します）</li><li><b>Samsung Health</b>の「設定」→「<b>ヘルスコネクト</b>」で、体重・体脂肪などの書き込みをオンにします。スマホの「設定」→「ヘルスコネクト」→「データとアクセス」に体重が入っていればOK</li><li>橋渡しアプリ「<b>HC Webhook</b>」を、GitHubのページ（Releases）からapkで入れます（Playストア版は有料なので使いません）</li><li>HC Webhookで「Grant Permissions」→ <b>Weight・Body Fat・Lean Body Mass・Bone Mass・Basal Metabolic Rate・Height</b> を許可します</li><li>くぼすけの「ヘルストレーニング」→「からだの記録」の「<b>📋 体重計用のアドレスをコピー</b>」を押します → HC Webhookの「<b>Webhook</b>」タブの「新しい Webhook URL」に貼り付けて「<b>Webhook の追加</b>」→「<b>Webhookをテスト</b>」で「テスト成功」ならOK（形式はJSONのまま）</li><li>同期は「<b>Interval（間隔）</b>」で<b>30分</b>にして保存し、「<b>Sync Now</b>」で一度送ります</li><li>スマホの「設定」→「アプリ」→「HC Webhook」→「バッテリー」を「<b>制限なし</b>」にします（止められないように）</li></ol>
     <p class="note">うまくいくと、ヘルストレーニングの「からだの記録」に「最後に届いた：〇〇」と出ます。</p>
   </div></details>
   <details><summary>Geminiの設定（最初に1回だけ）</summary><div class="bd">
@@ -1960,6 +1960,7 @@ function renderFit() {
     `<div class="fitBox"><h3>最近の記録<small>相手の記録に👏を送れます</small></h3><div class="fitLog">${logH}</div></div>` +
     `<div class="fitBox fitWt"><h3>からだの記録<small>自分だけに表示</small><button class="btn" id="wAdd">体重を記録</button></h3>
     <p class="note bSrc">${bl ? `⚖️ 体重計から自動で届きます（最後に届いた：${eD(bl.at)}）` : '⚖️ 体重計に乗るだけで入るようにできます。やり方は使い方ガイドの「体重計とつなぐ」へ'}</p>
+    <button class="btn" id="bUrl" style="width:100%;margin:0 0 6px">📋 体重計用のアドレスをコピー</button>
     ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押した項目のグラフが出ます。「±」は1週間前とくらべた差です</p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
     <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
@@ -2019,6 +2020,15 @@ function bodySeries(id) {   // [[日付, 値]]（1日1つ。その日のいち�
   if (id === 'w') Object.keys(fit.w[me] || {}).forEach(k => m.set(k, +fit.w[me][k]));
   if (id === 'fm' || id === 'bmi') Object.keys(fit.w[me] || {}).forEach(k => { if (!m.has(k)) return; const e = Object.values(body[me] || {}).filter(x => x && x.t && dkey(new Date(x.t)) === k).sort((a, b) => b.t - a.t)[0]; if (!e) return; const v = bodyVal(Object.assign({}, e, { w: +fit.w[me][k] }), id); if (v != null) m.set(k, v) });
   return [...m.entries()].filter(x => isFinite(x[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+}
+async function copyBodyUrl() {   // 体重計用のアドレス（合言葉入り）を、くぼすけ本体からもらってコピー（ログインした本人の分だけ）
+  try {
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/body-url', { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
+    const j = r.ok ? await r.json() : {};
+    if (!j.url) throw 0;
+    try { await navigator.clipboard.writeText(j.url); toast('📋 ' + NAMES[me] + '用のアドレスをコピーしました。HC Webhook（iPhoneはショートカット）に貼り付けてください') }
+    catch (e) { sh.innerHTML = `<h3>体重計用のアドレス</h3><p class="note">下の文字を長押しして、全部コピーしてください。ほかの人には教えないでください。</p><textarea readonly rows="4" style="width:100%">${esc(j.url)}</textarea><div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`; openSheet(); $('bX').onclick = close }
+  } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください') }
 }
 function bodyDelSheet(k) {
   const e = (body[me] || {})[k]; if (!e) return;
@@ -2296,6 +2306,7 @@ $('fitBody').addEventListener('click', ev => {
   const bm = t.closest('[data-bm]'); if (bm) { fitM = bm.dataset.bm; renderFit(); return }
   const bdl = t.closest('[data-bdel]'); if (bdl) { bodyDelSheet(bdl.dataset.bdel); return }
   if (t.id === 'bMore') { bodyAll = true; renderFit(); return }
+  if (t.id === 'bUrl') { copyBodyUrl(); return }
   if (t.id === 'mEdit') { fitMenuSheet(); return }
   const wr = t.closest('[data-wr]'); if (wr) { fitWR = +wr.dataset.wr; renderFit(); return }
 });
