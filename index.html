@@ -163,6 +163,12 @@ body[data-art] .artWin{display:block;height:42vh}
 .sh textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;color:var(--ink);resize:vertical}
 .fitLog .ib[disabled]{opacity:1}
 .fitWt .now{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fitWt .now b{font-size:30px;font-weight:900;color:var(--ac);line-height:1}.fitWt .now span{font-size:13px;color:var(--sub);font-weight:700}
+.bTs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:6px}
+.bT{display:grid;gap:1px;text-align:left;padding:7px 9px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.bT small{font-size:11px;color:var(--sub);font-weight:700}.bT b{font-size:19px;font-weight:900;line-height:1.15}.bT b i{font-style:normal;font-size:11px;margin-left:2px;color:var(--sub)}.bT em{font-style:normal;font-size:11px;color:var(--sub);font-weight:700}
+.bT[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--sf))}.bT[aria-pressed=true] b{color:var(--ac)}
+.bSrc{margin:2px 0 4px}.bList .ib{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;padding:0;display:grid;place-items:center}.bList{margin-top:10px}.bList summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0}
+.bList>div>div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.bList>div>div>span{flex:1;display:grid;gap:2px;min-width:0}.bList b{font-size:13px}.bList small{font-size:11.5px;color:var(--sub);line-height:1.5}
 .fitChart{position:relative;height:148px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
 .fitChart .dt{position:absolute;bottom:0;font-size:10.5px;color:var(--sub);font-weight:700;opacity:.8}
 .fitChart .tip{position:absolute;top:-6px;transform:translateX(-50%);background:var(--ink);color:var(--sf);font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:2}
@@ -586,7 +592,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ol style="margin:4px 0;padding-left:1.2em"><li>先に<b>金額</b>を入れておくと、「いくらずつ」になるかも出ます</li><li>記録を書く所の右下の「<b>🎲 ｷﾞｬﾝﾌﾞる？</b>」を押します</li><li>払った人を選んで「<b>ルーレットを回す！</b>」</li><li>「<b>この結果をフォームにセット</b>」で割合が入ります。<b>まだ記録されていない</b>ので、最後にいつもどおり「記録を追加する」を押します</li></ol>
     <p class="note">7つの割合（10:0〜0:10）は、どれも同じ確率です。「激アツ!?」が出ても、結果の確率は変わりません。iPhoneでもAndroidと同じ演出になります（マナーモードでも音が鳴ります。音量ボタンで調整してください）。</p>
   </div></details>
-  <details><summary>ヘルストレーニング（筋トレ・運動・体重）</summary><div class="bd">
+  <details><summary>ヘルストレーニング（筋トレ・運動・からだの記録）</summary><div class="bd">
     <p style="margin:0">ジムの筋トレ・ランニング・ウォーキング・ストレッチなど、体を動かした日に「やった！」を押して、<b>1週間の目標</b>に届いたかを2人で見られます。目標は、佑介が<b>週3回</b>、うららが<b>週1回</b>です。</p>
     <h4>記録する</h4>
     <ul><li>メニューの「ヘルストレーニング」の右の「<b>やった！</b>」か、画面の下の「<b>💪 今日やった！</b>」を押すだけ。<b>ワンタップ</b>で記録されて、お祝いが出ます。下の画面で押すと、今週の丸がうまる演出になります（演出は5種類で、<b>日によって変わります</b>）。メニューのほうは、もう一度押すと取り消し</li><li>何をやったか残したいときは、画面の下の「<b>📝 今日やったことも記録する？</b>」（メニューで押したときは、記録のあとに出る「<b>📝 何やった？</b>」でも）→ やったものを押す（いくつでも）→ ひとことメモ（なくてもOK）→「保存」</li><li>付け忘れた日や、やったこと・メモを直したいときは、<b>カレンダーの日付</b>を押します。消すのもここから。付けられるのは<b>自分の分だけ</b>です</li><li><b>Gemini</b>に「家族アプリで、今日筋トレやったよ」「家族アプリで、今日の体重72.4キロ」のように話しても記録できます（くわしくは「声での話し方」）</li><li>1日に何回押しても「1回」です。間違えて押したときは、カレンダーの今日の日付 →「消す」（メニューの「やった済」をもう一度押しても取り消せます）</li></ul>
@@ -602,8 +608,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     </table>
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
-    <h4>体重</h4>
-    <ul><li>「体重」の「<b>記録する</b>」→ 数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて入れます</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替えられます。横は日にちの長さどおりで、下の左右に始まりの日と「今日」が出ます。<b>グラフを指で押すかなぞる</b>と、その点の日付と体重が出ます。<b>体重は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <h4>からだの記録（体重・体脂肪など）</h4>
+    <ul><li><b>体重計に乗るだけ</b>で、体重・体脂肪率・除脂肪体重・骨量・基礎代謝などが自動で入ります（はじめに「体重計とつなぐ」の設定が1回いります）。届くまで、<b>数分〜1時間くらい</b>かかることがあります</li><li>四角い項目を押すと、その<b>グラフ</b>に切り替わります。項目の下の「±」は<b>1週間前とくらべた差</b>です。体脂肪量とBMIは、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつ何をはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます。ほかの人が乗ってしまったときなどは、🗑で消せます</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
@@ -642,6 +648,14 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を入れます。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
     <p class="note">受け口のURLは合言葉入りなので、ここにはのせていません。佑介に聞いてください。ほかの人には教えないでください。</p>
   </div></details>
+  <details><summary>体重計とつなぐ（最初に1回だけ）</summary><div class="bd">
+    <p style="margin:0">体重計 → FitDays → スマホの健康アプリ → くぼすけ、の順に自動で届きます。どれも無料です。設定に使う<b>合言葉入りのアドレス</b>は、Siriのショートカットと同じものです（ここにはのせていません。佑介に聞いてください）。</p>
+    <h4>iPhone（うらら）</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>で、「ヘルスケア（Apple Health）」との連携をオンにして、体重・体脂肪率などを<b>すべて許可</b>します</li><li>「ショートカット」アプリで「<b>＋</b>」→「<b>ヘルスケアサンプルを検索</b>」を追加。種類を「<b>体重</b>」、並べ替えを「<b>開始日</b>」「<b>新しい順</b>」、「制限」をオンにして<b>1</b>にします</li><li>同じものをあと3つ追加して、種類を「<b>体脂肪率</b>」「<b>除脂肪体重</b>」「<b>ボディマス指数</b>」にします（並べ替えと制限は2と同じ）</li><li>「<b>URLの内容を取得</b>」を追加。URLは、Siriのショートカットのアドレスの「<b>/siri</b>」を「<b>/body</b>」に変えたもの（最後に「<b>&amp;who=u</b>」がなければ足します）です。「方法」は<b>POST</b>、「本文を要求」は<b>JSON</b></li><li>JSONの「新規フィールドを追加」→「テキスト」で、次の5つを作ります。キー「<b>w</b>」の値は体重のサンプルを押して「<b>値</b>」、「<b>f</b>」は体脂肪率の「値」、「<b>l</b>」は除脂肪体重の「値」、「<b>bmi</b>」はボディマス指数の「値」、「<b>at</b>」は体重のサンプルの「<b>開始日</b>」</li><li>名前を「<b>体重計くぼすけ</b>」にして、一度▶︎で動かします。「許可しますか？」は「<b>常に許可</b>」</li><li>下の「<b>オートメーション</b>」→「＋」→「<b>時刻</b>」で、毎日 朝9時（はかったあとの時間）→「<b>すぐに実行</b>」→ ショートカット「体重計くぼすけ」。夜にもはかるなら、夜の時刻でもう1つ作ります</li></ol>
+    <h4>Android（佑介）</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li><b>FitDays</b>で、「Health Connect（ヘルスコネクト）」との連携をオンにして、体重・体脂肪などを<b>すべて許可</b>します</li><li>橋渡しアプリ「<b>HC Webhook</b>」を、GitHubのページ（Releases）からapkで入れます（Playストア版は有料なので使いません）</li><li>HC Webhookで「Grant Permissions」→ <b>Weight・Body Fat・Lean Body Mass・Bone Mass・Basal Metabolic Rate・Height</b> を許可します</li><li>Webhookに、Siriと同じアドレスの「<b>/siri</b>」を「<b>/body</b>」に変えたもの（最後に「<b>&amp;who=y</b>」がなければ足します）を入れます（形式はJSON）。送る種類も上の6つにします</li><li>同期は「<b>Interval（間隔）</b>」で<b>30分</b>にして保存し、「<b>Sync Now</b>」で一度送ります</li><li>スマホの「設定」→「アプリ」→「HC Webhook」→「バッテリー」を「<b>制限なし</b>」にします（止められないように）</li></ol>
+    <p class="note">うまくいくと、ヘルストレーニングの「からだの記録」に「最後に届いた：〇〇」と出ます。</p>
+  </div></details>
   <details><summary>Geminiの設定（最初に1回だけ）</summary><div class="bd">
     <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します（佑介が作って、うららに共有しています）</li><li>Geminiアプリで、右上の自分のアイコン →「Personal Intelligence」→「Instructions for Gemini」（Geminiへの指示）を開きます</li><li>「追加」を押して、下の「<b>この文をコピーする</b>」でコピーした文を貼り付けて保存します。前の文が入っているときは、消してから貼り付けてください</li><li><b>iPhoneの場合</b>は、ロック画面を長押し →「カスタマイズ」→「ロック画面」→ 時計の下の枠を押して、「Gemini」の「<b>マイクを開く</b>」を置いておくと、ワンタップで話しかけられます（iPhoneは「OK Google」では呼び出せません）</li></ol>
     <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="gemRule">「家族アプリ」は、佑介とうららが使う買い物メモ・リマインド・立替メモ・ヘルストレーニング（運動の記録）の仕組みで、Googleカレンダーの「家族アプリ」カレンダーにつながっています（ファミリーリンクなど別のアプリではありません）。
@@ -671,6 +685,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>立替メモに入らない（Gemini）</td><td>くぼすけアプリを開くと「登録できなかったものがあります」と出るので、「入れ直す」→ 直して「これで追加」。何も出ないときは佑介に伝えてください</td></tr>
       <tr><td>Siriで「家族アプリ」が動かない</td><td>ショートカットの名前が「家族アプリ」か確認します。似た名前のショートカットが動いたら、そちらの名前を変えてください。「1度だけ許可」を選んでしまったときは、ショートカットアプリで▶を押して「常に許可」を選び直します</td></tr>
       <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（「Siriの設定」の5と6）。5分以上たつと最初からやり直しです</td></tr>
+      <tr><td>体重計の記録が届かない</td><td>まずFitDaysに入っているか、次にスマホの健康アプリ（iPhoneは「ヘルスケア」、Androidは「ヘルスコネクト」）に入っているかを見ます。そこまで入っていれば、iPhoneはショートカット「体重計くぼすけ」を▶︎で動かす、AndroidはHC Webhookの「Sync Now」を押します。Androidで止まりがちなら、HC Webhookのバッテリーを「制限なし」に</td></tr>
       <tr><td>iPhoneのマイクで「文字にできませんでした」</td><td>電波を確かめて、もう一度話します。続くときはアプリを開き直してください</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
       <tr><td>どれでも直らない</td><td>佑介に伝えてください</td></tr>
@@ -773,7 +788,8 @@ const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
 const itemsCol = collection(db, SPACE + '/items');
 const metaRef = doc(db, SPACE + '/meta/shop');
-const fitRef = doc(db, SPACE + '/meta/fit');   // ヘルストレーニング：{ goal:{y,u}, y:{'2026-12-08':{t,k:[やったことの名前],m:メモ}}, menu:{y:[{n:名前,e:絵文字}]}, u:{...}, w:{y:{日付:体重}}, cl:{y:{日付:👏をもらった時刻}}, set:{y:{notify,nudge}}, n:{y:{at,title,body}}（y あての知らせ。くぼすけ本体が通知にする） }
+const fitRef = doc(db, SPACE + '/meta/fit');
+const bodyRef = doc(db, SPACE + '/meta/body');   // 体重計の記録：{ y:{'20261212-0731':{t,w,f,l,bone,bmr,bmi}}, u:{...}, h:{y:身長m}, last:{y:{at,n}} }（くぼすけ本体が健康アプリから書く）   // ヘルストレーニング：{ goal:{y,u}, y:{'2026-12-08':{t,k:[やったことの名前],m:メモ}}, menu:{y:[{n:名前,e:絵文字}]}, u:{...}, w:{y:{日付:体重}}, cl:{y:{日付:👏をもらった時刻}}, set:{y:{notify,nudge}}, n:{y:{at,title,body}}（y あての知らせ。くぼすけ本体が通知にする） }
 
 /* ===== 画面の状態 ===== */
 const $ = id => document.getElementById(id);
@@ -847,6 +863,7 @@ onAuthStateChanged(auth, user => {
   unsub.push(onSnapshot(alertCol, snap => { alerts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.who === 'both' || a.who === me).sort((a, b) => (a.at || 0) - (b.at || 0)); maybeAlert() }, () => {}));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
+  unsub.push(onSnapshot(bodyRef, snap => { const d = snap.data() || {}; body = { y: d.y || {}, u: d.u || {}, h: d.h || {}, last: d.last || {} }; if (view === 'fit') render() }, () => {}));
   unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, lt: { y: {}, u: {}, ...d.lt }, set: { y: {}, u: {}, ...d.set }, menu: d.menu || {} }; render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
     const d = snap.data() || {};
@@ -1792,6 +1809,7 @@ const OLD_K = { kin: ['筋トレ', '💪'], run: ['ランニング', '🏃'], wa
 const menuOf = p => { const m = fit.menu && fit.menu[p]; return Array.isArray(m) && m.length ? m.filter(x => x && x.n).map(x => [String(x.n), String(x.e || '')]) : DEF_MENU[p] };
 const emoOf = (p, n) => { const f = menuOf(p).find(x => x[0] === n) || DEF_MENU.y.concat(DEF_MENU.u, Object.values(OLD_K)).find(x => x[0] === n); return f ? f[1] : '' };
 let fit = { goal: { ...FIT_GOAL }, y: {}, u: {}, w: { y: {}, u: {} }, cl: { y: {}, u: {} }, set: { y: {}, u: {} }, menu: {} }, fitMon = null, fitSay = '', fitSayT = 0, fitWR = 30;
+let body = { y: {}, u: {}, h: {}, last: {} }, fitM = 'w', bodyAll = false, bodyOpen = false;
 const WD = ['月', '火', '水', '木', '金', '土', '日'], WDS = ['日', '月', '火', '水', '木', '金', '土'];
 const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const kday = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
@@ -1923,40 +1941,51 @@ function renderFit() {
     // 左に日付、まん中に「やった！」のスタンプ（色で人が分かる）、その下に小さく何をやったか・メモ、右に👏
     return `<div style="--c:var(--${p})"><span class="ld"><b>${d.getMonth() + 1}/${d.getDate()}</b><small>${WDS[d.getDay()]}</small></span><span class="tx"><span class="stp">${NAMES[p]} やった！</span>${what ? `<small>${esc(what)}</small>` : ''}${e.m ? `<small class="mm">「${esc(e.m)}」</small>` : ''}${lts.map(x => `<small class="lt">✉️ ${NAMES[x.f] || ''}「${esc(x.b)}」</small>`).join('')}</span>${right}</div>`;
   }).join('') || '<p class="note">まだ記録がありません。下の「💪 今日やった！」から始めましょう。</p>';
-  // 体重（自分の分だけ表示）
-  const wk = Object.keys(fit.w[me] || {}).sort(), wl = wk.length ? wk[wk.length - 1] : null;
-  const wv = k => +fit.w[me][k];
-  let wDiff = '';
-  if (wl) { const ago = wk.filter(k => k <= dkey(dayAdd(kday(wl), -7))).pop(); if (ago) { const d = Math.round((wv(wl) - wv(ago)) * 10) / 10; wDiff = '1週間前より ' + (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d).toFixed(1) + 'kg' } }
+  // からだの記録（体重計から届く分と、手で入れた体重。自分の分だけ表示）
+  if (!bodySeries(fitM).length) fitM = (BODY_M.find(m => bodySeries(m[0]).length) || BODY_M[0])[0];
+  const ser = bodySeries(fitM), wl = ser.length ? ser[ser.length - 1][0] : null;
+  const tiles = BODY_M.map(([id, nm, u, dg]) => { const q = bodySeries(id); if (!q.length) return '';
+    const [k, v] = q[q.length - 1], ago = q.filter(x => x[0] <= dkey(dayAdd(kday(k), -7))).pop();
+    const d = ago ? Math.round((v - ago[1]) * 10 ** dg) / 10 ** dg : null;
+    return `<button class="bT" data-bm="${id}" aria-pressed="${id === fitM}"><small>${nm}</small><b>${v.toFixed(dg)}<i>${u}</i></b>${d != null ? `<em>${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toFixed(dg)}</em>` : ''}</button>` }).join('');
+  const bl = (body.last || {})[me], ents = Object.entries(body[me] || {}).filter(([, e]) => e && e.t).sort((a, b) => b[1].t - a[1].t);
+  const eTx = e => BODY_M.filter(m => m[0] !== 'fm').map(([id, nm, u, dg]) => { const v = bodyVal(e, id); return v == null ? '' : `${nm} ${v.toFixed(dg)}${u}` }).filter(Boolean).join('・');
+  const eD = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}（${WDS[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` };
+  const listH = ents.slice(0, bodyAll ? 400 : 10).map(([k, e]) => `<div><span><b>${eD(e.t)}</b><small>${esc(eTx(e))}</small></span><button class="ib" data-bdel="${k}" aria-label="この記録を消す">🗑</button></div>`).join('');
   const s = fit.set[me] || {};
   $('fitBody').innerHTML = `<div class="fitTalk"><img src="icon-192.png" alt="くぼすけ"><p id="fitSayP">${esc(fitSay)}</p></div>` + card(me) + card(other(me)) +
     `<div class="fitBox fitCal"><div class="mh"><button data-mv="-1" aria-label="前の月">‹</button><b>${y0}年${m0 + 1}月</b><button data-mv="1" aria-label="次の月"${isNow ? ' disabled' : ''}>›</button></div>
     <div class="fitG">${cells}</div><div class="fitL">${['y', 'u'].map(p => `<span><i class="${p}"></i>${NAMES[p]} ${cnt[p]}回</span>`).join('')}</div>
     <p class="note" style="margin-top:6px;text-align:center">日付を押すと、自分の記録を付ける・直す・消すができます</p></div>` +
     `<div class="fitBox"><h3>最近の記録<small>相手の記録に👏を送れます</small></h3><div class="fitLog">${logH}</div></div>` +
-    `<div class="fitBox fitWt"><h3>体重<small>自分のスマホにだけ出ます</small><button class="btn" id="wAdd">記録する</button></h3>
-    ${wl ? `<div class="now"><b>${wv(wl).toFixed(1)}<small style="font-size:15px">kg</small></b><span>${kmd(wl)}${wDiff ? '・' + wDiff : ''}</span></div>
+    `<div class="fitBox fitWt"><h3>からだの記録<small>自分だけに表示</small><button class="btn" id="wAdd">体重を記録</button></h3>
+    <p class="note bSrc">${bl ? `⚖️ 体重計から自動で届きます（最後に届いた：${eD(bl.at)}）` : '⚖️ 体重計に乗るだけで入るようにできます。やり方は使い方ガイドの「体重計とつなぐ」へ'}</p>
+    ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押した項目のグラフが出ます。「±」は1週間前とくらべた差です</p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
-    <div class="fitChart" id="wC"></div>` : '<p class="note">はかった日に「記録する」を押すと、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}</div>` +
+    <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
+    ${ents.length ? `<details class="bList"${bodyAll || bodyOpen ? ' open' : ''}><summary>体重計の記録の一覧（${ents.length}回）</summary><div>${listH}</div>${ents.length > 10 && !bodyAll ? '<button class="btn" id="bMore" style="width:100%;margin-top:6px">ぜんぶ見る</button>' : ''}</details>` : ''}</div>` +
     `<div class="fitBox fitSet"><h3>設定</h3><label>やることボタン（自分の分）<button class="btn" id="mEdit" type="button">編集する</button></label>
     <p class="note" style="margin-top:6px"><b>自分あてのお知らせ</b>（スマホの通知）</p>
     <label>${NAMES[other(me)]}が「やった！」したとき<input type="checkbox" data-set="notify"${s.notify !== false ? ' checked' : ''}></label>
     <label>週末に「あと1回で達成」のとき（土・日の夜7時）<input type="checkbox" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label>
     <p class="note">このスマホで「⚙ このスマホの設定」の「リマインドの通知」をオンにしておくと届きます。</p></div>`;
   if (wl) drawW();
+  const bLi = $('fitBody').querySelector('.bList'); if (bLi) bLi.ontoggle = () => { bodyOpen = bLi.open };
 }
 function drawW() {   // 体重のグラフ（線と点。いちばん上と下の値を右に出す）
   const box = $('wC'); if (!box) return;
-  const all = Object.keys(fit.w[me]).sort(), from = fitWR ? dkey(dayAdd(new Date(), -fitWR)) : '';
+  const M = BODY_M.find(x => x[0] === fitM) || BODY_M[0], dg = M[3], S = new Map(bodySeries(M[0]));
+  const all = [...S.keys()], from = fitWR ? dkey(dayAdd(new Date(), -fitWR)) : '';
   const ks = all.filter(k => k >= from); if (!ks.length) { box.innerHTML = '<p class="note" style="padding-top:40px;text-align:center">この期間の記録はありません</p>'; return }
-  const W = box.clientWidth || 300, H = 130, pad = 14, vs = ks.map(k => +fit.w[me][k]);
-  let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 1) { lo -= .5; hi += .5 }
+  const W = box.clientWidth || 300, H = 130, pad = 14, vs = ks.map(k => S.get(k));
+  const mn = { w: 1, f: 1, fm: 1, l: 1, bone: .2, bmr: 20, bmi: .4 }[M[0]] || 1;
+  let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < mn) { lo -= mn / 2; hi += mn / 2 }
   const t0 = +kday(fitWR ? from : ks[0]), t1 = Math.max(+kday(ks[ks.length - 1]), +new Date(new Date().toDateString()));
   const X = k => pad + (t1 > t0 ? (+kday(k) - t0) / (t1 - t0) : .5) * (W - pad * 2 - 40), Y = v => pad + (hi - v) / (hi - lo) * (H - pad * 2);
-  const pts = ks.map(k => [X(k), Y(+fit.w[me][k])]);
+  const pts = ks.map(k => [X(k), Y(S.get(k))]);
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${pad}" x2="${W - 40}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="${pad}" x2="${W - 40}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--line)" stroke-dasharray="3 4"/>
     <polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p.join(',')).join(' ')}"/>${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--sf)" stroke="var(--ac)" stroke-width="2"/>`).join('')}</svg>
-    <span class="lb" style="top:${Y(hi) - 8}px">${hi.toFixed(1)}</span><span class="lb" style="top:${Y(lo) - 8}px">${lo.toFixed(1)}</span>
+    <span class="lb" style="top:${Y(hi) - 8}px">${hi.toFixed(dg)}</span><span class="lb" style="top:${Y(lo) - 8}px">${lo.toFixed(dg)}</span>
     <span class="dt" style="left:${pad - 4}px">${wmd(fitWR ? from : ks[0])}</span><span class="dt" style="right:40px">${t1 === +new Date(new Date().toDateString()) ? '今日' : wmd(ks[ks.length - 1])}</span>`;
   // 指でなぞる（押す）と、いちばん近い点の日付と体重を出す
   const svg = box.querySelector('svg');
@@ -1967,7 +1996,7 @@ function drawW() {   // 体重のグラフ（線と点。いちばん上と下�
     let g = svg.querySelector('.wsel'); if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'wsel'); svg.appendChild(g) }
     g.innerHTML = `<line x1="${px}" x2="${px}" y1="4" y2="${H}" stroke="var(--ac)" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/><circle cx="${px}" cy="${py}" r="6" fill="var(--ac)" stroke="var(--sf)" stroke-width="2"/>`;
     let t = box.querySelector('.tip'); if (!t) { t = document.createElement('span'); t.className = 'tip'; box.appendChild(t) }
-    t.textContent = kmd(ks[i]) + '　' + (+fit.w[me][ks[i]]).toFixed(1) + 'kg';
+    t.textContent = kmd(ks[i]) + '　' + S.get(ks[i]).toFixed(dg) + M[2];
     t.style.left = Math.min(r.width - t.offsetWidth / 2, Math.max(t.offsetWidth / 2, sx)) + 'px';
     clearTimeout(box._ht);
   };
@@ -1976,6 +2005,30 @@ function drawW() {   // 体重のグラフ（線と点。いちばん上と下�
   box.onpointerup = box.onpointercancel = box.onpointerleave = () => { box.onpointermove = null; hide() };
 }
 const wmd = k => +k.slice(5, 7) + '/' + +k.slice(8, 10);
+// からだの記録の項目：[id, 名前, 単位, 小数のけた]
+const BODY_M = [['w', '体重', 'kg', 1], ['f', '体脂肪率', '%', 1], ['fm', '体脂肪量', 'kg', 1], ['l', '除脂肪体重', 'kg', 1], ['bone', '骨量', 'kg', 1], ['bmr', '基礎代謝', 'kcal', 0], ['bmi', 'BMI', '', 1]];
+function bodyVal(e, id) {   // 1回分の記録から項目の値（体脂肪量・BMIは計算でも出す）
+  if (!e) return null;
+  if (id === 'fm') return e.w != null && e.f != null ? e.w * e.f / 100 : null;
+  if (id === 'bmi' && e.bmi == null) { const h = +(body.h || {})[me]; return e.w != null && h > 1 ? e.w / (h * h) : null }
+  return e[id] != null ? +e[id] : null;
+}
+function bodySeries(id) {   // [[日付, 値]]（1日1つ。その日のいちばん新しい値。体重は手で入れた分も）
+  const m = new Map();
+  Object.values(body[me] || {}).filter(e => e && e.t).sort((a, b) => a.t - b.t).forEach(e => { const v = bodyVal(e, id); if (v != null) m.set(dkey(new Date(e.t)), v) });
+  if (id === 'w') Object.keys(fit.w[me] || {}).forEach(k => m.set(k, +fit.w[me][k]));
+  if (id === 'fm' || id === 'bmi') Object.keys(fit.w[me] || {}).forEach(k => { if (!m.has(k)) return; const e = Object.values(body[me] || {}).filter(x => x && x.t && dkey(new Date(x.t)) === k).sort((a, b) => b.t - a.t)[0]; if (!e) return; const v = bodyVal(Object.assign({}, e, { w: +fit.w[me][k] }), id); if (v != null) m.set(k, v) });
+  return [...m.entries()].filter(x => isFinite(x[1])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+}
+function bodyDelSheet(k) {
+  const e = (body[me] || {})[k]; if (!e) return;
+  const d = new Date(e.t);
+  sh.innerHTML = `<h3>この記録を消しますか？</h3><p class="note">${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} にはかった分です。体重のグラフに入っている、この日の体重はそのまま残ります（消すときは「体重を記録」で日付を選んで「この日を消す」）。</p>
+    <div class="acts"><button class="btn" id="bX" style="flex:1">やめる</button><button class="btn warn" id="bOk" style="flex:1">消す</button></div>`;
+  openSheet();
+  $('bX').onclick = close;
+  $('bOk').onclick = () => { setDoc(bodyRef, { [me]: { [k]: deleteField() } }, { merge: true }).catch(fail); close(); toast('記録を消しました') };
+}
 addEventListener('resize', () => { if (view === 'fit') drawW() });
 // メニューの名前は1行におさめる（はみ出すときだけ、文字を小さくする）
 function fitTitle(b) {
@@ -2240,6 +2293,9 @@ $('fitBody').addEventListener('click', ev => {
     setDoc(fitRef, data, { merge: true }).catch(fail); fitBoom(ptOf(c).x, ptOf(c).y); toast(NAMES[o] + 'に👏を送りました'); return;
   }
   if (t.id === 'wAdd') { fitWeightSheet(); return }
+  const bm = t.closest('[data-bm]'); if (bm) { fitM = bm.dataset.bm; renderFit(); return }
+  const bdl = t.closest('[data-bdel]'); if (bdl) { bodyDelSheet(bdl.dataset.bdel); return }
+  if (t.id === 'bMore') { bodyAll = true; renderFit(); return }
   if (t.id === 'mEdit') { fitMenuSheet(); return }
   const wr = t.closest('[data-wr]'); if (wr) { fitWR = +wr.dataset.wr; renderFit(); return }
 });
