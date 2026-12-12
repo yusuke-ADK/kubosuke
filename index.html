@@ -1529,7 +1529,7 @@ function remForm(r, seed) {
     if (v.err) { toast(v.err); return }
     if (!v.title) { toast('内容を入れてください'); $('gT').focus(); return }
     if (v.al.some(a => !(alertAt(v.at, a) < v.at))) { toast('前もってのお知らせが、時間ちょうどより後になっています'); return }
-    const ch = { ...(r.ch || { line: true, echo: false, app: false }), line: st.line };
+    const ch = { ...(r.ch || { line: true }), line: st.line };
     const fields = { title: v.title, at: v.at, repeat: v.repeat, until: v.until, alerts: v.al, aDone: [], pre: false, preDone: false, to: st.to, app: st.app, ch };
     if (isNew) {
       if (!v.repeat && v.at <= Date.now()) { toast('過去の日時になっています。日付と時刻を見直してください'); return }
