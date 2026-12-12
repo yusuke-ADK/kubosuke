@@ -72,8 +72,9 @@ a.tile{text-decoration:none;color:inherit}
 .appc .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:14px 12px 14px 14px;text-align:left;color:inherit;text-decoration:none;font:inherit}
 .appc .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}.appc .ic svg{width:24px;height:24px}
 .ic.shop{background:#3f9d4a}.ic.rem{background:#4a78b0}.ic.tk{background:#dea01e}
-.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px;white-space:nowrap;overflow:hidden}
-.appc .tx small{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appc .tx{flex:1;min-width:0;display:grid;gap:2px}.appc .tx b{font-size:18px;white-space:nowrap;overflow:hidden;line-height:1.25}
+.appc .tx small{font-size:12.5px;color:var(--sub);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35}
+.appTight .appc .go{gap:8px;padding:12px 6px 12px 10px}.appTight .appc .ic{width:34px;height:34px}.appTight .appc .ic svg{width:19px;height:19px}.appTight .appc .am{width:50px}.appTight .appc .big{font-size:24px}.appTight .appc .am small{font-size:9.5px;white-space:nowrap}
 .appc .big{flex:none;font-size:28px;font-weight:900;color:var(--ac);line-height:1}
 .appc .arw{flex:none;color:var(--sub);font-size:22px}
 .appc .am{flex:none;width:62px;border:0;border-left:1.5px dashed var(--line);background:var(--soft);display:grid;place-content:center;justify-items:center;gap:2px;color:var(--ink);font:inherit}
@@ -457,6 +458,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
   <div class="panel" id="setP" hidden>
     <div class="row"><span>テーマ <b id="themeName" style="color:var(--ac2)"></b></span><button class="btn" id="themeBtn">テーマを選ぶ</button></div>
     <div><div class="row"><span>リマインドの通知 <b id="pushState" style="color:var(--ac2)"></b></span><button class="btn" id="pushBtn">通知をオンにする</button></div><p class="note" id="pushNote" style="margin-top:6px">このスマホに、リマインドの時間に通知を出します。</p></div>
+    <div><div class="row"><span>LINEのお知らせ <b id="lqState" style="color:var(--ac2)">…</b></span></div><p class="note" id="lqNote" style="margin-top:6px">LINEは無料で月200通まで（2人のグループあては1回で2通）。使い切ると、その月はアプリの通知だけで知らせます。</p></div>
+    <div><div class="row"><span>声・体重計の設定用アドレス</span><button class="btn" id="gateBtn">見る</button></div><p class="note" style="margin-top:6px">Siri・Echo・iPhoneの体重計ショートカット・点検ページに貼る、合言葉入りのアドレスです。</p></div>
     <div class="row"><span id="acct"></span><button class="btn" id="logout">ログアウト</button></div>
   </div>
   </div>
@@ -557,7 +560,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <li>佑介とうららの2人だけで使うアプリです。Googleアカウントでログインします</li>
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
       <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
-      <li>テーマや通知のオン・オフは、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
+      <li>テーマや通知のオン・オフ、今月のLINEのお知らせの数は、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
   </div></details>
@@ -590,10 +593,10 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>スマホの通知をオンにする（スマホごとに1回）</h4>
     <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押して開きます</li><li>「リマインドの通知」の「<b>通知をオンにする</b>」を押します</li><li>「通知を許可しますか？」と出たら「<b>許可</b>」を押します。「オン」と出ればOKです</li></ol>
     <p class="note">iPhoneは、ホーム画面に置いたアイコンから開いたときだけ、通知が使えます。アプリを消して入れ直したときは、もう一度オンにしてください。</p>
-    <div class="tip">LINEで送れるお知らせは、無料の範囲で月200通までです。2人のグループに送ると1回で2通分なので、月100回くらいが目安です。</div>
+    <div class="tip">LINEで送れるお知らせは、無料の範囲で月200通までです。2人のグループに送ると1回で2通分なので、月100回くらいが目安です。今月の数は「⚙ このスマホの設定」で見られます。使い切ったときは、その月はアプリの通知だけで知らせます（残り20通になったときと、使い切ったときに、スマホに知らせが来ます）。</div>
   </div></details>
   <details><summary>立替メモ</summary><div class="bd">
-    <ul><li>ふたりで立て替えたお金を記録して、精算します。使い方は前からある立替メモと<b>同じ</b>で、記録もそのまま引き継いでいます</li><li>左上の「<b>‹ メニュー</b>」でメニューに戻ります</li></ul>
+    <ul><li>ふたりで立て替えたお金を記録して、精算します。使い方は前からある立替メモと<b>同じ</b>で、記録もそのまま引き継いでいます。くぼすけアプリと同じGoogleログインで、2人だけが見られます</li><li>左上の「<b>‹ メニュー</b>」でメニューに戻ります</li></ul>
     <h4>声で入れる</h4>
     <ul><li>メニューの立替メモの「<b>マイク</b>」（立替メモの画面なら上の「声で追加」）を押して、「佑介3000円ドンキで買い出し折半」のように話します</li><li><b>確認の画面</b>が出るので、ちがう所を直して「<b>これで追加</b>」を押すと入ります。払った人や金額が赤く出たら、選んだり入れたりしてください</li><li>日付を言わなければ今日、「全額」と言わなければ折半になります。「私」「俺」は、そのスマホの持ち主です</li></ul>
     <h4>割り勘ルーレット</h4>
@@ -624,7 +627,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
-    <ul><li>LINEで「くぼすけ通知」を友だち追加します（ID：<b>@982efdyt</b>）。「あなたはどちらですか？」と聞かれたら、自分の名前を押します</li></ul>
+    <ul><li>LINEで「くぼすけ通知」を友だち追加します（IDは佑介に聞いてください）。「あなたはどちらですか？」と聞かれたら、自分の名前を押します。2人専用なので、ほかの人は登録できません</li></ul>
     <h4>2つのトーク</h4>
     <table>
       <tr><td>グループ「くぼすけ」</td><td>2人あてのお知らせが届きます。日時の入ったメッセージ（「明日の朝8時に〜」など）だけに反応して、リマインドに登録します。ふつうの会話には反応しません</td></tr>
@@ -653,8 +656,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul><li>「<b>⚙ このスマホの設定</b>」→「<b>テーマを選ぶ</b>」で変えます。立替メモの見た目も一緒に変わります</li><li>テーマはスマホごとに別々です（相手には影響しません）</li><li>「グランパスくんファミリー」「フォトフレンド」「うさぎのおさんぽ」の絵は、2人のスマホにだけ届く特別な絵です。最初の1回はインターネットにつながっている必要があります。絵が出ないときは、つながった所でアプリを開き直してください</li><li>着せかえの絵は、メニューを上にスクロールすると、まるごと見えます</li></ul>
   </div></details>
   <details><summary>Siriの設定（iPhone・最初に1回だけ）</summary><div class="bd">
-    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を入れます。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
-    <p class="note">受け口のURLは合言葉入りなので、ここにはのせていません。佑介に聞いてください。ほかの人には教えないでください。</p>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を貼ります（「⚙ このスマホの設定」→「声・体重計の設定用アドレス」の「Siri」の「<b>コピー</b>」で手に入ります）。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
+    <p class="note">受け口のURLは合言葉入りなので、ほかの人には教えないでください。</p>
   </div></details>
   <details><summary>体重計とつなぐ（最初に1回だけ）</summary><div class="bd">
     <p style="margin:0">はかったあとに、FitDaysの「<b>共有</b>」でくぼすけに送ると、FitDaysに出る<b>全部の項目</b>が入ります。<b>Android</b>は設定いらず、<b>iPhone</b>はショートカットを1回作ります。どれも無料です。</p>
@@ -685,7 +688,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <table>
       <tr><td>相手の追加が出てこない</td><td>電波を確認して、アプリを開き直してください</td></tr>
       <tr><td>間違えて消した</td><td>すぐに出る「元に戻す」を押します。リマインドは「完了済み」からも戻せます</td></tr>
-      <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認します。自分だけあてのものは、1対1のトークに届きます。「アプリだけ」の印があれば、タップして「お知らせ方法」の「LINE」を選んでください</td></tr>
+      <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認します。自分だけあてのものは、1対1のトークに届きます。「アプリだけ」の印があれば、タップして「お知らせ方法」の「LINE」を選んでください。「⚙ このスマホの設定」の「LINEのお知らせ」が「残り0通」なら、その月はアプリの通知だけになります</td></tr>
       <tr><td>スマホに通知が来ない</td><td>「⚙ このスマホの設定」で、「リマインドの通知」が「オン」か確認します。「オフ」なら「通知をオンにする」→「許可」。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可します。iPhoneはホーム画面のアイコンから開いているかも確認します。そのリマインドだけ来ないときは、タップして「お知らせ方法」の「アプリの通知」に色が付いているか確認します</td></tr>
       <tr><td>通知がいつの間にかオフになる（Android）</td><td>「ホーム画面に置く」で置いたアイコンも、Androidでは別のアプリとして扱われます。スマホの「設定」→「アプリ」で、置いたアイコンの名前（「立替マイク」など）を選び、「通知」をオンにしてから、くぼすけアプリで「通知をオンにする」を押してください</td></tr>
       <tr><td>Echoが「ティルン♪」と鳴る</td><td>「家族アプリで」を区切ってゆっくり、言い終わりの「追加して」まではっきり言い直してください</td></tr>
@@ -700,6 +703,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>体重計の記録が届かない</td><td>乗るだけでは入りません。FitDaysの結果の画面で「共有」→ Androidは「くぼすけアプリ」、iPhoneは「くぼすけに記録」を選びます。共有の中に出ないときは、使い方ガイドの「体重計とつなぐ」へ</td></tr>
       <tr><td>「読み取れませんでした」と出た</td><td>FitDaysの結果の画面で「共有」を押して出てくる画像（数字の一覧）を、そのまま送ってください。スクリーンショットを切り取ったものだと読めないことがあります。電波が弱いときも失敗するので、場所を変えてもう一度</td></tr>
       <tr><td>iPhoneのマイクで「文字にできませんでした」</td><td>電波を確かめて、もう一度話します。続くときはアプリを開き直してください</td></tr>
+      <tr><td>立替メモで「ログインしてください」と出る</td><td>「くぼすけアプリを開く」を押して、くぼすけアプリでGoogleログインしてから、もう一度立替メモを開きます</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
       <tr><td>どれでも直らない</td><td>佑介に伝えてください</td></tr>
     </table>
@@ -715,7 +719,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 <script src="themes.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
-import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, deleteDoc, getDoc, query, orderBy, limit, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
 /* ===== 設定 ===== */
@@ -727,8 +731,13 @@ const firebaseConfig = {
   messagingSenderId: "229140343149",
   appId: "1:229140343149:web:ded3bcf333590a45b5d264"
 };
-// Firestoreのルールと同じ2人。キーはメールアドレス、値は y=佑介 / u=うらら
-const MEMBERS = { 'yusuke@example.invalid': 'y', 'urara@example.invalid': 'u' };
+// Firestoreのルールと同じ2人。公開の場所にメールアドレスを書かないよう、アドレスを暗号のような文字（SHA-256）に変えたものと比べる。値は y=佑介 / u=うらら
+const MEMBER_HASH = { 'a3bfed54001a2defc9edaf464af728578863a9cee0d67aee8ba0302f91cd5281': 'y', 'a9b32d39e97843c53f717524cfb6ae9e93381377520d38e677ea8b6e20bbfdd1': 'u' };
+async function memberOf(email) {
+  if (!email || !crypto.subtle) return null;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kubosuke:' + email));
+  return MEMBER_HASH[[...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')] || null;
+}
 const NAMES = { y: '佑介', u: 'うらら' };
 const SPACE = 'spaces/kubosuke';
 const FIT_NAME = 'ヘルストレーニング';   // 筋トレ・ランニング・ダイエットなどの記録の名前（ここを変えると、メニューと画面の名前が変わる）
@@ -859,15 +868,19 @@ const doLogout = () => { unsub.forEach(f => f()); unsub = []; signOut(auth) };
 $('logout').onclick = doLogout;
 $('deniedOut').onclick = doLogout;
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   unsub.forEach(f => f()); unsub = [];
   if (!user) { me = null; screen('vLogin'); return }
   const email = (user.email || '').toLowerCase();
-  me = MEMBERS[email];
+  const who = await memberOf(email);
+  if (auth.currentUser !== user) return;   // 調べているあいだに、ログインが変わったとき
+  unsub.forEach(f => f()); unsub = [];
+  me = who;
   if (!me) { $('deniedMsg').textContent = email + ' は登録されていません。佑介かうららのGoogleアカウントでログインしてください。'; screen('vDenied'); return }
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + '（' + email + '）でログイン中';
   screen('vMain'); setView(view); pushStatus().catch(() => {}); bodyShare();
+  if (!$('setP').hidden) { lqAt = 0; lineQuotaShow() }
   fetchArt(user);
   unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
     items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -928,7 +941,19 @@ function fadeSet() {
 addEventListener('scroll', fadeSet, { passive: true }); addEventListener('resize', fadeSet);
 $('setW').addEventListener('focusin', () => { $('setW').style.opacity = '' });
 /* ===== このスマホの設定：たためる（開け閉めはこのスマホに覚えておく） ===== */
-function openSet(open) { $('setT').setAttribute('aria-expanded', open); $('setP').hidden = !open; ls.set('setOpen', open ? '1' : '0'); fadeSet() }
+function openSet(open) { $('setT').setAttribute('aria-expanded', open); $('setP').hidden = !open; ls.set('setOpen', open ? '1' : '0'); fadeSet(); if (open) lineQuotaShow() }
+// 今月のLINEのお知らせの数（くぼすけ本体に聞く）
+let lqAt = 0;
+async function lineQuotaShow() {
+  if (!auth.currentUser || Date.now() - lqAt < 60000) return; lqAt = Date.now();
+  try {
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/line-quota', { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
+    const q = await r.json(); if (q.error || q.used == null) throw 0;
+    const left = q.limit == null ? null : Math.max(0, q.limit - q.used);
+    $('lqState').textContent = left == null ? `今月 ${q.used}通` : `今月 ${q.used}／${q.limit}通（残り${left}通）`;
+    $('lqState').style.color = left != null && left <= 20 ? 'var(--warn, #c0392b)' : 'var(--ac2)';
+  } catch (e) { lqAt = 0; $('lqState').textContent = '（読み取れませんでした）' }
+}
 $('setT').onclick = () => openSet($('setP').hidden);
 openSet(ls.get('setOpen', '0') === '1');
 
@@ -1295,7 +1320,7 @@ function addRemText(text) {
   if (!r) return { ok: false, msg: 'いつ・何をお知らせするか読み取れませんでした' };
   if (!r.found) return { ok: false, msg: `「${r.title}」をいつお知らせするか聞き取れませんでした。「明日の朝8時に${r.title}」のように、日時も一緒に話してください` };
   if (rems.some(x => x.title === r.title && x.at === r.at)) return { ok: false, msg: '同じリマインドがもう登録されています' };
-  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true }, by: me, created: Date.now(), fired: false });
   const ref = doc(remCol);
   setDoc(ref, data).catch(fail);
   const msg = '登録しました：' + full(r.at) + (r.repeat ? '（' + repLabel(r.repeat, r.at) + '）' : '') + ' ' + r.title;
@@ -1307,7 +1332,7 @@ $('rForm').onsubmit = e => {
   const r = parseRem($('rIn').value);
   if (!r) { toast('いつ・何をお知らせするか読み取れませんでした'); return }
   if (rems.some(x => x.title === r.title && x.at === r.at)) { toast('同じリマインドがもう登録されています'); return }
-  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true, echo: false, app: false }, by: me, created: Date.now(), fired: false });
+  const data = fixNext({ title: r.title, at: r.at, repeat: r.repeat, to: r.to, pre: false, alerts: r.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], aDone: [], ch: { line: true }, by: me, created: Date.now(), fired: false });
   const ref = doc(remCol);
   setDoc(ref, data).catch(fail);
   $('rIn').value = ''; $('rprev').hidden = true;
@@ -1403,7 +1428,7 @@ function remForm(r, seed) {
   const isNew = !r;
   if (!r) {
     let at = seed && seed.at; if (!at) { const d = new Date(Date.now() + 3600000); d.setMinutes(0, 0, 0); at = d.getTime() }
-    r = { title: (seed && seed.title) || '', at, repeat: (seed && seed.repeat) || null, to: (seed && seed.to) || 'both', alerts: seed && seed.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], app: true, ch: { line: true, echo: false, app: false } };
+    r = { title: (seed && seed.title) || '', at, repeat: (seed && seed.repeat) || null, to: (seed && seed.to) || 'both', alerts: seed && seed.pre ? [{ n: 1, u: 'd', t: '20:00' }] : [], app: true, ch: { line: true } };
   }
   const st = { rep: repToUi(r.repeat), al: alertsOf(r).map(a => ({ ...a })), line: !(r.ch && r.ch.line === false), app: r.app !== false, to: r.to || 'both' };
   if (r.until) st.rep.until = ymd(r.until);
@@ -1506,7 +1531,7 @@ function remForm(r, seed) {
     if (v.err) { toast(v.err); return }
     if (!v.title) { toast('内容を入れてください'); $('gT').focus(); return }
     if (v.al.some(a => !(alertAt(v.at, a) < v.at))) { toast('前もってのお知らせが、時間ちょうどより後になっています'); return }
-    const ch = { ...(r.ch || { line: true, echo: false, app: false }), line: st.line };
+    const ch = { ...(r.ch || { line: true }), line: st.line };
     const fields = { title: v.title, at: v.at, repeat: v.repeat, until: v.until, alerts: v.al, aDone: [], pre: false, preDone: false, to: st.to, app: st.app, ch };
     if (isNew) {
       if (!v.repeat && v.at <= Date.now()) { toast('過去の日時になっています。日付と時刻を見直してください'); return }
@@ -1722,14 +1747,9 @@ function showAlerts() {
 }
 
 /* ===== 立替メモ（声で追加。立替メモ用のFirebaseに書き込む） ===== */
-const PAIR_CFG = { apiKey: 'AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU', authDomain: 'pair-app-61a15.firebaseapp.com', projectId: 'pair-app-61a15', storageBucket: 'pair-app-61a15.firebasestorage.app', messagingSenderId: '547054744435', appId: '1:547054744435:web:8988a8932afaf118e10b06' };
-let pairP = null;
-function pair() {
-  if (!pairP) pairP = (async () => { const app = initializeApp(PAIR_CFG, 'pair'); await signInAnonymously(getAuth(app)); return initializeFirestore(app, {}) })();
-  return pairP;
-}
-const TK_DEF = ['食費', '外食代', '日用品', '家賃', '光熱水費', '交通費', '娯楽・レジャー', '旅行', 'その他'];
-async function tkCats() { try { const db2 = await pair(); const d = await getDoc(doc(db2, 'settings/categories')); const l = d.exists() && d.data().list; return (l && l.length ? l : TK_DEF).filter(c => c && c !== '指定なし') } catch (e) { return TK_DEF } }
+// 立替メモの置き場所（くぼすけのFirebaseの中。2026-12 に前の pair-app から引っ越し）
+const TK_PATH = SPACE + '/tk_';
+async function tkCats() { try { const d = await getDoc(doc(db, TK_PATH + 'settings/categories')); const l = d.exists() && d.data().list; return (l && l.length ? l : TK_DEF).filter(c => c && c !== '指定なし') } catch (e) { return TK_DEF } }
 const KNUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
 function yenOf(t) {
   let m = t.match(/(\d[\d,]*)\s*円/); if (m) return { n: +m[1].replace(/,/g, ''), s: m[0] };
@@ -1803,7 +1823,7 @@ async function openTk(text, onDone) {
     const data = { payer, category, memo, amount, title: memo ? `${category}（${memo}）` : category, splitType: split, ratioY: 1, ratioU: 1, personalItems: [], date: date.replace(/-/g, '/'), rawDate: date, createdAt: Date.now() };
     $('tO').disabled = true;
     try {
-      const db2 = await pair(), ref = doc(collection(db2, 'transactions')); await setDoc(ref, data); close();
+      const ref = doc(collection(db, TK_PATH + 'transactions')); await setDoc(ref, data); close();
       const msg = `立替メモに追加しました：${+date.slice(5, 7)}/${+date.slice(8)} ${payer === 'ゆうすけ' ? '佑介' : 'うらら'}が払った ${amount.toLocaleString()}円 ${category}${memo ? '（' + memo + '）' : ''} ${split === 'PAY_ALL' ? '全額立て替え' : '折半'}`;
       $('heard').textContent = msg; toast('立替メモに追加しました', () => deleteDoc(ref).catch(fail)); if (onDone) onDone();
     } catch (e) { $('tO').disabled = false; fail(e) }
@@ -2048,6 +2068,30 @@ async function copyBodyUrl() {   // 体重計用のアドレス（合言葉入�
     catch (e) { sh.innerHTML = `<h3>体重計用のアドレス</h3><p class="note">下の文字を長押しして、全部コピーしてください。ほかの人には教えないでください。</p><textarea readonly rows="4" style="width:100%">${esc(j.url)}</textarea><div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`; openSheet(); $('bX').onclick = close }
   } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください') }
 }
+/* ===== 声・体重計の設定用アドレス（入口ごとに別の合言葉） ===== */
+const GATE_ITEMS = [
+  ['siri', 'Siri（iPhoneのショートカット「家族アプリ」）', 'ショートカットの「URLの内容を取得」のURLを、これに貼りかえます'],
+  ['body', '体重計（iPhoneのショートカット「くぼすけに記録」）', 'ショートカットの「URLの内容を取得」のURLを、これに貼りかえます（自分用のアドレスです）'],
+  ['echo', 'Echo（Alexaスキルのエンドポイント）', 'Alexaの開発者コンソールの「エンドポイント」に貼りかえます'],
+  ['check', '点検ページ', 'ブラウザで開いて、ブックマークし直します']];
+const GATE_NAME = { siri: 'Siri', body: '体重計', echo: 'Echo', admin: '点検ページ' };
+async function gateSheet(off) {
+  let j;
+  try {
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/' + (off ? 'old-key-off' : 'my-urls'), { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
+    j = r.ok ? await r.json() : {}; if (!j.siri) throw 0;
+  } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください'); return }
+  const used = Object.entries(j.oldUsed || {}).sort((a, b) => b[1] - a[1]).map(([k, t]) => `${GATE_NAME[k] || k}（${full(t)}）`).join('、');
+  sh.innerHTML = `<h3>声・体重計の設定用アドレス</h3><p class="note">合言葉入りなので、ほかの人には教えないでください。「コピー」を押して、それぞれの設定に貼りかえます。</p>
+  ${GATE_ITEMS.map(([k, t, d]) => `<div class="hs" style="display:grid;gap:6px;margin-top:10px"><b>${esc(t)}</b><small class="note">${esc(d)}</small><button class="btn" data-gc="${k}">コピー</button></div>`).join('')}
+  <div class="hs" style="margin-top:14px">${j.oldOff ? '<p class="note">古い合言葉は止めてあります。</p>' : `<p class="note">前の合言葉も、まだ使えます。${used ? 'まだ前の合言葉で届いているもの：<b>' + esc(used) + '</b>。' : '前の合言葉で届いたものは、まだありません。'}全部を貼りかえて、ここに何も出なくなったら、下のボタンで止めます。</p><button class="btn warn" id="gateOff">古い合言葉を止める</button>`}</div>
+  <div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+  openSheet();
+  sh.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { const u = j[b.dataset.gc]; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('コピーしました'), () => { b.outerHTML = `<textarea readonly rows="3" style="width:100%">${esc(u)}</textarea>` }) });
+  if ($('gateOff')) $('gateOff').onclick = () => { if (confirm('古い合言葉を止めますか？まだ貼りかえていない所は、動かなくなります。')) gateSheet(true) };
+  $('bX').onclick = close;
+}
+$('gateBtn').onclick = () => gateSheet(false);
 /* ===== 数字の目安（長押し）。一般的な目安で、医療の診断ではない。FitDaysの判定に近くなるように合わせている ===== */
 let bmLong = false;
 function bodyProf() {   // { sex:'m'|'f', age, h(m) }。身長は登録がなければBMIと体重から計算
@@ -2241,13 +2285,26 @@ async function bodyShare() {
   }
 }
 addEventListener('resize', () => { if (view === 'fit') drawW() });
-// メニューの名前は1行におさめる（はみ出すときだけ、文字を小さくする）
-function fitTitle(b) {
-  b.style.fontSize = ''; const w = b.clientWidth; if (!w || b.scrollWidth <= w) return;
-  b.style.fontSize = Math.max(11, Math.floor(18 * w / b.scrollWidth * 10) / 10) + 'px';
+// メニューの名前は1行におさめる（はみ出すときだけ、4つとも同じ大きさにそろえて小さくする。小さくしすぎるときは2行にする）
+let fitRaf = 0;
+function fitTitles() {
+  const bs = [...document.querySelectorAll('.appc .tx b')]; if (!bs.length) return;
+  const ratio = () => { let k = 1; bs.forEach(b => { const w = b.clientWidth; if (w && b.scrollWidth > w) k = Math.min(k, w / b.scrollWidth) }); return k };
+  bs.forEach(b => { b.style.fontSize = ''; b.style.whiteSpace = '' });
+  document.querySelectorAll('.appc .tx small').forEach(sm => sm.style.fontSize = '');
+  document.body.classList.remove('appTight');
+  let k = ratio(); if (k >= 1) return;
+  // 文字が大きいスマホ：丸い絵とマイクの幅を少しせまくして、名前の場所を広げる
+  if (k < .9) { document.body.classList.add('appTight'); k = ratio(); if (k >= 1) return }
+  const base = parseFloat(getComputedStyle(bs[0]).fontSize) || 18;
+  const px = Math.max(base * 0.62, Math.floor(base * k * 10) / 10);
+  bs.forEach(b => { b.style.fontSize = px + 'px'; if (b.scrollWidth > b.clientWidth + 1) b.style.whiteSpace = 'normal' });
+  // 説明の文字は、名前より大きくならないように
+  document.querySelectorAll('.appc .tx small').forEach(sm => sm.style.fontSize = Math.min(parseFloat(getComputedStyle(sm).fontSize), px * .74) + 'px');
 }
-{ const ro = window.ResizeObserver && new ResizeObserver(es => es.forEach(e => fitTitle(e.target.querySelector('b'))));
-  document.querySelectorAll('.appc .tx').forEach(t => { if (ro) ro.observe(t); fitTitle(t.querySelector('b')) }); }
+const fitTitle = () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitTitles) };
+{ const ro = window.ResizeObserver && new ResizeObserver(fitTitle);
+  document.querySelectorAll('.appc .tx').forEach(t => { if (ro) ro.observe(t) }); fitTitle(); }
 // メニュー下の小さいボタン（ホーム画面に置く など）も、文字が大きいスマホで2行に落ちないよう縮める
 function fitLk(sp) { sp.style.fontSize = ''; const w = sp.parentNode.clientWidth - 8; if (!w || sp.scrollWidth <= w) return;
   sp.style.fontSize = Math.max(9, Math.floor(parseFloat(getComputedStyle(sp).fontSize) * w / sp.scrollWidth * 10) / 10) + 'px'; }

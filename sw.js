@@ -1,6 +1,6 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v65';
+const CACHE = 'kubosuke-v66';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './sc-mic.png', './sc-shop.png', './sc-remind.png', './sc-tatekae.png', './themes.js', './tatekae/', './tatekae/index.html', './tatekae/roulette.js', './tatekae/gamble-comments.js', './addhome.js', './feel.js'];
 
 self.addEventListener('install', e => {
@@ -41,14 +41,22 @@ self.addEventListener('fetch', e => {
   }
   if (req.method !== 'GET') return;
 
-  // アプリ本体：ネット優先（更新がすぐ届く）、圏外ならキャッシュ
+  // アプリ本体：ネット優先（更新がすぐ届く）。ただし電波が弱くて2.5秒たっても返事がないときは、保存してある画面をすぐ出す
+  // （そのあいだも裏で新しい版を取りに行き、届いたら保存。次に開いたときに新しくなる）
   if (url.origin === location.origin) {
-    e.respondWith(
-      fetch(req, { cache: 'no-cache' }).then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-        return res;
-      }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')))
-    );
+    const net = fetch(req, { cache: 'no-cache' }).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    });
+    const saved = () => caches.match(req, { ignoreSearch: true }).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined));
+    e.respondWith(new Promise(resolve => {
+      let done = false;
+      const give = r => { if (!done && r) { done = true; resolve(r) } };
+      const timer = setTimeout(() => saved().then(give), 2500);
+      net.then(r => { clearTimeout(timer); give(r) })
+        .catch(() => { clearTimeout(timer); saved().then(hit => { if (hit) give(hit); else if (!done) { done = true; resolve(Response.error()) } }) });
+    }));
+    e.waitUntil(net.catch(() => {}));
     return;
   }
 

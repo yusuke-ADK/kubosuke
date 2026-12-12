@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800;900&display=swap">
 
   <!-- Firebase (SDK) -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-auth-compat.js"></script>
 
   <style>
     :root {
@@ -1217,7 +1217,17 @@
     }
     .sync-banner-reload:hover { filter: brightness(0.96); }
     .sync-banner-reload:active { transform: scale(0.96); }
-  </style>
+      .kbdlg-wrap,.kbdlg-wrap *{box-sizing:border-box}
+    .kbdlg-wrap{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.38);display:grid;place-items:center;padding:20px;animation:kbdlgIn .15s ease-out}
+    .kbdlg{width:min(380px,100%);background:var(--sf,#fff);color:var(--ink,#333);border-radius:18px;padding:18px 16px 14px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+    .kbdlg-msg{margin:0 0 14px;white-space:pre-wrap;line-height:1.65;font-size:15px;max-height:60vh;overflow:auto}
+    .kbdlg-in{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line,#ccc);border-radius:12px;margin:0 0 14px;background:var(--bg,#fff);color:inherit}
+    .kbdlg-acts{display:flex;gap:8px;justify-content:flex-end}
+    .kbdlg-btn{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line,#ddd);background:var(--soft,#f3f3f3);color:inherit;font:inherit;font-weight:700;font-size:15px}
+    .kbdlg-ok{background:var(--ac,var(--primary-color,#0984e3));border-color:transparent;color:var(--onac,#fff)}
+    .kbdlg-ok.kbdlg-danger{background:#d9534f}
+    @keyframes kbdlgIn{from{opacity:0}to{opacity:1}}
+</style>
 
   <!-- くぼすけアプリの着せかえテーマに合わせる（見た目だけ。機能・配置は元のまま） -->
   <style id="kbTheme">
@@ -1932,36 +1942,74 @@
   <div class="app-footer" id="appFooter"></div>
 
   <script>
+    // 立替メモの記録は、くぼすけのFirebase（kubosuke-app）の spaces/kubosuke/tk_〜 にある。
+    // 2人のGoogleログインだけで読み書きできる（くぼすけアプリでログインしていれば、そのまま使える）
     const firebaseConfig = {
-      apiKey: "AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU",
-      authDomain: "pair-app-61a15.firebaseapp.com",
-      databaseURL: "https://pair-app-61a15-default-rtdb.firebaseio.com",
-      projectId: "pair-app-61a15",
-      storageBucket: "pair-app-61a15.firebasestorage.app",
-      messagingSenderId: "547054744435",
-      appId: "1:547054744435:web:8988a8932afaf118e10b06"
+      apiKey: "AIzaSyDds2pgCDFnYpuHYNx1_zAIrmSHYM69OdY",
+      authDomain: "kubosuke-app.firebaseapp.com",
+      projectId: "kubosuke-app",
+      storageBucket: "kubosuke-app.firebasestorage.app",
+      messagingSenderId: "229140343149",
+      appId: "1:229140343149:web:ded3bcf333590a45b5d264"
     };
-
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
+    const TK_PATH = 'spaces/kubosuke/tk_';
+    const tkCol = name => db.collection(TK_PATH + name);
 
     // オフライン時もデータを見たり記録したりできるようにする（電波が悪い場所でも記録だけはできて、復帰時に自動同期される）
     db.enablePersistence({ synchronizeTabs: true }).catch((err) => {
-      if (err.code === 'failed-precondition') {
-        // 複数タブで開いている場合など、1タブでしか有効化できない
-        console.warn('オフライン保存は他のタブで有効化されています:', err.code);
-      } else if (err.code === 'unimplemented') {
-        // このブラウザはオフライン保存に対応していない
-        console.warn('このブラウザはオフライン保存に対応していません:', err.code);
-      } else {
-        console.error('オフライン保存の有効化に失敗しました:', err);
-      }
+      console.warn('オフライン保存を使えませんでした:', err.code || err);
     });
 
-    // 匿名サインイン（これが通らないとFirestoreにアクセスできないようにする）
-    firebase.auth().signInAnonymously().catch((error) => {
-      console.error("サインイン失敗:", error.code, error.message);
-    });
+    // 2人かどうか：メールアドレスを暗号のような文字（SHA-256）に変えて比べる（くぼすけアプリと同じ）
+    const MEMBER_HASH = { 'a3bfed54001a2defc9edaf464af728578863a9cee0d67aee8ba0302f91cd5281': 'y', 'a9b32d39e97843c53f717524cfb6ae9e93381377520d38e677ea8b6e20bbfdd1': 'u' };
+    async function memberOf(email) {
+      if (!email || !crypto.subtle) return null;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kubosuke:' + email.toLowerCase()));
+      return MEMBER_HASH[[...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')] || null;
+    }
+    function showLoginNeeded(msg) {
+      let el = document.getElementById('tkLoginNeed');
+      if (!el) {
+        el = document.createElement('div'); el.id = 'tkLoginNeed'; el.className = 'kbdlg-wrap';
+        el.innerHTML = '<div class="kbdlg"><p class="kbdlg-msg"></p><div class="kbdlg-acts"><a class="kbdlg-btn kbdlg-ok" href="../" style="display:grid;place-items:center;text-decoration:none">くぼすけアプリを開く</a></div></div>';
+        document.body.appendChild(el);
+      }
+      el.querySelector('.kbdlg-msg').textContent = msg;
+    }
+
+    /* ===== 引っ越し（1回だけ）：前の立替メモの場所（pair-app）から、くぼすけのFirebaseへ記録を写す =====
+       写すだけで、前の場所の記録は消さない。どちらかのスマホで1回成功すれば、もう動かない */
+    const PAIR_OLD = { apiKey: 'AIzaSyB9PUPbJLyY3JM_Hv7Nrr9f62iJW8edulU', authDomain: 'pair-app-61a15.firebaseapp.com', projectId: 'pair-app-61a15', appId: '1:547054744435:web:8988a8932afaf118e10b06' };
+    async function tkMove() {
+      const mark = db.doc('spaces/kubosuke/meta/tkMove');
+      const m = await mark.get({ source: 'server' }).catch(() => null);
+      if (!m || m.exists) return;   // 電波がないとき・引っ越しずみ
+      showSyncBanner('立替メモを新しい場所へ引っ越しています…（すぐ終わります）');
+      try {
+        const old = firebase.apps.find(a => a.name === 'pairOld') || firebase.initializeApp(PAIR_OLD, 'pairOld');
+        await old.auth().signInAnonymously();
+        const odb = old.firestore(), n = {};
+        for (const c of ['transactions', 'settledGroups', 'fixedCosts', 'settings']) {
+          const snap = await odb.collection(c).get();
+          const have = new Set((await tkCol(c).get({ source: 'server' })).docs.map(d => d.id));
+          let batch = db.batch(), k = 0; n[c] = snap.size;
+          for (const d of snap.docs) {
+            if (have.has(d.id)) continue;
+            batch.set(tkCol(c).doc(d.id), d.data());
+            if (++k % 400 === 0) { await batch.commit(); batch = db.batch() }
+          }
+          if (k % 400) await batch.commit();
+        }
+        await mark.set({ at: Date.now(), n });
+        await old.auth().signOut().catch(() => {});
+        hideSyncBanner();
+      } catch (e) {
+        console.error('引っ越しに失敗:', e);
+        showSyncBanner('立替メモの引っ越しが、まだ終わっていません。電波のよい所で開き直してください');
+      }
+    }
 
     // 「指定なし」：項目を決めたくない時の既定カテゴリー（削除・名前変更不可、フォームの初期値）
     const NONE_CATEGORY = "指定なし";
@@ -2009,6 +2057,39 @@
     function personalAreaKey(prefix) { return prefix || ''; }
     function personalBase(prefix) { return prefix ? `${prefix}Personal` : 'personal'; }
     function amountInputIdForPrefix(prefix) { return prefix ? `${prefix}Amount` : 'amount'; }
+
+    /* ===== お知らせ・確かめる・入力の画面（ブラウザの四角い警告のかわりに、アプリの見た目で出す） ===== */
+    function kbDialog(msg, opt = {}) {
+      return new Promise(resolve => {
+        const wrap = document.createElement('div');
+        wrap.className = 'kbdlg-wrap';
+        wrap.innerHTML = '<div class="kbdlg" role="dialog" aria-modal="true"><p class="kbdlg-msg"></p>' +
+          (opt.input ? '<input class="kbdlg-in" type="text">' : '') +
+          '<div class="kbdlg-acts">' + (opt.cancel ? '<button type="button" class="kbdlg-btn kbdlg-no"></button>' : '') +
+          '<button type="button" class="kbdlg-btn kbdlg-ok"></button></div></div>';
+        wrap.querySelector('.kbdlg-msg').textContent = String(msg == null ? '' : msg);
+        const ok = wrap.querySelector('.kbdlg-ok'), no = wrap.querySelector('.kbdlg-no'), inp = wrap.querySelector('.kbdlg-in');
+        ok.textContent = opt.ok || 'OK'; if (no) no.textContent = opt.cancel;
+        if (opt.danger) ok.classList.add('kbdlg-danger');
+        if (inp) inp.value = opt.value || '';
+        const done = v => { wrap.remove(); document.removeEventListener('keydown', key); resolve(v) };
+        const key = e => { if (e.key === 'Escape') done(opt.input ? null : !opt.cancel); if (e.key === 'Enter' && (inp ? document.activeElement === inp : true)) { e.preventDefault(); ok.click() } };
+        ok.onclick = () => done(inp ? inp.value : true);
+        if (no) no.onclick = () => done(inp ? null : false);
+        wrap.addEventListener('click', e => { if (e.target === wrap && opt.cancel) done(inp ? null : false) });
+        document.addEventListener('keydown', key);
+        document.body.appendChild(wrap);
+        setTimeout(() => (inp || ok).focus(), 30);
+      });
+    }
+    const kbAlert = msg => kbDialog(msg);
+    const kbConfirm = msg => { const del = /削除|消し/.test(msg); return kbDialog(msg, { cancel: 'やめる', ok: del ? '削除する' : 'はい', danger: del }) };
+    const kbPrompt = (msg, value) => kbDialog(msg, { cancel: 'やめる', ok: '決定', input: true, value });
+
+    // 画面に出す文字の「<」「&」などを、ただの文字にする（メモに記号が入っても画面が崩れない・悪用されない）
+    function escH(str) {
+      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
     function escapeAttr(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -2129,7 +2210,7 @@
             <button type="button" class="personal-remove-btn" onclick="removePersonalItemRow('${prefix}','${row.rowId}')" aria-label="この行を削除">✕</button>
           </div>
           <div class="personal-item-mid">
-            <input type="number" class="personal-amount-input" id="${amountInputId}" placeholder="金額" value="${row.amount}" oninput="onPersonalAmountInput('${prefix}','${row.rowId}', this.value)">
+            <input type="number" class="personal-amount-input" id="${amountInputId}" placeholder="金額" value="${escapeAttr(row.amount)}" oninput="onPersonalAmountInput('${prefix}','${row.rowId}', this.value)">
             <button type="button" class="btn-calc personal-calc-btn" onclick="openCalculator('${amountInputId}')" aria-label="電卓を開く">🧮</button>
             <select class="personal-tax-select" onchange="onPersonalTaxInput('${prefix}','${row.rowId}', this.value)">
               <option value="IN" ${row.taxMode === 'IN' ? 'selected' : ''}>税込</option>
@@ -2202,7 +2283,7 @@
       const items = getPersonalItemsForSave(prefix);
       const total = items.reduce((sum, i) => sum + i.amountIncl, 0);
       if (amount > 0 && total > amount) {
-        alert(`個人分の合計（${total.toLocaleString()}円）が金額（${amount.toLocaleString()}円）を超えています。`);
+        kbAlert(`個人分の合計（${total.toLocaleString()}円）が金額（${amount.toLocaleString()}円）を超えています。`);
         return null;
       }
       return items;
@@ -2257,7 +2338,7 @@
       const parts = list.map(p => {
         const incl = p.amountIncl !== undefined ? p.amountIncl : (Number(p.amount) || 0);
         const ownerShort = p.owner === 'うらら' ? 'う' : 'ゆ';
-        return `${ownerShort}${incl.toLocaleString()}${p.memo ? '(' + p.memo + ')' : ''}`;
+        return `${ownerShort}${incl.toLocaleString()}${p.memo ? '(' + escH(p.memo) + ')' : ''}`;
       });
       return `個人 ${parts.join('・')}`;
     }
@@ -2383,7 +2464,7 @@
     function calcApply() {
       const result = calcEvaluate();
       if (result === null) {
-        alert('計算式が正しくありません');
+        kbAlert('計算式が正しくありません');
         return;
       }
       const roundedResult = Math.round(result);
@@ -2746,7 +2827,7 @@
 
       const aiComment = getRandomAiGambleComment(rouletteResult.text, selectedPayer, rouletteResult);
       closeRouletteModal();
-      alert(aiComment);
+      kbAlert(aiComment);
     }
 
     function getSplitTypeValue(prefix) {
@@ -2819,7 +2900,7 @@
     }
 
     function initRealtimeSync() {
-      db.collection('transactions').onSnapshot(snapshot => {
+      tkCol('transactions').onSnapshot(snapshot => {
         transactions = [];
         snapshot.forEach(doc => transactions.push({ id: doc.id, ...doc.data() }));
         updateView();
@@ -2829,7 +2910,7 @@
         showSyncBanner('同期エラーが発生しています。最新の内容が反映されていない可能性があります');
       });
 
-      db.collection('settledGroups').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+      tkCol('settledGroups').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
         settledGroups = [];
         snapshot.forEach(doc => settledGroups.push({ id: doc.id, ...doc.data() }));
         updateView();
@@ -2839,14 +2920,14 @@
         showSyncBanner('同期エラーが発生しています。最新の内容が反映されていない可能性があります');
       });
 
-      db.collection('settings').doc('categories').onSnapshot(doc => {
+      tkCol('settings').doc('categories').onSnapshot(doc => {
         const data = doc.exists ? doc.data() : {};
         let list = data.list ? data.list : defaultCategories;
         // 既存データに「指定なし」が無い場合は先頭に追加して保存する（1回だけ。保存後は含まれるので再実行されない）
         if (!list.includes(NONE_CATEGORY)) {
           list = [NONE_CATEGORY, ...list];
           if (doc.exists) {
-            db.collection('settings').doc('categories').set({ list: list }, { merge: true });
+            tkCol('settings').doc('categories').set({ list: list }, { merge: true });
           }
         }
         categories = list;
@@ -2856,7 +2937,7 @@
           quickCategories = defaultQuickCategories;
         }
         if (!doc.exists) {
-          db.collection('settings').doc('categories').set({ list: defaultCategories, quickList: defaultQuickCategories });
+          tkCol('settings').doc('categories').set({ list: defaultCategories, quickList: defaultQuickCategories });
         }
         updateCategorySelect();
         renderQuickCategoryButtons();
@@ -2873,7 +2954,7 @@
         showSyncBanner('同期エラーが発生しています。最新の内容が反映されていない可能性があります');
       });
 
-      db.collection('fixedCosts').onSnapshot(snapshot => {
+      tkCol('fixedCosts').onSnapshot(snapshot => {
         templates = [];
         snapshot.forEach(doc => templates.push({ id: doc.id, ...doc.data() }));
         templates.sort((a, b) => (a.order ?? a.createdAt) - (b.order ?? b.createdAt));
@@ -3101,7 +3182,7 @@
         li.innerHTML = `
           <div style="display: flex; align-items: center; gap: 8px;">
             <span class="drag-handle">☰</span>
-            <span style="font-weight: bold; color: var(--text-main);">${cat}</span>
+            <span style="font-weight: bold; color: var(--text-main);">${escH(cat)}</span>
           </div>
           <div class="btn-action-group">
             <button class="btn-quick-star" title="ワンタッチボタンに表示" onclick="toggleQuickCategory(${index})">${isQuick ? '⭐' : '☆'}</button>
@@ -3116,7 +3197,7 @@
         const [moved] = newCategories.splice(fromIndex, 1);
         newCategories.splice(toIndex, 0, moved);
         categories = newCategories;
-        await db.collection('settings').doc('categories').set({ list: newCategories }, { merge: true });
+        await tkCol('settings').doc('categories').set({ list: newCategories }, { merge: true });
       });
     }
 
@@ -3124,36 +3205,36 @@
       const input = document.getElementById('newCategoryInput');
       const name = input.value.trim();
       if (!name) return;
-      if (categories.includes(name)) return alert('すでに存在する項目です');
+      if (categories.includes(name)) return kbAlert('すでに存在する項目です');
       const newCategories = [...categories, name];
-      await db.collection('settings').doc('categories').set({ list: newCategories }, { merge: true });
+      await tkCol('settings').doc('categories').set({ list: newCategories }, { merge: true });
       input.value = '';
     }
     async function deleteCategory(index) {
       const target = categories[index];
-      if (target === NONE_CATEGORY) return alert(`「${NONE_CATEGORY}」は削除できません`);
-      if (categories.length <= 1) return alert('項目は最低1つ残す必要があります');
-      if (confirm(`「${target}」を削除しますか？`)) {
+      if (target === NONE_CATEGORY) return kbAlert(`「${NONE_CATEGORY}」は削除できません`);
+      if (categories.length <= 1) return kbAlert('項目は最低1つ残す必要があります');
+      if (await kbConfirm(`「${target}」を削除しますか？`)) {
         const newCategories = categories.filter((_, i) => i !== index);
         const newQuickList = quickCategories.filter(c => c !== target);
-        await db.collection('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
+        await tkCol('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
       }
     }
 
     /* 項目名の変更（過去の記録に登録済みのタイトル・項目名はさかのぼって変更されません） */
     async function renameCategory(index) {
       const oldName = categories[index];
-      if (oldName === NONE_CATEGORY) return alert(`「${NONE_CATEGORY}」の名前は変更できません`);
-      const input = prompt('新しい項目名を入力してください', oldName);
+      if (oldName === NONE_CATEGORY) return kbAlert(`「${NONE_CATEGORY}」の名前は変更できません`);
+      const input = await kbPrompt('新しい項目名を入力してください', oldName);
       if (input === null) return;
       const newName = input.trim();
-      if (!newName) return alert('項目名を入力してください');
+      if (!newName) return kbAlert('項目名を入力してください');
       if (newName === oldName) return;
-      if (categories.includes(newName)) return alert('すでに存在する項目名です');
+      if (categories.includes(newName)) return kbAlert('すでに存在する項目名です');
       const newCategories = [...categories];
       newCategories[index] = newName;
       const newQuickList = quickCategories.map(c => c === oldName ? newName : c);
-      await db.collection('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
+      await tkCol('settings').doc('categories').set({ list: newCategories, quickList: newQuickList }, { merge: true });
     }
 
     /* ワンタッチボタン（クイックカテゴリー）の設定切り替え。最大3つまで */
@@ -3164,12 +3245,12 @@
         newQuickList = quickCategories.filter(c => c !== cat);
       } else {
         if (quickCategories.length >= 3) {
-          return alert('ワンタッチボタンは3つまで設定できます。先に他の項目を外してから追加してください。');
+          return kbAlert('ワンタッチボタンは3つまで設定できます。先に他の項目を外してから追加してください。');
         }
         newQuickList = [...quickCategories, cat];
       }
       quickCategories = newQuickList;
-      await db.collection('settings').doc('categories').set({ quickList: newQuickList }, { merge: true });
+      await tkCol('settings').doc('categories').set({ quickList: newQuickList }, { merge: true });
       renderCategoryModalList();
     }
 
@@ -3192,20 +3273,20 @@
           splitType = 'CUSTOM';
           ratioY = Number(document.getElementById('ratioYusuke').value) || 0;
           ratioU = Number(document.getElementById('ratioUrara').value) || 0;
-          if (ratioY === 0 && ratioU === 0) return alert('割合は両方0にはできません。');
+          if (ratioY === 0 && ratioU === 0) return kbAlert('割合は両方0にはできません。');
         } else {
           splitType = getSplitTypeValue('');
         }
 
-        if (!dateVal) return alert('発生日を選択してください');
-        if (!amount || amount <= 0) return alert('正しい金額を入力してください');
+        if (!dateVal) return kbAlert('発生日を選択してください');
+        if (!amount || amount <= 0) return kbAlert('正しい金額を入力してください');
 
         const personalItems = validatePersonalItems('', amount);
         if (personalItems === null) return;
 
         const formattedDate = dateVal.replace(/-/g, '/');
 
-        await db.collection('transactions').add({
+        await tkCol('transactions').add({
           payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
           date: formattedDate, rawDate: dateVal, createdAt: Date.now()
         });
@@ -3223,7 +3304,7 @@
         const ratioText = getRatioDisplayText(splitType, ratioY, ratioU);
         const personalText = personalItems.length > 0 ? `\n🛒 ${getPersonalSummaryText({ personalItems })}` : '';
 
-        alert(
+        kbAlert(
           `💲記録完了💲\n\n` +
           `📅 発生日：${formattedDate}\n` +
           `👤 誰が払ったか：${payer}\n` +
@@ -3338,13 +3419,13 @@
           splitType = 'CUSTOM';
           ratioY = Number(document.getElementById('editRatioYusuke').value) || 0;
           ratioU = Number(document.getElementById('editRatioUrara').value) || 0;
-          if (ratioY === 0 && ratioU === 0) return alert('割合は両方0にはできません。');
+          if (ratioY === 0 && ratioU === 0) return kbAlert('割合は両方0にはできません。');
         } else {
           splitType = getSplitTypeValue('edit');
         }
 
-        if (!dateVal) return alert('発生日を選択してください');
-        if (!amount || amount <= 0) return alert('正しい金額を入力してください');
+        if (!dateVal) return kbAlert('発生日を選択してください');
+        if (!amount || amount <= 0) return kbAlert('正しい金額を入力してください');
 
         const personalItems = validatePersonalItems('edit', amount);
         if (personalItems === null) return;
@@ -3354,14 +3435,14 @@
 
         if (editModalMode === 'copy') {
           // コピーして追加：新しい記録として登録する
-          await db.collection('transactions').add({
+          await tkCol('transactions').add({
             payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
             date: formattedDate, rawDate: dateVal, createdAt: Date.now()
           });
-          if (settledScreenOpen) alert('未精算の記録に追加しました。');
+          if (settledScreenOpen) kbAlert('未精算の記録に追加しました。');
         } else if (editModalMode === 'settledEdit') {
           // 精算済みの記録を上書き（その精算の金額も自動で再計算）
-          if (!editSettledCtx) return alert('編集対象が見つかりません。');
+          if (!editSettledCtx) return kbAlert('編集対象が見つかりません。');
           try {
             await updateSettledItem(editSettledCtx.gid, editSettledCtx.idx, {
               payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
@@ -3369,10 +3450,10 @@
             });
           } catch (e) {
             console.error(e);
-            return alert('保存に失敗しました。もう一度お試しください。');
+            return kbAlert('保存に失敗しました。もう一度お試しください。');
           }
         } else {
-          await db.collection('transactions').doc(id).update({
+          await tkCol('transactions').doc(id).update({
             payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
             date: formattedDate, rawDate: dateVal
           });
@@ -3572,7 +3653,7 @@
     }
 
     async function updateSettledItem(gid, idx, changes) {
-      const ref = db.collection('settledGroups').doc(gid);
+      const ref = tkCol('settledGroups').doc(gid);
       await db.runTransaction(async (tx) => {
         const snap = await tx.get(ref);
         if (!snap.exists) throw new Error('精算履歴が見つかりません');
@@ -3590,9 +3671,9 @@
       const msg = isLast
         ? 'この記録を削除しますか？\n\nこの精算の最後の1件なので、精算履歴ごと削除されます。（復元はできません）'
         : 'この記録を精算済みの履歴から削除しますか？\n\nこの精算の金額も再計算されます。（復元はできません）';
-      if (!confirm(msg)) return;
+      if (!await kbConfirm(msg)) return;
       try {
-        const ref = db.collection('settledGroups').doc(gid);
+        const ref = tkCol('settledGroups').doc(gid);
         await db.runTransaction(async (tx) => {
           const snap = await tx.get(ref);
           if (!snap.exists) return;
@@ -3607,13 +3688,13 @@
         });
       } catch (e) {
         console.error(e);
-        alert('削除に失敗しました。もう一度お試しください。');
+        kbAlert('削除に失敗しました。もう一度お試しください。');
       }
     }
 
     async function deleteTransaction(id) {
-      if (confirm('この記録を削除しますか？')) {
-        await db.collection('transactions').doc(id).delete();
+      if (await kbConfirm('この記録を削除しますか？')) {
+        await tkCol('transactions').doc(id).delete();
       }
     }
 
@@ -3654,10 +3735,10 @@
         const personalTag = (item.personalItems && item.personalItems.length > 0) ? ' / 🛒個人分あり' : '';
         li.innerHTML = `
           <div class="item-info">
-            <div class="item-title">${item.title} (${amtText})</div>
-            <div class="item-sub">${item.payer}が支払い / ${typeText}${personalTag}</div>
+            <div class="item-title">${escH(item.title)} (${amtText})</div>
+            <div class="item-sub">${escH(item.payer)}が支払い / ${typeText}${personalTag}</div>
           </div>
-          <button class="btn-select-tmpl" onclick="selectTemplateToUse('${item.id}')">選択</button>
+          <button class="btn-select-tmpl" onclick="selectTemplateToUse('${escH(item.id)}')">選択</button>
         `;
         list.appendChild(li);
       });
@@ -3718,20 +3799,20 @@
           splitType = 'CUSTOM';
           ratioY = Number(document.getElementById('tmplUseRatioYusuke').value) || 0;
           ratioU = Number(document.getElementById('tmplUseRatioUrara').value) || 0;
-          if (ratioY === 0 && ratioU === 0) return alert('割合は両方0にはできません。');
+          if (ratioY === 0 && ratioU === 0) return kbAlert('割合は両方0にはできません。');
         } else {
           splitType = getSplitTypeValue('tmplUse');
         }
 
-        if (!dateVal) return alert('発生日を選択してください');
-        if (!amount || amount <= 0) return alert('正しい金額を入力してください');
+        if (!dateVal) return kbAlert('発生日を選択してください');
+        if (!amount || amount <= 0) return kbAlert('正しい金額を入力してください');
 
         const personalItems = validatePersonalItems('tmplUse', amount);
         if (personalItems === null) return;
 
         const formattedDate = dateVal.replace(/-/g, '/');
 
-        await db.collection('transactions').add({
+        await tkCol('transactions').add({
           payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
           date: formattedDate, rawDate: dateVal, createdAt: Date.now()
         });
@@ -3749,7 +3830,7 @@
         const ratioText = getRatioDisplayText(splitType, ratioY, ratioU);
         const personalText = personalItems.length > 0 ? `\n🛒 ${getPersonalSummaryText({ personalItems })}` : '';
 
-        alert(
+        kbAlert(
           `💲記録完了💲\n\n` +
           `📅 発生日：${formattedDate}\n` +
           `👤 誰が払ったか：${payer}\n` +
@@ -3782,12 +3863,12 @@
         li.innerHTML = `
           <span class="drag-handle">☰</span>
           <div class="item-info">
-            <div class="item-title">${item.title} (${amtText})</div>
-            <div class="item-sub">${item.payer}が支払い / ${typeText}${personalTag}</div>
+            <div class="item-title">${escH(item.title)} (${amtText})</div>
+            <div class="item-sub">${escH(item.payer)}が支払い / ${typeText}${personalTag}</div>
           </div>
           <div class="btn-action-group">
-            <button class="btn-edit" onclick="openTemplateEditModal('${item.id}')">編集</button>
-            <button class="btn-delete" onclick="deleteTemplate('${item.id}')">削除</button>
+            <button class="btn-edit" onclick="openTemplateEditModal('${escH(item.id)}')">編集</button>
+            <button class="btn-delete" onclick="deleteTemplate('${escH(item.id)}')">削除</button>
           </div>
         `;
         list.appendChild(li);
@@ -3801,7 +3882,7 @@
 
         const batch = db.batch();
         templates.forEach((t, idx) => {
-          const ref = db.collection('fixedCosts').doc(t.id);
+          const ref = tkCol('fixedCosts').doc(t.id);
           batch.update(ref, { order: idx });
         });
         await batch.commit();
@@ -3820,7 +3901,7 @@
         splitType = 'CUSTOM';
         ratioY = Number(document.getElementById('tmplRatioYusuke').value) || 0;
         ratioU = Number(document.getElementById('tmplRatioUrara').value) || 0;
-        if (ratioY === 0 && ratioU === 0) return alert('割合は両方0にはできません。');
+        if (ratioY === 0 && ratioU === 0) return kbAlert('割合は両方0にはできません。');
       } else {
         splitType = getSplitTypeValue('tmpl');
       }
@@ -3828,12 +3909,12 @@
       const personalItems = getPersonalItemsForSave('tmpl');
       const personalTotal = personalItems.reduce((sum, i) => sum + i.amountIncl, 0);
       if (amount > 0 && personalTotal > amount) {
-        return alert(`個人分の合計（${personalTotal.toLocaleString()}円）が目安の金額（${amount.toLocaleString()}円）を超えています。`);
+        return kbAlert(`個人分の合計（${personalTotal.toLocaleString()}円）が目安の金額（${amount.toLocaleString()}円）を超えています。`);
       }
 
       const nextOrder = templates.length > 0 ? (templates[templates.length - 1].order ?? Date.now()) + 1 : Date.now();
 
-      await db.collection('fixedCosts').add({
+      await tkCol('fixedCosts').add({
         payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems,
         createdAt: Date.now(), order: nextOrder
       });
@@ -3888,7 +3969,7 @@
         splitType = 'CUSTOM';
         ratioY = Number(document.getElementById('tmplEditRatioYusuke').value) || 0;
         ratioU = Number(document.getElementById('tmplEditRatioUrara').value) || 0;
-        if (ratioY === 0 && ratioU === 0) return alert('割合は両方0にはできません。');
+        if (ratioY === 0 && ratioU === 0) return kbAlert('割合は両方0にはできません。');
       } else {
         splitType = getSplitTypeValue('tmplEdit');
       }
@@ -3896,10 +3977,10 @@
       const personalItems = getPersonalItemsForSave('tmplEdit');
       const personalTotal = personalItems.reduce((sum, i) => sum + i.amountIncl, 0);
       if (amount > 0 && personalTotal > amount) {
-        return alert(`個人分の合計（${personalTotal.toLocaleString()}円）が目安の金額（${amount.toLocaleString()}円）を超えています。`);
+        return kbAlert(`個人分の合計（${personalTotal.toLocaleString()}円）が目安の金額（${amount.toLocaleString()}円）を超えています。`);
       }
 
-      await db.collection('fixedCosts').doc(id).update({
+      await tkCol('fixedCosts').doc(id).update({
         payer, category, memo, amount, title, splitType, ratioY, ratioU, personalItems
       });
 
@@ -3907,16 +3988,16 @@
     }
 
     async function deleteTemplate(id) {
-      if (confirm('このテンプレートを削除しますか？')) {
-        await db.collection('fixedCosts').doc(id).delete();
+      if (await kbConfirm('このテンプレートを削除しますか？')) {
+        await tkCol('fixedCosts').doc(id).delete();
       }
     }
 
     /* 清算関連 */
     async function deleteSettledGroup(id, event) {
       event.stopPropagation();
-      if (confirm('この精算履歴を削除しますか？（復元はできません）')) {
-        await db.collection('settledGroups').doc(id).delete();
+      if (await kbConfirm('この精算履歴を削除しますか？（復元はできません）')) {
+        await tkCol('settledGroups').doc(id).delete();
       }
     }
 
@@ -3938,11 +4019,11 @@
     async function settleUp() {
       const btn = document.getElementById('btnSettleUp');
       if (btn.disabled) return; // 二重送信防止：処理中は何もしない
-      if (transactions.length === 0) return alert('未精算の記録がありません。');
+      if (transactions.length === 0) return kbAlert('未精算の記録がありません。');
 
       btn.disabled = true;
       try {
-        if (confirm('現在の精算を完了し、残高を0にリセットしますか？')) {
+        if (await kbConfirm('現在の精算を完了し、残高を0にリセットしますか？')) {
           const settledDate = new Date().toLocaleString('ja-JP');
           let balance = 0;
           let totalAmount = 0;
@@ -3967,7 +4048,7 @@
           const itemsToSave = [...transactions].sort((a, b) => a.createdAt - b.createdAt);
           const count = itemsToSave.length;
 
-          await db.collection('settledGroups').add({
+          await tkCol('settledGroups').add({
             date: settledDate,
             items: itemsToSave,
             summaryText: summaryText,
@@ -3976,13 +4057,13 @@
 
           const batch = db.batch();
           transactions.forEach(t => {
-            const ref = db.collection('transactions').doc(t.id);
+            const ref = tkCol('transactions').doc(t.id);
             batch.delete(ref);
           });
           await batch.commit();
 
           const aiComment = getRandomAiSettleComment(summaryText, totalAmount, count);
-          alert(aiComment);
+          kbAlert(aiComment);
         }
       } finally {
         btn.disabled = false;
@@ -4039,7 +4120,7 @@
         const emptyMsg = historySearchText
           ? '検索に一致する未精算の記録はありません'
           : (categoryFilter && categoryFilter !== 'すべて')
-            ? `「${categoryFilter}」の未精算の記録はありません`
+            ? `「${escH(categoryFilter)}」の未精算の記録はありません`
             : '未精算の記録はありません';
         historyList.innerHTML = `<li style="justify-content: center; color: var(--text-sub);">${emptyMsg}</li>`;
       }
@@ -4061,8 +4142,8 @@
         li.dataset.id = t.id;
         li.innerHTML = `
           <div class="item-info">
-            <div class="item-title">${t.title} - ${t.amount.toLocaleString()}円</div>
-            <div class="item-sub">${t.date} / ${t.payer}が支払い (${typeText})${personalTag} / ${payText}</div>
+            <div class="item-title">${escH(t.title)} - ${(+t.amount || 0).toLocaleString()}円</div>
+            <div class="item-sub">${escH(t.date)} / ${escH(t.payer)}が支払い (${typeText})${personalTag} / ${payText}</div>
           </div>
         `;
         historyList.appendChild(li);
@@ -4091,7 +4172,7 @@
       }
       const latest = settledGroups[0]; // createdAt desc で購読済み
       const itemCount = settledGroups.reduce((sum, g) => sum + ((g.items && g.items.length) || 0), 0);
-      teaser.innerHTML = `<strong>${settledGroups.length}回</strong>の精算・${itemCount}件の記録${latest ? `<br>直近：${latest.date}（${latest.summaryText}）` : ''}`;
+      teaser.innerHTML = `<strong>${settledGroups.length}回</strong>の精算・${itemCount}件の記録${latest ? `<br>直近：${escH(latest.date)}（${escH(latest.summaryText)}）` : ''}`;
     }
 
     /* ===== 精算済みの過去履歴：全画面 ===== */
@@ -4125,7 +4206,7 @@
         if (owner) localStorage.setItem(DEVICE_OWNER_KEY, owner);
         else localStorage.removeItem(DEVICE_OWNER_KEY);
       } catch (e) {
-        alert('この端末では設定を保存できませんでした。');
+        kbAlert('この端末では設定を保存できませんでした。');
         return;
       }
       updateDeviceOwnerButtons();
@@ -4233,7 +4314,7 @@
       }
 
       if (rows.length <= 1) {
-        alert('書き出す記録がありません。');
+        kbAlert('書き出す記録がありません。');
         return;
       }
       downloadCsv(filename, rows);
@@ -4389,17 +4470,17 @@
       } else if (item.payer === 'うらら') {
         payText = s.amt > 0 ? `ゆうすけ→うらら ${s.amt.toLocaleString()}円` : '支払いなし（0円）';
       }
-      const memoRow = item.memo ? `<div class="item-sub">📝 ${item.memo}</div>` : '';
+      const memoRow = item.memo ? `<div class="item-sub">📝 ${escH(item.memo)}</div>` : '';
       const createdAtStr = item.createdAt
         ? new Date(item.createdAt).toLocaleString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
         : '不明';
-      const settledTag = settledDateLabel ? ` ・ 📅${settledDateLabel} 精算分` : '';
+      const settledTag = settledDateLabel ? ` ・ 📅${escH(settledDateLabel)} 精算分` : '';
       return `
-        <li class="settled-item-detailed"${item.__gid !== undefined ? ` data-sgid="${item.__gid}" data-sidx="${item.__idx}"` : ''}>
+        <li class="settled-item-detailed"${item.__gid !== undefined ? ` data-sgid="${escH(item.__gid)}" data-sidx="${escH(item.__idx)}"` : ''}>
           <div class="item-info">
-            <div class="item-title">🏷️ ${item.category || ''} - ${(item.amount || 0).toLocaleString()}円</div>
+            <div class="item-title">🏷️ ${escH(item.category || '')} - ${(+item.amount || 0).toLocaleString()}円</div>
             ${memoRow}
-            <div class="item-sub">📅 ${item.date} / 👤 ${item.payer}が支払い (${ratioStr})${personalStr}</div>
+            <div class="item-sub">📅 ${escH(item.date)} / 👤 ${escH(item.payer)}が支払い (${ratioStr})${personalStr}</div>
             <div class="item-sub settled-pay">🔄 ${payText}</div>
             <div class="item-sub settled-meta">🕒登録 ${createdAtStr}${settledTag}</div>
           </div>
@@ -4449,19 +4530,19 @@
           itemCount += items.length;
           html += `
             <div class="settlement-block">
-              <div class="settlement-header" onclick="toggleAccordion('${group.id}')">
+              <div class="settlement-header" onclick="toggleAccordion('${escH(group.id)}')">
                 <div class="settlement-title-info">
-                  <span class="accordion-icon" id="icon-${group.id}">▶</span>
+                  <span class="accordion-icon" id="icon-${escH(group.id)}">▶</span>
                   <div>
-                    <div>${group.date} の精算</div>
+                    <div>${escH(group.date)} の精算</div>
                     <div style="font-size: 0.8em; color: var(--primary-color); font-weight: normal; margin-top: 2px;">
-                      ${group.summaryText}
+                      ${escH(group.summaryText)}
                     </div>
                   </div>
                 </div>
-                <button class="btn-delete" onclick="deleteSettledGroup('${group.id}', event)">削除</button>
+                <button class="btn-delete" onclick="deleteSettledGroup('${escH(group.id)}', event)">削除</button>
               </div>
-              <div class="settlement-details" id="details-${group.id}">
+              <div class="settlement-details" id="details-${escH(group.id)}">
                 <ul style="margin: 0; padding: 0;">
                   ${items.map(it => renderSettledItemDetailed(it)).join('')}
                 </ul>
@@ -4472,7 +4553,7 @@
 
         if (groupCount === 0) {
           const emptyMsg = settledCategoryFilter !== 'すべて'
-            ? `「${settledCategoryFilter}」の精算済みの記録はありません`
+            ? `「${escH(settledCategoryFilter)}」の精算済みの記録はありません`
             : '精算済みの履歴はありません';
           listEl.innerHTML = `<div class="settled-empty">${emptyMsg}</div>`;
           summaryEl.textContent = '';
@@ -4500,7 +4581,7 @@
       const footer = document.getElementById('appFooter');
       if (!footer) return;
       try {
-        const res = await fetch('https://api.github.com/repos/yusuke-ADK/pair-app/commits?path=index.html&per_page=1');
+        const res = await fetch('https://api.github.com/repos/yusuke-ADK/kubosuke/commits?path=tatekae/index.html&per_page=1');
         if (!res.ok) throw new Error('GitHub API error');
         const data = await res.json();
         if (data && data[0] && data[0].commit && data[0].commit.committer) {
@@ -4522,10 +4603,15 @@
     loadLastUpdated();
 
     // サインインが完了してからデータの読み込みを開始する
-    firebase.auth().onAuthStateChanged((user) => {
-      if (user) {
-        initRealtimeSync();
-      }
+    // くぼすけアプリと同じGoogleログイン。2人のどちらかなら、引っ越し（1回だけ）をしてから記録を読みこむ
+    let tkStarted = false;
+    firebase.auth().onAuthStateChanged(async (user) => {
+      if (!user) { showLoginNeeded('立替メモを見るには、くぼすけアプリでGoogleログインしてください。ログインしたら、もう一度ここを開きます。'); return; }
+      if (!(await memberOf(user.email || ''))) { showLoginNeeded('このアカウントでは使えません。くぼすけアプリで、佑介かうららのGoogleアカウントでログインし直してください。'); return; }
+      const el = document.getElementById('tkLoginNeed'); if (el) el.remove();
+      if (tkStarted) return; tkStarted = true;
+      await tkMove();
+      initRealtimeSync();
     });
   </script>
 </body>
