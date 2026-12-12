@@ -168,7 +168,7 @@ body[data-art] .artWin{display:block;height:42vh}
 .bT small{flex:1;font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bT b{font-size:14px;font-weight:900;white-space:nowrap}.bT b i{font-style:normal;font-size:10.5px;margin-left:1px;color:var(--sub);font-weight:700}.bT em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:700;min-width:2.6em;text-align:right;white-space:nowrap}
 .bT[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 14%,var(--sf));border-radius:6px}.bT[aria-pressed=true] small,.bT[aria-pressed=true] b{color:var(--ac)}
 .bSrc{margin:2px 0 4px}.bRead{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0 4px}.bRead>div{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}.bRead span{color:var(--sub)}.bList .ib{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:13px;padding:0;display:grid;place-items:center}.bList{margin-top:10px}.bList summary{font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0}
-.bList>div>div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.bList>div>div>span{flex:1;display:grid;gap:2px;min-width:0}.bList b{font-size:13px}.bList small{font-size:11.5px;color:var(--sub);line-height:1.5}
+.bRow{display:flex;align-items:baseline;gap:10px;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.bRow b{font-size:13px;white-space:nowrap}.bRow small{flex:1;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bRow i{font-style:normal;color:var(--sub)}
 .fitChart{position:relative;height:148px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.fitChart svg{position:absolute;inset:0;width:100%;height:100%}
 .fitChart .dt{position:absolute;bottom:0;font-size:10.5px;color:var(--sub);font-weight:700;opacity:.8}
 .fitChart .tip{position:absolute;top:-6px;transform:translateX(-50%);background:var(--ink);color:var(--sf);font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:2}
@@ -609,7 +609,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
     <h4>からだの記録（体重・体脂肪など）</h4>
-    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：体重計に乗るだけで、体重・体脂肪率・除脂肪体重・BMIが自動で入ります（はじめに「体重計とつなぐ」の設定が1回いります。届くまで数分〜1時間くらい）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつ何をはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます。ほかの人が乗ってしまったときなどは、🗑で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が入ります。「✅ 記録しました」と数字が出たら完了。数字がちがうときは「取り消す」</li><li><b>iPhone</b>：体重計に乗るだけで、体重・体脂肪率・除脂肪体重・BMIが自動で入ります（はじめに「体重計とつなぐ」の設定が1回いります。届くまで数分〜1時間くらい）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。1日に何回はかっても、グラフはその日の最後の1回です</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「設定」の「<b>自分あてのお知らせ</b>」でチェックを外します</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
@@ -1952,9 +1952,10 @@ function renderFit() {
     const d = ago ? Math.round((v - ago[1]) * 10 ** dg) / 10 ** dg : null;
     return `<button class="bT" data-bm="${id}" aria-pressed="${id === fitM}"><small>${nm}</small><b>${v.toFixed(dg)}<i>${u}</i></b><em>${d != null ? `${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toFixed(dg)}` : ''}</em></button>` }).join('');
   const bl = (body.last || {})[me], ents = Object.entries(body[me] || {}).filter(([, e]) => e && e.t).sort((a, b) => b[1].t - a[1].t);
-  const eTx = e => BODY_M.filter(m => m[0] !== 'fm').map(([id, nm, u, dg]) => { const v = bodyVal(e, id); return v == null ? '' : `${nm} ${v.toFixed(dg)}${u}` }).filter(Boolean).join('・');
   const eD = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}（${WDS[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` };
-  const listH = ents.slice(0, bodyAll ? 400 : 10).map(([k, e]) => `<div><span><b>${eD(e.t)}</b><small>${esc(eTx(e))}</small></span><button class="ib" data-bdel="${k}" aria-label="この記録を消す">🗑</button></div>`).join('');
+  // 一覧は「いつ」と代表の数字だけ。押すと全部の数字が出る
+  const eKey = e => [['w', '', 'kg', 1], ['f', '体脂肪 ', '%', 1], ['vf', '内臓脂肪 ', '', 1], ['mm', '筋肉 ', 'kg', 1]].map(([id, nm, u, dg]) => { const v = bodyVal(e, id); return v == null ? '' : `${nm}${v.toFixed(dg)}${u}` }).filter(Boolean).join('・');
+  const listH = ents.slice(0, bodyAll ? 400 : 10).map(([k, e]) => `<button class="bRow" data-bdet="${k}"><b>${eD(e.t)}</b><small>${esc(eKey(e))}</small><i>›</i></button>`).join('');
   const s = fit.set[me] || {};
   $('fitBody').innerHTML = `<div class="fitTalk"><img src="icon-192.png" alt="くぼすけ"><p id="fitSayP">${esc(fitSay)}</p></div>` + card(me) + card(other(me)) +
     `<div class="fitBox fitCal"><div class="mh"><button data-mv="-1" aria-label="前の月">‹</button><b>${y0}年${m0 + 1}月</b><button data-mv="1" aria-label="次の月"${isNow ? ' disabled' : ''}>›</button></div>
@@ -2034,6 +2035,16 @@ async function copyBodyUrl() {   // 体重計用のアドレス（合言葉入�
     try { await navigator.clipboard.writeText(j.url); toast('📋 ' + NAMES[me] + '用のアドレスをコピーしました。ショートカットの「URLの内容を取得」に貼り付けてください') }
     catch (e) { sh.innerHTML = `<h3>体重計用のアドレス</h3><p class="note">下の文字を長押しして、全部コピーしてください。ほかの人には教えないでください。</p><textarea readonly rows="4" style="width:100%">${esc(j.url)}</textarea><div class="acts"><button class="btn" id="bX" style="flex:1">閉じる</button></div>`; openSheet(); $('bX').onclick = close }
   } catch (e) { toast('アドレスをもらえませんでした。電波を確かめて、もう一度押してください') }
+}
+function bodyDetSheet(k) {   // 一覧の1回分を押したとき：全部の数字
+  const e = (body[me] || {})[k]; if (!e) return;
+  const d = new Date(e.t);
+  const rows = BODY_M.map(([id, nm, u, dg]) => { const v = bodyVal(e, id); return v == null ? '' : `<div><span>${nm}</span><b>${v.toFixed(dg)}${u}</b></div>` }).join('');
+  sh.innerHTML = `<h3>${d.getMonth() + 1}/${d.getDate()}（${WDS[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} の記録</h3><div class="bRead">${rows}</div>
+    <div class="acts"><button class="btn warn" id="bDl">この記録を消す</button><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+  openSheet();
+  $('bX').onclick = close;
+  $('bDl').onclick = () => bodyDelSheet(k);
 }
 function bodyDelSheet(k) {
   const e = (body[me] || {})[k]; if (!e) return;
@@ -2352,7 +2363,7 @@ $('fitBody').addEventListener('click', ev => {
   }
   if (t.id === 'wAdd') { fitWeightSheet(); return }
   const bm = t.closest('[data-bm]'); if (bm) { fitM = bm.dataset.bm; renderFit(); return }
-  const bdl = t.closest('[data-bdel]'); if (bdl) { bodyDelSheet(bdl.dataset.bdel); return }
+  const bdt = t.closest('[data-bdet]'); if (bdt) { bodyDetSheet(bdt.dataset.bdet); return }
   if (t.id === 'bMore') { bodyAll = true; renderFit(); return }
   if (t.id === 'bUrl') { copyBodyUrl(); return }
   if (t.id === 'mEdit') { fitMenuSheet(); return }
@@ -2449,11 +2460,18 @@ async function pushStatus() {
   $('pushNote').textContent = Notification.permission === 'denied' ? 'スマホの設定で、くぼすけアプリ（またはブラウザ）の通知を「許可」にしてから、もう一度押してください。' : 'このスマホに、リマインドの時間に通知を出します。スマホごとに設定します。';
   if (on) setDoc(doc(subCol, subId(sub.endpoint)), { ...sub.toJSON(), who: me, ua: navigator.userAgent.slice(0, 120), at: Date.now() }).catch(() => {});
 }
+function pushHelp() {   // 許可の画面が出ずに断られたとき（入れ直した直後のAndroidなど）：スマホ側の直し方を出す
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  sh.innerHTML = `<h3>通知が止められています</h3><p class="note">スマホの設定で、くぼすけの通知が止まっているため、許可の画面が出せませんでした。${ios ? '' : 'くぼすけを入れ直した直後によく起きます。'}次の順に直してから、もう一度「通知をオンにする」を押してください。</p>
+    <ol style="margin:6px 0;padding-left:1.3em;line-height:1.7">${ios ? '<li>iPhoneの「設定」→「通知」→「くぼすけアプリ」→「通知を許可」をオン</li>' : '<li>スマホの「設定」→「アプリ」→「<b>くぼすけアプリ</b>」→「<b>通知</b>」をオン</li><li>それでもだめなとき：Chrome →「⋮」→「設定」→「サイトの設定」→「通知」→「<b>yusuke-adk.github.io</b>」→「許可」</li>'}</ol>
+    <div class="acts"><button class="btn pri" id="bX" style="flex:1">わかった</button></div>`;
+  openSheet(); $('bX').onclick = close;
+}
 $('pushBtn').onclick = async () => {
   try {
     const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
     if (sub && Notification.permission === 'granted') { await deleteDoc(doc(subCol, subId(sub.endpoint))).catch(() => {}); await sub.unsubscribe(); try { localStorage.removeItem('kubosuke.pushWanted') } catch (e) { } toast('このスマホの通知をオフにしました'); return pushStatus() }
-    if (await Notification.requestPermission() !== 'granted') { toast('通知が許可されませんでした'); return pushStatus() }
+    if (await Notification.requestPermission() !== 'granted') { pushHelp(); return pushStatus() }
     sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: ub64(VAPID_PUB) });
     await setDoc(doc(subCol, subId(sub.endpoint)), { ...sub.toJSON(), who: me, ua: navigator.userAgent.slice(0, 120), at: Date.now() });
     try { localStorage.setItem('kubosuke.pushWanted', '1') } catch (e) { }
