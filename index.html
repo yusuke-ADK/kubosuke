@@ -82,10 +82,20 @@ a.tile{text-decoration:none;color:inherit}
 .am.shop svg{color:#3f9d4a}.am.rem svg{color:#4a78b0}.am.tk svg{color:#c98a0c}
 .appLine{display:block;position:absolute;left:4px;right:4px;height:4px;margin-top:-7px;background:var(--ac);border-radius:2px;pointer-events:none;z-index:6}
 .appLine::before,.appLine::after{content:"";position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--ac)}.appLine::before{left:-6px}.appLine::after{right:-6px}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .lk{display:grid;justify-items:center;gap:4px;border:1px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 4px;min-height:64px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.25}
 .lk svg{width:20px;height:20px;color:var(--ac)}
 .lk span{white-space:nowrap;max-width:100%}
+/* 通知一覧 */
+.ntc-lk{position:relative}
+.ntc-badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--sf)}
+.ntc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ntc-row{display:flex;gap:10px;padding:11px 12px 11px 4px;border-top:1px solid var(--line);width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;color:var(--ink);font:inherit}.ntc-row:first-child{border-top:0}
+.ntc-tm{flex:none;width:52px;text-align:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;padding-top:1px}
+.ntc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ntc-tx b{font-size:15px;line-height:1.35}.ntc-tx>span{font-size:14px;line-height:1.45;color:var(--sub);overflow-wrap:anywhere}
+.ntc-row.ntc-new .ntc-tx b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:6px;vertical-align:2px}
+.ntc-go{flex:none;align-self:center;color:var(--sub);font-size:20px}
 /* 立替メモの確認・ホーム画面に置く */
 .lbl{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:-6px}
 .pk{display:flex;gap:8px}.pk button{flex:1;min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-weight:700;font-size:15px;color:var(--ink)}
@@ -462,6 +472,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     </div>
   </div>
   <div class="links">
+    <button class="lk ntc-lk" data-go="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0v4.5l1.6 2.5H4.4L6 14.5z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>通知一覧</span><b class="ntc-badge" id="ntcN" hidden></b></button>
     <button class="lk" data-go="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>声での話し方</span></button>
     <button class="lk" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2zM22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/></svg><span>使い方ガイド</span></button>
     <button class="lk" id="homeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>ホーム画面に置く</span></button>
@@ -512,6 +523,11 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 <section class="view" id="vRemind" hidden>
   <div id="rlist"></div>
   <div class="add"><div class="prev" id="rprev" hidden></div><form id="rForm" class="rbar"><input id="rIn" placeholder="聞いています…" autocomplete="off" enterkeyhint="done" tabindex="-1" aria-hidden="true"><button type="button" class="btn pri rnew" id="rNew"><span>＋ リマインドを登録</span></button><button type="button" class="btn mic" id="rMicBtn" aria-label="声で登録" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form><p class="note">マイクを押して「明日の朝8時にゴミ出し」のように話しても、すぐ登録できます。</p></div>
+</section>
+
+<section class="view" id="vNotice" hidden>
+  <div class="ntc-top"><p class="note" style="margin:0">スマホやLINEに届いたお知らせです（60日分）</p><div class="seg" id="ntcF"><button data-f="me">自分あて</button><button data-f="all">2人ぶん</button></div></div>
+  <div id="ntcList"></div>
 </section>
 
 <section class="view" id="vFit" hidden>
@@ -586,6 +602,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <li>佑介とうららの2人だけで使うアプリです。Googleアカウントでログインします</li>
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
       <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
+      <li>メニューの「<b>🔔 通知一覧</b>」で、これまでに届いたお知らせ（リマインド・ヘルストレーニングなど）を、新しい順に見返せます。赤い数字は、まだ見ていない数です。上の「<b>2人ぶん</b>」を押すと、相手あてのお知らせも見られます。「›」が付いたものを押すと、その画面が開きます</li>
       <li>テーマや通知のオン・オフ、今月のLINEのお知らせの数は、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
@@ -715,6 +732,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>相手の追加が出てこない</td><td>電波を確認して、アプリを開き直してください</td></tr>
       <tr><td>間違えて消した</td><td>すぐに出る「元に戻す」を押します。リマインドは「完了済み」からも戻せます</td></tr>
       <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認します。自分だけあてのものは、1対1のトークに届きます。「アプリだけ」の印があれば、タップして「お知らせ方法」の「LINE」を選んでください。「⚙ このスマホの設定」の「LINEのお知らせ」が「残り0通」なら、その月はアプリの通知だけになります</td></tr>
+      <tr><td>通知をうっかり消した・見逃した</td><td>メニューの「通知一覧」で見返せます（60日分）。LINEだけで送ったリマインドも入っています</td></tr>
       <tr><td>スマホに通知が来ない</td><td>「⚙ このスマホの設定」で、「リマインドの通知」が「オン」か確認します。「オフ」なら「オンにする」→「許可」。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可します。iPhoneはホーム画面のアイコンから開いているかも確認します。そのリマインドだけ来ないときは、タップして「お知らせ方法」の「アプリの通知」に色が付いているか確認します</td></tr>
       <tr><td>通知がいつの間にかオフになる（Android）</td><td>「ホーム画面に置く」で置いたアイコンも、Androidでは別のアプリとして扱われます。スマホの「設定」→「アプリ」で、置いたアイコンの名前（「立替マイク」など）を選び、「通知」をオンにしてから、くぼすけアプリの「⚙ このスマホの設定」で「リマインドの通知」の「オンにする」を押してください</td></tr>
       <tr><td>Echoが「ティルン♪」と鳴る</td><td>「家族アプリで」を区切ってゆっくり、言い終わりの「追加して」まではっきり言い直してください</td></tr>
@@ -857,10 +875,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], extra: [], order: CATS.slice(), auto: true };
 let view = 'menu', theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
-const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', fit: FIT_NAME, mic: 'マイク', talk: '声での話し方', help: '使い方ガイド' };
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', fit: FIT_NAME, mic: 'マイク', talk: '声での話し方', help: '使い方ガイド', notice: '通知一覧' };
 let micMode = 'shop';
 const MICH = { '#mic': 'shop', '#mic-shop': 'shop', '#mic-rem': 'rem', '#mic-tk': 'tk' };
-const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#fit': 'fit', '#help': 'help', '#menu': 'menu' }[h] };
+const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#fit': 'fit', '#help': 'help', '#notice': 'notice', '#menu': 'menu' }[h] };
 { const hv = hashView(location.hash); if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
 window.addEventListener('hashchange', () => { const hv = hashView(location.hash); if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
 let fromCache = false, pending = false, unsub = [];
@@ -925,6 +943,7 @@ onAuthStateChanged(auth, async user => {
     fromCache = snap.metadata.fromCache; pending = snap.metadata.hasPendingWrites; render();
   }, fail));
   unsub.push(onSnapshot(alertCol, snap => { alerts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.who === 'both' || a.who === me).sort((a, b) => (a.at || 0) - (b.at || 0)); maybeAlert() }, () => {}));
+  unsub.push(onSnapshot(query(noticeCol, orderBy('at', 'desc'), limit(150)), snap => { notices = snap.docs.map(d => ({ id: d.id, ...d.data() })); ntcErr = false; render() }, e => { console.error(e); ntcErr = true; render() }));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(bodyRef, snap => { const d = snap.data() || {}; body = { y: d.y || {}, u: d.u || {}, h: d.h || {}, last: d.last || {}, prof: d.prof || {} }; if (view === 'fit') render() }, () => {}));
@@ -1016,6 +1035,7 @@ function render() {
   $('mRem').textContent = rems.length; $('mNext').textContent = act[0] ? '次：' + md(act[0].at) + ' ' + act[0].title : '';
   if (view === 'shop') renderShop(todo);
   if (view === 'remind') renderRem();
+  renderNotice();
   fitMenu(); if (view === 'fit') renderFit();
 }
 window.addEventListener('online', render); window.addEventListener('offline', render);
@@ -1349,6 +1369,38 @@ let rems = [], doneRems = [];
 const clean = r => { const { id, ...data } = r; return data };
 const toTag = r => r.to === 'u' ? '<span class="tag u">うらら宛て</span>' : r.to === 'y' ? '<span class="tag y">佑介宛て</span>' : '';
 const preview = r => `<b>${esc(full(r.at))}</b>${r.repeat ? '（' + repLabel(r.repeat, r.at) + '）' : ''}　${esc(r.title)}${r.to !== 'both' ? '　' + (r.to === 'u' ? 'うらら宛て' : '佑介宛て') : ''}${r.pre ? '　前日にも' : ''}`;
+
+/* ===== 通知一覧：くぼすけ本体が送ったお知らせ（spaces/kubosuke/notices）を新しい順に見る =====
+   まだ見ていない数を、メニューの「通知一覧」に赤い丸で出す（見たかどうかは、スマホごとに覚える） */
+const noticeCol = collection(db, SPACE + '/notices');
+let notices = [], ntcErr = false, ntcF = ls.get('ntcF', 'me'), ntcSeen = +ls.get('ntcSeen', 0) || 0, ntcShown = 0;
+const ntcMine = n => n.to === 'both' || n.to === me || !n.to;
+const ntcDay = t => { const a = new Date(D(t)).setHours(0, 0, 0, 0), b = new Date().setHours(0, 0, 0, 0), d = Math.round((b - a) / 864e5); return d === 0 ? '今日' : d === 1 ? '昨日' : md(t) };
+function renderNotice() {
+  const unseen = notices.filter(n => ntcMine(n) && n.at > ntcSeen).length;
+  if (view === 'notice') {
+    if (!ntcShown) ntcShown = ntcSeen || 1;          // 開いた時点の「見たところ」で新しい印を付け、開いたら見たことにする
+    if (notices[0] && notices[0].at > ntcSeen) { ntcSeen = notices[0].at; ls.set('ntcSeen', ntcSeen) }
+  } else ntcShown = 0;
+  const b = $('ntcN'); b.hidden = view === 'notice' || !unseen; b.textContent = unseen > 9 ? '9+' : unseen;
+  b.closest('.lk').setAttribute('aria-label', '通知一覧' + (unseen && view !== 'notice' ? '（新しいお知らせ ' + unseen + '件）' : ''));
+  if (view !== 'notice') return;
+  document.querySelectorAll('#ntcF button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === ntcF));
+  const list = notices.filter(n => ntcF === 'all' || ntcMine(n));
+  if (ntcErr && !notices.length) { $('ntcList').innerHTML = '<div class="empty">通知一覧を読み込めませんでした。<br>しばらくしてから、もう一度開いてください</div>'; return }
+  if (!list.length) { $('ntcList').innerHTML = '<div class="empty">まだお知らせはありません。<br>リマインドやヘルストレーニングのお知らせが届くと、ここに並びます</div>'; return }
+  const groups = []; list.forEach(n => { const k = ntcDay(n.at); if (!groups.length || groups[groups.length - 1][0] !== k) groups.push([k, []]); groups[groups.length - 1][1].push(n) });
+  const toTx = n => n.to === 'y' || n.to === 'u' ? (ntcF === 'all' || n.to !== me ? `<span class="tag ${n.to}">${NAMES[n.to]}へ</span>` : '') : ntcF === 'all' ? '<span class="tag">2人へ</span>' : '';
+  const chTx = n => n.app === false ? '<span class="tag">LINEだけ</span>' : n.line ? '<span class="tag">LINEにも</span>' : '';
+  $('ntcList').innerHTML = groups.map(([k, g]) => `<div class="rg"><p class="rh">${esc(k)}</p><div class="card">${g.map(n => {
+    const go = /^\.\/#(remind|fit|shop)$/.test(n.url || '') ? n.url.slice(3) : '';
+    const tags = toTx(n) + chTx(n);
+    const el = go ? 'button' : 'div';
+    return `<${el} class="ntc-row${n.at > ntcShown && ntcMine(n) ? ' ntc-new' : ''}"${go ? ` data-ntc-go="${go}"` : ''}><span class="ntc-tm">${hm(n.at)}</span><span class="ntc-tx"><b>${esc(n.title || 'くぼすけ')}</b>${n.body ? `<span>${esc(n.body)}</span>` : ''}${tags ? `<span class="tags">${tags}</span>` : ''}</span>${go ? '<i class="ntc-go" aria-hidden="true">›</i>' : ''}</${el}>`;
+  }).join('')}</div></div>`).join('');
+}
+$('ntcF').onclick = e => { const b = e.target.closest('button'); if (!b) return; ntcF = b.dataset.f; ls.set('ntcF', ntcF); renderNotice() };
+$('ntcList').onclick = e => { const b = e.target.closest('[data-ntc-go]'); if (b) setView(b.dataset.ntcGo) };
 
 function renderRem() {
   const list = rems.slice().sort((a, b) => a.at - b.at);
