@@ -60,7 +60,7 @@ a.tile{text-decoration:none;color:inherit}
 .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
 .tile.wide b{flex:1}
 .tile[disabled]{opacity:.55;cursor:default}
-/* メニュー（アプリ4つ＋それぞれのマイク・ヘルストレーニングは「やった！」） */
+/* メニュー（アプリ5つ＋それぞれのマイク・ヘルストレーニングは「やった！」・家電・家具メモは「写真登録」） */
 .hero.sm{flex-direction:row;gap:14px;text-align:left;padding:2px 2px 6px}
 .hero.sm img{width:64px;border-radius:22%;box-shadow:0 3px 0 var(--line)}
 .hero.sm h2{margin:0;font-size:24px}
@@ -419,6 +419,36 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 @keyframes kbOpen{from{opacity:0;translate:0 -6px}}
 .hd{transition:box-shadow .2s}
 .hd.kb-sc{box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+/* 家電・家具メモ（β版） */
+.kd-app{background:#267a7a}.kd-appm svg{color:#267a7a}
+.kd-beta{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:999px;background:#267a7a;color:#fff;font-size:11px;font-weight:800;line-height:1.5;white-space:nowrap}
+small>.kd-beta{margin:0 5px 0 0;font-size:10.5px;padding:0 6px}
+.kd-sec{padding:12px 14px 8px;margin-bottom:12px}.kd-sec h3{margin:0 0 4px;font-size:16px;font-weight:900}.kd-sec>p{padding:4px 0 6px}
+.kd-care{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.kd-tx{flex:1;min-width:0;display:grid;gap:1px;text-align:left}.kd-tx b{font-size:16px;line-height:1.35;overflow-wrap:anywhere}.kd-tx small{font-size:13px;color:var(--sub)}
+.kd-tx small.kd-nx{font-weight:700;color:var(--ac2)}.kd-tx small.kd-nx.late{color:#c0392b}
+button.kd-done{flex:none;background:#3b7d45;border-color:#3b7d45;color:#fff}
+.kd-find{display:block;width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:46px}
+.kd-wrap{flex-wrap:wrap;overflow:visible;padding-bottom:2px}#kdRooms{padding:10px 0}
+button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);min-height:42px}button.kd-room[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.kd-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:9px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit}.kd-row:first-child{border-top:0}
+.kd-ic,.kd-big{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--ac2);display:grid;place-items:center;overflow:hidden;border:0;padding:0}
+.kd-ic svg{width:28px;height:28px}.kd-ic img,.kd-big img{width:100%;height:100%;object-fit:cover}
+.kd-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}.kd-top h2{margin:0;font-size:24px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}.kd-big{width:104px;height:104px;border-radius:18px}.kd-big svg{width:56px;height:56px}
+.kd-part{padding:10px 0;border-top:1px solid var(--line)}.kd-part b,.kd-part small{display:block}.kd-part small{font-size:13px;color:var(--sub)}
+.kd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kd-btns>*{flex:1 1 130px;display:grid;place-items:center;text-align:center;text-decoration:none}.kd-btns>a{color:var(--ink)}
+.kd-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-decoration:none;text-align:left;padding:0}
+.kd-fact{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.kd-fact span{flex:none;width:5.6em;color:var(--sub)}.kd-fact b{flex:1;min-width:0;overflow-wrap:anywhere}
+.kd-memo{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.kd-src{display:flex;justify-content:center}
+.kd-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kd-shot{display:grid;justify-items:center;align-content:center;gap:4px;min-height:104px;padding:8px 4px;border:2px dashed var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit}
+.kd-shot svg{width:28px;height:28px;color:var(--ac)}.kd-shot b{font-size:13px;line-height:1.3}.kd-shot small{font-size:12px;color:var(--sub)}
+.kd-shot.on{border-style:solid;border-color:#3b7d45;background:color-mix(in srgb,#3b7d45 12%,var(--sf))}.kd-shot.on svg{color:#3b7d45}
+.sh input.kd-ai{border-color:#267a7a;background:color-mix(in srgb,#267a7a 12%,var(--sf))}
+.kd-ed{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}.kd-l{display:flex;gap:8px}.kd-l input,.kd-l select{flex:1;min-width:0}.kd-ed input:not([type=checkbox]){width:100%}
+.kd-l>button{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--sub)}
+.kd-full{width:100%;border-radius:12px}
 </style>
 <style id="themeCss"></style>
 </head>
@@ -469,6 +499,10 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <div class="appc" data-app="fit">
       <button class="go" data-go="fit"><span class="ic fit"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="3.5" height="11" rx="1.2"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8.5" y="10.8" width="7" height="2.4"/></svg></span><span class="tx"><b id="mFitT">ヘルストレーニング</b><small id="mFit">今週の記録</small></span><span class="big fitBig" id="mFitN"></span></button>
       <button class="am fit" id="fitQuick" aria-label="今日の運動をやったにする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><small id="fitQuickTx">やった！</small></button>
+    </div>
+    <div class="appc" data-app="kd">
+      <button class="go" data-go="kaden"><span class="ic kd-app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5L12 4l8.5 7.5M6 10v10h12V10M10 20v-6h4v6"/></svg></span><span class="tx"><b>家電・家具メモ</b><small><span class="kd-beta">β版</span><span id="mKd"></span></small></span><span class="arw">›</span></button>
+      <button class="am kd-appm" id="kdQuick" aria-label="家電・家具を写真で登録"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg><small>写真登録</small></button>
     </div>
   </div>
   <div class="links">
@@ -533,6 +567,19 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 <section class="view" id="vFit" hidden>
   <div id="fitBody"></div>
   <div class="add"><button class="btn pri fitDo" id="fitDo">💪 今日やった！</button><button class="fitMemo" id="fitMemo" hidden></button></div>
+</section>
+
+<section class="view" id="vKaden" hidden>
+  <p class="note" style="margin:0 0 12px"><b>お試し中（β版）です。</b>大事な保証書やレシートは、紙も捨てずに取っておいてください。</p>
+  <div id="kdSoon"></div>
+  <div id="kdTool" hidden><input class="kd-find" id="kdQ" type="search" placeholder="名前や型番でさがす" aria-label="名前や型番でさがす" autocomplete="off" enterkeyhint="search"><div class="chips" id="kdRooms"></div></div>
+  <div id="kdList"></div>
+  <div class="add"><button class="btn pri" id="kdNew" style="width:100%">写真で登録する</button></div>
+</section>
+
+<section class="view" id="vKdItem" hidden>
+  <div id="kdBody"></div>
+  <div class="add"><button class="btn" id="kdEdit" style="width:100%">直す・写真を足す</button></div>
 </section>
 
 <section class="view" id="vMic" hidden>
@@ -601,8 +648,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <ul>
       <li>佑介とうららの2人だけで使うアプリです。Googleアカウントでログインします</li>
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
-      <li>メニューの4つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
-      <li>メニューの「<b>🔔 通知一覧</b>」で、これまでに届いたお知らせ（リマインド・ヘルストレーニングなど）を、新しい順に見返せます。赤い数字は、まだ見ていない数です。上の「<b>2人ぶん</b>」を押すと、相手あてのお知らせも見られます。「›」が付いたものを押すと、その画面が開きます</li>
+      <li>メニューの5つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング・家電・家具メモ）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
+      <li>メニューの「<b>🔔 通知一覧</b>」で、これまでに届いたお知らせ（リマインド・ヘルストレーニング・家電のお手入れなど）を、新しい順に見返せます。赤い数字は、まだ見ていない数です。上の「<b>2人ぶん</b>」を押すと、相手あてのお知らせも見られます。「›」が付いたものを押すと、その画面が開きます</li>
       <li>テーマや通知のオン・オフ、今月のLINEのお知らせの数は、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
@@ -632,7 +679,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>お知らせが届いたら</h4>
     <ul><li>LINEのボタンで「<b>完了</b>」か、「10分後」「1時間後」「明日の同じ時間」「日時を選ぶ」でもう一度知らせてもらえます</li><li>LINEで「<b>3日後</b>」「<b>15時半</b>」のように返信しても、その時間にもう一度お知らせします</li><li>くり返しのものは、完了しても次の回が残ります</li></ul>
     <h4>あとから直す・消す</h4>
-    <ul><li>一覧のリマインドを<b>タップ</b>すると、登録のときと同じ画面で何でも直せます。「削除」もここです</li><li>右の✓で完了。完了したものは、一番下の「完了済み」から元に戻したり、まとめて削除したりできます</li></ul>
+    <ul><li>一覧のリマインドを<b>タップ</b>すると、登録のときと同じ画面で何でも直せます。「削除」もここです</li><li>「<b>家電・家具メモ</b>」の印が付いたものは、お手入れのお知らせです（7日前から一覧に出ます）。タップするとその品物が開き、✓を押すと「やった！」と同じで次の予定日に進みます</li><li>右の✓で完了。完了したものは、一番下の「完了済み」から元に戻したり、まとめて削除したりできます</li></ul>
     <h4>スマホの通知をオンにする（スマホごとに1回）</h4>
     <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押して開きます</li><li>「お知らせ」の「リマインドの通知」の右の「<b>オンにする</b>」を押します</li><li>「通知を許可しますか？」と出たら「<b>許可</b>」を押します。「オン」と出ればOKです</li></ol>
     <p class="note">iPhoneは、ホーム画面に置いたアイコンから開いたときだけ、通知が使えます。アプリを消して入れ直したときは、もう一度オンにしてください。</p>
@@ -667,6 +714,18 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「⚙ 設定」の「<b>自分あてのお知らせ</b>」で、右のスイッチを押してオフにします（色が消えたらオフ）</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」か、「⚙ 設定」の「<b>自分の目標</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
+  </div></details>
+  <details><summary>家電・家具メモ（β版）</summary><div class="bd">
+    <p style="margin:0">家にある家電や家具の、型番・買った日・保証・説明書・消耗品・お手入れの時期を、1品ずつまとめておく場所です。登録したものは2人とも見られて、2人とも直せます。<b>β版（お試し中）</b>なので、保証書やレシートの紙は捨てずに取っておいてください。</p>
+    <h4>登録する</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの家電・家具メモの右の「<b>写真登録</b>」（または画面の下の「<b>写真で登録する</b>」）を押します</li><li>「<b>型番ラベル</b>」を押して、本体に貼ってあるラベルを大きく撮ります。10秒ほどで、メーカー・型番などが下の欄に入ります</li><li>あれば「<b>レシート・保証書</b>」も撮ると、買った日・店・値段が入ります。「<b>本体</b>」の写真は、一覧の絵になります</li><li><b>色の付いた欄</b>が、写真から読み取ったところです。まちがいがないか、写真と見比べます</li><li>置き場所を選んで「<b>登録する</b>」。空いている欄があっても、名前だけで登録できます</li></ol>
+    <p class="note">前に撮った写真を使うときは、いちばん上で「アルバムから」を選びます。写真の読み取りは電波のある所で使えます。名前や住所が写るレシートは、隠して撮ると安心です。</p>
+    <h4>お手入れのお知らせ</h4>
+    <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で2人に知らせます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
+    <h4>消耗品・説明書</h4>
+    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。買うページのリンクを入れていないときは「Amazonで探す」が出ます。買う前に、型番が合うかを確かめてください</li><li>「<b>説明書をネットで探す</b>」を押すと、メーカーと型番で検索します。見つけたページのアドレスを「直す」の「説明書のリンク」に貼ると、次から「説明書をひらく」で開けます</li></ul>
+    <h4>直す・消す</h4>
+    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li></ul>
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
@@ -745,7 +804,8 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
       <tr><td>Siriで「家族アプリ」が動かない</td><td>ショートカットの名前が「家族アプリ」か確認します。似た名前のショートカットが動いたら、そちらの名前を変えてください。「1度だけ許可」を選んでしまったときは、ショートカットアプリで▶を押して「常に許可」を選び直します</td></tr>
       <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（「Siriの設定」の5と6）。5分以上たつと最初からやり直しです</td></tr>
       <tr><td>体重計の記録が届かない</td><td>乗るだけでは入りません。FitDaysの結果の画面で「共有」→ Androidは「くぼすけアプリ」、iPhoneは「くぼすけに記録」を選びます。共有の中に出ないときは、使い方ガイドの「体重計とつなぐ」へ</td></tr>
-      <tr><td>「読み取れませんでした」と出た</td><td>FitDaysの結果の画面で「共有」を押して出てくる画像（数字の一覧）を、そのまま送ってください。スクリーンショットを切り取ったものだと読めないことがあります。電波が弱いときも失敗するので、場所を変えてもう一度</td></tr>
+      <tr><td>家電・家具メモで「読み取れませんでした」と出た</td><td>写真は入っているので、そのまま手で入れて登録できます。もう一度読み取るときは、明るい所で、ラベルを画面いっぱいに、まっすぐ撮ります。電波が弱いときも失敗します</td></tr>
+      <tr><td>体重計の記録で「読み取れませんでした」と出た</td><td>FitDaysの結果の画面で「共有」を押して出てくる画像（数字の一覧）を、そのまま送ってください。スクリーンショットを切り取ったものだと読めないことがあります。電波が弱いときも失敗するので、場所を変えてもう一度</td></tr>
       <tr><td>iPhoneのマイクで「文字にできませんでした」</td><td>電波を確かめて、もう一度話します。続くときはアプリを開き直してください</td></tr>
       <tr><td>立替メモで「ログインしてください」と出る</td><td>「くぼすけアプリを開く」を押して、くぼすけアプリでGoogleログインしてから、もう一度立替メモを開きます</td></tr>
       <tr><td>ログインできない</td><td>佑介かうららのGoogleアカウントを選んでください。ほかのアカウントでは使えません</td></tr>
@@ -764,7 +824,7 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, deleteDoc, getDoc, query, orderBy, limit, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, writeBatch, setDoc, deleteDoc, getDoc, getDocs, query, where, orderBy, limit, increment, deleteField } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js';
 
 /* ===== 設定 ===== */
 const firebaseConfig = {
@@ -875,10 +935,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ls = { get(k, d) { try { return localStorage.getItem('kubosuke.' + k) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem('kubosuke.' + k, v) } catch (e) {} } };
 let me = null, items = [], meta = { learn: {}, buy: {}, pinned: [], extra: [], order: CATS.slice(), auto: true };
 let view = 'menu', theme = ls.get('theme', 'latte'), filter = ls.get('filter', 'all');
-const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', fit: FIT_NAME, mic: 'マイク', talk: '声での話し方', help: '使い方ガイド', notice: '通知一覧' };
+const VIEWS = { menu: 'くぼすけアプリ', shop: '買い出しメモ', remind: 'リマインド', fit: FIT_NAME, mic: 'マイク', talk: '声での話し方', help: '使い方ガイド', notice: '通知一覧', kaden: '家電・家具メモ', kdItem: 'くわしく' };
 let micMode = 'shop';
 const MICH = { '#mic': 'shop', '#mic-shop': 'shop', '#mic-rem': 'rem', '#mic-tk': 'tk' };
-const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#fit': 'fit', '#help': 'help', '#notice': 'notice', '#menu': 'menu' }[h] };
+const hashView = h => { if (MICH[h]) { micMode = MICH[h]; return 'mic' } return { '#shop': 'shop', '#echo': 'talk', '#talk': 'talk', '#remind': 'remind', '#fit': 'fit', '#help': 'help', '#notice': 'notice', '#kaden': 'kaden', '#menu': 'menu' }[h] };
 { const hv = hashView(location.hash); if (hv) { view = hv; history.replaceState(null, '', location.pathname + location.search) } }
 window.addEventListener('hashchange', () => { const hv = hashView(location.hash); if (!hv) return; history.replaceState(history.state, '', location.pathname + location.search); if ($('vMain') && !$('vMain').hidden) setView(hv); else view = hv });
 let fromCache = false, pending = false, unsub = [];
@@ -946,6 +1006,7 @@ onAuthStateChanged(auth, async user => {
   unsub.push(onSnapshot(query(noticeCol, orderBy('at', 'desc'), limit(150)), snap => { notices = snap.docs.map(d => ({ id: d.id, ...d.data() })); ntcErr = false; render() }, e => { console.error(e); ntcErr = true; render() }));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
+  unsub.push(onSnapshot(kdCol, snap => { kds = snap.docs.map(d => ({ id: d.id, ...d.data() })); kdErr = null; render() }, e => { console.error(e); kdErr = e; render() }));
   unsub.push(onSnapshot(bodyRef, snap => { const d = snap.data() || {}; body = { y: d.y || {}, u: d.u || {}, h: d.h || {}, last: d.last || {}, prof: d.prof || {} }; if (view === 'fit') render() }, () => {}));
   unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, lt: { y: {}, u: {}, ...d.lt }, set: { y: {}, u: {}, ...d.set }, menu: d.menu || {} }; render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
@@ -972,26 +1033,27 @@ history.replaceState({ k: 'base' }, '');
 window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; return }
   if (sheetPushed) { sheetPushed = false; hideSheet(); return }
+  if (onView === 'kdItem') { setView(kdFrom, true); scrollTo(0, kdTop); return }   // 家電・家具メモのくわしい画面 → 開く前の画面へ
   if (onView !== 'menu') setView('menu', true);
 });
 function setView(v, fromPop) {
   if (!VIEWS[v]) v = 'menu';
   if (!fromPop) {
-    if (v !== 'menu' && onView === 'menu') history.pushState({ k: 'view' }, '');
+    if ((v !== 'menu' && onView === 'menu') || (v === 'kdItem' && onView !== 'kdItem')) history.pushState({ k: 'view' }, '');
     else if (v === 'menu' && onView !== 'menu' && history.state && history.state.k === 'view') { ignorePop = true; history.back() }
   }
   document.body.dataset.dir = v === 'menu' ? 'back' : 'fwd'; onView = v; view = v; document.body.dataset.view = v;
   Object.keys(VIEWS).forEach(k => $('v' + k[0].toUpperCase() + k.slice(1)).hidden = k !== v);
-  $('back').hidden = v === 'menu'; $('ttl').textContent = v === 'mic' ? MICS[micMode].t : VIEWS[v]; if (v === 'mic') micSetup();
+  $('back').hidden = v === 'menu'; $('back').textContent = v === 'kdItem' ? '‹ 戻る' : '‹ メニュー'; $('ttl').textContent = v === 'mic' ? MICS[micMode].t : VIEWS[v]; if (v === 'kaden') $('ttl').insertAdjacentHTML('beforeend', '<span class="kd-beta">β版</span>'); if (v === 'mic') micSetup();
   window.scrollTo(0, 0); render(); fadeSet();
 }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (appDragged) return; setView(b.dataset.go) });
 document.querySelectorAll('[data-mic]').forEach(b => b.onclick = () => { if (appDragged) return; micMode = b.dataset.mic; setView('mic') });
-$('back').onclick = () => setView('menu');
+$('back').onclick = () => onView === 'kdItem' ? history.back() : setView('menu');
 // 下にスクロールしたら、上のバーにうすい影
 addEventListener('scroll', () => document.querySelector('.hd').classList.toggle('kb-sc', scrollY > 4), { passive: true });
 /* 着せかえの絵があるテーマでは、閉じた設定が画面の上のほうへ行くほど、そっと薄くして後ろの絵を見せる。
-   アプリ4つと「声での話し方」などは、いつも濃いまま */
+   アプリ5つと「声での話し方」などは、いつも濃いまま */
 let fadeReq = 0;
 function fadeSet() {
   if (fadeReq) return;
@@ -1031,11 +1093,11 @@ function render() {
   document.querySelectorAll('#filt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
   const off = !navigator.onLine || (fromCache && pending);
   $('sync').hidden = !off; $('sync').textContent = 'オフラインです。つながったら自動で同期します。';
-  const act = rems.filter(r => !r.fired).sort((a, b) => a.at - b.at);
-  $('mRem').textContent = rems.length; $('mNext').textContent = act[0] ? '次：' + md(act[0].at) + ' ' + act[0].title : '';
+  const act = rems.filter(r => !r.fired && remShow(r)).sort((a, b) => a.at - b.at);
+  $('mRem').textContent = rems.filter(remShow).length; $('mNext').textContent = act[0] ? '次：' + md(act[0].at) + ' ' + act[0].title : '';
   if (view === 'shop') renderShop(todo);
   if (view === 'remind') renderRem();
-  renderNotice();
+  renderNotice(); renderKaden();
   fitMenu(); if (view === 'fit') renderFit();
 }
 window.addEventListener('online', render); window.addEventListener('offline', render);
@@ -1393,7 +1455,7 @@ function renderNotice() {
   const toTx = n => n.to === 'y' || n.to === 'u' ? (ntcF === 'all' || n.to !== me ? `<span class="tag ${n.to}">${NAMES[n.to]}へ</span>` : '') : ntcF === 'all' ? '<span class="tag">2人へ</span>' : '';
   const chTx = n => n.app === false ? '<span class="tag">LINEだけ</span>' : n.line ? '<span class="tag">LINEにも</span>' : '';
   $('ntcList').innerHTML = groups.map(([k, g]) => `<div class="rg"><p class="rh">${esc(k)}</p><div class="card">${g.map(n => {
-    const go = /^\.\/#(remind|fit|shop)$/.test(n.url || '') ? n.url.slice(3) : '';
+    const go = /^\.\/#(remind|fit|shop|kaden)$/.test(n.url || '') ? n.url.slice(3) : '';
     const tags = toTx(n) + chTx(n);
     const el = go ? 'button' : 'div';
     return `<${el} class="ntc-row${n.at > ntcShown && ntcMine(n) ? ' ntc-new' : ''}"${go ? ` data-ntc-go="${go}"` : ''}><span class="ntc-tm">${hm(n.at)}</span><span class="ntc-tx"><b>${esc(n.title || 'くぼすけ')}</b>${n.body ? `<span>${esc(n.body)}</span>` : ''}${tags ? `<span class="tags">${tags}</span>` : ''}</span>${go ? '<i class="ntc-go" aria-hidden="true">›</i>' : ''}</${el}>`;
@@ -1403,13 +1465,13 @@ $('ntcF').onclick = e => { const b = e.target.closest('button'); if (!b) return;
 $('ntcList').onclick = e => { const b = e.target.closest('[data-ntc-go]'); if (b) setView(b.dataset.ntcGo) };
 
 function renderRem() {
-  const list = rems.slice().sort((a, b) => a.at - b.at);
+  const list = rems.filter(remShow).sort((a, b) => a.at - b.at);
   const today = dayStart(Date.now()), tmr = today + DAY, after = today + 2 * DAY;
   const groups = [['通知済み（まだ完了していない）', r => r.fired], ['今日', r => !r.fired && r.at < tmr], ['明日', r => !r.fired && r.at >= tmr && r.at < after], ['これから', r => !r.fired && r.at >= after]];
   let h = '';
   groups.forEach(([lab, f]) => {
     const g = list.filter(f); if (!g.length) return;
-    h += `<div class="rg"><p class="rh">${lab}</p><div class="card">${g.map(r => `<div class="rc" data-rid="${esc(r.id)}"><div class="tm"><b>${hm(r.at)}</b><span>${lab === 'これから' || r.fired ? md(r.at) : ''}</span></div><button class="rb" data-ract="ed"><span class="t">${esc(r.title)}</span><span class="tags">${r.repeat ? `<span class="tag">${repLabel(r.repeat, r.at)}${r.until ? '・' + md(r.until) + 'まで' : ''}</span>` : ''}${toTag(r)}${alertsOf(r).length ? `<span class="tag">${esc(alertsOf(r).map(aLabel).join('・'))}にも</span>` : ''}${r.app === false ? '<span class="tag">LINEだけ</span>' : r.ch && r.ch.line === false ? '<span class="tag">アプリだけ</span>' : ''}${r.fired ? '<span class="tag fired">通知済み</span>' : ''}${NAMES[r.by] ? `<span class="tag">${NAMES[r.by]}が登録</span>` : ''}</span></button><button class="rdone" data-ract="done" aria-label="完了">✓</button></div>`).join('')}</div></div>`;
+    h += `<div class="rg"><p class="rh">${lab}</p><div class="card">${g.map(r => `<div class="rc" data-rid="${esc(r.id)}"><div class="tm"><b>${hm(r.at)}</b><span>${lab === 'これから' || r.fired ? md(r.at) : ''}</span></div><button class="rb" data-ract="ed"><span class="t">${esc(r.title)}</span><span class="tags">${r.repeat ? `<span class="tag">${repLabel(r.repeat, r.at)}${r.until ? '・' + md(r.until) + 'まで' : ''}</span>` : ''}${toTag(r)}${alertsOf(r).length ? `<span class="tag">${esc(alertsOf(r).map(aLabel).join('・'))}にも</span>` : ''}${r.app === false ? '<span class="tag">LINEだけ</span>' : r.ch && r.ch.line === false ? '<span class="tag">アプリだけ</span>' : ''}${r.fired ? '<span class="tag fired">通知済み</span>' : ''}${r.kd ? '<span class="tag">家電・家具メモ</span>' : NAMES[r.by] ? `<span class="tag">${NAMES[r.by]}が登録</span>` : ''}</span></button><button class="rdone" data-ract="done" aria-label="完了">✓</button></div>`).join('')}</div></div>`;
   });
   if (!h) h = '<div class="empty">リマインドはまだありません。<br>下の「＋ リマインドを登録」やマイク、LINEの「くぼすけ通知」、Geminiから登録できます</div>';
   if (doneRems.length) h += `<details class="gd" style="margin-top:18px"><summary style="font-size:15px">完了済み（${doneRems.length}）</summary><div class="bd">${doneRems.map(r => `<div class="dl"><span><s>${esc(r.title)}</s><br><small>${full(r.at)}</small></span><button class="btn" data-restore="${esc(r.id)}" style="min-height:36px;padding:4px 10px">元に戻す</button><button class="btn warn" data-ddel="${esc(r.id)}" style="min-height:36px;padding:4px 10px">削除</button></div>`).join('')}<button class="btn warn" data-dall="1" style="width:100%;margin-top:10px">完了済みをまとめて削除</button></div></details>`;
@@ -1443,6 +1505,7 @@ $('rForm').onsubmit = e => {
 // 「＋ リマインドを登録」：登録の画面を開く
 $('rNew').onclick = () => remForm(null);
 function completeRem(r) {
+  if (r.kd && kdGet(r.kd.i) && (kdGet(r.kd.i).cares || []).some(c => c.id === r.kd.c)) { kdDone(kdGet(r.kd.i), r.kd.c); return }   // 家電・家具メモのお手入れ：次の予定日まで進める
   const nx = r.repeat ? nextOf(r) : null;
   if (nx) {
     const before = clean(r);
@@ -1470,7 +1533,7 @@ $('rlist').onclick = e => {
   }
   const b = e.target.closest('[data-ract]'); if (!b) return;
   const r = rems.find(x => x.id === b.closest('.rc').dataset.rid); if (!r) return;
-  if (b.dataset.ract === 'done') completeRem(r); else editRem(r);
+  if (b.dataset.ract === 'done') completeRem(r); else if (r.kd && kdGet(r.kd.i)) kdOpen(r.kd.i); else editRem(r);
 };
 /* ===== リマインドの登録・編集（同じ画面を使う） ===== */
 const ymd = t => { const d = D(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` };
@@ -2695,6 +2758,286 @@ $('fitBody').addEventListener('click', ev => {
   const wr = t.closest('[data-wr]'); if (wr) { fitWR = +wr.dataset.wr; renderFit(); return }
 });
 $('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[data-set]'); if (c) { setDoc(fitRef, { set: { [me]: { [c.dataset.set]: c.checked } } }, { merge: true }).catch(fail); toast(c.checked ? 'お知らせをオンにしました' : 'お知らせをオフにしました') } });
+
+/* ===== 家電・家具メモ（β版） =====
+   spaces/kubosuke/kaden/{id}：{ name, room, maker, model, year, size, buy:'2024-12-14', shop, price, war:'2029-12-13'（保証の終わり）, man:説明書のURL,
+     parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか}], memo, thumb:小さい写真, by, at }
+   spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, at }
+   お手入れのお知らせは、リマインド（reminders/kd-品物-お手入れ、kd:{i,c,next} 付き）として登録し、くぼすけ本体が時間に送る */
+const kdCol = collection(db, SPACE + '/kaden'), kdPhCol = collection(db, SPACE + '/kadenPhotos');
+const KD_IMG_URL = 'https://kubosuke.rockbandbocaras.workers.dev/kaden-img';
+const KD_ROOMS = ['リビング', 'キッチン', '洗面所', '寝室'];
+const KD_U = { d: '日', w: '週間', m: 'か月', y: '年' };
+const KD_TYPES = { label: '型番ラベル', receipt: 'レシート・保証書', body: '本体' };
+const KD_CARE = [['フィルター掃除', 1, 'm'], ['フィルター交換', 6, 'm'], ['本体の掃除', 1, 'm'], ['洗濯槽の掃除', 1, 'm'], ['電池交換', 1, 'y']];
+let kds = [], kdErr = null, kdId = null, kdRoom = '', kdQ = '', kdFrom = 'kaden', kdTop = 0;
+const kdPh = {};                                              // 品物ごとの写真（開いたときに読む）
+const kdGet = id => kds.find(k => k.id === id);
+const kdUid = () => Math.random().toString(36).slice(2, 9);
+const kdOkUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
+const kdDay = v => fromYmd(v, '09:00');
+const kdJ = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ''); return m ? `${m[1]}年${+m[2]}月${+m[3]}日` : '' };
+const kdMd = v => { const y = v.slice(0, 4), s = +v.slice(5, 7) + '/' + +v.slice(8, 10); return y === String(new Date().getFullYear()) ? s : y + '/' + s };
+const kdLeft = v => Math.round((dayStart(kdDay(v)) - dayStart(Date.now())) / DAY);
+const kdLeftTx = v => { const n = kdLeft(v); return n > 60 ? 'あと約' + Math.round(n / 30) + 'か月' : n > 0 ? 'あと' + n + '日' : n === 0 ? '今日' : -n + '日すぎています' };
+function kdPlus(v, n, u) {                                    // 日付に「6か月」などを足す（1/31の1か月後は2月の最後の日）
+  const [y, m, d] = v.split('-').map(Number);
+  if (u === 'd' || u === 'w') return ymd(new Date(y, m - 1, d + n * (u === 'w' ? 7 : 1)).getTime());
+  const t = new Date(y, m - 1 + n * (u === 'y' ? 12 : 1), 1); t.setDate(Math.min(d, dim(t))); return ymd(t.getTime());
+}
+const KD_ICON = [
+  [/空気清浄|加湿|除湿/, 'M7 3h10v18H7zM10 7h4M10 10h4M10 13h4M12 17.5v.01'],
+  [/エアコン|クーラー|暖房|ヒーター|ストーブ/, 'M3 6h18v7H3zM6 10h12M8 16.5v2M12 16.5v3M16 16.5v2'],
+  [/テレビ|モニター|プロジェクター|パソコン/, 'M3 5h18v12H3zM8 20h8'],
+  [/冷蔵|冷凍/, 'M6 3h12v18H6zM6 10h12M9 6v1.5M9 13v3'],
+  [/洗濯|乾燥機|食洗/, 'M5 3h14v18H5zM5 7h14M12 10a4 4 0 1 0 .01 0M8 5v.01'],
+  [/レンジ|オーブン|トースター/, 'M3 6h18v12H3zM6 9h8v6H6zM17.5 9.5v.01M17.5 12v.01M17.5 14.5v.01'],
+  [/掃除機|ルンバ|クリーナー/, 'M16 3l-5 12M4 20h9l-1-5H7zM16 3h3'],
+  [/照明|ライト|ランプ/, 'M9 3h6l3 8H6zM12 11v8M8 20h8'],
+  [/ソファ|椅子|いす|イス|チェア/, 'M5 11V7h14v4M3 11h3v4h12v-4h3v7H3zM6 18v2M18 18v2'],
+  [/ベッド|マットレス|布団/, 'M3 6v13M3 16h18v3M21 16v-4H3M6 12V9h5v3'],
+  [/机|テーブル|デスク/, 'M3 8h18M5 8v11M19 8v11'],
+  [/棚|ラック|タンス|チェスト|収納|本棚/, 'M5 3h14v18H5zM5 9h14M5 15h14']
+];
+const kdIcon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${(KD_ICON.find(x => x[0].test(n)) || [0, 'M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3'])[1]}"/></svg>`;
+const kdPic = k => k.thumb && /^data:image\/jpeg;base64,/.test(k.thumb) ? `<img src="${esc(k.thumb)}" alt="">` : kdIcon(k.name || '');
+const kdCares = () => kds.flatMap(k => (k.cares || []).filter(c => c.next).map(c => ({ k, c }))).sort((a, b) => a.c.next < b.c.next ? -1 : 1);
+const kdRooms = () => { const u = [...new Set(kds.map(k => k.room).filter(Boolean))]; return KD_ROOMS.filter(r => u.includes(r)).concat(u.filter(r => !KD_ROOMS.includes(r))) };
+// 先のお手入れは、リマインドの一覧がいっぱいにならないよう、7日前から出す
+const remShow = r => !(r.kd && !r.fired && r.at > Date.now() + 7 * DAY);
+
+function renderKaden() {
+  const near = kdCares()[0];
+  $('mKd').textContent = near ? near.k.name + 'の' + near.c.t + '：' + kdLeftTx(near.c.next) : kds.length ? kds.length + '品を登録中' : '説明書・消耗品・お手入れ';
+  if (view === 'kdItem') return renderKdItem();
+  if (view !== 'kaden') return;
+  if (kdErr && !kds.length) { $('kdSoon').innerHTML = $('kdRooms').innerHTML = ''; $('kdList').innerHTML = `<div class="empty">家電・家具メモを読み込めませんでした。<br>${kdErr.code === 'permission-denied' ? '保存場所を使う許可がまだありません。佑介に伝えてください' : 'しばらくしてから、もう一度開いてください'}</div>`; return }
+  const soon = kdCares().filter(x => kdLeft(x.c.next) <= 14);
+  $('kdSoon').innerHTML = soon.length ? `<div class="card kd-sec"><h3>もうすぐのお手入れ</h3>${soon.map(({ k, c }) => kdCareRow(k, c, true)).join('')}</div>` : '';
+  const rooms = kdRooms(); if (kdRoom && !rooms.includes(kdRoom)) kdRoom = '';
+  $('kdTool').hidden = !kds.length;
+  $('kdRooms').innerHTML = rooms.length > 1 ? [''].concat(rooms).map(r => `<button class="chip kd-room" data-kd-room="${esc(r)}" aria-pressed="${r === kdRoom}">${esc(r || 'すべて')}</button>`).join('') : '';
+  const q = z2h(kdQ).toLowerCase().replace(/\s/g, '');
+  const list = kds.filter(k => (!kdRoom || k.room === kdRoom) && (!q || z2h([k.name, k.maker, k.model, k.room, k.shop, k.memo, ...(k.parts || []).map(p => p.n + p.m)].join('')).toLowerCase().replace(/\s/g, '').includes(q))).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ja'));
+  $('kdList').innerHTML = !kds.length ? '<div class="empty">まだ何もありません。<br>下の「写真で登録する」から、型番ラベルを撮ってみてください。<br>消耗品があるものや、保証期間中のものから始めるのがおすすめです</div>'
+    : !list.length ? '<div class="empty">見つかりません。言葉や部屋を変えてみてください</div>'
+    : `<div class="card">${list.map(k => `<button class="kd-row" data-kd-open="${esc(k.id)}"><span class="kd-ic">${kdPic(k)}</span><span class="kd-tx"><b>${esc(k.name)}</b><small>${esc([k.room, k.year && k.year + '年製', !k.model && !k.size && '型番はまだ'].filter(Boolean).join('・'))}</small></span><i class="ntc-go" aria-hidden="true">›</i></button>`).join('')}</div>`;
+}
+function kdCareRow(k, c, withName) {
+  const late = c.next && kdLeft(c.next) < 0;
+  return `<div class="kd-care"><span class="kd-tx"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.rem ? '' : '・お知らせなし'}</small>${c.next ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</span><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+}
+const kdPartName = p => p.n + (p.m ? '（' + p.m + '）' : '');
+function renderKdItem() {
+  const k = kdGet(kdId), box = $('kdBody');
+  if (!k) { box.innerHTML = '<div class="empty">この品物は見つかりません（削除されたかもしれません）</div>'; $('kdEdit').hidden = true; return }
+  $('kdEdit').hidden = false;
+  const ph = kdPh[k.id], docs = (ph || []).filter(p => p.type !== 'body');
+  const q = encodeURIComponent([k.maker, k.model || k.name, '取扱説明書'].filter(Boolean).join(' '));
+  const war = k.war ? kdJ(k.war) + 'まで' + (k.war < ymd(Date.now()) ? '（終わりました）' : '（' + kdLeftTx(k.war) + '）') : '';
+  const facts = [['メーカー', k.maker], ['型番', k.model], ['何年製', k.year && k.year + '年製'], ['サイズ', k.size], ['買った日', kdJ(k.buy)], ['買った店', k.shop], ['値段', k.price ? Number(k.price).toLocaleString('ja-JP') + '円' : ''], ['保証', war]].filter(f => f[1]);
+  box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="本体の写真">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc(k.room || '置き場所はまだ')}</p></div></div>
+  <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdCareRow(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
+  <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
+    return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? '買い出しメモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
+  <div class="card kd-sec"><h3>説明書・書類</h3><a class="kd-link" target="_blank" rel="noopener noreferrer" href="${esc(kdOkUrl(k.man) || 'https://www.google.com/search?q=' + q)}"><b>${kdOkUrl(k.man) ? '説明書をひらく' : '説明書をネットで探す'}</b><i class="ntc-go" aria-hidden="true">›</i></a>
+  ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}</div>
+  <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
+  ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${esc(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
+}
+async function kdLoadPh(id) {
+  if (kdPh[id]) return;
+  try { const s = await getDocs(query(kdPhCol, where('kid', '==', id))); if (!kdPh[id]) kdPh[id] = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.at - b.at) }
+  catch (e) { console.error(e); toast('写真を読み込めませんでした'); return }
+  if (view === 'kdItem' && kdId === id) renderKdItem();
+}
+function kdOpen(id) { kdFrom = view === 'remind' ? 'remind' : 'kaden'; kdTop = scrollY; kdId = id; setView('kdItem'); kdLoadPh(id) }
+
+/* お手入れの予定 → リマインド。変わったものだけ書く（「10分後にもう一度」などを消さないため） */
+function kdRem(b, k, old) {
+  const ids = new Set(((old && old.cares) || []).concat(k.cares || []).map(c => c.id));
+  ids.forEach(cid => {
+    const c = (k.cares || []).find(x => x.id === cid), rid = 'kd-' + k.id + '-' + cid, ref = doc(remCol, rid), ex = rems.find(r => r.id === rid);
+    if (!c || !c.rem || !c.next) { b.delete(ref); return }
+    const title = k.name + 'の' + c.t;
+    if (ex && ex.kd && ex.kd.next === c.next) { if (ex.title !== title) b.update(ref, { title }); return }
+    let at = kdDay(c.next); if (at <= Date.now()) { at = kdDay(ymd(Date.now())); if (at <= Date.now()) at = kdDay(kdPlus(ymd(Date.now()), 1, 'd')) }   // もう過ぎているものは、次の朝9時に
+    b.set(ref, fixNext({ title, at, repeat: null, to: 'both', pre: false, alerts: [], aDone: [], ch: { line: true }, by: me, created: Date.now(), fired: false, kd: { i: k.id, c: cid, next: c.next } }));
+  });
+}
+// 元に戻すために、品物とお知らせの今の状態を覚える
+function kdSnap(k) {
+  const data = clean(k), rs = rems.filter(r => r.kd && r.kd.i === k.id).map(r => [r.id, clean(r)]), ids = (k.cares || []).map(c => 'kd-' + k.id + '-' + c.id);
+  return (photos, more) => { const b = writeBatch(db); b.set(doc(kdCol, k.id), data); new Set(ids.concat(more || [])).forEach(id => { if (!rs.some(r => r[0] === id)) b.delete(doc(remCol, id)) }); rs.forEach(([id, d]) => b.set(doc(remCol, id), d)); (photos || []).forEach(p => b.set(doc(kdPhCol, p.id), clean(p))); b.commit().catch(fail); if (photos) kdPh[k.id] = photos };
+}
+function kdDone(k, cid) {
+  const c0 = (k.cares || []).find(c => c.id === cid); if (!c0) return;
+  const undo = kdSnap(k), t = ymd(Date.now()), next = kdPlus(t, c0.n, c0.u);
+  const cares = k.cares.map(c => c.id === cid ? { ...c, last: t, next } : c), b = writeBatch(db);
+  b.update(doc(kdCol, k.id), { cares }); kdRem(b, { ...k, cares }, k); b.commit().catch(fail);
+  toast(k.name + 'の' + c0.t + 'を記録しました。次は ' + kdMd(next) + ' です', () => undo());
+}
+function kdBuy(k, p) {
+  const name = kdPartName(p); if (items.some(x => !x.done && x.name === name)) { toast('もう買い出しメモに入っています'); return }
+  const ref = doc(itemsCol);
+  setDoc(ref, { name, qty: '', memo: k.name + '用', cat: '日用品・雑貨', star: false, done: false, by: me, at: Date.now(), doneAt: 0 }).catch(fail);
+  toast('「' + name + '」を買い出しメモに追加しました', () => deleteDoc(ref).catch(fail));
+}
+
+/* 写真を縮める：保存用（1枚で1MBを超えないように）・AIに読ませる用・一覧の小さい絵 */
+function kdImg(file) { return new Promise((ok, ng) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im) }; im.onerror = () => { URL.revokeObjectURL(u); ng(new Error('image')) }; im.src = u }) }
+function kdCanvas(im, max, square) {
+  const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'), x = c.getContext('2d');
+  if (square) { const s = Math.min(w, h); c.width = c.height = max; x.fillStyle = '#fff'; x.fillRect(0, 0, max, max); x.drawImage(im, (w - s) / 2, (h - s) / 2, s, s, 0, 0, max, max); return c }
+  const k = Math.min(1, max / Math.max(w, h)); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return c;
+}
+function kdJpeg(im) { for (const [m, q] of [[1400, .75], [1200, .65], [1000, .55], [800, .5]]) { const d = kdCanvas(im, m).toDataURL('image/jpeg', q); if (d.length < 700000) return d } return kdCanvas(im, 600).toDataURL('image/jpeg', .5) }
+async function kdRead(im, type, hint) {                       // 写真をAIに読ませる（くぼすけ本体の無料枠。写真はそこには残らない）
+  const blob = await new Promise(r => kdCanvas(im, 1600).toBlob(r, 'image/jpeg', .85));
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 45000);
+  try {
+    const r = await fetch(KD_IMG_URL + '?t=' + type + '&h=' + encodeURIComponent((hint || '').slice(0, 60)), { method: 'POST', signal: ac.signal, headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken(), 'content-type': 'image/jpeg' }, body: blob });
+    return await r.json();
+  } finally { clearTimeout(t) }
+}
+
+/* 登録・直す画面（同じ画面を使う） */
+function kdForm(k) {
+  const isNew = !k; k = k || { id: doc(kdCol).id, name: '', room: kdRoom || '' };
+  const st = { parts: (k.parts || []).map(p => ({ ...p })), cares: (k.cares || []).map(c => ({ ...c })), room: k.room || '', add: [], thumb: k.thumb || '', busy: 0, src: ls.get('kdSrc', 'cam') };
+  const fld = (id, lb, v, at = '') => `<label>${lb}<input id="kf${id}" value="${esc(v)}" autocomplete="off" ${at}></label>`;
+  sh.innerHTML = `<div class="gf" id="kF"><h3>${isNew ? '写真で登録' : '直す'} <span class="kd-beta">β版</span></h3>
+  <div class="kd-src"><div class="seg" id="kSrc"><button type="button" data-v="cam">カメラで撮る</button><button type="button" data-v="lib">アルバムから</button></div></div>
+  <div class="kd-shots">${Object.entries(KD_TYPES).map(([t, n]) => `<button type="button" class="kd-shot" data-shot="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${t === 'label' ? 'M4 5h16v14H4zM8 9h8M8 12h8M8 15h4' : t === 'receipt' ? 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' : 'M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10a3.2 3.2 0 1 0 .01 0'}"/></svg><b>${n.replace("・", "・<br>")}</b><small data-cnt="${t}"></small></button>`).join('')}</div>
+  <input type="file" accept="image/*" id="kFile" hidden>
+  <p class="note" id="kMsg" aria-live="polite">型番ラベルとレシートは、撮ると下の欄に自動で入ります。写真がなくても、名前だけで登録できます。レシートの名前や住所は、隠して撮ると安心です。</p>
+  ${fld('Name', '名前', k.name, 'placeholder="例：空気清浄機、ソファ"')}
+  <p class="lbl">置き場所</p><div class="chips kd-wrap" id="kRoom"></div>
+  <input id="kfRoomNew" placeholder="部屋の名前（例：書斎）" aria-label="新しい部屋の名前" hidden>
+  <div class="two">${fld('Maker', 'メーカー', k.maker)}${fld('Model', '型番', k.model, 'autocapitalize="characters"')}</div>
+  <div class="two">${fld('Year', '何年製', k.year, 'inputmode="numeric" placeholder="2024"')}${fld('Size', 'サイズ（家具など）', k.size, 'placeholder="幅180cm"')}</div>
+  <div class="two">${fld('Buy', '買った日', k.buy, 'type="date"')}${fld('Price', '値段（円）', k.price, 'inputmode="numeric"')}</div>
+  ${fld('Shop', '買った店', k.shop)}
+  ${fld('War', '保証の終わりの日', k.war, 'type="date"')}
+  <div class="chips kd-wrap">${[1, 3, 5].map(n => `<button type="button" class="chip" data-war="${n}">買った日から${n}年</button>`).join('')}</div>
+  <p class="lbl">お手入れ <small>（時期の朝9時に、LINEとアプリの通知で2人に知らせます）</small></p>
+  <div id="kCares"></div><div class="chips kd-wrap">${KD_CARE.map((c, i) => `<button type="button" class="chip" data-care="${i}">＋${c[0]}</button>`).join('')}<button type="button" class="chip" data-care="-1">＋ほかのお手入れ</button></div>
+  <p class="lbl">消耗品</p>
+  <div id="kParts"></div><div class="chips kd-wrap"><button type="button" class="chip" data-part="1">＋消耗品を足す</button></div>
+  ${fld('Man', '説明書のリンク', k.man, 'type="url" inputmode="url" placeholder="https://…（なくてもOK）"')}
+  <label>メモ・修理の記録<textarea id="kfMemo" rows="3">${esc(k.memo)}</textarea></label>
+  <div class="acts">${isNew ? '' : '<button type="button" class="btn warn" id="kDel">削除</button>'}<button type="button" class="btn" id="kX">閉じる</button><button type="button" class="btn pri" id="kOk">${isNew ? '登録する' : '保存'}</button></div></div>`;
+  const F = $('kF'), alive = () => F.isConnected;
+  const val = id => $('kf' + id).value.trim();
+  const drawRoom = () => { const rs = [...new Set(KD_ROOMS.concat(kdRooms(), st.room ? [st.room] : []))]; $('kRoom').innerHTML = rs.map(r => `<button type="button" class="chip kd-room" data-room="${esc(r)}" aria-pressed="${r === st.room}">${esc(r)}</button>`).join('') + '<button type="button" class="chip" data-room-new="1">＋部屋を追加</button>' };
+  const drawCares = () => { $('kCares').innerHTML = st.cares.map((c, i) => `<div class="kd-ed" data-ci="${i}"><div class="kd-l"><input data-k="t" value="${esc(c.t)}" placeholder="例：フィルター交換" aria-label="お手入れの名前"><button type="button" class="ax" data-cdel="${i}" aria-label="このお手入れを消す">×</button></div>
+    <div class="kd-l"><input type="number" inputmode="numeric" min="1" max="99" data-k="n" value="${c.n}" aria-label="数"><select data-k="u" aria-label="単位">${Object.entries(KD_U).map(([u, l]) => `<option value="${u}"${c.u === u ? ' selected' : ''}>${l}ごと</option>`).join('')}</select></div>
+    <label>前回した日 <small>（空なら、今日から数えます）</small><input type="date" data-k="last" value="${esc(c.last)}"></label>
+    <label class="tg">時期になったら知らせる<input type="checkbox" data-k="rem"${c.rem ? ' checked' : ''}></label></div>`).join('') };
+  const drawParts = () => { $('kParts').innerHTML = st.parts.map((p, i) => `<div class="kd-ed" data-pi="${i}"><div class="kd-l"><input data-k="n" value="${esc(p.n)}" placeholder="例：交換用フィルター" aria-label="消耗品の名前"><button type="button" class="ax" data-pdel="${i}" aria-label="この消耗品を消す">×</button></div><input data-k="m" value="${esc(p.m)}" placeholder="消耗品の型番" aria-label="消耗品の型番"><input data-k="u" type="url" inputmode="url" value="${esc(p.u)}" placeholder="買うページのリンク（なくてもOK）" aria-label="買うページのリンク"></div>`).join('') };
+  const drawShots = () => {
+    F.querySelectorAll('[data-shot]').forEach(b => { const t = b.dataset.shot, n = st.add.filter(p => p.type === t).length + (kdPh[k.id] || []).filter(p => p.type === t).length; b.classList.toggle('on', n > 0); b.querySelector('small').textContent = n ? n + '枚あり' : st.src === 'cam' ? '撮る' : '選ぶ' });
+    F.querySelectorAll('#kSrc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.src));
+    $('kOk').disabled = st.busy > 0; $('kOk').textContent = st.busy ? '読み取り中…' : isNew ? '登録する' : '保存';
+  };
+  drawRoom(); drawCares(); drawParts(); drawShots(); if (!isNew) kdLoadPh(k.id).then(() => { if (alive()) drawShots() });
+  F.oninput = F.onchange = e => {
+    const t = e.target; t.classList.remove('kd-ai');
+    const c = t.closest('[data-ci]'), p = t.closest('[data-pi]'); if (!t.dataset.k) return;
+    if (c) st.cares[+c.dataset.ci][t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
+    if (p) st.parts[+p.dataset.pi][t.dataset.k] = t.value;
+  };
+  // 読み取った内容は、空いている欄にだけ入れる（自分で入れたものは変えない）
+  const fill = (id, v) => { const el = $('kf' + id); if (!v || el.value.trim()) return 0; el.value = v; el.classList.add('kd-ai'); return 1 };
+  let shot = 'body';
+  $('kFile').onchange = async () => {
+    const f = $('kFile').files[0], type = shot; $('kFile').value = ''; if (!f) return;
+    if (st.add.length >= 8) { toast('一度に入れられる写真は8枚までです。先に保存してください'); return }
+    let im; try { im = await kdImg(f) } catch (e) { toast('この写真は開けませんでした。撮り直すか、別の写真を選んでください'); return }
+    if (!alive()) return;
+    st.add.push({ id: doc(kdPhCol).id, kid: k.id, type, data: kdJpeg(im), at: Date.now() });
+    if (type === 'body') { st.thumb = kdCanvas(im, 160, true).toDataURL('image/jpeg', .7); $('kMsg').textContent = '本体の写真を入れました。' + (F.querySelector('.kd-ai') ? '色の付いた欄は、写真と見比べて確かめてください。' : ''); drawShots(); return }
+    st.busy++; $('kMsg').textContent = '写真を読み取っています…（10秒ほどかかることがあります）'; drawShots();
+    let r = null; try { r = await kdRead(im, type, val('Model') || val('Name')) } catch (e) { console.error(e) }
+    if (!alive()) return; st.busy--;
+    const v = (r && r.ok && r.vals) || null; let n = 0;
+    if (v) {
+      n += fill('Name', v.name) + fill('Maker', v.maker) + fill('Model', v.model) + fill('Year', v.year) + fill('Buy', v.buy) + fill('Shop', v.shop) + fill('Price', v.price);
+      if (v.war && val('Buy')) n += fill('War', kdPlus(kdPlus(val('Buy'), v.war, 'y'), -1, 'd'));
+    }
+    $('kMsg').innerHTML = n ? `<b>${n}か所に入れました。</b>色の付いた欄を、写真と見比べて確かめてください（0とO、1とIなどを読み間違えることがあります）。` : v ? '読み取れましたが、もう入っている欄は変えていません。' : '<b>読み取れませんでした。</b>写真は入れてあります。明るい所で大きく写して撮り直すか、下の欄に手で入れてください。';
+    drawShots();
+  };
+  F.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.shot) { shot = d.shot; const i = $('kFile'); if (st.src === 'cam') i.setAttribute('capture', 'environment'); else i.removeAttribute('capture'); i.click() }
+    else if (b.parentNode.id === 'kSrc') { st.src = d.v; ls.set('kdSrc', d.v); drawShots() }
+    else if (d.room != null) { st.room = st.room === d.room ? '' : d.room; $('kfRoomNew').hidden = true; $('kfRoomNew').value = ''; drawRoom() }
+    else if (d.roomNew) { $('kfRoomNew').hidden = false; $('kfRoomNew').focus() }
+    else if (d.war) { if (!val('Buy')) { toast('先に「買った日」を入れてください'); return } $('kfWar').value = kdPlus(kdPlus(val('Buy'), +d.war, 'y'), -1, 'd') }
+    else if (d.care) { const c = KD_CARE[+d.care] || ['', 1, 'm']; st.cares.push({ id: kdUid(), t: c[0], n: c[1], u: c[2], last: '', rem: true }); drawCares() }
+    else if (d.cdel) { st.cares.splice(+d.cdel, 1); drawCares() }
+    else if (d.part) { st.parts.push({ n: '', m: '', u: '' }); drawParts() }
+    else if (d.pdel) { st.parts.splice(+d.pdel, 1); drawParts() }
+  };
+  openSheet(); sh.scrollTop = 0;
+  $('kX').onclick = close;
+  if (!isNew) $('kDel').onclick = async () => {
+    await kdLoadPh(k.id); const cur = kdGet(k.id), ph = kdPh[k.id]; if (!cur || !ph) { toast('電波のある所で、もう一度押してください'); return }
+    const undo = kdSnap(cur), b = writeBatch(db);
+    b.delete(doc(kdCol, k.id)); ph.forEach(p => b.delete(doc(kdPhCol, p.id))); (cur.cares || []).forEach(c => b.delete(doc(remCol, 'kd-' + k.id + '-' + c.id)));
+    b.commit().catch(fail); delete kdPh[k.id]; close(); toast('「' + cur.name + '」を削除しました', () => undo(ph));
+    setTimeout(() => { if (view === 'kdItem') history.back() }, 350);
+  };
+  $('kOk').onclick = () => {
+    const name = val('Name'); if (!name) { toast('名前を入れてください'); $('kfName').focus(); return }
+    const year = toHalf(val('Year')).replace(/[^\d]/g, ''), man = val('Man');
+    if (year && !/^(19|20)\d\d$/.test(year)) { toast('「何年製」は、2024のように西暦4けたで入れてください'); $('kfYear').focus(); return }
+    if (man && !kdOkUrl(man)) { toast('説明書のリンクは、https:// から始まるものを入れてください'); $('kfMan').focus(); return }
+    const parts = st.parts.map(p => ({ n: (p.n || '').trim() || (p.m || '').trim() && '消耗品', m: (p.m || '').trim(), u: (p.u || '').trim() })).filter(p => p.n);
+    if (parts.some(p => p.u && !kdOkUrl(p.u))) { toast('買うページのリンクは、https:// から始まるものを入れてください'); return }
+    const today = ymd(Date.now()), cur = isNew ? null : kdGet(k.id);
+    const cares = st.cares.filter(c => (c.t || '').trim()).map(c => {
+      const n = Math.min(99, Math.max(1, Math.round(+c.n) || 1)), last = c.last || '', o = cur && (cur.cares || []).find(x => x.id === c.id);
+      const same = o && o.n === n && o.u === c.u && (o.last || '') === last;     // 周期も前回も同じなら、次の日付は動かさない
+      return { id: c.id, t: c.t.trim(), n, u: c.u, last, next: same ? o.next : kdPlus(last || today, n, c.u), rem: !!c.rem };
+    });
+    const data = { name, room: val('RoomNew') || st.room, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now() };
+    const undo = cur && kdSnap(cur), b = writeBatch(db), oldPh = kdPh[k.id];
+    b.set(doc(kdCol, k.id), data); st.add.forEach(p => b.set(doc(kdPhCol, p.id), clean(p))); kdRem(b, { id: k.id, ...data }, cur);
+    b.commit().catch(fail); if (isNew || oldPh) kdPh[k.id] = (oldPh || []).concat(st.add); else delete kdPh[k.id];
+    close(); const rids = cares.map(c => 'kd-' + k.id + '-' + c.id);
+    toast(isNew ? '「' + name + '」を登録しました' : '保存しました', () => {
+      if (undo) { undo(null, rids); const u = writeBatch(db); st.add.forEach(p => u.delete(doc(kdPhCol, p.id))); if (st.add.length) u.commit().catch(fail); kdPh[k.id] = oldPh; if (!oldPh) delete kdPh[k.id]; return }
+      const u = writeBatch(db); u.delete(doc(kdCol, k.id)); st.add.forEach(p => u.delete(doc(kdPhCol, p.id))); rids.forEach(r => u.delete(doc(remCol, r))); u.commit().catch(fail); delete kdPh[k.id];
+    });
+    if (view === 'kdItem') { renderKdItem(); if (!kdPh[k.id]) kdLoadPh(k.id) }
+  };
+}
+function kdPhSheet(k, p) {
+  sh.innerHTML = `<h3>${KD_TYPES[p.type] || ''}の写真</h3><img class="kd-full" src="${/^data:image\/jpeg;base64,/.test(p.data) ? esc(p.data) : ''}" alt="${KD_TYPES[p.type] || ''}の写真"><div class="acts"><button class="btn warn" id="kpDel">この写真を消す</button><button class="btn" id="kpX">閉じる</button></div>`;
+  openSheet(); $('kpX').onclick = close;
+  $('kpDel').onclick = () => {
+    const before = kdPh[k.id], b = writeBatch(db), last = p.type === 'body' && !before.some(x => x.type === 'body' && x.id !== p.id), th = k.thumb || '';
+    b.delete(doc(kdPhCol, p.id)); if (last) b.update(doc(kdCol, k.id), { thumb: '' }); b.commit().catch(fail);
+    kdPh[k.id] = before.filter(x => x.id !== p.id); close(); renderKdItem();
+    toast('写真を消しました', () => { const u = writeBatch(db); u.set(doc(kdPhCol, p.id), clean(p)); if (last) u.update(doc(kdCol, k.id), { thumb: th }); u.commit().catch(fail); kdPh[k.id] = before; render() });
+  };
+}
+$('kdQ').oninput = () => { kdQ = $('kdQ').value; renderKaden() };
+$('kdRooms').onclick = e => { const b = e.target.closest('[data-kd-room]'); if (b) { kdRoom = b.dataset.kdRoom; renderKaden() } };
+$('kdNew').onclick = () => kdForm(null);
+$('kdQuick').onclick = () => { if (appDragged) return; setView('kaden'); kdForm(null) };
+$('kdEdit').onclick = () => { const k = kdGet(kdId); if (k) kdForm(k) };
+const kdClick = e => {
+  const o = e.target.closest('[data-kd-open]'); if (o) { kdOpen(o.dataset.kdOpen); return }
+  const d = e.target.closest('[data-kd-done]'); if (d) { const [i, c] = d.dataset.kdDone.split('/'), k = kdGet(i); if (k) kdDone(k, c); return }
+  const k = kdGet(kdId); if (!k) return;
+  const b = e.target.closest('[data-kd-buy]'); if (b) { kdBuy(k, k.parts[+b.dataset.kdBuy]); return }
+  const p = e.target.closest('[data-kd-ph]');
+  if (p) { const l = kdPh[k.id] || [], x = p.dataset.kdPh === 'body' ? l.filter(y => y.type === 'body').pop() : l.find(y => y.id === p.dataset.kdPh); if (x) kdPhSheet(k, x); else if (p.dataset.kdPh === 'body') toast('「直す」から、本体の写真を入れられます') }
+};
+$('vKaden').addEventListener('click', kdClick); $('vKdItem').addEventListener('click', kdClick);
 
 /* ===== メニューの並べ替え（このスマホに保存）：長押しで持ち上げて指でずらす ===== */
 let appDragged = false;
