@@ -1,6 +1,6 @@
 // くぼすけアプリ Service Worker
 // アプリを更新したら、下の版番号（v1）を v2, v3… と上げてください。
-const CACHE = 'kubosuke-v72';
+const CACHE = 'kubosuke-v73';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './sc-mic.png', './sc-shop.png', './sc-remind.png', './sc-tatekae.png', './themes.js', './tatekae/', './tatekae/index.html', './tatekae/roulette.js', './tatekae/gamble-comments.js', './addhome.js', './feel.js'];
 
 self.addEventListener('install', e => {
@@ -33,6 +33,12 @@ self.addEventListener('fetch', e => {
       try {
         const fd = await req.formData();
         const f = fd.getAll('img').find(v => v && v.size) || [...fd.values()].find(v => v && typeof v === 'object' && v.size);
+        // 画像がなくて文だけのとき（Geminiの答えなど）：家電・家具メモで受け取る
+        const tx = f ? '' : [...new Set(['title', 'text', 'url'].map(k => fd.get(k)).filter(v => typeof v === 'string' && v.trim()))].join('\n').slice(0, 20000);
+        if (tx) {
+          await (await caches.open('share-kubosuke')).put(new URL('shared-text', self.registration.scope).href, new Response(tx));
+          return Response.redirect(new URL('./?share=text#kaden', self.registration.scope).href, 303);
+        }
         if (f) await (await caches.open('share-kubosuke')).put(new URL('shared-body-img', self.registration.scope).href, new Response(f, { headers: { 'content-type': f.type || 'image/jpeg' } }));
       } catch (x) {}
       return Response.redirect(new URL('./?share=body#fit', self.registration.scope).href, 303);
