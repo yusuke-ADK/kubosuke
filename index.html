@@ -449,6 +449,11 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 .kd-ed{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}.kd-l{display:flex;gap:8px}.kd-l input,.kd-l select{flex:1;min-width:0}.kd-ed input:not([type=checkbox]){width:100%}
 .kd-l>button{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--sub)}
 .kd-full{width:100%;border-radius:12px}
+.kd-gem{border:1.5px solid color-mix(in srgb,#267a7a 45%,var(--line));border-radius:16px;padding:12px;display:grid;gap:8px}.kd-gem>b{font-size:15px}.kd-gem>p{margin:0}
+.kd-gem textarea,.kd-ptx{width:100%}
+#kMsg>a{display:inline-block;margin:6px 6px 0 0;padding:6px 14px;border:1.5px solid var(--ac);border-radius:999px;color:var(--ac2);font-size:14px;font-weight:700;text-decoration:none}
+.kd-draft{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px;margin-bottom:12px}.kd-draft>b{flex:1 1 100%;font-size:15px}.kd-draft>button{flex:1}
+.kd-two{display:flex;gap:8px}.kd-two>button{flex:1;padding:0 8px}
 </style>
 <style id="themeCss"></style>
 </head>
@@ -571,10 +576,11 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 
 <section class="view" id="vKaden" hidden>
   <p class="note" style="margin:0 0 12px"><b>お試し中（β版）です。</b>大事な保証書やレシートは、紙も捨てずに取っておいてください。</p>
+  <div id="kdDraft"></div>
   <div id="kdSoon"></div>
   <div id="kdTool" hidden><input class="kd-find" id="kdQ" type="search" placeholder="名前や型番でさがす" aria-label="名前や型番でさがす" autocomplete="off" enterkeyhint="search"><div class="chips" id="kdRooms"></div></div>
   <div id="kdList"></div>
-  <div class="add"><button class="btn pri" id="kdNew" style="width:100%">写真で登録する</button></div>
+  <div class="add"><div class="kd-two"><button class="btn pri" id="kdNew">写真で登録する</button><button class="btn" id="kdPaste">Geminiの答えを貼る</button></div></div>
 </section>
 
 <section class="view" id="vKdItem" hidden>
@@ -716,14 +722,18 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」か、「⚙ 設定」の「<b>自分の目標</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
   </div></details>
   <details><summary>家電・家具メモ（β版）</summary><div class="bd">
-    <p style="margin:0">家にある家電や家具の、型番・買った日・保証・説明書・消耗品・お手入れの時期を、1品ずつまとめておく場所です。登録したものは2人とも見られて、2人とも直せます。<b>β版（お試し中）</b>なので、保証書やレシートの紙は捨てずに取っておいてください。</p>
+    <p style="margin:0">家電や家具のほか、イヤホン・スマホ・カメラのような<b>持ち歩くもの</b>の、型番・買った日・保証・説明書・消耗品・お手入れの時期を、1品ずつまとめておく場所です。登録したものは2人とも見られて、2人とも直せます。<b>β版（お試し中）</b>なので、保証書やレシートの紙は捨てずに取っておいてください。</p>
     <h4>登録する</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの家電・家具メモの右の「<b>写真登録</b>」（または画面の下の「<b>写真で登録する</b>」）を押します</li><li>「<b>型番ラベル</b>」を押して、本体に貼ってあるラベルを大きく撮ります。10秒ほどで、メーカー・型番などが下の欄に入ります</li><li>あれば「<b>レシート・保証書</b>」も撮ると、買った日・店・値段が入ります。「<b>本体</b>」の写真は、一覧の絵になります</li><li><b>色の付いた欄</b>が、写真から読み取ったところです。まちがいがないか、写真と見比べます</li><li>置き場所を選んで「<b>登録する</b>」。空いている欄があっても、名前だけで登録できます</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの家電・家具メモの右の「<b>写真登録</b>」（または画面の下の「<b>写真で登録する</b>」）を押します</li><li>「<b>型番ラベル</b>」を押して、本体に貼ってあるラベルを大きく撮ります（小さいものは、箱・充電ケース・説明書の型番でもOK）。10秒ほどで、メーカー・型番などが下の欄に入ります</li><li>あれば「<b>レシート・保証書</b>」も撮ると、買った日・店・値段が入ります。「<b>本体</b>」の写真は、一覧の絵になります</li><li><b>色の付いた欄</b>が、写真から読み取ったところです。まちがいがないか、写真と見比べます</li><li>置き場所（イヤホンやスマホなどは「<b>持ち歩き</b>」）と、だれのものかを選んで「<b>登録する</b>」。空いている欄があっても、名前だけで登録できます</li></ol>
     <p class="note">前に撮った写真を使うときは、いちばん上で「アルバムから」を選びます。写真の読み取りは電波のある所で使えます。名前や住所が写るレシートは、隠して撮ると安心です。</p>
+    <h4>Geminiに調べてもらう</h4>
+    <p style="margin:0">型番が分かれば、サイズ・お手入れの周期・消耗品・説明書のリンクなどを、Geminiにネットで調べてもらって、まとめて入れられます。</p>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>登録の画面で型番を入れて（写真で入れてもOK）、「<b>Geminiで調べる</b>」を押します。質問の文がコピーされます</li><li>「Geminiを開く」から、入力欄に<b>貼り付けて送ります</b></li><li>「これでいいですか？」と、まとめが出ます。直したい所があれば、そのまま話して直してもらいます</li><li>まとめの右上の<b>コピー</b>の印を押して、くぼすけに戻り、「<b>答えを貼る</b>」を押します</li><li>色の付いた欄を確かめて「登録する」を押します。<b>押すまでは保存されません</b></li></ol>
+    <ul><li><b>Android</b>は、まとめを長押しして全部選び、「<b>共有</b>」→「<b>くぼすけアプリ</b>」でも入ります。選んだ文が送られる「共有」です。会話ごと共有するボタンだと、リンクしか届きません</li><li>先に下の「Geminiの「家電しらべ」の設定」をしておくと、Geminiに型番や写真を送るだけで始められます。そのときは、まとめをコピーして、家電・家具メモの下の「<b>Geminiの答えを貼る</b>」を押します</li><li>もう入っている欄は変わりません。同じ型番が登録してあれば、その品物を直す画面が開きます</li><li>Geminiはまちがえることがあります。周期と消耗品の型番は、説明書で確かめてください</li><li>途中でアプリが閉じても、家電・家具メモの上に出る「書きかけの登録があります」から続けられます（1日で消えます）</li></ul>
     <h4>お手入れのお知らせ</h4>
-    <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で2人に知らせます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
+    <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
     <h4>消耗品・説明書</h4>
-    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。買うページのリンクを入れていないときは「Amazonで探す」が出ます。買う前に、型番が合うかを確かめてください</li><li>「<b>説明書をネットで探す</b>」を押すと、メーカーと型番で検索します。見つけたページのアドレスを「直す」の「説明書のリンク」に貼ると、次から「説明書をひらく」で開けます</li></ul>
+    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。買うページのリンクを入れていないときは「Amazonで探す」が出ます。買う前に、型番が合うかを確かめてください</li><li>「<b>説明書をネットで探す</b>」を押すと、メーカーと型番で検索します。見つけたページのアドレスを「直す」の「説明書のリンク」に貼ると（Geminiに調べてもらったときは、自動で入ることもあります）、次から「説明書をひらく」で開けます</li></ul>
     <h4>直す・消す</h4>
     <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li></ul>
   </div></details>
@@ -786,6 +796,35 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <button class="btn" id="gemCopy" style="width:100%">この文をコピーする</button>
     <p class="note">Geminiが「Gmailの設定がオフになっているため…」と言ったら、Gmailアプリの「設定」→ 自分のアカウント →「データのプライバシー」で、「<b>Google Workspace のスマート機能</b>」だけをオンにします。</p>
   </div></details>
+  <details><summary>Geminiの「家電しらべ」の設定（しなくても使えます・最初に1回だけ）</summary><div class="bd">
+    <p style="margin:0">Geminiに型番や写真を送るだけで、家電・家具メモの形にまとめてもらうための設定です。佑介とうららで、それぞれ1回ずつします。</p>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>下の「<b>この文をコピーする</b>」を押します</li><li>Geminiアプリのメニュー →「<b>カスタマイズ</b>」→「<b>スキル</b>」→「<b>作成</b>」（または「追加」）→「<b>手動で作成</b>」を開きます</li><li>名前に <b>kaden-shirabe</b>、説明に「<b>家電・家具・イヤホンなどの型番や写真を渡されて「家電しらべ」と言われたときに使う</b>」と入れます</li><li>「カスタム指示」に、コピーした文を貼り付けて「作成」を押します</li><li>使うときは「<b>家電しらべ、KI-RX75</b>」のように送ります。型番ラベルの写真を付けて「家電しらべ」でもOKです</li></ol>
+    <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="kdGemRule">あなたは家電・家具・持ち歩く機器（イヤホン・スマホなど）の調べ係です。型番（または型番ラベル・本体の写真）を渡されたら、必ずGoogle検索でメーカー公式の製品ページと取扱説明書を探し、下の「形」にまとめます。
+【決まり】
+・公式ページや説明書に書いてあることだけを書く。見つからない項目は行ごと省く。推測で埋めない
+・型番があいまいなとき、似た型番があるときは、先に聞く
+・お手入れの周期は「6か月」「2週間」「1年」のように書く。日数が決まっていなければ「汚れたとき」のように書く。お手入れと消耗品は、あるだけ行を増やす
+・消耗品は、その型番に合う純正品の型番を書く
+・リンクは、検索で見つけた実際のURLをそのまま書く。根拠は、周期や消耗品を確かめたページ
+・カレンダー・Keep・ToDoなどは使わない
+・まとめは、1つのコードブロックに入れる。そのあとに「これでいいですか？直したい所があれば言ってください。よければコピーか共有で、くぼすけに入れてください」と書く。直したときは、全部を出し直す
+【形】
+【くぼすけ家電メモ】
+名前：空気清浄機（製品の種類）
+メーカー：
+型番：
+サイズ：幅×奥行×高さ
+発売：2024年9月
+お手入れ：フィルター交換｜6か月
+お手入れ：本体の掃除｜汚れたとき
+消耗品：交換用フィルター｜消耗品の型番｜買えるページのURL
+説明書：取扱説明書のURL
+メモ：知っておくといいこと（1行）
+根拠：URL
+【おわり】</div>
+    <button class="btn" id="kdGemCopy" style="width:100%">この文をコピーする</button>
+    <p class="note">このときは「家族アプリ」と言わないでください。言うと、カレンダーに予定を作ってしまいます。Geminiの画面は、名前や場所が変わることがあります。</p>
+  </div></details>
   <details><summary>困ったとき</summary><div class="bd">
     <table>
       <tr><td>相手の追加が出てこない</td><td>電波を確認して、アプリを開き直してください</td></tr>
@@ -805,6 +844,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
       <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（「Siriの設定」の5と6）。5分以上たつと最初からやり直しです</td></tr>
       <tr><td>体重計の記録が届かない</td><td>乗るだけでは入りません。FitDaysの結果の画面で「共有」→ Androidは「くぼすけアプリ」、iPhoneは「くぼすけに記録」を選びます。共有の中に出ないときは、使い方ガイドの「体重計とつなぐ」へ</td></tr>
       <tr><td>家電・家具メモで「読み取れませんでした」と出た</td><td>写真は入っているので、そのまま手で入れて登録できます。もう一度読み取るときは、明るい所で、ラベルを画面いっぱいに、まっすぐ撮ります。電波が弱いときも失敗します</td></tr>
+      <tr><td>Geminiの答えが家電・家具メモに入らない</td><td>「【くぼすけ家電メモ】」から「【おわり】」までをコピーしたか確認します。形がちがうときは、Geminiに「くぼすけ家電メモの形で出し直して」と送ってください。「リンクだけでした」と出たら、共有ではなくコピーを使います</td></tr>
       <tr><td>体重計の記録で「読み取れませんでした」と出た</td><td>FitDaysの結果の画面で「共有」を押して出てくる画像（数字の一覧）を、そのまま送ってください。スクリーンショットを切り取ったものだと読めないことがあります。電波が弱いときも失敗するので、場所を変えてもう一度</td></tr>
       <tr><td>iPhoneのマイクで「文字にできませんでした」</td><td>電波を確かめて、もう一度話します。続くときはアプリを開き直してください</td></tr>
       <tr><td>立替メモで「ログインしてください」と出る</td><td>「くぼすけアプリを開く」を押して、くぼすけアプリでGoogleログインしてから、もう一度立替メモを開きます</td></tr>
@@ -995,7 +1035,7 @@ onAuthStateChanged(auth, async user => {
   if (!me) { $('deniedMsg').textContent = email + ' は登録されていません。佑介かうららのGoogleアカウントでログインしてください。'; screen('vDenied'); return }
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + 'でログイン中'; $('acct').append(Object.assign(document.createElement('small'), { textContent: email }));
-  screen('vMain'); setView(view); pushStatus().catch(() => {}); bodyShare();
+  screen('vMain'); setView(view); pushStatus().catch(() => {}); bodyShare(); kdDraftGet().then(kdShare);
   if (!$('setP').hidden) { lqAt = 0; lineQuotaShow() }
   fetchArt(user);
   unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
@@ -1006,7 +1046,7 @@ onAuthStateChanged(auth, async user => {
   unsub.push(onSnapshot(query(noticeCol, orderBy('at', 'desc'), limit(150)), snap => { notices = snap.docs.map(d => ({ id: d.id, ...d.data() })); ntcErr = false; render() }, e => { console.error(e); ntcErr = true; render() }));
   unsub.push(onSnapshot(remCol, snap => { rems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
   unsub.push(onSnapshot(query(doneCol, orderBy('doneAt', 'desc'), limit(30)), snap => { doneRems = snap.docs.map(d => ({ id: d.id, ...d.data() })); render() }, fail));
-  unsub.push(onSnapshot(kdCol, snap => { kds = snap.docs.map(d => ({ id: d.id, ...d.data() })); kdErr = null; render() }, e => { console.error(e); kdErr = e; render() }));
+  unsub.push(onSnapshot(kdCol, { includeMetadataChanges: true }, snap => { kds = snap.docs.map(d => ({ id: d.id, ...d.data() })); kdErr = null; if (!snap.metadata.fromCache) { kdReady = true; if (kdReadyFn) kdReadyFn() } render() }, e => { console.error(e); kdErr = e; if (kdReadyFn) kdReadyFn(); render() }));
   unsub.push(onSnapshot(bodyRef, snap => { const d = snap.data() || {}; body = { y: d.y || {}, u: d.u || {}, h: d.h || {}, last: d.last || {}, prof: d.prof || {} }; if (view === 'fit') render() }, () => {}));
   unsub.push(onSnapshot(fitRef, snap => { const d = snap.data() || {}; fit = { goal: Object.assign({}, FIT_GOAL, d.goal), y: d.y || {}, u: d.u || {}, w: { y: {}, u: {}, ...d.w }, cl: { y: {}, u: {}, ...d.cl }, lt: { y: {}, u: {}, ...d.lt }, set: { y: {}, u: {}, ...d.set }, menu: d.menu || {} }; render() }, fail));
   unsub.push(onSnapshot(metaRef, snap => {
@@ -2761,12 +2801,13 @@ $('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[da
 
 /* ===== 家電・家具メモ（β版） =====
    spaces/kubosuke/kaden/{id}：{ name, room, maker, model, year, size, buy:'2024-12-14', shop, price, war:'2029-12-13'（保証の終わり）, man:説明書のURL,
-     parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか}], memo, thumb:小さい写真, by, at }
+     own:'both'|'y'|'u'（だれのもの）, parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか}], memo, thumb:小さい写真, by, at }
    spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, at }
    お手入れのお知らせは、リマインド（reminders/kd-品物-お手入れ、kd:{i,c,next} 付き）として登録し、くぼすけ本体が時間に送る */
 const kdCol = collection(db, SPACE + '/kaden'), kdPhCol = collection(db, SPACE + '/kadenPhotos');
 const KD_IMG_URL = 'https://kubosuke.rockbandbocaras.workers.dev/kaden-img';
-const KD_ROOMS = ['リビング', 'キッチン', '洗面所', '寝室'];
+const KD_ROOMS = ['リビング', 'キッチン', '洗面所', '寝室', '持ち歩き'];
+const KD_OWN = { both: '2人の', y: '佑介の', u: 'うららの' };   // だれのもの（own）。お手入れのお知らせの送り先にもなる
 const KD_U = { d: '日', w: '週間', m: 'か月', y: '年' };
 const KD_TYPES = { label: '型番ラベル', receipt: 'レシート・保証書', body: '本体' };
 const KD_CARE = [['フィルター掃除', 1, 'm'], ['フィルター交換', 6, 'm'], ['本体の掃除', 1, 'm'], ['洗濯槽の掃除', 1, 'm'], ['電池交換', 1, 'y']];
@@ -2786,6 +2827,11 @@ function kdPlus(v, n, u) {                                    // 日付に「6�
   const t = new Date(y, m - 1 + n * (u === 'y' ? 12 : 1), 1); t.setDate(Math.min(d, dim(t))); return ymd(t.getTime());
 }
 const KD_ICON = [
+  [/イヤホン|イヤフォン|ヘッドホン|ヘッドフォン|ヘッドセット/, 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z'],
+  [/スマホ|スマートフォン|携帯|iPhone|Galaxy|Pixel|タブレット|iPad/i, 'M7 2.5h10v19H7zM11 18.5h2'],
+  [/時計|ウォッチ|Watch/i, 'M8 7h8v10H8zM9 7l.7-4h4.6L15 7M9 17l.7 4h4.6l.7-4M12 10v2l1.5 1'],
+  [/カメラ/, 'M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10a3.2 3.2 0 1 0 .01 0'],
+  [/バッテリー|充電/, 'M4 8h14v8H4zM18 11h2.5v2H18zM11 9.5L9 12.5h3l-2 2.5'],
   [/空気清浄|加湿|除湿/, 'M7 3h10v18H7zM10 7h4M10 10h4M10 13h4M12 17.5v.01'],
   [/エアコン|クーラー|暖房|ヒーター|ストーブ/, 'M3 6h18v7H3zM6 10h12M8 16.5v2M12 16.5v3M16 16.5v2'],
   [/テレビ|モニター|プロジェクター|パソコン/, 'M3 5h18v12H3zM8 20h8'],
@@ -2812,6 +2858,7 @@ function renderKaden() {
   if (view === 'kdItem') return renderKdItem();
   if (view !== 'kaden') return;
   if (kdErr && !kds.length) { $('kdSoon').innerHTML = $('kdRooms').innerHTML = ''; $('kdList').innerHTML = `<div class="empty">家電・家具メモを読み込めませんでした。<br>${kdErr.code === 'permission-denied' ? '保存場所を使う許可がまだありません。佑介に伝えてください' : 'しばらくしてから、もう一度開いてください'}</div>`; return }
+  $('kdDraft').innerHTML = kdDr ? `<div class="card kd-draft"><b>書きかけの登録があります${kdDr.f.Name || kdDr.f.Model ? '：' + esc(kdDr.f.Name || kdDr.f.Model) : ''}</b><button class="btn pri" data-kd-dr="go">続きを書く</button><button class="btn" data-kd-dr="del">消す</button></div>` : '';
   const soon = kdCares().filter(x => kdLeft(x.c.next) <= 14);
   $('kdSoon').innerHTML = soon.length ? `<div class="card kd-sec"><h3>もうすぐのお手入れ</h3>${soon.map(({ k, c }) => kdCareRow(k, c, true)).join('')}</div>` : '';
   const rooms = kdRooms(); if (kdRoom && !rooms.includes(kdRoom)) kdRoom = '';
@@ -2821,7 +2868,7 @@ function renderKaden() {
   const list = kds.filter(k => (!kdRoom || k.room === kdRoom) && (!q || z2h([k.name, k.maker, k.model, k.room, k.shop, k.memo, ...(k.parts || []).map(p => p.n + p.m)].join('')).toLowerCase().replace(/\s/g, '').includes(q))).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ja'));
   $('kdList').innerHTML = !kds.length ? '<div class="empty">まだ何もありません。<br>下の「写真で登録する」から、型番ラベルを撮ってみてください。<br>消耗品があるものや、保証期間中のものから始めるのがおすすめです</div>'
     : !list.length ? '<div class="empty">見つかりません。言葉や部屋を変えてみてください</div>'
-    : `<div class="card">${list.map(k => `<button class="kd-row" data-kd-open="${esc(k.id)}"><span class="kd-ic">${kdPic(k)}</span><span class="kd-tx"><b>${esc(k.name)}</b><small>${esc([k.room, k.year && k.year + '年製', !k.model && !k.size && '型番はまだ'].filter(Boolean).join('・'))}</small></span><i class="ntc-go" aria-hidden="true">›</i></button>`).join('')}</div>`;
+    : `<div class="card">${list.map(k => `<button class="kd-row" data-kd-open="${esc(k.id)}"><span class="kd-ic">${kdPic(k)}</span><span class="kd-tx"><b>${esc(k.name)}</b><small>${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room, k.year && k.year + '年製', !k.model && !k.size && '型番はまだ'].filter(Boolean).join('・'))}</small></span><i class="ntc-go" aria-hidden="true">›</i></button>`).join('')}</div>`;
 }
 function kdCareRow(k, c, withName) {
   const late = c.next && kdLeft(c.next) < 0;
@@ -2836,7 +2883,7 @@ function renderKdItem() {
   const q = encodeURIComponent([k.maker, k.model || k.name, '取扱説明書'].filter(Boolean).join(' '));
   const war = k.war ? kdJ(k.war) + 'まで' + (k.war < ymd(Date.now()) ? '（終わりました）' : '（' + kdLeftTx(k.war) + '）') : '';
   const facts = [['メーカー', k.maker], ['型番', k.model], ['何年製', k.year && k.year + '年製'], ['サイズ', k.size], ['買った日', kdJ(k.buy)], ['買った店', k.shop], ['値段', k.price ? Number(k.price).toLocaleString('ja-JP') + '円' : ''], ['保証', war]].filter(f => f[1]);
-  box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="本体の写真">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc(k.room || '置き場所はまだ')}</p></div></div>
+  box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="本体の写真">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room || '置き場所はまだ'].filter(Boolean).join('・'))}</p></div></div>
   <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdCareRow(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
   <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
     return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? '買い出しメモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
@@ -2859,10 +2906,10 @@ function kdRem(b, k, old) {
   ids.forEach(cid => {
     const c = (k.cares || []).find(x => x.id === cid), rid = 'kd-' + k.id + '-' + cid, ref = doc(remCol, rid), ex = rems.find(r => r.id === rid);
     if (!c || !c.rem || !c.next) { b.delete(ref); return }
-    const title = k.name + 'の' + c.t;
-    if (ex && ex.kd && ex.kd.next === c.next) { if (ex.title !== title) b.update(ref, { title }); return }
+    const title = k.name + 'の' + c.t, to = k.own === 'y' || k.own === 'u' ? k.own : 'both';
+    if (ex && ex.kd && ex.kd.next === c.next) { if (ex.title !== title || ex.to !== to) b.update(ref, { title, to }); return }
     let at = kdDay(c.next); if (at <= Date.now()) { at = kdDay(ymd(Date.now())); if (at <= Date.now()) at = kdDay(kdPlus(ymd(Date.now()), 1, 'd')) }   // もう過ぎているものは、次の朝9時に
-    b.set(ref, fixNext({ title, at, repeat: null, to: 'both', pre: false, alerts: [], aDone: [], ch: { line: true }, by: me, created: Date.now(), fired: false, kd: { i: k.id, c: cid, next: c.next } }));
+    b.set(ref, fixNext({ title, at, repeat: null, to, pre: false, alerts: [], aDone: [], ch: { line: true }, by: me, created: Date.now(), fired: false, kd: { i: k.id, c: cid, next: c.next } }));
   });
 }
 // 元に戻すために、品物とお知らせの今の状態を覚える
@@ -2901,26 +2948,106 @@ async function kdRead(im, type, hint) {                       // 写真をAIに�
   } finally { clearTimeout(t) }
 }
 
+/* ===== 家電・家具メモ × Gemini =====
+   Geminiに型番を調べてもらい、決まった形（KD_GEM の「形」）の答えを、共有（Android）か貼り付けで受け取って、登録の画面に入れる。
+   すぐには保存しない。空いている欄にだけ入れて、色を付けて確かめてもらう */
+const kdNorm = v => toHalf(String(v || '')).replace(/[－−‐–]/g, '-').replace(/[\s-]/g, '').toUpperCase();
+function kdUrl(v) {                                           // 文の中からリンクを1つ取り出す（[名前](リンク) の形・Googleの転送リンクも）
+  const m = String(v || '').match(/https?:\/\/[^\s｜|)）\]」<>"'`]+/i); if (!m) return '';
+  let u = m[0].replace(/[。、,.]+$/, '');
+  try { let x = new URL(u); if (/(^|\.)google\.[a-z.]+$/.test(x.hostname) && x.pathname === '/url') { u = x.searchParams.get('q') || x.searchParams.get('url') || ''; x = new URL(u) } if (/^vertexaisearch\.|(^|\.)google\.[a-z.]+$/.test(x.hostname)) return ''; } catch (e) { return '' }
+  return u.length <= 500 ? kdOkUrl(u) : '';
+}
+function kdEvery(v) {                                         // 「6か月」「約2週間」「半年」「年1回」→ { n, u }。日にちで決まっていないもの（汚れたら など）は null
+  const t = toHalf(String(v || '')).replace(/\s/g, ''); let m;
+  const ok = (n, u) => { n = Math.round(n); if (u === 'd' && n > 99) { n = Math.round(n / 30); u = 'm' } return n >= 1 && n <= 99 ? { n, u } : null };
+  if (m = t.match(/(年|月|週)に?(\d+)(?:[〜~～-]\d+)?回/)) { const k = +m[2]; if (!k) return null; return m[1] === '年' ? ok(12 / k, 'm') : m[1] === '月' ? (k === 1 ? ok(1, 'm') : ok(30 / k, 'd')) : k === 1 ? ok(1, 'w') : ok(7 / k, 'd') }
+  if (/半年/.test(t)) return ok(6, 'm');
+  if (m = t.match(/(\d+)(?:[〜~～-]\d+)?(日|週|[かカヶケヵ箇ヵ]月|ヶ月|年)/)) return ok(+m[1], m[2] === '日' ? 'd' : m[2] === '週' ? 'w' : m[2] === '年' ? 'y' : 'm');
+  if (m = t.match(/毎(日|週|月|年)/)) return ok(1, { 日: 'd', 週: 'w', 月: 'm', 年: 'y' }[m[1]]);
+  return null;
+}
+const KD_KEYS = '名前|メーカー|型番|サイズ|発売|お手入れ|消耗品|説明書|メモ|根拠';
+function kdParse(txt) {                                       // Geminiの答え → { name, maker, model, size, man, cares, parts, memo:[] }。決まった形でなければ null
+  if (/【決まり】/.test(txt || '')) return null;   // まだ質問の文のままのとき
+  let t = String(txt || '').slice(0, 20000).replace(/\r/g, '');
+  const i = t.lastIndexOf('【くぼすけ家電メモ】'); if (i >= 0) t = t.slice(i + 10); const e = t.indexOf('【おわり】'); if (e >= 0) t = t.slice(0, e);
+  t = t.replace(new RegExp('([^\\n])[ \\t]+(?=(?:' + KD_KEYS + ')：)', 'g'), '$1\n');   // 改行がなくなって1行になったとき
+  const o = { cares: [], parts: [], memo: [], src: [] }, none = v => !v || /^(なし|無し|不明|見つか|記載なし|未記載|N\/?A|[-ー―]+$|（|\()/i.test(v), cut = (v, n = 80) => v.replace(/[*`]/g, '').trim().slice(0, n);
+  let hit = 0;
+  t.split('\n').forEach(l => {
+    const m = l.replace(/\*\*|`/g, '').match(new RegExp('^[\\s>・*\\-]*(' + KD_KEYS + ')\\s*[：:]\\s*(.+)$')); if (!m) return;
+    const k = m[1], v = m[2].trim(); if (none(v)) return; hit++;
+    if (k === '名前' && !o.name) o.name = cut(v, 40);
+    else if (k === 'メーカー' && !o.maker) o.maker = cut(v, 40);
+    else if (k === '型番' && !o.model) o.model = cut(toHalf(v), 40);
+    else if (k === 'サイズ' && !o.size) o.size = cut(v, 60);
+    else if (k === '説明書' && !o.man) o.man = kdUrl(v);
+    else if (k === '根拠') { const u = kdUrl(v); if (u && o.src.length < 3) o.src.push(u) }
+    else if (k === '発売') o.memo.push('発売：' + cut(v, 40));
+    else if (k === 'メモ') o.memo.push(cut(v, 200));
+    else if (k === 'お手入れ' && o.cares.length < 10) { const [a, b] = v.split(/[｜|]/).map(x => cut(x, 40)); if (none(a)) return; const ev = kdEvery(b); if (ev) o.cares.push({ t: a, ...ev }); else o.memo.push('お手入れ：' + a + (none(b) ? '' : '（' + b + '）')) }
+    else if (k === '消耗品' && o.parts.length < 10) { const [a, b] = v.split(/[｜|]/).map(x => cut(x, 60)); if (none(a)) return; o.parts.push({ n: a, m: none(b) || /^https?:/i.test(b) ? '' : toHalf(b), u: kdUrl(v) }) }
+  });
+  return hit >= 2 && (o.name || o.model || o.cares.length || o.parts.length) ? o : null;
+}
+// 書きかけの登録（写真も）を、このスマホの中に取っておく。Geminiに行っているあいだにアプリが閉じても続きができるように（1日で消す）
+const kdDrUrl = new URL('kd-draft', location.href).href;
+let kdDr = null;
+async function kdDraftSet(d) { kdDr = d; if (view === 'kaden') renderKaden(); try { const c = await caches.open('share-kubosuke'); if (d) await c.put(kdDrUrl, new Response(JSON.stringify(d))); else await c.delete(kdDrUrl) } catch (e) { } }
+async function kdDraftGet() { try { const r = await (await caches.open('share-kubosuke')).match(kdDrUrl); const d = r && await r.json(); kdDr = d && d.who === me && Date.now() - d.saved < DAY ? d : null } catch (e) { kdDr = null } renderKaden() }
+function kdGemBad(t) {                                        // 形が合わなかったとき：何をすればいいかを出す
+  if (/【決まり】/.test(t || '')) return 'まだ質問の文のままです。Geminiに貼り付けて送り、出てきたまとめをコピーしてから、もう一度押してください。';
+  const link = /^\S*https?:\/\/\S+$/.test(String(t || '').trim()) || /(gemini\.google\.com|g\.co)\/\S*share/.test(t || '');
+  return link ? '届いたのは会話のリンクだけでした。Geminiのまとめの右上の「コピー」を押してから、「Geminiの答えを貼る」を押してください。' : '決まった形のまとめが見つかりませんでした。Geminiに「くぼすけ家電メモの形で出し直して」と送って、出てきたまとめをコピーしてください。';
+}
+function kdIncoming(t) {                                      // 共有・貼り付けで届いた文 → 登録の画面へ
+  const p = kdParse(t); if (!p) return false;
+  const d = kdDr && (!kdDr.f.Model || !p.model || kdNorm(kdDr.f.Model) === kdNorm(p.model)) ? kdDr : null;
+  const k = d ? (d.isNew ? null : kdGet(d.id)) : p.model ? kds.find(x => x.model && kdNorm(x.model) === kdNorm(p.model)) : null;
+  kdForm(k || null, { draft: d, gem: p }); return true;
+}
+function kdPasteSheet(msg, t) {
+  sh.innerHTML = `<h3>Geminiの答えを貼る</h3><p class="note">${esc(msg || 'Geminiのまとめをコピーして、下の欄に貼り付けてください（欄を長押し →「貼り付け」）。')}</p><textarea class="kd-ptx" id="kpT" rows="7" placeholder="【くぼすけ家電メモ】…" aria-label="Geminiの答え">${esc(t || '')}</textarea><div class="acts"><button class="btn" id="kpC">閉じる</button><button class="btn pri" id="kpG">この内容を入れる</button></div>`;
+  openSheet(); sh.scrollTop = 0; $('kpC').onclick = close;
+  $('kpG').onclick = () => { const v = $('kpT').value; if (!v.trim()) { toast('先に、Geminiの答えを貼り付けてください'); return } if (!kdIncoming(v)) toast(kdGemBad(v)) };
+}
+const kdClip = async () => { try { return (await navigator.clipboard.readText()) || '' } catch (e) { return '' } };
+async function kdPasteGo() { const t = await kdClip(); if (!t.trim()) { kdPasteSheet(); return } if (!kdIncoming(t)) kdPasteSheet(kdGemBad(t), '') }
+async function kdShare() {                                    // Androidの「共有」→ くぼすけアプリ で届いた文（sw.js がしまったもの）
+  if (!/[?&]share=text/.test(location.search)) return;
+  history.replaceState(history.state, '', location.pathname);
+  let t = ''; try { const c = await caches.open('share-kubosuke'), u = new URL('shared-text', location.href).href, r = await c.match(u); if (r) { t = await r.text(); await c.delete(u) } } catch (e) { }
+  setView('kaden'); if (!kdReady) await Promise.race([new Promise(r => { kdReadyFn = r }), new Promise(r => setTimeout(r, 4000))]);   // 登録済みの品物と見比べるため、読み込みを少し待つ
+  if (!t.trim()) { kdPasteSheet('文を受け取れませんでした。Geminiのまとめをコピーして、下の欄に貼り付けてください。'); return }
+  if (!kdIncoming(t)) kdPasteSheet(kdGemBad(t), '');
+}
+let kdReady = false, kdReadyFn = null;
+$('kdGemCopy').onclick = () => (navigator.clipboard ? navigator.clipboard.writeText($('kdGemRule').textContent) : Promise.reject()).then(() => toast('コピーしました。Geminiの「カスタム指示」に貼り付けてください')).catch(() => toast('コピーできませんでした。文を長押しして選んでください'));
+
 /* 登録・直す画面（同じ画面を使う） */
-function kdForm(k) {
-  const isNew = !k; k = k || { id: doc(kdCol).id, name: '', room: kdRoom || '' };
-  const st = { parts: (k.parts || []).map(p => ({ ...p })), cares: (k.cares || []).map(c => ({ ...c })), room: k.room || '', add: [], thumb: k.thumb || '', busy: 0, src: ls.get('kdSrc', 'cam') };
+function kdForm(k, opt = {}) {
+  const isNew = !k, dr = opt.draft; k = k || { id: (dr && dr.isNew && dr.id) || doc(kdCol).id, name: '', room: kdRoom || '' };
+  const st = { parts: (k.parts || []).map(p => ({ ...p })), cares: (k.cares || []).map(c => ({ ...c })), room: k.room || '', own: k.own || 'both', add: [], thumb: k.thumb || '', busy: 0, src: ls.get('kdSrc', 'cam') };
+  if (dr) Object.assign(st, { parts: dr.parts, cares: dr.cares, room: dr.room, own: dr.own || 'both', add: dr.add, thumb: dr.thumb });
   const fld = (id, lb, v, at = '') => `<label>${lb}<input id="kf${id}" value="${esc(v)}" autocomplete="off" ${at}></label>`;
   sh.innerHTML = `<div class="gf" id="kF"><h3>${isNew ? '写真で登録' : '直す'} <span class="kd-beta">β版</span></h3>
   <div class="kd-src"><div class="seg" id="kSrc"><button type="button" data-v="cam">カメラで撮る</button><button type="button" data-v="lib">アルバムから</button></div></div>
   <div class="kd-shots">${Object.entries(KD_TYPES).map(([t, n]) => `<button type="button" class="kd-shot" data-shot="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${t === 'label' ? 'M4 5h16v14H4zM8 9h8M8 12h8M8 15h4' : t === 'receipt' ? 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' : 'M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10a3.2 3.2 0 1 0 .01 0'}"/></svg><b>${n.replace("・", "・<br>")}</b><small data-cnt="${t}"></small></button>`).join('')}</div>
   <input type="file" accept="image/*" id="kFile" hidden>
   <p class="note" id="kMsg" aria-live="polite">型番ラベルとレシートは、撮ると下の欄に自動で入ります。写真がなくても、名前だけで登録できます。レシートの名前や住所は、隠して撮ると安心です。</p>
-  ${fld('Name', '名前', k.name, 'placeholder="例：空気清浄機、ソファ"')}
-  <p class="lbl">置き場所</p><div class="chips kd-wrap" id="kRoom"></div>
+  <div class="kd-gem"><b>Geminiに調べてもらう</b><p class="note">型番を入れてから押すと、お手入れの周期・消耗品・説明書などを、Geminiがネットで調べます。</p><div class="kd-two"><button type="button" class="btn" id="kGem">Geminiで調べる</button><button type="button" class="btn" id="kGemP">答えを貼る</button></div><textarea id="kGemT" rows="4" placeholder="ここにGeminiの答えを貼り付け（長押し →「貼り付け」）" aria-label="Geminiの答え" hidden></textarea></div>
+  ${fld('Name', '名前', k.name, 'placeholder="例：空気清浄機、ソファ、イヤホン"')}
+  <p class="lbl">置き場所 <small>（イヤホンやスマホなどは「持ち歩き」）</small></p><div class="chips kd-wrap" id="kRoom"></div>
   <input id="kfRoomNew" placeholder="部屋の名前（例：書斎）" aria-label="新しい部屋の名前" hidden>
+  <p class="lbl">だれのもの</p><div class="pk" id="kOwn">${Object.entries(KD_OWN).map(([v, l]) => `<button type="button" data-own="${v}">${l}</button>`).join('')}</div>
   <div class="two">${fld('Maker', 'メーカー', k.maker)}${fld('Model', '型番', k.model, 'autocapitalize="characters"')}</div>
   <div class="two">${fld('Year', '何年製', k.year, 'inputmode="numeric" placeholder="2024"')}${fld('Size', 'サイズ（家具など）', k.size, 'placeholder="幅180cm"')}</div>
   <div class="two">${fld('Buy', '買った日', k.buy, 'type="date"')}${fld('Price', '値段（円）', k.price, 'inputmode="numeric"')}</div>
   ${fld('Shop', '買った店', k.shop)}
   ${fld('War', '保証の終わりの日', k.war, 'type="date"')}
   <div class="chips kd-wrap">${[1, 3, 5].map(n => `<button type="button" class="chip" data-war="${n}">買った日から${n}年</button>`).join('')}</div>
-  <p class="lbl">お手入れ <small>（時期の朝9時に、LINEとアプリの通知で2人に知らせます）</small></p>
+  <p class="lbl">お手入れ <small>（時期の朝9時に、LINEとアプリの通知で知らせます。「佑介の」「うららの」なら本人だけに）</small></p>
   <div id="kCares"></div><div class="chips kd-wrap">${KD_CARE.map((c, i) => `<button type="button" class="chip" data-care="${i}">＋${c[0]}</button>`).join('')}<button type="button" class="chip" data-care="-1">＋ほかのお手入れ</button></div>
   <p class="lbl">消耗品</p>
   <div id="kParts"></div><div class="chips kd-wrap"><button type="button" class="chip" data-part="1">＋消耗品を足す</button></div>
@@ -2940,15 +3067,43 @@ function kdForm(k) {
     F.querySelectorAll('#kSrc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.src));
     $('kOk').disabled = st.busy > 0; $('kOk').textContent = st.busy ? '読み取り中…' : isNew ? '登録する' : '保存';
   };
-  drawRoom(); drawCares(); drawParts(); drawShots(); if (!isNew) kdLoadPh(k.id).then(() => { if (alive()) drawShots() });
+  const drawOwn = () => F.querySelectorAll('[data-own]').forEach(b => b.setAttribute('aria-pressed', b.dataset.own === st.own));
+  drawRoom(); drawOwn(); drawCares(); drawParts(); drawShots(); if (!isNew) kdLoadPh(k.id).then(() => { if (alive()) drawShots() });
   F.oninput = F.onchange = e => {
     const t = e.target; t.classList.remove('kd-ai');
     const c = t.closest('[data-ci]'), p = t.closest('[data-pi]'); if (!t.dataset.k) return;
     if (c) st.cares[+c.dataset.ci][t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
     if (p) st.parts[+p.dataset.pi][t.dataset.k] = t.value;
   };
-  // 読み取った内容は、空いている欄にだけ入れる（自分で入れたものは変えない）
   const fill = (id, v) => { const el = $('kf' + id); if (!v || el.value.trim()) return 0; el.value = v; el.classList.add('kd-ai'); return 1 };
+  const FIDS = ['Name', 'RoomNew', 'Maker', 'Model', 'Year', 'Size', 'Buy', 'Price', 'Shop', 'War', 'Man', 'Memo'];
+  if (dr) { FIDS.forEach(i => { if (dr.f[i] != null) $('kf' + i).value = dr.f[i] }); $('kfRoomNew').hidden = !$('kfRoomNew').value }
+  // Geminiの答えを入れる：空いている欄と、まだ無いお手入れ・消耗品だけ。自分で入れたものは変えない
+  const applyGem = p => {
+    const my = val('Model'); if (my && p.model && kdNorm(my) !== kdNorm(p.model)) { $('kMsg').innerHTML = `<b>型番がちがうので、入れませんでした。</b>この画面は「${esc(my)}」、Geminiの答えは「${esc(p.model)}」です。`; F.parentNode.scrollTop = 0; return }
+    let n = fill('Name', p.name) + fill('Maker', p.maker) + fill('Model', p.model) + fill('Size', p.size) + fill('Man', p.man);
+    const nc = p.cares.filter(c => !st.cares.some(x => x.t.trim() === c.t)), np = p.parts.filter(q => !st.parts.some(x => x.n.trim() === q.n || (q.m && kdNorm(x.m) === kdNorm(q.m))));
+    nc.forEach(c => st.cares.push({ id: kdUid(), t: c.t, n: c.n, u: c.u, last: '', rem: true })); np.forEach(q => st.parts.push({ ...q })); n += nc.length + np.length;
+    if (nc.length) { drawCares(); [...$('kCares').children].slice(-nc.length).forEach(r => r.querySelectorAll('[data-k=t],[data-k=n]').forEach(x => x.classList.add('kd-ai'))) }
+    if (np.length) { drawParts(); [...$('kParts').children].slice(-np.length).forEach(r => r.querySelectorAll('input').forEach(x => { if (x.value) x.classList.add('kd-ai') })) }
+    const ml = p.memo.concat(p.src.map(u => '調べたページ：' + u)).filter(x => !$('kfMemo').value.includes(x));
+    if (ml.length) { $('kfMemo').value = [$('kfMemo').value.trim(), ...ml].filter(Boolean).join('\n'); n++ }
+    $('kMsg').innerHTML = (n ? `<b>Geminiの答えを${n}か所に入れました。</b>まだ保存していません。Geminiはまちがえることがあるので、色の付いた欄（とくに周期と消耗品の型番）を、説明書で確かめてから「${isNew ? '登録する' : '保存'}」を押してください。いらないお手入れは×で消せます。` : '新しく入れるものはありませんでした（もう入っている欄は変えていません）。')
+      + [p.man && ['説明書', p.man], ...p.src.map((u, i) => ['調べたページ' + (i + 1), u])].filter(Boolean).map(([t, u]) => ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('');
+    F.parentNode.scrollTop = 0;
+  };
+  const gemText = t => { const p = kdParse(t); if (!p) return false; applyGem(p); $('kGemT').hidden = true; $('kGemT').value = ''; return true };
+  $('kGem').onclick = async () => {
+    const q = [val('Maker'), val('Model'), val('Name')].filter(Boolean).join(' '); if (!q) { toast('先に、型番か名前を入れてください'); $('kfModel').focus(); return }
+    if (st.busy) { toast('写真の読み取りが終わってから押してください'); return }
+    const text = $('kdGemRule').textContent.trim() + '\n\n調べるもの：' + q;
+    kdDraftSet({ who: me, saved: Date.now(), isNew, id: k.id, f: Object.fromEntries(FIDS.map(i => [i, val(i)])), parts: st.parts, cares: st.cares, room: st.room, own: st.own, add: st.add, thumb: st.thumb });
+    try { await navigator.clipboard.writeText(text) } catch (e) { toast('コピーできませんでした。もう一度押してください'); return }
+    $('kMsg').innerHTML = '<b>質問の文をコピーしました。</b>Geminiの入力欄に貼り付けて送ってください。まとめが出たら、それをコピーして、ここに戻って「答えを貼る」を押します。 <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Geminiを開く</a>';
+    F.parentNode.scrollTop = 0;
+  };
+  $('kGemP').onclick = async () => { const t = await kdClip(); if (!alive() || (t.trim() && gemText(t))) return; $('kGemT').hidden = false; if (t.trim()) toast(kdGemBad(t)); else $('kGemT').focus() };
+  $('kGemT').oninput = () => { const v = $('kGemT').value; if (v.length > 20 && !gemText(v)) toast(kdGemBad(v)) };
   let shot = 'body';
   $('kFile').onchange = async () => {
     const f = $('kFile').files[0], type = shot; $('kFile').value = ''; if (!f) return;
@@ -2973,6 +3128,7 @@ function kdForm(k) {
     if (d.shot) { shot = d.shot; const i = $('kFile'); if (st.src === 'cam') i.setAttribute('capture', 'environment'); else i.removeAttribute('capture'); i.click() }
     else if (b.parentNode.id === 'kSrc') { st.src = d.v; ls.set('kdSrc', d.v); drawShots() }
     else if (d.room != null) { st.room = st.room === d.room ? '' : d.room; $('kfRoomNew').hidden = true; $('kfRoomNew').value = ''; drawRoom() }
+    else if (d.own) { st.own = d.own; drawOwn() }
     else if (d.roomNew) { $('kfRoomNew').hidden = false; $('kfRoomNew').focus() }
     else if (d.war) { if (!val('Buy')) { toast('先に「買った日」を入れてください'); return } $('kfWar').value = kdPlus(kdPlus(val('Buy'), +d.war, 'y'), -1, 'd') }
     else if (d.care) { const c = KD_CARE[+d.care] || ['', 1, 'm']; st.cares.push({ id: kdUid(), t: c[0], n: c[1], u: c[2], last: '', rem: true }); drawCares() }
@@ -2981,7 +3137,8 @@ function kdForm(k) {
     else if (d.pdel) { st.parts.splice(+d.pdel, 1); drawParts() }
   };
   openSheet(); sh.scrollTop = 0;
-  $('kX').onclick = close;
+  $('kX').onclick = () => { if (kdDr && kdDr.id === k.id) kdDraftSet(null); close() };
+  if (opt.gem) applyGem(opt.gem); else if (dr) $('kMsg').textContent = '書きかけの続きです。';
   if (!isNew) $('kDel').onclick = async () => {
     await kdLoadPh(k.id); const cur = kdGet(k.id), ph = kdPh[k.id]; if (!cur || !ph) { toast('電波のある所で、もう一度押してください'); return }
     const undo = kdSnap(cur), b = writeBatch(db);
@@ -3002,10 +3159,11 @@ function kdForm(k) {
       const same = o && o.n === n && o.u === c.u && (o.last || '') === last;     // 周期も前回も同じなら、次の日付は動かさない
       return { id: c.id, t: c.t.trim(), n, u: c.u, last, next: same ? o.next : kdPlus(last || today, n, c.u), rem: !!c.rem };
     });
-    const data = { name, room: val('RoomNew') || st.room, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now() };
+    const data = { name, room: val('RoomNew') || st.room, own: st.own, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now() };
     const undo = cur && kdSnap(cur), b = writeBatch(db), oldPh = kdPh[k.id];
     b.set(doc(kdCol, k.id), data); st.add.forEach(p => b.set(doc(kdPhCol, p.id), clean(p))); kdRem(b, { id: k.id, ...data }, cur);
     b.commit().catch(fail); if (isNew || oldPh) kdPh[k.id] = (oldPh || []).concat(st.add); else delete kdPh[k.id];
+    if (kdDr && kdDr.id === k.id) kdDraftSet(null);
     close(); const rids = cares.map(c => 'kd-' + k.id + '-' + c.id);
     toast(isNew ? '「' + name + '」を登録しました' : '保存しました', () => {
       if (undo) { undo(null, rids); const u = writeBatch(db); st.add.forEach(p => u.delete(doc(kdPhCol, p.id))); if (st.add.length) u.commit().catch(fail); kdPh[k.id] = oldPh; if (!oldPh) delete kdPh[k.id]; return }
@@ -3027,6 +3185,8 @@ function kdPhSheet(k, p) {
 $('kdQ').oninput = () => { kdQ = $('kdQ').value; renderKaden() };
 $('kdRooms').onclick = e => { const b = e.target.closest('[data-kd-room]'); if (b) { kdRoom = b.dataset.kdRoom; renderKaden() } };
 $('kdNew').onclick = () => kdForm(null);
+$('kdPaste').onclick = kdPasteGo;
+$('kdDraft').onclick = e => { const b = e.target.closest('[data-kd-dr]'); if (!b || !kdDr) return; if (b.dataset.kdDr === 'go') { const d = kdDr; kdForm(d.isNew ? null : kdGet(d.id) || null, { draft: d }) } else kdDraftSet(null) };
 $('kdQuick').onclick = () => { if (appDragged) return; setView('kaden'); kdForm(null) };
 $('kdEdit').onclick = () => { const k = kdGet(kdId); if (k) kdForm(k) };
 const kdClick = e => {
