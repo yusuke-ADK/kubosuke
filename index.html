@@ -440,6 +440,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 #kdBody .kd-care{gap:10px;padding:10px 0}#kdBody .kd-care>button{flex:none}
 .kd-mini{flex:none;display:inline-grid;place-items:center;min-height:40px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}.kd-mini:disabled{opacity:.6}
 .kd-url{color:#1a5fb4;color:light-dark(#1a5fb4,#8ab8ff);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.kd-ttl{display:block;width:100%;overflow:hidden;border:0;background:none;padding:6px 0;color:inherit;font:inherit;text-align:left;white-space:nowrap}.kd-ttl>span{display:inline-block}.kd-ttl.kd-long{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
 .kd-rc{display:grid;gap:12px}.kd-rcim{display:block;max-width:100%;max-height:30vh;margin:0 auto;border-radius:10px}
 .kd-steps{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:15px}
 .set-bar{display:block;height:10px;margin:7px 0 2px;border-radius:99px;background:var(--soft);overflow:hidden}.set-bar>i{display:block;height:100%;width:0;min-width:4px;border-radius:99px;background:var(--ac);transition:width .4s}
@@ -746,7 +747,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <h4>消耗品・説明書</h4>
     <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li></ul>
     <h4>直す・消す</h4>
-    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li></ul>
+    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li><li>上の見出しの名前が長くて切れているときは、押すと横に流れます</li></ul>
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
@@ -2931,6 +2932,7 @@ function renderKdItem() {
   const q = encodeURIComponent([k.maker, k.model || k.name, '取扱説明書'].filter(Boolean).join(' '));
   const war = k.war ? kdJ(k.war) + 'まで' + (k.war < ymd(Date.now()) ? '（終わりました）' : '（' + kdLeftTx(k.war) + '）') : '';
   const facts = [['メーカー', k.maker], ['型番', k.model], ['何年製', k.year && k.year + '年製'], ['サイズ', k.size], ['買った日', kdJ(k.buy)], ['買った店', k.shop], ['値段', k.price ? Number(k.price).toLocaleString('ja-JP') + '円' : ''], ['保証', war]].filter(f => f[1]);
+  kdTitle(k.name);
   box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="${k.thumb ? '本体の写真' : '本体の写真を撮る'}">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room || '置き場所はまだ'].filter(Boolean).join('・'))}</p></div></div>
   <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
   <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
@@ -2939,6 +2941,14 @@ function renderKdItem() {
   ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}</div>
   <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
   ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${esc(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
+}
+// 上の見出しに品物の名前を出す。必ず1行：長いときは少し小さくし、それでも入らなければ、押すと横に流れる
+function kdTitle(name) {
+  const h = $('ttl'); h.innerHTML = `<button class="kd-ttl" type="button"><span>${esc(name)}</span></button>`;
+  const b = h.firstChild, t = b.firstChild, fit = () => { if (!b.isConnected) return; let z = 20; b.classList.remove('kd-long'); do { t.style.fontSize = z + 'px' } while (t.offsetWidth > b.clientWidth && --z >= 15); b.classList.toggle('kd-long', t.offsetWidth > b.clientWidth) };
+  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  b.onclick = () => { const d = t.offsetWidth - b.clientWidth; if (d <= 0 || t.getAnimations().length) return; b.style.webkitMaskImage = b.style.maskImage = 'none'; const ms = 1600 + d * 14;
+    t.animate([{ transform: 'none' }, { transform: `translateX(${-d - 8}px)`, offset: .45 }, { transform: `translateX(${-d - 8}px)`, offset: .75 }, { transform: 'none' }], { duration: ms * 2, easing: 'ease-in-out' }).onfinish = () => { b.style.webkitMaskImage = b.style.maskImage = '' } };
 }
 async function kdLoadPh(id) {
   if (kdPh[id]) return;
