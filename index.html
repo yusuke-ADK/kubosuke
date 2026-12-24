@@ -3312,7 +3312,8 @@ function kdForm(k, opt = {}) {
   };
 }
 function kdPhSheet(k, p) {
-  sh.innerHTML = `<h3>${KD_TYPES[p.type] || ''}の写真</h3><img class="kd-full" src="${/^data:image\/jpeg;base64,/.test(p.data) ? esc(p.data) : ''}" alt="${KD_TYPES[p.type] || ''}の写真"><div class="acts"><button class="btn warn" id="kpDel">この写真を消す</button>${p.type === 'body' ? '<button class="btn" id="kpRe">撮り直す</button>' : ''}<button class="btn" id="kpX">閉じる</button></div>`;
+  const link = kdRcGone(kdGet(k.id) || k, p, (kdPh[k.id] || []).filter(x => x.id !== p.id));
+  sh.innerHTML = `<h3>${KD_TYPES[p.type] || ''}の写真</h3><img class="kd-full" src="${/^data:image\/jpeg;base64,/.test(p.data) ? esc(p.data) : ''}" alt="${KD_TYPES[p.type] || ''}の写真">${link.length ? `<p class="note">この写真を消すと、一緒に入った${link.map(f => f[1]).join('・')}も消えます。</p>` : ''}<div class="acts"><button class="btn warn" id="kpDel">この写真を消す</button>${p.type === 'body' ? '<button class="btn" id="kpRe">撮り直す</button>' : ''}<button class="btn" id="kpX">閉じる</button></div>`;
   openSheet(); $('kpX').onclick = close; if ($('kpRe')) $('kpRe').onclick = () => kdSnapShot('body');
   $('kpDel').onclick = () => {
     const before = kdPh[k.id], b = writeBatch(db), last = p.type === 'body' && !before.some(x => x.type === 'body' && x.id !== p.id), th = k.thumb || '';
