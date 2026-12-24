@@ -1169,7 +1169,7 @@ async function usageShow() {
     const pc = q.bytes / q.max * 100, red = pc >= 80;
     $('useState').textContent = useTx(q.bytes) + ' / 1 GB';
     $('useState').style.color = red ? 'var(--warn, #c0392b)' : ''; $('useBar').style.width = Math.min(100, pc) + '%'; $('useBar').style.background = red ? '#c0392b' : '';
-    $('useNote').textContent = '無料枠の' + (pc < 1 ? '1%未満' : Math.round(pc) + '%') + 'を使用' + (q.exact ? '' : '（概算）');
+    $('useNote').textContent = '無料枠の' + (pc < 1 ? '1%未満' : Math.round(pc) + '%') + 'を使用' + (q.exact ? '' : '（概算）' + (q.why ? '　正確な数字を読めない理由：' + q.why : ''));
   } catch (e) { useAt = 0; $('useState').textContent = '（読み取れませんでした）' }
 }
 $('setT').onclick = () => openSet($('setP').hidden);
