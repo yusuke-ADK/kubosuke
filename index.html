@@ -1062,7 +1062,7 @@ onAuthStateChanged(auth, async user => {
   $('whoAv').textContent = NAMES[me][0]; $('whoAv').className = 'av ' + me; $('whoNm').textContent = NAMES[me];
   $('acct').textContent = NAMES[me] + 'でログイン中'; $('acct').append(Object.assign(document.createElement('small'), { textContent: email }));
   screen('vMain'); setView(view); pushStatus().catch(() => {}); bodyShare(); kdDraftGet().then(kdShare);
-  if (!$('setP').hidden) { lqAt = 0; lineQuotaShow() }
+  if (!$('setP').hidden) { lqAt = useAt = 0; lineQuotaShow(); usageShow() }
   fetchArt(user);
   unsub.push(onSnapshot(itemsCol, { includeMetadataChanges: true }, snap => {
     items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
