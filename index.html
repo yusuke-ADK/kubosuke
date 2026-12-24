@@ -542,7 +542,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     </div>
     <p class="set-h">情報</p>
     <div class="set-grp">
-      <div class="set-row"><i class="set-ic">📦</i><span class="set-tx">使っている量 <b id="useState">…</b><span class="set-bar" role="img" aria-label="使っている量のメーター"><i id="useBar"></i></span><small id="useNote">無料で使えるのは1ギガまで</small></span></div>
+      <div class="set-row"><i class="set-ic">📦</i><span class="set-tx">ストレージ使用量 <b id="useState">…</b><span class="set-bar" role="img" aria-label="ストレージ使用量のメーター"><i id="useBar"></i></span><small id="useNote">無料枠 1 GB</small></span></div>
     </div>
     <p class="set-h">アカウント</p>
     <div class="set-grp">
@@ -668,7 +668,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
       <li>メニューの5つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング・家電・家具メモ）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
       <li>メニューの「<b>🔔 通知一覧</b>」で、これまでに届いたお知らせ（リマインド・ヘルストレーニング・家電のお手入れなど）を、新しい順に見返せます。赤い数字は、まだ見ていない数です。上の「<b>2人ぶん</b>」を押すと、相手あてのお知らせも見られます。「›」が付いたものを押すと、その画面が開きます</li>
-      <li>テーマや通知のオン・オフ、今月のLINEのお知らせの数、<b>使っている量</b>（無料で使える1ギガのうち、どれくらいか）は、メニューのいちばん下の「<b>⚙ 設定</b>」を押すと出てきます</li>
+      <li>テーマや通知のオン・オフ、今月のLINEのお知らせの数、<b>ストレージ使用量</b>（無料枠 1 GBのうち、どれくらい使ったか）は、メニューのいちばん下の「<b>⚙ 設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
   </div></details>
@@ -1148,16 +1148,16 @@ async function lineQuotaShow() {
 }
 // 1ギガのうち、どれくらい使っているか（くぼすけ本体に聞く）
 let useAt = 0;
-const useTx = b => b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(2) + 'GB' : b >= 1024 ** 2 * 10 ? Math.round(b / 1024 ** 2) + 'MB' : (b / 1024 ** 2).toFixed(1) + 'MB';
+const useTx = b => { const g = b / 1073741824; return g < .01 ? '0.01 GB未満' : g.toFixed(2) + ' GB' };
 async function usageShow() {
   if (!auth.currentUser || Date.now() - useAt < 60000) return; useAt = Date.now();
   try {
     const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/usage', { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
     const q = await r.json(); if (!q.ok || q.bytes == null) throw 0;
     const pc = q.bytes / q.max * 100, red = pc >= 80;
-    $('useState').textContent = (q.exact ? '' : '約') + useTx(q.bytes) + '（' + (pc < 1 ? '1%未満' : Math.round(pc) + '%') + '）';
+    $('useState').textContent = useTx(q.bytes) + ' / 1 GB';
     $('useState').style.color = red ? 'var(--warn, #c0392b)' : ''; $('useBar').style.width = Math.min(100, pc) + '%'; $('useBar').style.background = red ? '#c0392b' : '';
-    $('useNote').textContent = '無料で使えるのは1ギガ（1024MB）まで。' + (q.exact ? 'Googleの記録から出しています' : '家電・家具メモの写真を足した、だいたいの量です');
+    $('useNote').textContent = '無料枠の' + (pc < 1 ? '1%未満' : Math.round(pc) + '%') + 'を使用' + (q.exact ? '' : '（概算）');
   } catch (e) { useAt = 0; $('useState').textContent = '（読み取れませんでした）' }
 }
 $('setT').onclick = () => openSet($('setP').hidden);
@@ -2840,7 +2840,7 @@ $('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[da
 /* ===== 家電・家具メモ（β版） =====
    spaces/kubosuke/kaden/{id}：{ name, room, maker, model, year, size, buy:'2024-12-14', shop, price, war:'2029-12-13'（保証の終わり）, man:説明書のURL（1つ目。前の版のため）, mans:[{n:名前,u:URL}]（説明書は5つまで）,
      own:'both'|'y'|'u'（だれのもの）, parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか}], memo, thumb:小さい写真, by, at }
-   spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, sz:data の長さ（使っている量を足すため）, at }
+   spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, sz:data の長さ（ストレージ使用量を足すため）, at }
    via:'gemini' は、Geminiが「家族アプリ」カレンダーに入れて、くぼすけ本体（kdFromCal）が登録したもの
    お手入れのお知らせは、リマインド（reminders/kd-品物-お手入れ、kd:{i,c,next} 付き）として登録し、くぼすけ本体が時間に送る */
 const kdCol = collection(db, SPACE + '/kaden'), kdPhCol = collection(db, SPACE + '/kadenPhotos');
