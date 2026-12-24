@@ -447,6 +447,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 .kd-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-decoration:none;text-align:left;padding:0}
 .kd-fact{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.kd-fact span{flex:none;width:5.6em;color:var(--sub)}.kd-fact b{flex:1;min-width:0;overflow-wrap:anywhere}
 label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0;border:0;background:none;padding:7px 8px;min-height:0;color:#c0392b;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kd-ask{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:20px;background:rgba(20,14,10,.5)}.kd-ask>div{width:min(360px,100%);padding:20px 16px 16px;border-radius:18px;background:var(--sf);color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.3)}.kd-ask b{display:block;margin:0 0 16px;font-size:17px;line-height:1.5;text-wrap:balance;word-break:auto-phrase}.kd-ask p{margin:-8px 0 16px;font-size:13px;line-height:1.6;color:var(--sub);word-break:auto-phrase}
 .kd-memo{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .kd-src{display:flex;justify-content:center}
 .kd-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -742,7 +743,7 @@ label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0
     <h4>手で登録する</h4>
     <p style="margin:0">画面の下の「<b>登録する</b>」から入れます。<b>名前だけでも登録できます</b>。「型番が分かるもの」や「レシート・保証書」を撮ると、読み取れたことが下の欄に入り、色が付きます。まちがいがないか、写真と見比べてください。前に撮った写真は「アルバムから」で選べます。</p>
     <h4>レシート・保証書</h4>
-    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から「<b>レシート・保証書</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>まちがえて撮ったら、品物の画面の「<b>レシート・保証書の写真</b>」→「<b>この写真を消す</b>」を押します。そのとき入った買った日・店・値段・保証も一緒に消えます（あとから手で直したものは残ります）</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
+    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から「<b>レシート・保証書</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>まちがえて撮ったら、品物の画面の「<b>レシート・保証書の写真</b>」→「<b>この写真を消す</b>」を押します。「本当に消していいですか？」に「<b>消す</b>」と答えると、そのとき入った買った日・店・値段・保証も一緒に消えます（あとから手で直したものは残ります）</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
     <h4>お手入れのお知らせ</h4>
     <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
     <h4>消耗品・説明書</h4>
@@ -3258,9 +3259,9 @@ function kdForm(k, opt = {}) {
     $('kMsg').innerHTML = n ? `<b>${n}か所に入れました。</b>色の付いた欄を、写真と見比べて確かめてください（0とO、1とIなどを読み間違えることがあります）。` : v ? '読み取れましたが、もう入っている欄は変えていません。' : '<b>読み取れませんでした。</b>写真は入れてあります。明るい所で大きく写して撮り直すか、下の欄に手で入れてください。';
     drawShots();
   };
-  F.onclick = e => {
+  F.onclick = async e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.clr) { const i = b.parentNode.querySelector('input'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); return }
+    if (d.clr) { const i = b.parentNode.querySelector('input'); if (!await kdAsk('「' + b.parentNode.firstChild.textContent.trim() + '」を、本当に消していいですか？', '', '消す') || !alive()) return; i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); return }
     if (d.shot) { shot = d.shot; const i = $('kFile'); if (st.src === 'cam') i.setAttribute('capture', 'environment'); else i.removeAttribute('capture'); i.click() }
     else if (b.parentNode.id === 'kSrc') { st.src = d.v; ls.set('kdSrc', d.v); drawShots() }
     else if (d.room != null) { st.room = st.room === d.room ? '' : d.room; $('kfRoomNew').hidden = true; $('kfRoomNew').value = ''; drawRoom() }
@@ -3279,6 +3280,7 @@ function kdForm(k, opt = {}) {
   if (opt.gem) applyGem(opt.gem); else if (dr) $('kMsg').textContent = '書きかけの続きです。';
   if (!isNew) $('kDel').onclick = async () => {
     await kdLoadPh(k.id); const cur = kdGet(k.id), ph = kdPh[k.id]; if (!cur || !ph) { toast('電波のある所で、もう一度押してください'); return }
+    if (!await kdAsk('「' + cur.name + '」を、本当に削除していいですか？', '写真とお手入れのお知らせも消えます。', '削除する')) return;
     const undo = kdSnap(cur), b = writeBatch(db);
     b.delete(doc(kdCol, k.id)); ph.forEach(p => b.delete(doc(kdPhCol, p.id))); (cur.cares || []).forEach(c => b.delete(doc(remCol, 'kd-' + k.id + '-' + c.id)));
     b.commit().catch(fail); delete kdPh[k.id]; close(); toast('「' + cur.name + '」を削除しました', () => undo(ph));
@@ -3311,11 +3313,22 @@ function kdForm(k, opt = {}) {
     if (view === 'kdItem') { renderKdItem(); if (!kdPh[k.id]) kdLoadPh(k.id) }
   };
 }
+// 消す前に、もう一度聞く（下から出る画面の上に重ねる）。戻るボタンは「やめる」と同じ
+function kdAsk(title, sub, yes) {
+  return new Promise(ok => {
+    const w = document.createElement('div'); w.className = 'kd-ask';
+    w.innerHTML = `<div role="alertdialog" aria-modal="true" aria-labelledby="kdAskT"><b id="kdAskT">${esc(title)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}<div class="acts"><button class="btn" data-a="0">やめる</button><button class="btn warn" data-a="1">${esc(yes)}</button></div></div>`;
+    const end = v => { removeEventListener('popstate', no); removeEventListener('keydown', key, true); w.remove(); ok(v) }, no = () => end(false), key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); no() } };
+    w.onclick = e => { const b = e.target.closest('[data-a]'); if (b) end(b.dataset.a === '1'); else if (e.target === w) no() };
+    addEventListener('popstate', no); addEventListener('keydown', key, true); document.body.appendChild(w); w.querySelector('[data-a="0"]').focus();
+  });
+}
 function kdPhSheet(k, p) {
   const link = kdRcGone(kdGet(k.id) || k, p, (kdPh[k.id] || []).filter(x => x.id !== p.id));
   sh.innerHTML = `<h3>${KD_TYPES[p.type] || ''}の写真</h3><img class="kd-full" src="${/^data:image\/jpeg;base64,/.test(p.data) ? esc(p.data) : ''}" alt="${KD_TYPES[p.type] || ''}の写真">${link.length ? `<p class="note">この写真を消すと、一緒に入った${link.map(f => f[1]).join('・')}も消えます。</p>` : ''}<div class="acts"><button class="btn warn" id="kpDel">この写真を消す</button>${p.type === 'body' ? '<button class="btn" id="kpRe">撮り直す</button>' : ''}<button class="btn" id="kpX">閉じる</button></div>`;
   openSheet(); $('kpX').onclick = close; if ($('kpRe')) $('kpRe').onclick = () => kdSnapShot('body');
-  $('kpDel').onclick = () => {
+  $('kpDel').onclick = async () => {
+    if (!await kdAsk('この写真を、本当に消していいですか？', link.length ? '一緒に入った' + link.map(f => f[1]).join('・') + 'も消えます。' : '', '消す')) return;
     const before = kdPh[k.id], b = writeBatch(db), last = p.type === 'body' && !before.some(x => x.type === 'body' && x.id !== p.id), th = k.thumb || '';
     const cur = kdGet(k.id) || k, gone = kdRcGone(cur, p, before.filter(x => x.id !== p.id)), was = Object.fromEntries(gone.map(([f]) => [f, cur[f]]));
     b.delete(doc(kdPhCol, p.id)); if (last) b.update(doc(kdCol, k.id), { thumb: '' }); if (gone.length) b.update(doc(kdCol, k.id), Object.fromEntries(gone.map(([f]) => [f, f === 'price' ? 0 : '']))); b.commit().catch(fail);
