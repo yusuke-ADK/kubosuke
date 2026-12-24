@@ -436,7 +436,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 .kd-ic svg{width:28px;height:28px}.kd-ic img,.kd-big img{width:100%;height:100%;object-fit:cover}
 .kd-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}.kd-top h2{margin:0;font-size:24px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}.kd-big{width:104px;height:104px;border-radius:18px}.kd-big svg{width:56px;height:56px}
 .kd-part{padding:10px 0;border-top:1px solid var(--line)}.kd-part b,.kd-part small{display:block}.kd-part small{font-size:13px;color:var(--sub)}
-.kd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kd-btns>*{flex:1 1 130px;display:grid;place-items:center;text-align:center;text-decoration:none}.kd-btns>a{color:var(--ink)}
+.kd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kd-btns>*{flex:1 1 130px;min-width:max-content;display:grid;place-items:center;text-align:center;text-decoration:none;padding-left:8px;padding-right:8px;white-space:nowrap}.kd-btns>a{color:var(--ink)}
 #kdBody .kd-care{gap:10px;padding:10px 0}#kdBody .kd-care>button{flex:none}
 .kd-mini{flex:none;display:inline-grid;place-items:center;min-height:40px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}.kd-mini:disabled{opacity:.6}
 .kd-url{color:#1a5fb4;color:light-dark(#1a5fb4,#8ab8ff);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
@@ -2934,12 +2934,12 @@ function renderKdItem() {
   const facts = [['メーカー', k.maker], ['型番', k.model], ['何年製', k.year && k.year + '年製'], ['サイズ', k.size], ['買った日', kdJ(k.buy)], ['買った店', k.shop], ['値段', k.price ? Number(k.price).toLocaleString('ja-JP') + '円' : ''], ['保証', war]].filter(f => f[1]);
   kdTitle(k.name);
   box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="${k.thumb ? '本体の写真' : '本体の写真を撮る'}">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room || '置き場所はまだ'].filter(Boolean).join('・'))}</p></div></div>
-  <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
-  <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
-    return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? '買い出しメモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
+  <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
   <div class="card kd-sec"><h3>説明書・書類</h3>${(mans.length ? mans.map((m, i) => [m.u, (mans.length > 1 ? kdManName(m, i) : '説明書') + 'をひらく']) : [['https://www.google.com/search?q=' + q, '説明書をネットで探す']]).map(l => `<a class="kd-link" target="_blank" rel="noopener noreferrer" href="${esc(l[0])}"><b>${esc(l[1])}</b><i class="ntc-go" aria-hidden="true">›</i></a>`).join('')}
   ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}</div>
-  <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
+  <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
+  <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
+    return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? 'メモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
   ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${esc(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
 }
 // 上の見出しに品物の名前を出す。必ず1行：長いときは少し小さくし、それでも入らなければ、押すと横に流れる
