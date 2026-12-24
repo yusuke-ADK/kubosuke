@@ -736,7 +736,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
   <details><summary>家電・家具メモ（β版）</summary><div class="bd">
     <p style="margin:0">家電や家具のほか、イヤホン・スマホ・カメラのような<b>持ち歩くもの</b>の、型番・買った日・保証・説明書・消耗品・お手入れの時期を、1品ずつまとめておく場所です。登録したものは2人とも見られて、2人とも直せます。<b>β版（お試し中）</b>なので、保証書やレシートの紙は捨てずに取っておいてください。</p>
     <h4>写真で登録する（Geminiが調べて入れます）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの家電・家具メモの右の「<b>写真登録</b>」（または画面の下の「<b>写真で登録</b>」）を押すと、Geminiが開きます</li><li>Geminiの「<b>＋</b>」→「<b>カメラ</b>」で、<b>型番が書いてある所</b>を撮ります。本体のラベル・説明書・箱など、どれでもOKです</li><li>「<b>家電登録</b>」と送ります（コピーしてあるので、貼り付けるだけです）</li><li>まとめが出ます。直したい所があれば、そのまま話して直してもらいます</li><li>よければ「<b>OK</b>」と送ります。予定を作る確認が出たら、カレンダーが「<b>家族アプリ</b>」なのを見て進めます。1〜2分でくぼすけに入り、通知が届きます</li><li>くぼすけでその品物を開いて、<b>左上の絵</b>を押して本体の写真を撮ります。置き場所と、だれのものかは「<b>直す・写真を足す</b>」で選びます</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの家電・家具メモの右の「<b>写真登録</b>」（または画面の下の「<b>写真で登録</b>」）を押します。やり方の説明が出るので、「<b>Geminiを開く</b>」を押します</li><li>Geminiの「<b>＋</b>」→「<b>カメラ</b>」で、<b>型番が書いてある所</b>を撮ります。本体のラベル・説明書・箱など、どれでもOKです</li><li>「<b>家電登録</b>」と送ります（コピーしてあるので、貼り付けるだけです）</li><li>まとめが出ます。直したい所があれば、そのまま話して直してもらいます</li><li>よければ「<b>OK</b>」と送ります。予定を作る確認が出たら、カレンダーが「<b>家族アプリ</b>」なのを見て進めます。1〜2分でくぼすけに入り、通知が届きます</li><li>くぼすけでその品物を開いて、<b>左上の絵</b>を押して本体の写真を撮ります。置き場所と、だれのものかは「<b>直す・写真を足す</b>」で選びます</li></ol>
     <ul><li>はじめての人は、先に下の「<b>Geminiの「家電登録」の設定</b>」を1回だけしてください</li><li>同じ型番がもう入っているときは、空いている所だけに足します。自分で入れたものは変わりません</li><li>Geminiはまちがえることがあります。お手入れの周期と消耗品の型番は、説明書で確かめてください</li></ul>
     <h4>手で登録する</h4>
     <p style="margin:0">画面の下の「<b>登録する</b>」から入れます。<b>名前だけでも登録できます</b>。「型番が分かるもの」や「レシート・保証書」を撮ると、読み取れたことが下の欄に入り、色が付きます。まちがいがないか、写真と見比べてください。前に撮った写真は「アルバムから」で選べます。</p>
@@ -3090,13 +3090,11 @@ function kdGemOpen() {
   document.body.appendChild(a); a.click(); a.remove(); renderKaden();
 }
 function kdGemGo() {
-  if (ls.get('kdGemOk', '') === '1') { kdGemOpen(); return }
   sh.innerHTML = `<h3>写真で登録</h3><ol class="kd-steps"><li>Geminiが開いたら、「<b>＋</b>」→「<b>カメラ</b>」で撮ります。<br><small class="note">型番が書いてあれば、本体のラベル・説明書・箱など、どれでもOK</small></li><li>「<b>家電登録</b>」と入れて送ります。<br><small class="note">コピーしてあるので、貼り付けるだけです</small></li><li>まとめを見て、よければ「<b>OK</b>」と送ります。1〜2分でここに入ります</li></ol>
   <p class="note">はじめての人は、先に<b>Geminiの設定</b>を1回だけしてください。</p><button class="btn" id="kgS">Geminiの設定を見る</button>
-  <label class="tg">次から、この説明を出さない<input type="checkbox" id="kgN" checked></label>
   <div class="acts"><button class="btn" id="kgX">閉じる</button><button class="btn pri" id="kgG">Geminiを開く</button></div>`;
   openSheet(); sh.scrollTop = 0; $('kgX').onclick = close;
-  $('kgG').onclick = () => { if ($('kgN').checked) ls.set('kdGemOk', '1'); close(); kdGemOpen() };
+  $('kgG').onclick = () => { close(); kdGemOpen() };
   $('kgS').onclick = () => { close(); setTimeout(() => { setView('help'); const d = $('kdGemSet'); d.open = true; d.scrollIntoView({ block: 'start' }) }, 350) };
 }
 
