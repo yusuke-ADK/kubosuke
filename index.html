@@ -447,7 +447,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 .kd-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-decoration:none;text-align:left;padding:0}
 .kd-fact{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.kd-fact span{flex:none;width:5.6em;color:var(--sub)}.kd-fact b{flex:1;min-width:0;overflow-wrap:anywhere}
 label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0;border:0;background:none;padding:7px 8px;min-height:0;color:#c0392b;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.kd-ask{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:20px;background:rgba(20,14,10,.5)}.kd-ask>div{width:min(360px,100%);padding:20px 16px 16px;border-radius:18px;background:var(--sf);color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.3)}.kd-ask b{display:block;margin:0 0 16px;font-size:17px;line-height:1.5;text-wrap:balance;word-break:auto-phrase}.kd-ask p{margin:-8px 0 16px;font-size:13px;line-height:1.6;color:var(--sub);word-break:auto-phrase}
+.kd-ask{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:20px;background:rgba(20,14,10,.5)}.kd-ask>div{width:min(360px,100%);padding:20px 16px 16px;border-radius:18px;background:var(--sf);color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.3)}.kd-askv{display:grid;gap:10px}.kd-ask b{display:block;margin:0 0 16px;font-size:17px;line-height:1.5;text-wrap:balance;word-break:auto-phrase}.kd-ask p{margin:-8px 0 16px;font-size:13px;line-height:1.6;color:var(--sub);word-break:auto-phrase}
 .kd-memo{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .kd-src{display:flex;justify-content:center}
 .kd-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -749,7 +749,7 @@ label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0
     <h4>消耗品・説明書</h4>
     <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li><li>メモの中のURL（調べたページなど）は、<b>青い文字</b>を押すと開きます</li></ul>
     <h4>直す・消す</h4>
-    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。日付は、右上の「<b>消す</b>」で空に戻せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li><li>上の見出しの名前が長くて切れているときは、押すと横に流れます</li></ul>
+    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。日付は、右上の「<b>消す</b>」で空に戻せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li><li>保存を忘れて閉じようとすると、「保存しますか？」と聞きます。続きを書くときは「<b>入力に戻る</b>」を押します</li><li>上の見出しの名前が長くて切れているときは、押すと横に流れます</li></ul>
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
@@ -1096,16 +1096,26 @@ onAuthStateChanged(auth, async user => {
 /* ===== Androidの戻るボタン：開いているシート → 閉じる／機能の画面 → メニューへ ===== */
 let onView = 'menu', sheetPushed = false, ignorePop = false;
 history.replaceState({ k: 'base' }, '');
+// 保存していない変更があるシート（{ el, dirty(), ask() }）。el が画面から消えていれば、無いのと同じ
+let sheetGuard = null, sheetD = 0;
+const sheetDirty = () => !!sheetGuard && sheetGuard.el.isConnected && sheetGuard.dirty();
+const histPush = k => history.pushState({ k, d: ((history.state && history.state.d) || 0) + 1 }, '');
+// 戻るボタンで1つ戻ってしまった履歴を、シートを開いていたときの深さまで積み直す（続けて押すと、ブラウザが2つ以上戻ることがある）
+const sheetKeep = () => { while (((history.state && history.state.d) || 0) < sheetD - 1) histPush('view'); histPush('sheet') };
 window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; return }
-  if (sheetPushed) { sheetPushed = false; hideSheet(); return }
+  if (sheetPushed) {
+    if (document.querySelector('.kd-ask')) { sheetKeep(); return }       // 確認の小さな画面だけを閉じる（kdAsk の側で閉じる）
+    if (sheetDirty()) { sheetKeep(); sheetGuard.ask(); return }
+    sheetPushed = false; hideSheet(); return
+  }
   if (onView === 'kdItem') { setView(kdFrom, true); scrollTo(0, kdTop); return }   // 家電・家具メモのくわしい画面 → 開く前の画面へ
   if (onView !== 'menu') setView('menu', true);
 });
 function setView(v, fromPop) {
   if (!VIEWS[v]) v = 'menu';
   if (!fromPop) {
-    if ((v !== 'menu' && onView === 'menu') || (v === 'kdItem' && onView !== 'kdItem')) history.pushState({ k: 'view' }, '');
+    if ((v !== 'menu' && onView === 'menu') || (v === 'kdItem' && onView !== 'kdItem')) histPush('view');
     else if (v === 'menu' && onView !== 'menu' && history.state && history.state.k === 'view') { ignorePop = true; history.back() }
   }
   document.body.dataset.dir = v === 'menu' ? 'back' : 'fwd'; onView = v; view = v; document.body.dataset.view = v;
@@ -1252,8 +1262,8 @@ const ov = $('ov'), sh = $('sh');
 let shT = 0;
 const hideSheet = () => { sh.onclick = sh.onpointerdown = null; if (ov.hidden) { sh.innerHTML = ''; return } ov.classList.add('kb-out'); clearTimeout(shT); shT = setTimeout(() => { ov.hidden = true; ov.classList.remove('kb-out'); sh.innerHTML = '' }, 200) };
 const close = () => { hideSheet(); if (sheetPushed) { sheetPushed = false; ignorePop = true; history.back() } };
-const openSheet = () => { clearTimeout(shT); ov.classList.remove('kb-out'); ov.hidden = false; if (!sheetPushed) { history.pushState({ k: 'sheet' }, ''); sheetPushed = true } };
-ov.addEventListener('click', e => { if (e.target === ov) close() });
+const openSheet = () => { clearTimeout(shT); ov.classList.remove('kb-out'); ov.hidden = false; if (!sheetPushed) { histPush('sheet'); sheetD = history.state.d; sheetPushed = true } };
+ov.addEventListener('click', e => { if (e.target === ov) sheetDirty() ? sheetGuard.ask() : close() });
 function openEdit(it) {
   sh.innerHTML = `<h3>編集</h3>
   <label>品名<input id="fN" value="${esc(it.name)}"></label>
@@ -3276,7 +3286,17 @@ function kdForm(k, opt = {}) {
     else if (d.pdel) { st.parts.splice(+d.pdel, 1); drawParts() }
   };
   openSheet(); sh.scrollTop = 0;
-  $('kX').onclick = () => { if (kdDr && kdDr.id === k.id) kdDraftSet(null); close() };
+  // 保存しないで閉じようとしたら聞く（閉じるボタン・画面の外を押す・戻るボタン）。足しただけで空の行は、変更に数えない
+  const drop = () => { if (kdDr && kdDr.id === k.id) kdDraftSet(null); close() };
+  const snap = () => JSON.stringify([FIDS.map(val), st.room, st.own, st.add.length, st.thumb, st.cares.filter(c => (c.t || '').trim()).map(c => [c.id, c.t, String(c.n), c.u, c.last || '', !!c.rem]), st.parts.map(p => [p.n || '', p.m || '', p.u || '']).filter(a => a.join('')), st.mans.map(m => [m.n || '', m.u || '']).filter(a => a.join(''))]);
+  const was = snap(), dirty = () => !!dr || snap() !== was;
+  const ask = async () => {
+    const a = await kdAsk(isNew ? 'まだ登録していません。登録しますか？' : '変更がまだ保存されていません。保存しますか？', '', isNew ? '登録する' : '保存する', isNew ? '登録しないで閉じる' : '保存しないで閉じる');
+    if (!alive() || !a) return;
+    if (a === 'more') drop(); else if (st.busy) toast('写真の読み取りが終わってから、もう一度押してください'); else $('kOk').click();
+  };
+  sheetGuard = { el: F, dirty, ask };
+  $('kX').onclick = () => dirty() ? ask() : drop();
   if (opt.gem) applyGem(opt.gem); else if (dr) $('kMsg').textContent = '書きかけの続きです。';
   if (!isNew) $('kDel').onclick = async () => {
     await kdLoadPh(k.id); const cur = kdGet(k.id), ph = kdPh[k.id]; if (!cur || !ph) { toast('電波のある所で、もう一度押してください'); return }
@@ -3314,12 +3334,13 @@ function kdForm(k, opt = {}) {
   };
 }
 // 消す前に、もう一度聞く（下から出る画面の上に重ねる）。戻るボタンは「やめる」と同じ
-function kdAsk(title, sub, yes) {
+// more を渡すと、「yes」「more」「入力に戻る」を縦に並べる（答えは true / 'more' / false）
+function kdAsk(title, sub, yes, more) {
   return new Promise(ok => {
     const w = document.createElement('div'); w.className = 'kd-ask';
-    w.innerHTML = `<div role="alertdialog" aria-modal="true" aria-labelledby="kdAskT"><b id="kdAskT">${esc(title)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}<div class="acts"><button class="btn" data-a="0">やめる</button><button class="btn warn" data-a="1">${esc(yes)}</button></div></div>`;
+    w.innerHTML = `<div role="alertdialog" aria-modal="true" aria-labelledby="kdAskT"><b id="kdAskT">${esc(title)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}${more ? `<div class="kd-askv"><button class="btn pri" data-a="1">${esc(yes)}</button><button class="btn warn" data-a="more">${esc(more)}</button><button class="btn" data-a="0">入力に戻る</button></div>` : `<div class="acts"><button class="btn" data-a="0">やめる</button><button class="btn warn" data-a="1">${esc(yes)}</button></div>`}</div>`;
     const end = v => { removeEventListener('popstate', no); removeEventListener('keydown', key, true); w.remove(); ok(v) }, no = () => end(false), key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); no() } };
-    w.onclick = e => { const b = e.target.closest('[data-a]'); if (b) end(b.dataset.a === '1'); else if (e.target === w) no() };
+    w.onclick = e => { const b = e.target.closest('[data-a]'); if (b) end(b.dataset.a === 'more' ? 'more' : b.dataset.a === '1'); else if (e.target === w) no() };
     addEventListener('popstate', no); addEventListener('keydown', key, true); document.body.appendChild(w); w.querySelector('[data-a="0"]').focus();
   });
 }
