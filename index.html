@@ -740,11 +740,11 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <h4>手で登録する</h4>
     <p style="margin:0">画面の下の「<b>登録する</b>」から入れます。<b>名前だけでも登録できます</b>。「型番が分かるもの」や「レシート・保証書」を撮ると、読み取れたことが下の欄に入り、色が付きます。まちがいがないか、写真と見比べてください。前に撮った写真は「アルバムから」で選べます。</p>
     <h4>レシート・保証書</h4>
-    <ul><li>品物の画面の「<b>＋ レシート・保証書を撮る</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
+    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から「<b>レシート・保証書</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
     <h4>お手入れのお知らせ</h4>
     <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
     <h4>消耗品・説明書</h4>
-    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>取扱説明書をひらく</b>」を押すと開きます。メモにある調べたページは、<b>青い文字</b>を押すと開きます。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li></ul>
+    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li></ul>
     <h4>直す・消す</h4>
     <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li></ul>
   </div></details>
@@ -2931,14 +2931,14 @@ function renderKdItem() {
   const q = encodeURIComponent([k.maker, k.model || k.name, '取扱説明書'].filter(Boolean).join(' '));
   const war = k.war ? kdJ(k.war) + 'まで' + (k.war < ymd(Date.now()) ? '（終わりました）' : '（' + kdLeftTx(k.war) + '）') : '';
   const facts = [['メーカー', k.maker], ['型番', k.model], ['何年製', k.year && k.year + '年製'], ['サイズ', k.size], ['買った日', kdJ(k.buy)], ['買った店', k.shop], ['値段', k.price ? Number(k.price).toLocaleString('ja-JP') + '円' : ''], ['保証', war]].filter(f => f[1]);
-  box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="${k.thumb ? '本体の写真' : '本体の写真を撮る'}">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room].filter(Boolean).join('・'))}</p></div></div>
+  box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="${k.thumb ? '本体の写真' : '本体の写真を撮る'}">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room || '置き場所はまだ'].filter(Boolean).join('・'))}</p></div></div>
   <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
   <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
     return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? '買い出しメモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
-  <div class="card kd-sec"><h3>説明書・書類</h3>${(mans.length ? mans.map((m, i) => [m.u, kdManName(m, i) + 'をひらく']) : [['https://www.google.com/search?q=' + q, '説明書をネットで探す']]).map(l => `<a class="kd-link" target="_blank" rel="noopener noreferrer" href="${esc(l[0])}"><b>${esc(l[1])}</b><i class="ntc-go" aria-hidden="true">›</i></a>`).join('')}
-  ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}<button class="kd-link" data-kd-rc="1"><b>＋ レシート・保証書を撮る</b><i class="ntc-go" aria-hidden="true">›</i></button></div>
+  <div class="card kd-sec"><h3>説明書・書類</h3>${(mans.length ? mans.map((m, i) => [m.u, (mans.length > 1 ? kdManName(m, i) : '説明書') + 'をひらく']) : [['https://www.google.com/search?q=' + q, '説明書をネットで探す']]).map(l => `<a class="kd-link" target="_blank" rel="noopener noreferrer" href="${esc(l[0])}"><b>${esc(l[1])}</b><i class="ntc-go" aria-hidden="true">›</i></a>`).join('')}
+  ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}</div>
   <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
-  ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${kdLinks(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
+  ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${esc(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
 }
 async function kdLoadPh(id) {
   if (kdPh[id]) return;
