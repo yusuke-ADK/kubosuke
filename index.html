@@ -104,7 +104,7 @@ a.tile{text-decoration:none;color:inherit}
 .warnTx{color:#c0392b;font-weight:700;font-size:13px;margin:0}
 .hs{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.hs img{width:44px;height:44px;border-radius:12px}.hs span{flex:1;font-weight:700}
 .sec{margin:26px 0 10px;font-size:15px;font-weight:700;color:var(--sub)}
-/* このスマホの設定（たためる）。着せかえの絵があるテーマでは、閉じているときだけ上へ行くほどそっと薄くなる（開くと濃いまま） */
+/* 設定（たためる）。着せかえの絵があるテーマでは、閉じているときだけ上へ行くほどそっと薄くなる（開くと濃いまま） */
 .setw{margin-top:22px;display:grid;gap:10px;transition:opacity .25s}
 .setT{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;background:color-mix(in srgb,var(--sf) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:15px;font-weight:700;color:var(--sub);text-align:left}
 .setT svg{width:20px;height:20px;flex:none;color:var(--ac)}
@@ -424,21 +424,27 @@ body[data-dir=back] .view>:not(.add){animation-name:kbBack}
 .kd-beta{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:999px;background:#267a7a;color:#fff;font-size:11px;font-weight:800;line-height:1.5;white-space:nowrap}
 small>.kd-beta{margin:0 5px 0 0;font-size:10.5px;padding:0 6px}
 .kd-sec{padding:12px 14px 8px;margin-bottom:12px}.kd-sec h3{margin:0 0 4px;font-size:16px;font-weight:900}.kd-sec>p{padding:4px 0 6px}
-.kd-care{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.kd-care{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 .kd-tx{flex:1;min-width:0;display:grid;gap:1px;text-align:left}.kd-tx b{font-size:16px;line-height:1.35;overflow-wrap:anywhere}.kd-tx small{font-size:13px;color:var(--sub)}
-.kd-tx small.kd-nx{font-weight:700;color:var(--ac2)}.kd-tx small.kd-nx.late{color:#c0392b}
-button.kd-done{flex:none;background:#3b7d45;border-color:#3b7d45;color:#fff}
+.kd-nx{font-weight:700;color:var(--ac2)}.kd-nx.late{color:#c0392b}
+button.kd-done{background:#3b7d45;border-color:#3b7d45;color:#fff}
 .kd-find{display:block;width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:46px}
 .kd-wrap{flex-wrap:wrap;overflow:visible;padding-bottom:2px}#kdRooms{padding:10px 0}
 button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);min-height:42px}button.kd-room[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .kd-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:9px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit}.kd-row:first-child{border-top:0}
 .kd-ic,.kd-big{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--ac2);display:grid;place-items:center;overflow:hidden;border:0;padding:0}
 .kd-ic svg{width:28px;height:28px}.kd-ic img,.kd-big img{width:100%;height:100%;object-fit:cover}
-.kd-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}.kd-top h2{margin:0;font-size:24px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}.kd-big{width:104px;height:104px;border-radius:18px}.kd-big svg{width:56px;height:56px}
-.kd-part{padding:10px 0;border-top:1px solid var(--line)}.kd-part b,.kd-part small{display:block}.kd-part small{font-size:13px;color:var(--sub)}
-.kd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kd-btns>*{flex:1 1 130px;display:grid;place-items:center;text-align:center;text-decoration:none}.kd-btns>a{color:var(--ink)}
+.kd-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}.kd-top b{display:block;overflow-wrap:anywhere}.kd-big{width:80px;height:80px;border-radius:16px}.kd-big svg{width:44px;height:44px}
+.kd-mini{flex:none;display:inline-grid;place-items:center;min-height:40px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}.kd-mini:disabled{opacity:.6}
+.kd-url{color:#1a5fb4;color:light-dark(#1a5fb4,#8ab8ff);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.kd-mans a{display:flex;align-items:center;min-height:42px}
+.kd-docs{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 4px}.kd-doc{flex:none;width:64px;height:80px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.kd-doc img{display:block;width:100%;height:100%;object-fit:cover}
+.kd-addp{flex:1 1 150px;min-height:48px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 10px}
+.kd-ttl{display:block;width:100%;overflow:hidden;border:0;background:none;padding:6px 0;color:inherit;font:inherit;text-align:left;white-space:nowrap}.kd-ttl>span{display:inline-block}.kd-ttl.kd-long{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+.kd-rc{display:grid;gap:12px}.kd-rcim{display:block;max-width:100%;max-height:30vh;margin:0 auto;border-radius:10px}
+.kd-steps{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:15px}
+.set-bar{display:block;height:10px;margin:7px 0 2px;border-radius:99px;background:var(--soft);overflow:hidden}.set-bar>i{display:block;height:100%;width:0;min-width:4px;border-radius:99px;background:var(--ac);transition:width .4s}
 .kd-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-decoration:none;text-align:left;padding:0}
-.kd-fact{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.kd-fact span{flex:none;width:5.6em;color:var(--sub)}.kd-fact b{flex:1;min-width:0;overflow-wrap:anywhere}
+.kd-fact{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.kd-fact span{flex:none;width:5.6em;color:var(--sub)}.kd-fact b{flex:1;min-width:0;overflow-wrap:anywhere}
 .kd-memo{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .kd-src{display:flex;justify-content:center}
 .kd-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -449,7 +455,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 .kd-ed{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}.kd-l{display:flex;gap:8px}.kd-l input,.kd-l select{flex:1;min-width:0}.kd-ed input:not([type=checkbox]){width:100%}
 .kd-l>button{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--sub)}
 .kd-full{width:100%;border-radius:12px}
-.kd-gem{border:1.5px solid color-mix(in srgb,#267a7a 45%,var(--line));border-radius:16px;padding:12px;display:grid;gap:8px}.kd-gem>b{font-size:15px}.kd-gem>p{margin:0}
+.kd-gem{border:1.5px solid color-mix(in srgb,#267a7a 45%,var(--line));border-radius:16px;padding:12px;display:grid;gap:8px}.kd-gem>summary{font-size:15px;cursor:pointer}.kd-gem:not([open]){padding:10px 12px}.kd-gem>p{margin:0}
 .kd-gem textarea,.kd-ptx{width:100%}
 #kMsg>a{display:inline-block;margin:6px 6px 0 0;padding:6px 14px;border:1.5px solid var(--ac);border-radius:999px;color:var(--ac2);font-size:14px;font-weight:700;text-decoration:none}
 .kd-draft{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px;margin-bottom:12px}.kd-draft>b{flex:1 1 100%;font-size:15px}.kd-draft>button{flex:1}
@@ -516,9 +522,9 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <button class="lk" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2zM22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/></svg><span>使い方<wbr>ガイド</span></button>
     <button class="lk" id="homeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>ホーム画面に<wbr>置く</span></button>
   </div>
-  <p class="warnTx" id="pushLost" hidden style="margin:16px 2px -8px">⚠ このスマホのリマインドの通知が、いつの間にかオフになっています。下の「このスマホの設定」の「リマインドの通知」の「オンにする」を押してください。押しても戻らないときは、使い方ガイドの「困ったとき」の「通知がいつの間にかオフになる」を見てください。</p>
+  <p class="warnTx" id="pushLost" hidden style="margin:16px 2px -8px">⚠ このスマホのリマインドの通知が、いつの間にかオフになっています。下の「設定」の「リマインドの通知」の「オンにする」を押してください。押しても戻らないときは、使い方ガイドの「困ったとき」の「通知がいつの間にかオフになる」を見てください。</p>
   <div class="setw" id="setW">
-  <button class="setT" id="setT" aria-expanded="false" aria-controls="setP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>このスマホの設定</span><small id="setSum"></small><i class="chev" aria-hidden="true"></i></button>
+  <button class="setT" id="setT" aria-expanded="false" aria-controls="setP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>設定</span><small id="setSum"></small><i class="chev" aria-hidden="true"></i></button>
   <div class="set-pn" id="setP" hidden>
     <p class="set-h">見た目</p>
     <div class="set-grp">
@@ -532,6 +538,10 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <p class="set-h">声・体重計とつなぐ</p>
     <div class="set-grp">
       <button class="set-row" id="gateBtn"><i class="set-ic">🔑</i><span class="set-tx">設定用アドレス<small>Siri・Echo・体重計・点検ページに貼ります</small></span><i class="set-go" aria-hidden="true"></i></button>
+    </div>
+    <p class="set-h">情報</p>
+    <div class="set-grp">
+      <div class="set-row"><i class="set-ic">📦</i><span class="set-tx">使っている量 <b id="useState">…</b><span class="set-bar" role="img" aria-label="使っている量のメーター"><i id="useBar"></i></span><small id="useNote">無料で使えるのは1ギガまで</small></span></div>
     </div>
     <p class="set-h">アカウント</p>
     <div class="set-grp">
@@ -580,10 +590,11 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
   <div id="kdSoon"></div>
   <div id="kdTool" hidden><input class="kd-find" id="kdQ" type="search" placeholder="名前や型番でさがす" aria-label="名前や型番でさがす" autocomplete="off" enterkeyhint="search"><div class="chips" id="kdRooms"></div></div>
   <div id="kdList"></div>
-  <div class="add"><div class="kd-two"><button class="btn pri" id="kdNew">写真で登録する</button><button class="btn" id="kdPaste">Geminiの答えを貼る</button></div></div>
+  <div class="add"><div class="kd-two"><button class="btn pri" id="kdCam">📷 写真で登録</button><button class="btn" id="kdNew">登録する</button></div></div>
 </section>
 
 <section class="view" id="vKdItem" hidden>
+  <input type="file" accept="image/*" capture="environment" id="kdShot" hidden>
   <div id="kdBody"></div>
   <div class="add"><button class="btn" id="kdEdit" style="width:100%">直す・写真を足す</button></div>
 </section>
@@ -656,7 +667,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
       <li>どちらかが追加・変更すると、<b>相手のスマホにもすぐ</b>出ます。電波がない所で入れたものも、つながったら自動で送られます</li>
       <li>メニューの5つ（買い出しメモ・リマインド・立替メモ・ヘルストレーニング・家電・家具メモ）は、<b>長押しして浮いたら指をすべらせる</b>と並べ替えられます（自分のスマホだけ）</li>
       <li>メニューの「<b>🔔 通知一覧</b>」で、これまでに届いたお知らせ（リマインド・ヘルストレーニング・家電のお手入れなど）を、新しい順に見返せます。赤い数字は、まだ見ていない数です。上の「<b>2人ぶん</b>」を押すと、相手あてのお知らせも見られます。「›」が付いたものを押すと、その画面が開きます</li>
-      <li>テーマや通知のオン・オフ、今月のLINEのお知らせの数は、メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押すと出てきます</li>
+      <li>テーマや通知のオン・オフ、今月のLINEのお知らせの数、<b>使っている量</b>（無料で使える1ギガのうち、どれくらいか）は、メニューのいちばん下の「<b>⚙ 設定</b>」を押すと出てきます</li>
     </ul>
     <div class="tip">画面が古いままのときや、新しい機能が出てこないときは、アプリを一度閉じて開き直してください（2回目で切り替わることもあります）。</div>
   </div></details>
@@ -687,9 +698,9 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <h4>あとから直す・消す</h4>
     <ul><li>一覧のリマインドを<b>タップ</b>すると、登録のときと同じ画面で何でも直せます。「削除」もここです</li><li>「<b>家電・家具メモ</b>」の印が付いたものは、お手入れのお知らせです（7日前から一覧に出ます）。タップするとその品物が開き、✓を押すと「やった！」と同じで次の予定日に進みます</li><li>右の✓で完了。完了したものは、一番下の「完了済み」から元に戻したり、まとめて削除したりできます</li></ul>
     <h4>スマホの通知をオンにする（スマホごとに1回）</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>⚙ このスマホの設定</b>」を押して開きます</li><li>「お知らせ」の「リマインドの通知」の右の「<b>オンにする</b>」を押します</li><li>「通知を許可しますか？」と出たら「<b>許可</b>」を押します。「オン」と出ればOKです</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>⚙ 設定</b>」を押して開きます</li><li>「お知らせ」の「リマインドの通知」の右の「<b>オンにする</b>」を押します</li><li>「通知を許可しますか？」と出たら「<b>許可</b>」を押します。「オン」と出ればOKです</li></ol>
     <p class="note">iPhoneは、ホーム画面に置いたアイコンから開いたときだけ、通知が使えます。アプリを消して入れ直したときは、もう一度オンにしてください。</p>
-    <div class="tip">LINEで送れるお知らせは、無料の範囲で月200通までです。2人のグループに送ると1回で2通分なので、月100回くらいが目安です。今月の数は「⚙ このスマホの設定」で見られます。使い切ったときは、その月はアプリの通知だけで知らせます（残り20通になったときと、使い切ったときに、スマホに知らせが来ます）。</div>
+    <div class="tip">LINEで送れるお知らせは、無料の範囲で月200通までです。2人のグループに送ると1回で2通分なので、月100回くらいが目安です。今月の数は「⚙ 設定」で見られます。使い切ったときは、その月はアプリの通知だけで知らせます（残り20通になったときと、使い切ったときに、スマホに知らせが来ます）。</div>
   </div></details>
   <details><summary>立替メモ</summary><div class="bd">
     <ul><li>ふたりで立て替えたお金を記録して、精算します。使い方は前からある立替メモと<b>同じ</b>で、記録もそのまま引き継いでいます。くぼすけアプリと同じGoogleログインで、2人だけが見られます</li><li>左上の「<b>‹ メニュー</b>」でメニューに戻ります</li></ul>
@@ -718,24 +729,24 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <h4>からだの記録（体重・体脂肪など）</h4>
     <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が、確認なしでそのまま入ります（下に「✅ 体重計の記録を入れました」と出ます。まちがえたときは、そこの「元に戻す」か、一覧から消す）</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）。うららの画面は、うららのFitDaysと同じ名前・並び（重さ・体脂肪・骨格筋・体の水分・BMR・水の重量・理想体重など）で出ます</li><li>数字の表の項目を<b>長押し</b>すると、その数字が何なのかと、<b>目安</b>（やせ・標準・高めなどの横のグラフと、いまの自分の位置。黒いわくが「いい感じ」の範囲）が出ます。自分に合わせるため、はじめに画面のいちばん下の「⚙ 設定」→「<b>目安のための登録</b>」で性別・生まれた年・身長を入れておきます（一般的な目安で、病院の診断ではありません）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
-    <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「⚙ 設定」の「<b>自分あてのお知らせ</b>」で、右のスイッチを押してオフにします（色が消えたらオフ）</li><li>届くのは「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
+    <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「⚙ 設定」の「<b>自分あてのお知らせ</b>」で、右のスイッチを押してオフにします（色が消えたらオフ）</li><li>届くのは「⚙ 設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」か、「⚙ 設定」の「<b>自分の目標</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
   </div></details>
   <details><summary>家電・家具メモ（β版）</summary><div class="bd">
     <p style="margin:0">家電や家具のほか、イヤホン・スマホ・カメラのような<b>持ち歩くもの</b>の、型番・買った日・保証・説明書・消耗品・お手入れの時期を、1品ずつまとめておく場所です。登録したものは2人とも見られて、2人とも直せます。<b>β版（お試し中）</b>なので、保証書やレシートの紙は捨てずに取っておいてください。</p>
-    <h4>登録する</h4>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの家電・家具メモの右の「<b>写真登録</b>」（または画面の下の「<b>写真で登録する</b>」）を押します</li><li>「<b>型番ラベル</b>」を押して、本体に貼ってあるラベルを大きく撮ります（小さいものは、箱・充電ケース・説明書の型番でもOK）。10秒ほどで、メーカー・型番などが下の欄に入ります</li><li>あれば「<b>レシート・保証書</b>」も撮ると、買った日・店・値段が入ります。「<b>本体</b>」の写真は、一覧の絵になります</li><li><b>色の付いた欄</b>が、写真から読み取ったところです。まちがいがないか、写真と見比べます</li><li>置き場所（イヤホンやスマホなどは「<b>持ち歩き</b>」）と、だれのものかを選んで「<b>登録する</b>」。空いている欄があっても、名前だけで登録できます</li></ol>
-    <p class="note">前に撮った写真を使うときは、いちばん上で「アルバムから」を選びます。写真の読み取りは電波のある所で使えます。名前や住所が写るレシートは、隠して撮ると安心です。</p>
-    <h4>Geminiに調べてもらう</h4>
-    <p style="margin:0">型番が分かれば、サイズ・お手入れの周期・消耗品・説明書のリンクなどを、Geminiにネットで調べてもらって、まとめて入れられます。</p>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>登録の画面で型番を入れて（写真で入れてもOK）、「<b>Geminiで調べる</b>」を押します。質問の文がコピーされます</li><li>「Geminiを開く」から、入力欄に<b>貼り付けて送ります</b></li><li>「これでいいですか？」と、まとめが出ます。直したい所があれば、そのまま話して直してもらいます</li><li>まとめの右上の<b>コピー</b>の印を押して、くぼすけに戻り、「<b>答えを貼る</b>」を押します</li><li>色の付いた欄を確かめて「登録する」を押します。<b>押すまでは保存されません</b></li></ol>
-    <ul><li><b>Android</b>は、まとめを長押しして全部選び、「<b>共有</b>」→「<b>くぼすけアプリ</b>」でも入ります。選んだ文が送られる「共有」です。会話ごと共有するボタンだと、リンクしか届きません</li><li>先に下の「Geminiの「家電しらべ」の設定」をしておくと、Geminiに型番や写真を送るだけで始められます。そのときは、まとめをコピーして、家電・家具メモの下の「<b>Geminiの答えを貼る</b>」を押します</li><li>もう入っている欄は変わりません。同じ型番が登録してあれば、その品物を直す画面が開きます</li><li>Geminiはまちがえることがあります。周期と消耗品の型番は、説明書で確かめてください</li><li>途中でアプリが閉じても、家電・家具メモの上に出る「書きかけの登録があります」から続けられます（1日で消えます）</li></ul>
+    <h4>写真で登録する（Geminiが調べて入れます）</h4>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>メニューの家電・家具メモの右の「<b>写真登録</b>」（または画面の下の「<b>写真で登録</b>」）を押すと、Geminiが開きます</li><li>Geminiの「<b>＋</b>」→「<b>カメラ</b>」で、<b>型番が書いてある所</b>を撮ります。本体のラベル・説明書・箱など、どれでもOKです</li><li>「<b>家電登録</b>」と送ります（コピーしてあるので、貼り付けるだけです）</li><li>まとめが出ます。直したい所があれば、そのまま話して直してもらいます</li><li>よければ「<b>OK</b>」と送ります。予定を作る確認が出たら、カレンダーが「<b>家族アプリ</b>」なのを見て進めます。1〜2分でくぼすけに入り、通知が届きます</li><li>くぼすけでその品物を開いて、<b>左上の絵</b>を押して本体の写真を撮ります。置き場所と、だれのものかは「<b>直す・写真を足す</b>」で選びます</li></ol>
+    <ul><li>はじめての人は、先に下の「<b>Geminiの「家電登録」の設定</b>」を1回だけしてください</li><li>同じ型番がもう入っているときは、空いている所だけに足します。自分で入れたものは変わりません</li><li>Geminiはまちがえることがあります。お手入れの周期と消耗品の型番は、説明書で確かめてください</li></ul>
+    <h4>手で登録する</h4>
+    <p style="margin:0">画面の下の「<b>登録する</b>」から入れます。<b>名前だけでも登録できます</b>。「型番が分かるもの」や「レシート・保証書」を撮ると、読み取れたことが下の欄に入り、色が付きます。まちがいがないか、写真と見比べてください。前に撮った写真は「アルバムから」で選べます。</p>
+    <h4>レシート・保証書</h4>
+    <ul><li>品物の画面の「<b>＋ レシート・保証書を撮る</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
     <h4>お手入れのお知らせ</h4>
     <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
     <h4>消耗品・説明書</h4>
-    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。買うページのリンクを入れていないときは「Amazonで探す」が出ます。買う前に、型番が合うかを確かめてください</li><li>「<b>説明書をネットで探す</b>」を押すと、メーカーと型番で検索します。見つけたページのアドレスを「直す」の「説明書のリンク」に貼ると（Geminiに調べてもらったときは、自動で入ることもあります）、次から「説明書をひらく」で開けます</li></ul>
+    <ul><li>消耗品は、品物の画面の「<b>買い出しへ</b>」を押すと、型番つきで買い出しメモに入ります。「<b>探す</b>」はAmazonで探します（買うページのリンクを入れてあるときは「<b>買う</b>」になります）。買う前に、型番が合うかを確かめてください</li><li>説明書や、メモにある調べたページは、<b>青い文字</b>を押すと開きます。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li></ul>
     <h4>直す・消す</h4>
-    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li></ul>
+    <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li><li>品物の名前が長くて切れているときは、上の名前を押すと横に流れます</li></ul>
   </div></details>
   <details><summary>LINE（くぼすけ通知）</summary><div class="bd">
     <h4>はじめて使うとき</h4>
@@ -765,10 +776,10 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <p class="note">iPhoneでは、置いたアイコンを最初に開いたときだけ、Googleでのログインがいります。</p>
   </div></details>
   <details><summary>テーマ（着せかえ）</summary><div class="bd">
-    <ul><li>「<b>⚙ このスマホの設定</b>」→「<b>テーマ</b>」を押して選びます。立替メモの見た目も一緒に変わります</li><li>テーマはスマホごとに別々です（相手には影響しません）</li><li>「グランパスくんファミリー」「フォトフレンド」「うさぎのおさんぽ」の絵は、2人のスマホにだけ届く特別な絵です。最初の1回はインターネットにつながっている必要があります。絵が出ないときは、つながった所でアプリを開き直してください</li><li>着せかえの絵は、メニューを上にスクロールすると、まるごと見えます</li></ul>
+    <ul><li>「<b>⚙ 設定</b>」→「<b>テーマ</b>」を押して選びます。立替メモの見た目も一緒に変わります</li><li>テーマはスマホごとに別々です（相手には影響しません）</li><li>「グランパスくんファミリー」「フォトフレンド」「うさぎのおさんぽ」の絵は、2人のスマホにだけ届く特別な絵です。最初の1回はインターネットにつながっている必要があります。絵が出ないときは、つながった所でアプリを開き直してください</li><li>着せかえの絵は、メニューを上にスクロールすると、まるごと見えます</li></ul>
   </div></details>
   <details><summary>Siriの設定（iPhone・最初に1回だけ）</summary><div class="bd">
-    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を貼ります（「⚙ このスマホの設定」→「声・体重計とつなぐ」の「<b>設定用アドレス</b>」→「Siri」の「<b>コピー</b>」で手に入ります）。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>「ショートカット」アプリを開いて、下の「<b>＋</b>」を押します（説明を入れる画面が出たら「×」を押します）</li><li>「<b>テキストを音声入力</b>」を追加します（言語は日本語）</li><li>「<b>URLの内容を取得</b>」を追加し、URLの欄に<b>くぼすけの受け口のURL</b>を貼ります（「⚙ 設定」→「声・体重計とつなぐ」の「<b>設定用アドレス</b>」→「Siri」の「<b>コピー</b>」で手に入ります）。「方法」は<b>POST</b>、「本文を要求」は<b>ファイル</b>、「ファイル」は<b>音声入力されたテキスト</b>にします</li><li>「<b>テキストを読み上げる</b>」を追加します（読み上げる内容は「URLの内容」）</li><li>いちばん上に「<b>繰り返す</b>」を追加し、回数を<b>4</b>回にします。「テキストを音声入力」「URLの内容を取得」「テキストを読み上げる」の3つを、「繰り返す」と「繰り返しの終了」の間に入れます</li><li>「テキストを読み上げる」のすぐ下（繰り返しの中）に「<b>if</b>」を追加し、条件を「<b>URLの内容</b>」が「<b>？</b>」を<b>含まない</b>にします。「if」の中に「<b>このショートカットを停止</b>」を入れます（「？」は日本語キーボードの全角）</li><li>ショートカットの名前を「<b>家族アプリ</b>」にします</li><li>初めて動かしたときに「送信することを許可しますか？」と出たら、「<b>常に許可</b>」を押します</li></ol>
     <p class="note">受け口のURLは合言葉入りなので、ほかの人には教えないでください。</p>
   </div></details>
   <details><summary>体重計とつなぐ（最初に1回だけ）</summary><div class="bd">
@@ -796,18 +807,27 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <button class="btn" id="gemCopy" style="width:100%">この文をコピーする</button>
     <p class="note">Geminiが「Gmailの設定がオフになっているため…」と言ったら、Gmailアプリの「設定」→ 自分のアカウント →「データのプライバシー」で、「<b>Google Workspace のスマート機能</b>」だけをオンにします。</p>
   </div></details>
-  <details><summary>Geminiの「家電しらべ」の設定（しなくても使えます・最初に1回だけ）</summary><div class="bd">
-    <p style="margin:0">Geminiに型番や写真を送るだけで、家電・家具メモの形にまとめてもらうための設定です。佑介とうららで、それぞれ1回ずつします。</p>
-    <ol style="margin:4px 0;padding-left:1.2em"><li>下の「<b>この文をコピーする</b>」を押します</li><li>Geminiアプリのメニュー →「<b>カスタマイズ</b>」→「<b>スキル</b>」→「<b>作成</b>」（または「追加」）→「<b>手動で作成</b>」を開きます</li><li>名前に <b>kaden-shirabe</b>、説明に「<b>家電・家具・イヤホンなどの型番や写真を渡されて「家電しらべ」と言われたときに使う</b>」と入れます</li><li>「カスタム指示」に、コピーした文を貼り付けて「作成」を押します</li><li>使うときは「<b>家電しらべ、KI-RX75</b>」のように送ります。型番ラベルの写真を付けて「家電しらべ」でもOKです</li></ol>
-    <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="kdGemRule">あなたは家電・家具・持ち歩く機器（イヤホン・スマホなど）の調べ係です。型番（または型番ラベル・本体の写真）を渡されたら、必ずGoogle検索でメーカー公式の製品ページと取扱説明書を探し、下の「形」にまとめます。
+  <details id="kdGemSet"><summary>Geminiの「家電登録」の設定（最初に1回だけ）</summary><div class="bd">
+    <p style="margin:0">「写真で登録」を使うための設定です。佑介とうららで、それぞれ1回ずつします。前に「家電しらべ」を作った人は、そのスキルを開いて、説明とカスタム指示を新しいものに入れかえてください。</p>
+    <ol style="margin:4px 0;padding-left:1.2em"><li>Googleカレンダーの「<b>家族アプリ</b>」カレンダーが、自分のカレンダーの一覧にあるか確認します</li><li>下の「<b>この文をコピーする</b>」を押します</li><li>Geminiアプリのメニュー →「<b>カスタマイズ</b>」→「<b>スキル</b>」→「<b>作成</b>」（または「追加」）→「<b>手動で作成</b>」を開きます</li><li>名前に <b>kaden-touroku</b>、説明に「<b>家電・家具・イヤホンなどの型番や写真を渡されて「家電登録」と言われたときに使う</b>」と入れます</li><li>「カスタム指示」に、コピーした文を貼り付けて「作成」を押します</li><li>新しいチャットで、型番の写真を付けて「<b>家電登録</b>」と送ります。写真がなければ「<b>家電登録、KI-RX75</b>」のように型番を送ってもOKです</li></ol>
+    <div class="say" style="font-weight:500;font-size:13px;white-space:pre-wrap;user-select:all" id="kdGemRule">あなたは家電・家具・持ち歩く機器（イヤホン・スマホなど）の調べ係です。型番が書いてあるものの写真（本体のラベル・説明書・箱・保証書など）か、型番を渡されたら、次の順に進めます。
+【進め方】
+1. 写真から型番を読む。必ずGoogle検索で、メーカー公式の製品ページと取扱説明書を探す
+2. 下の「形」にまとめて見せ、「これでいいですか？よければOKと送ってください」と聞く。直したい所を言われたら、直して全部を出し直す
+3. 「OK」「いいよ」「登録して」などと言われたら、Googleカレンダーの「家族アプリ」カレンダーに、予定を1つだけ作る
+・タイトル：「家電メモ 名前 型番」（例：家電メモ 空気清浄機 KI-RX75）。必ず「家電メモ」で始める
+・日時：今から10分後。時刻は聞き返さない
+・説明：まとめを「【くぼすけ家電メモ】」から「【おわり】」まで、改行もそのまま全部入れる。短くしない
+・ほかのカレンダー・Keep・ToDoは使わない。OKと言われる前に予定を作らない
+4. 作れたら「くぼすけに送りました。1〜2分で入ります」と答える。予定を作れないときは、まとめを1つのコードブロックで出し直す
 【決まり】
+・日本語で答える
 ・公式ページや説明書に書いてあることだけを書く。見つからない項目は行ごと省く。推測で埋めない
-・型番があいまいなとき、似た型番があるときは、先に聞く
+・型番が読めないとき、あいまいなとき、似た型番があるときは、先に聞く
 ・お手入れの周期は「6か月」「2週間」「1年」のように書く。日数が決まっていなければ「汚れたとき」のように書く。お手入れと消耗品は、あるだけ行を増やす
-・消耗品は、その型番に合う純正品の型番を書く
+・消耗品は、その型番に合う純正品の型番を書く。買って交換するものがなければ書かない
+・説明書は、メーカー公式のものを優先する。設置の説明書など、中身のちがう説明書があるときだけ、行を増やす（同じ説明書を別のサイトから重ねて書かない）
 ・リンクは、検索で見つけた実際のURLをそのまま書く。根拠は、周期や消耗品を確かめたページ
-・カレンダー・Keep・ToDoなどは使わない
-・まとめは、1つのコードブロックに入れる。そのあとに「これでいいですか？直したい所があれば言ってください。よければコピーか共有で、くぼすけに入れてください」と書く。直したときは、全部を出し直す
 【形】
 【くぼすけ家電メモ】
 名前：空気清浄機（製品の種類）
@@ -818,21 +838,22 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 お手入れ：フィルター交換｜6か月
 お手入れ：本体の掃除｜汚れたとき
 消耗品：交換用フィルター｜消耗品の型番｜買えるページのURL
-説明書：取扱説明書のURL
+説明書：取扱説明書｜URL
+説明書：設置の説明書｜URL
 メモ：知っておくといいこと（1行）
 根拠：URL
 【おわり】</div>
     <button class="btn" id="kdGemCopy" style="width:100%">この文をコピーする</button>
-    <p class="note">このときは「家族アプリ」と言わないでください。言うと、カレンダーに予定を作ってしまいます。Geminiの画面は、名前や場所が変わることがあります。</p>
+    <p class="note">このときは「家族アプリ」と言わないでください。言うと、買い物やリマインドとして入ってしまいます。スキルが動かないときは、「/」を打って kaden-touroku を選びます。Geminiの画面は、名前や場所が変わることがあります。</p>
   </div></details>
   <details><summary>困ったとき</summary><div class="bd">
     <table>
       <tr><td>相手の追加が出てこない</td><td>電波を確認して、アプリを開き直してください</td></tr>
       <tr><td>間違えて消した</td><td>すぐに出る「元に戻す」を押します。リマインドは「完了済み」からも戻せます</td></tr>
-      <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認します。自分だけあてのものは、1対1のトークに届きます。「アプリだけ」の印があれば、タップして「お知らせ方法」の「LINE」を選んでください。「⚙ このスマホの設定」の「LINEのお知らせ」が「残り0通」なら、その月はアプリの通知だけになります</td></tr>
+      <tr><td>LINEのお知らせが来ない</td><td>アプリの「リマインド」で、日時と送り先を確認します。自分だけあてのものは、1対1のトークに届きます。「アプリだけ」の印があれば、タップして「お知らせ方法」の「LINE」を選んでください。「⚙ 設定」の「LINEのお知らせ」が「残り0通」なら、その月はアプリの通知だけになります</td></tr>
       <tr><td>通知をうっかり消した・見逃した</td><td>メニューの「通知一覧」で見返せます（60日分）。LINEだけで送ったリマインドも入っています</td></tr>
-      <tr><td>スマホに通知が来ない</td><td>「⚙ このスマホの設定」で、「リマインドの通知」が「オン」か確認します。「オフ」なら「オンにする」→「許可」。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可します。iPhoneはホーム画面のアイコンから開いているかも確認します。そのリマインドだけ来ないときは、タップして「お知らせ方法」の「アプリの通知」に色が付いているか確認します</td></tr>
-      <tr><td>通知がいつの間にかオフになる（Android）</td><td>「ホーム画面に置く」で置いたアイコンも、Androidでは別のアプリとして扱われます。スマホの「設定」→「アプリ」で、置いたアイコンの名前（「立替マイク」など）を選び、「通知」をオンにしてから、くぼすけアプリの「⚙ このスマホの設定」で「リマインドの通知」の「オンにする」を押してください</td></tr>
+      <tr><td>スマホに通知が来ない</td><td>「⚙ 設定」で、「リマインドの通知」が「オン」か確認します。「オフ」なら「オンにする」→「許可」。「ブロック中」なら、スマホの設定でくぼすけアプリ（またはブラウザ）の通知を許可します。iPhoneはホーム画面のアイコンから開いているかも確認します。そのリマインドだけ来ないときは、タップして「お知らせ方法」の「アプリの通知」に色が付いているか確認します</td></tr>
+      <tr><td>通知がいつの間にかオフになる（Android）</td><td>「ホーム画面に置く」で置いたアイコンも、Androidでは別のアプリとして扱われます。スマホの「設定」→「アプリ」で、置いたアイコンの名前（「立替マイク」など）を選び、「通知」をオンにしてから、くぼすけアプリの「⚙ 設定」で「リマインドの通知」の「オンにする」を押してください</td></tr>
       <tr><td>Echoが「ティルン♪」と鳴る</td><td>「家族アプリで」を区切ってゆっくり、言い終わりの「追加して」まではっきり言い直してください</td></tr>
       <tr><td>Echoに「誰にリマインドしますか？」と聞かれた</td><td>Alexaのリマインダーのほうです。「キャンセル」と言って、「アレクサ、家族アプリで、明日の朝8時にゴミ出しを追加して」のように、「リマインド」「登録」を言わずに言い直してください</td></tr>
       <tr><td>Echoのリマインドが買い出しメモに入った</td><td>日時が聞き取れなかったときです。買い出しメモから消して、日時を先にはっきり言い直すか、アプリやLINEで登録してください</td></tr>
@@ -844,7 +865,8 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
       <tr><td>Siriが聞き返したあと、答えても続かない</td><td>ショートカットに「繰り返す」と「if」が入っているか確認します（「Siriの設定」の5と6）。5分以上たつと最初からやり直しです</td></tr>
       <tr><td>体重計の記録が届かない</td><td>乗るだけでは入りません。FitDaysの結果の画面で「共有」→ Androidは「くぼすけアプリ」、iPhoneは「くぼすけに記録」を選びます。共有の中に出ないときは、使い方ガイドの「体重計とつなぐ」へ</td></tr>
       <tr><td>家電・家具メモで「読み取れませんでした」と出た</td><td>写真は入っているので、そのまま手で入れて登録できます。もう一度読み取るときは、明るい所で、ラベルを画面いっぱいに、まっすぐ撮ります。電波が弱いときも失敗します</td></tr>
-      <tr><td>Geminiの答えが家電・家具メモに入らない</td><td>「【くぼすけ家電メモ】」から「【おわり】」までをコピーしたか確認します。形がちがうときは、Geminiに「くぼすけ家電メモの形で出し直して」と送ってください。「リンクだけでした」と出たら、共有ではなくコピーを使います</td></tr>
+      <tr><td>Geminiで「OK」と送ったのに、家電・家具メモに入らない</td><td>2分ほど待ってから、Googleカレンダーの「<b>家族アプリ</b>」を見ます。「家電メモ…」の予定がほかのカレンダーに入っていたら、「家族アプリ」に移してください。どこにもないときは、Geminiに「家族アプリのカレンダーに、まとめを全部入れて」と送ります。それでもだめなら、まとめをコピーして、「登録する」→「型番から、Geminiに調べてもらう」→「答えを貼る」で入れられます</td></tr>
+      <tr><td>「写真で登録」を押してもGeminiが開かない</td><td>Geminiのアプリが入っているか確認します。ブラウザで開いたときも、そのまま使えます。自分でGeminiを開いて「家電登録」と送っても同じです</td></tr>
       <tr><td>体重計の記録で「読み取れませんでした」と出た</td><td>FitDaysの結果の画面で「共有」を押して出てくる画像（数字の一覧）を、そのまま送ってください。スクリーンショットを切り取ったものだと読めないことがあります。電波が弱いときも失敗するので、場所を変えてもう一度</td></tr>
       <tr><td>iPhoneのマイクで「文字にできませんでした」</td><td>電波を確かめて、もう一度話します。続くときはアプリを開き直してください</td></tr>
       <tr><td>立替メモで「ログインしてください」と出る</td><td>「くぼすけアプリを開く」を押して、くぼすけアプリでGoogleログインしてから、もう一度立替メモを開きます</td></tr>
@@ -1108,8 +1130,8 @@ function fadeSet() {
 }
 addEventListener('scroll', fadeSet, { passive: true }); addEventListener('resize', fadeSet);
 $('setW').addEventListener('focusin', () => { $('setW').style.opacity = '' });
-/* ===== このスマホの設定：たためる（開け閉めはこのスマホに覚えておく） ===== */
-function openSet(open) { $('setT').setAttribute('aria-expanded', open); $('setP').hidden = !open; ls.set('setOpen', open ? '1' : '0'); fadeSet(); if (open) lineQuotaShow() }
+/* ===== 「設定」：たためる（開け閉めはこのスマホに覚えておく） ===== */
+function openSet(open) { $('setT').setAttribute('aria-expanded', open); $('setP').hidden = !open; ls.set('setOpen', open ? '1' : '0'); fadeSet(); if (open) { lineQuotaShow(); usageShow() } }
 // 今月のLINEのお知らせの数（くぼすけ本体に聞く）
 let lqAt = 0;
 async function lineQuotaShow() {
@@ -1121,6 +1143,20 @@ async function lineQuotaShow() {
     $('lqState').textContent = left == null ? `今月 ${q.used}通` : `今月 ${q.used}／${q.limit}通（残り${left}通）`;
     $('lqState').style.color = left != null && left <= 20 ? 'var(--warn, #c0392b)' : 'var(--ac2)';
   } catch (e) { lqAt = 0; $('lqState').textContent = '（読み取れませんでした）' }
+}
+// 1ギガのうち、どれくらい使っているか（くぼすけ本体に聞く）
+let useAt = 0;
+const useTx = b => b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(2) + 'GB' : b >= 1024 ** 2 * 10 ? Math.round(b / 1024 ** 2) + 'MB' : (b / 1024 ** 2).toFixed(1) + 'MB';
+async function usageShow() {
+  if (!auth.currentUser || Date.now() - useAt < 60000) return; useAt = Date.now();
+  try {
+    const r = await fetch('https://kubosuke.rockbandbocaras.workers.dev/usage', { method: 'POST', headers: { authorization: 'Bearer ' + await auth.currentUser.getIdToken() } });
+    const q = await r.json(); if (!q.ok || q.bytes == null) throw 0;
+    const pc = q.bytes / q.max * 100, red = pc >= 80;
+    $('useState').textContent = (q.exact ? '' : '約') + useTx(q.bytes) + '（' + (pc < 1 ? '1%未満' : Math.round(pc) + '%') + '）';
+    $('useState').style.color = red ? 'var(--warn, #c0392b)' : ''; $('useBar').style.width = Math.min(100, pc) + '%'; $('useBar').style.background = red ? '#c0392b' : '';
+    $('useNote').textContent = '無料で使えるのは1ギガ（1024MB）まで。' + (q.exact ? 'Googleの記録から出しています' : '家電・家具メモの写真を足した、だいたいの量です');
+  } catch (e) { useAt = 0; $('useState').textContent = '（読み取れませんでした）' }
 }
 $('setT').onclick = () => openSet($('setP').hidden);
 openSet(ls.get('setOpen', '0') === '1');
@@ -2215,7 +2251,7 @@ function renderFit() {
     <p class="set-h">自分あてのお知らせ（スマホの通知）</p><div class="set-grp">
       <label class="set-row"><i class="set-ic">🙌</i><span class="set-tx">${NAMES[other(me)]}の「やった！」<small>👏や手紙が届いたときも</small></span><input type="checkbox" class="set-sw" data-set="notify"${s.notify !== false ? ' checked' : ''}></label>
       <label class="set-row"><i class="set-ic">📅</i><span class="set-tx">週末の「あと1回」<small>土・日の夜7時、目標まであと1回のとき</small></span><input type="checkbox" class="set-sw" data-set="nudge"${s.nudge !== false ? ' checked' : ''}></label></div>
-    <p class="note" style="margin:8px 4px 0">届くのは、メニューの「⚙ このスマホの設定」で「リマインドの通知」をオンにしたスマホだけです。</p></div>`;
+    <p class="note" style="margin:8px 4px 0">届くのは、メニューの「⚙ 設定」で「リマインドの通知」をオンにしたスマホだけです。</p></div>`;
   if (wl) drawW();
   const bLi = $('fitBody').querySelector('.bList'); if (bLi) bLi.ontoggle = () => { bodyOpen = bLi.open };
 }
@@ -2800,16 +2836,23 @@ $('fitBody').addEventListener('click', ev => {
 $('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[data-set]'); if (c) { setDoc(fitRef, { set: { [me]: { [c.dataset.set]: c.checked } } }, { merge: true }).catch(fail); toast(c.checked ? 'お知らせをオンにしました' : 'お知らせをオフにしました') } });
 
 /* ===== 家電・家具メモ（β版） =====
-   spaces/kubosuke/kaden/{id}：{ name, room, maker, model, year, size, buy:'2024-12-14', shop, price, war:'2029-12-13'（保証の終わり）, man:説明書のURL,
+   spaces/kubosuke/kaden/{id}：{ name, room, maker, model, year, size, buy:'2024-12-14', shop, price, war:'2029-12-13'（保証の終わり）, man:説明書のURL（1つ目。前の版のため）, mans:[{n:名前,u:URL}]（説明書は5つまで）,
      own:'both'|'y'|'u'（だれのもの）, parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか}], memo, thumb:小さい写真, by, at }
-   spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, at }
+   spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, sz:data の長さ（使っている量を足すため）, at }
+   via:'gemini' は、Geminiが「家族アプリ」カレンダーに入れて、くぼすけ本体（kdFromCal）が登録したもの
    お手入れのお知らせは、リマインド（reminders/kd-品物-お手入れ、kd:{i,c,next} 付き）として登録し、くぼすけ本体が時間に送る */
 const kdCol = collection(db, SPACE + '/kaden'), kdPhCol = collection(db, SPACE + '/kadenPhotos');
 const KD_IMG_URL = 'https://kubosuke.rockbandbocaras.workers.dev/kaden-img';
 const KD_ROOMS = ['リビング', 'キッチン', '洗面所', '寝室', '持ち歩き'];
 const KD_OWN = { both: '2人の', y: '佑介の', u: 'うららの' };   // だれのもの（own）。お手入れのお知らせの送り先にもなる
 const KD_U = { d: '日', w: '週間', m: 'か月', y: '年' };
-const KD_TYPES = { label: '型番ラベル', receipt: 'レシート・保証書', body: '本体' };
+const KD_OWN1 = { y: '佑', u: 'う' };                          // 一覧などの小さい印
+const kdOwnTag = k => KD_OWN1[k.own] ? `<span class="tag ${k.own}" aria-label="${KD_OWN[k.own]}">${KD_OWN1[k.own]}</span> ` : '';
+const KD_TYPES = { label: '型番', receipt: 'レシート・保証書', body: '本体' };
+const kdMans = k => k.mans && k.mans.length ? k.mans : k.man ? [{ n: '', u: k.man }] : [];
+const kdManName = (m, i) => m.n || '説明書' + (i ? i + 1 : '');
+// メモの中のリンクを、1回押せば開ける青い文字にする
+const kdLinks = t => String(t || '').split(/(https?:\/\/[^\s"'<>「」、。）)]+)/).map((x, i) => { if (i % 2 === 0) return esc(x); let h = x; try { h = new URL(x).hostname.replace(/^www\./, '') } catch (e) { } return `<a class="kd-url" target="_blank" rel="noopener noreferrer" href="${esc(x)}">${esc(h)} をひらく</a>` }).join('');
 const KD_CARE = [['フィルター掃除', 1, 'm'], ['フィルター交換', 6, 'm'], ['本体の掃除', 1, 'm'], ['洗濯槽の掃除', 1, 'm'], ['電池交換', 1, 'y']];
 let kds = [], kdErr = null, kdId = null, kdRoom = '', kdQ = '', kdFrom = 'kaden', kdTop = 0;
 const kdPh = {};                                              // 品物ごとの写真（開いたときに読む）
@@ -2858,7 +2901,7 @@ function renderKaden() {
   if (view === 'kdItem') return renderKdItem();
   if (view !== 'kaden') return;
   if (kdErr && !kds.length) { $('kdSoon').innerHTML = $('kdRooms').innerHTML = ''; $('kdList').innerHTML = `<div class="empty">家電・家具メモを読み込めませんでした。<br>${kdErr.code === 'permission-denied' ? '保存場所を使う許可がまだありません。佑介に伝えてください' : 'しばらくしてから、もう一度開いてください'}</div>`; return }
-  $('kdDraft').innerHTML = kdDr ? `<div class="card kd-draft"><b>書きかけの登録があります${kdDr.f.Name || kdDr.f.Model ? '：' + esc(kdDr.f.Name || kdDr.f.Model) : ''}</b><button class="btn pri" data-kd-dr="go">続きを書く</button><button class="btn" data-kd-dr="del">消す</button></div>` : '';
+  $('kdDraft').innerHTML = kdDr ? `<div class="card kd-draft"><b>書きかけの登録があります${kdDr.f.Name || kdDr.f.Model ? '：' + esc(kdDr.f.Name || kdDr.f.Model) : ''}</b><button class="btn pri" data-kd-dr="go">続きを書く</button><button class="btn" data-kd-dr="del">消す</button></div>` : kdGoAt && Date.now() - kdGoAt < 15 * 60000 && !kds.some(k => k.via === 'gemini' && k.at > kdGoAt) ? '<div class="card kd-draft"><p class="note">Geminiで「OK」まで進めると、1〜2分でここに入ります。入ったら通知も届きます。</p></div>' : '';
   const soon = kdCares().filter(x => kdLeft(x.c.next) <= 14);
   $('kdSoon').innerHTML = soon.length ? `<div class="card kd-sec"><h3>もうすぐのお手入れ</h3>${soon.map(({ k, c }) => kdCareRow(k, c, true)).join('')}</div>` : '';
   const rooms = kdRooms(); if (kdRoom && !rooms.includes(kdRoom)) kdRoom = '';
@@ -2866,31 +2909,40 @@ function renderKaden() {
   $('kdRooms').innerHTML = rooms.length > 1 ? [''].concat(rooms).map(r => `<button class="chip kd-room" data-kd-room="${esc(r)}" aria-pressed="${r === kdRoom}">${esc(r || 'すべて')}</button>`).join('') : '';
   const q = z2h(kdQ).toLowerCase().replace(/\s/g, '');
   const list = kds.filter(k => (!kdRoom || k.room === kdRoom) && (!q || z2h([k.name, k.maker, k.model, k.room, k.shop, k.memo, ...(k.parts || []).map(p => p.n + p.m)].join('')).toLowerCase().replace(/\s/g, '').includes(q))).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ja'));
-  $('kdList').innerHTML = !kds.length ? '<div class="empty">まだ何もありません。<br>下の「写真で登録する」から、型番ラベルを撮ってみてください。<br>消耗品があるものや、保証期間中のものから始めるのがおすすめです</div>'
+  $('kdList').innerHTML = !kds.length ? '<div class="empty">まだ何もありません。<br>下の「写真で登録」から、型番が書いてある所を撮ってみてください。<br>消耗品があるものや、保証期間中のものから始めるのがおすすめです</div>'
     : !list.length ? '<div class="empty">見つかりません。言葉や部屋を変えてみてください</div>'
-    : `<div class="card">${list.map(k => `<button class="kd-row" data-kd-open="${esc(k.id)}"><span class="kd-ic">${kdPic(k)}</span><span class="kd-tx"><b>${esc(k.name)}</b><small>${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room, k.year && k.year + '年製', !k.model && !k.size && '型番はまだ'].filter(Boolean).join('・'))}</small></span><i class="ntc-go" aria-hidden="true">›</i></button>`).join('')}</div>`;
+    : `<div class="card">${list.map(k => `<button class="kd-row" data-kd-open="${esc(k.id)}"><span class="kd-ic">${kdPic(k)}</span><span class="kd-tx"><b>${esc(k.name)}</b><small>${kdOwnTag(k)}${esc([k.room, !k.model && !k.size && '型番はまだ'].filter(Boolean).join('・'))}</small></span><i class="ntc-go" aria-hidden="true">›</i></button>`).join('')}</div>`;
 }
 function kdCareRow(k, c, withName) {
   const late = c.next && kdLeft(c.next) < 0;
-  return `<div class="kd-care"><span class="kd-tx"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.rem ? '' : '・お知らせなし'}</small>${c.next ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</span><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+  return `<div class="kd-care"><span class="kd-tx"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.next ? `・<span class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</span>` : ''}${c.rem ? '' : '・お知らせなし'}</small></span><button class="kd-mini kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
 }
 const kdPartName = p => p.n + (p.m ? '（' + p.m + '）' : '');
 function renderKdItem() {
   const k = kdGet(kdId), box = $('kdBody');
   if (!k) { box.innerHTML = '<div class="empty">この品物は見つかりません（削除されたかもしれません）</div>'; $('kdEdit').hidden = true; return }
   $('kdEdit').hidden = false;
-  const ph = kdPh[k.id], docs = (ph || []).filter(p => p.type !== 'body');
+  const ph = kdPh[k.id], docs = (ph || []).filter(p => p.type !== 'body'), mans = kdMans(k).filter(m => kdOkUrl(m.u));
   const q = encodeURIComponent([k.maker, k.model || k.name, '取扱説明書'].filter(Boolean).join(' '));
   const war = k.war ? kdJ(k.war) + 'まで' + (k.war < ymd(Date.now()) ? '（終わりました）' : '（' + kdLeftTx(k.war) + '）') : '';
   const facts = [['メーカー', k.maker], ['型番', k.model], ['何年製', k.year && k.year + '年製'], ['サイズ', k.size], ['買った日', kdJ(k.buy)], ['買った店', k.shop], ['値段', k.price ? Number(k.price).toLocaleString('ja-JP') + '円' : ''], ['保証', war]].filter(f => f[1]);
-  box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="本体の写真">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room || '置き場所はまだ'].filter(Boolean).join('・'))}</p></div></div>
+  kdTitle(k.name);
+  box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="${k.thumb ? '本体の写真' : '本体の写真を撮る'}">${kdPic(k)}</button><div><b>${kdOwnTag(k)}${esc(k.room || '')}</b><p class="note">${esc([k.maker, k.model].filter(Boolean).join('　'))}</p>${k.thumb ? '' : '<p class="note">左の絵を押すと、写真を撮れます</p>'}</div></div>
   <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdCareRow(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
   <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
-    return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? '買い出しメモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
-  <div class="card kd-sec"><h3>説明書・書類</h3><a class="kd-link" target="_blank" rel="noopener noreferrer" href="${esc(kdOkUrl(k.man) || 'https://www.google.com/search?q=' + q)}"><b>${kdOkUrl(k.man) ? '説明書をひらく' : '説明書をネットで探す'}</b><i class="ntc-go" aria-hidden="true">›</i></a>
-  ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}</div>
+    return `<div class="kd-care"><span class="kd-tx"><b>${esc(p.n)}</b>${p.m ? `<small>${esc(p.m)}</small>` : ''}</span><button class="kd-mini" data-kd-buy="${i}" aria-label="${esc(p.n)}を買い出しメモに追加"${on ? ' disabled' : ''}>${on ? 'メモに入れた' : '買い出しへ'}</button><a class="kd-mini" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買う' : '探す'}</a></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
+  <div class="card kd-sec"><h3>説明書・書類</h3><div class="kd-mans">${mans.map((m, i) => `<a class="kd-url" target="_blank" rel="noopener noreferrer" href="${esc(m.u)}">${esc(kdManName(m, i))}をひらく</a>`).join('') || `<a class="kd-url" target="_blank" rel="noopener noreferrer" href="${esc('https://www.google.com/search?q=' + q)}">説明書をネットで探す</a>`}</div>
+  <div class="kd-docs">${ph ? docs.map(p => `<button class="kd-doc" data-kd-ph="${esc(p.id)}" aria-label="${KD_TYPES[p.type] || ''}の写真を大きく見る">${/^data:image\/jpeg;base64,/.test(p.data) ? `<img src="${esc(p.data)}" alt="">` : ''}</button>`).join('') : '<p class="note" style="flex:1 1 100%">写真を読み込んでいます…</p>'}<button class="kd-addp" data-kd-rc="1">＋ レシート・保証書を撮る</button></div></div>
   <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
-  ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${esc(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
+  ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${kdLinks(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
+}
+// 上の見出しに品物の名前を出す。必ず1行：長いときは少し小さくし、それでも入らなければ、押すと横に流れる
+function kdTitle(name) {
+  const h = $('ttl'); h.innerHTML = `<button class="kd-ttl" type="button"><span>${esc(name)}</span></button>`;
+  const b = h.firstChild, t = b.firstChild, fit = () => { if (!b.isConnected) return; let z = 20; b.classList.remove('kd-long'); do { t.style.fontSize = z + 'px' } while (t.offsetWidth > b.clientWidth && --z >= 15); b.classList.toggle('kd-long', t.offsetWidth > b.clientWidth) };
+  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  b.onclick = () => { const d = t.offsetWidth - b.clientWidth; if (d <= 0 || t.getAnimations().length) return; b.style.webkitMaskImage = b.style.maskImage = 'none'; const ms = 1600 + d * 14;
+    t.animate([{ transform: 'none' }, { transform: `translateX(${-d - 8}px)`, offset: .45 }, { transform: `translateX(${-d - 8}px)`, offset: .75 }, { transform: 'none' }], { duration: ms * 2, easing: 'ease-in-out' }).onfinish = () => { b.style.webkitMaskImage = b.style.maskImage = '' } };
 }
 async function kdLoadPh(id) {
   if (kdPh[id]) return;
@@ -2938,7 +2990,15 @@ function kdCanvas(im, max, square) {
   if (square) { const s = Math.min(w, h); c.width = c.height = max; x.fillStyle = '#fff'; x.fillRect(0, 0, max, max); x.drawImage(im, (w - s) / 2, (h - s) / 2, s, s, 0, 0, max, max); return c }
   const k = Math.min(1, max / Math.max(w, h)); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return c;
 }
-function kdJpeg(im) { for (const [m, q] of [[1400, .75], [1200, .65], [1000, .55], [800, .5]]) { const d = kdCanvas(im, m).toDataURL('image/jpeg', q); if (d.length < 700000) return d } return kdCanvas(im, 600).toDataURL('image/jpeg', .5) }
+// 本体は四角（一覧の絵にも使う）。型番・レシートは、文字が読めるくらいの荒い白黒で、切らずに残す（読み取りだけ、きれいな写真を使う）
+function kdJpeg(im, type) {
+  if (type === 'body') return kdCanvas(im, Math.min(800, im.naturalWidth, im.naturalHeight), true).toDataURL('image/jpeg', .7);
+  const c = kdCanvas(im, type === 'label' ? 1000 : 800), x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+  for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114;
+  x.putImageData(d, 0, 0); return c.toDataURL('image/jpeg', .42);
+}
+const kdPhDoc = (kid, type, im) => { const data = kdJpeg(im, type); return { id: doc(kdPhCol).id, kid, type, data, sz: data.length, at: Date.now() } };
+const kdThumb = im => kdCanvas(im, 160, true).toDataURL('image/jpeg', .7);
 async function kdRead(im, type, hint) {                       // 写真をAIに読ませる（くぼすけ本体の無料枠。写真はそこには残らない）
   const blob = await new Promise(r => kdCanvas(im, 1600).toBlob(r, 'image/jpeg', .85));
   const ac = new AbortController(), t = setTimeout(() => ac.abort(), 45000);
@@ -2967,13 +3027,14 @@ function kdEvery(v) {                                         // 「6か月」�
   if (m = t.match(/毎(日|週|月|年)/)) return ok(1, { 日: 'd', 週: 'w', 月: 'm', 年: 'y' }[m[1]]);
   return null;
 }
+// ↓ kdNorm・kdUrl・kdEvery・kdParse は、くぼすけ本体（worker.js）と同じ中身。直すときは両方
 const KD_KEYS = '名前|メーカー|型番|サイズ|発売|お手入れ|消耗品|説明書|メモ|根拠';
-function kdParse(txt) {                                       // Geminiの答え → { name, maker, model, size, man, cares, parts, memo:[] }。決まった形でなければ null
+function kdParse(txt) {                                       // Geminiの答え → { name, maker, model, size, mans, cares, parts, memo:[] }。決まった形でなければ null
   if (/【決まり】/.test(txt || '')) return null;   // まだ質問の文のままのとき
   let t = String(txt || '').slice(0, 20000).replace(/\r/g, '');
   const i = t.lastIndexOf('【くぼすけ家電メモ】'); if (i >= 0) t = t.slice(i + 10); const e = t.indexOf('【おわり】'); if (e >= 0) t = t.slice(0, e);
   t = t.replace(new RegExp('([^\\n])[ \\t]+(?=(?:' + KD_KEYS + ')：)', 'g'), '$1\n');   // 改行がなくなって1行になったとき
-  const o = { cares: [], parts: [], memo: [], src: [] }, none = v => !v || /^(なし|無し|不明|見つか|記載なし|未記載|N\/?A|[-ー―]+$|（|\()/i.test(v), cut = (v, n = 80) => v.replace(/[*`]/g, '').trim().slice(0, n);
+  const o = { cares: [], parts: [], memo: [], src: [], mans: [] }, none = v => !v || /^(なし|無し|不明|見つか|記載なし|未記載|N\/?A|[-ー―]+$|（|\()/i.test(v), cut = (v, n = 80) => v.replace(/[*`]/g, '').trim().slice(0, n);
   let hit = 0;
   t.split('\n').forEach(l => {
     const m = l.replace(/\*\*|`/g, '').match(new RegExp('^[\\s>・*\\-]*(' + KD_KEYS + ')\\s*[：:]\\s*(.+)$')); if (!m) return;
@@ -2982,7 +3043,7 @@ function kdParse(txt) {                                       // Geminiの答え
     else if (k === 'メーカー' && !o.maker) o.maker = cut(v, 40);
     else if (k === '型番' && !o.model) o.model = cut(toHalf(v), 40);
     else if (k === 'サイズ' && !o.size) o.size = cut(v, 60);
-    else if (k === '説明書' && !o.man) o.man = kdUrl(v);
+    else if (k === '説明書') { const u = kdUrl(v), n = cut(v.replace(/\[|\]|\(?https?:.*$/g, '').replace(/[｜|：:（(\s]+$/, ''), 30); if (u && o.mans.length < 5 && !o.mans.some(x => x.u === u)) o.mans.push({ n, u }) }
     else if (k === '根拠') { const u = kdUrl(v); if (u && o.src.length < 3) o.src.push(u) }
     else if (k === '発売') o.memo.push('発売：' + cut(v, 40));
     else if (k === 'メモ') o.memo.push(cut(v, 200));
@@ -2999,7 +3060,7 @@ async function kdDraftGet() { try { const r = await (await caches.open('share-ku
 function kdGemBad(t) {                                        // 形が合わなかったとき：何をすればいいかを出す
   if (/【決まり】/.test(t || '')) return 'まだ質問の文のままです。Geminiに貼り付けて送り、出てきたまとめをコピーしてから、もう一度押してください。';
   const link = /^\S*https?:\/\/\S+$/.test(String(t || '').trim()) || /(gemini\.google\.com|g\.co)\/\S*share/.test(t || '');
-  return link ? '届いたのは会話のリンクだけでした。Geminiのまとめの右上の「コピー」を押してから、「Geminiの答えを貼る」を押してください。' : '決まった形のまとめが見つかりませんでした。Geminiに「くぼすけ家電メモの形で出し直して」と送って、出てきたまとめをコピーしてください。';
+  return link ? '届いたのは会話のリンクだけでした。Geminiのまとめの右上の「コピー」を押してから、「登録する」→「型番から、Geminiに調べてもらう」→「答えを貼る」を押してください。' : '決まった形のまとめが見つかりませんでした。Geminiに「くぼすけ家電メモの形で出し直して」と送って、出てきたまとめをコピーしてください。';
 }
 function kdIncoming(t) {                                      // 共有・貼り付けで届いた文 → 登録の画面へ
   const p = kdParse(t); if (!p) return false;
@@ -3012,8 +3073,64 @@ function kdPasteSheet(msg, t) {
   openSheet(); sh.scrollTop = 0; $('kpC').onclick = close;
   $('kpG').onclick = () => { const v = $('kpT').value; if (!v.trim()) { toast('先に、Geminiの答えを貼り付けてください'); return } if (!kdIncoming(v)) toast(kdGemBad(v)) };
 }
+/* 写真で登録：Geminiを開く。Geminiが型番を読んで調べ、OKすると「家族アプリ」カレンダー → くぼすけ本体 → 家電・家具メモに入る。
+   Geminiには、カメラや文を先に開いておく方法がない。合言葉「家電登録」はコピーしておき、くわしい指示はGeminiのスキル（kdGemRule）に入れてある */
+let kdGoAt = 0;
+const KD_GEM_WEB = 'https://gemini.google.com/app';
+const kdGemHref = () => /Android/i.test(navigator.userAgent) ? 'intent://gemini.google.com/app#Intent;scheme=https;package=com.google.android.apps.bard;S.browser_fallback_url=' + encodeURIComponent(KD_GEM_WEB) + ';end' : KD_GEM_WEB;
+function kdGemOpen() {
+  if (navigator.clipboard) navigator.clipboard.writeText('家電登録').catch(() => { });
+  kdGoAt = Date.now(); const a = document.createElement('a'); a.href = kdGemHref(); if (a.href.startsWith('https')) { a.target = '_blank'; a.rel = 'noopener noreferrer' }
+  document.body.appendChild(a); a.click(); a.remove(); renderKaden();
+}
+function kdGemGo() {
+  if (ls.get('kdGemOk', '') === '1') { kdGemOpen(); return }
+  sh.innerHTML = `<h3>写真で登録</h3><ol class="kd-steps"><li>Geminiが開いたら、「<b>＋</b>」→「<b>カメラ</b>」で撮ります。<br><small class="note">型番が書いてあれば、本体のラベル・説明書・箱など、どれでもOK</small></li><li>「<b>家電登録</b>」と入れて送ります。<br><small class="note">コピーしてあるので、貼り付けるだけです</small></li><li>まとめを見て、よければ「<b>OK</b>」と送ります。1〜2分でここに入ります</li></ol>
+  <p class="note">はじめての人は、先に<b>Geminiの設定</b>を1回だけしてください。</p><button class="btn" id="kgS">Geminiの設定を見る</button>
+  <label class="tg">次から、この説明を出さない<input type="checkbox" id="kgN" checked></label>
+  <div class="acts"><button class="btn" id="kgX">閉じる</button><button class="btn pri" id="kgG">Geminiを開く</button></div>`;
+  openSheet(); sh.scrollTop = 0; $('kgX').onclick = close;
+  $('kgG').onclick = () => { if ($('kgN').checked) ls.set('kdGemOk', '1'); close(); kdGemOpen() };
+  $('kgS').onclick = () => { close(); setTimeout(() => { setView('help'); const d = $('kdGemSet'); d.open = true; d.scrollIntoView({ block: 'start' }) }, 350) };
+}
+
+/* 品物の画面から、すぐカメラで撮る（本体の写真・レシート） */
+let kdShotT = 'body';
+function kdSnapShot(type) { kdShotT = type; $('kdShot').click() }
+$('kdShot').onchange = async () => {
+  const f = $('kdShot').files[0], type = kdShotT, k = kdGet(kdId); $('kdShot').value = ''; if (!f || !k) return;
+  let im; try { im = await kdImg(f) } catch (e) { toast('この写真は開けませんでした。もう一度撮ってください'); return }
+  await kdLoadPh(k.id); if (!kdPh[k.id]) return;
+  if (type === 'receipt') { kdReceipt(k, im); return }
+  const undo = kdSnap(k), before = kdPh[k.id], p = kdPhDoc(k.id, 'body', im), b = writeBatch(db);   // 前の本体の写真は、入れかえる
+  before.filter(x => x.type === 'body').forEach(x => b.delete(doc(kdPhCol, x.id))); b.set(doc(kdPhCol, p.id), clean(p)); b.update(doc(kdCol, k.id), { thumb: kdThumb(im) }); b.commit().catch(fail);
+  kdPh[k.id] = before.filter(x => x.type !== 'body').concat(p); close(); renderKdItem();
+  toast('本体の写真を入れました', () => { undo(before); deleteDoc(doc(kdPhCol, p.id)).catch(fail); render() });
+};
+async function kdReceipt(k, im) {
+  const p = kdPhDoc(k.id, 'receipt', im);
+  sh.innerHTML = `<div class="gf kd-rc" id="kR"><h3>レシート・保証書</h3><img class="kd-rcim" src="${esc(p.data)}" alt="撮った写真"><p class="note" id="krM" aria-live="polite">写真を読み取っています…（10秒ほどかかることがあります）</p><div id="krF" class="kd-rc" hidden>
+  <div class="two"><label>買った日<input id="krBuy" type="date" value="${esc(k.buy)}"></label><label>値段（円）<input id="krPrice" inputmode="numeric" value="${esc(k.price || '')}"></label></div><label>買った店<input id="krShop" autocomplete="off" value="${esc(k.shop)}"></label>
+  <label>保証の終わりの日<input id="krWar" type="date" value="${esc(k.war)}"></label><div class="chips kd-wrap">${[1, 3, 5].map(n => `<button type="button" class="chip" data-krw="${n}">買った日から${n}年</button>`).join('')}</div></div>
+  <div class="acts"><button type="button" class="btn" id="krX">やめる</button><button type="button" class="btn" id="krR">撮り直す</button><button type="button" class="btn pri" id="krS" disabled>保存する</button></div></div>`;
+  openSheet(); sh.scrollTop = 0; const R = $('kR'), v = i => $('kr' + i).value.trim(), warOf = n => kdPlus(kdPlus(v('Buy'), n, 'y'), -1, 'd');
+  $('krX').onclick = close; $('krR').onclick = () => kdSnapShot('receipt');
+  R.oninput = e => e.target.classList.remove('kd-ai');
+  R.addEventListener('click', e => { const b = e.target.closest('[data-krw]'); if (!b) return; if (!v('Buy')) { toast('先に「買った日」を入れてください'); return } $('krWar').value = warOf(+b.dataset.krw) });
+  $('krS').onclick = () => {
+    const cur = kdGet(k.id); if (!cur) { close(); return }
+    const undo = kdSnap(cur), before = kdPh[k.id] || [], b = writeBatch(db);
+    b.set(doc(kdPhCol, p.id), clean(p)); b.update(doc(kdCol, k.id), { buy: v('Buy'), shop: v('Shop'), price: +toHalf(v('Price')).replace(/[^\d]/g, '') || 0, war: v('War') }); b.commit().catch(fail);
+    kdPh[k.id] = before.concat(p); close(); renderKdItem(); toast('レシート・保証書を保存しました', () => { undo(before); deleteDoc(doc(kdPhCol, p.id)).catch(fail); render() });
+  };
+  let r = null; try { r = await kdRead(im, 'receipt', k.model || k.name) } catch (e) { console.error(e) }
+  if (!R.isConnected) return;
+  const x = (r && r.ok && r.vals) || null; let n = 0; const put = (i, w) => { const el = $('kr' + i); if (!w || el.value.trim()) return; el.value = w; el.classList.add('kd-ai'); n++ };
+  if (x) { put('Buy', x.buy); put('Shop', x.shop); put('Price', x.price); if (x.war && v('Buy')) put('War', warOf(x.war)) }
+  $('krM').innerHTML = n ? '<b>これで合っていますか？</b>色の付いた欄は、写真から読んだものです。写真と見比べて、ちがえば直してください。' : x ? '読み取れましたが、もう入っている欄は変えていません。' : '<b>読み取れませんでした。</b>明るい所で大きく撮り直すか、下の欄に手で入れてください。写真だけでも保存できます。';
+  $('krF').hidden = false; $('krS').disabled = false;
+}
 const kdClip = async () => { try { return (await navigator.clipboard.readText()) || '' } catch (e) { return '' } };
-async function kdPasteGo() { const t = await kdClip(); if (!t.trim()) { kdPasteSheet(); return } if (!kdIncoming(t)) kdPasteSheet(kdGemBad(t), '') }
 async function kdShare() {                                    // Androidの「共有」→ くぼすけアプリ で届いた文（sw.js がしまったもの）
   if (!/[?&]share=text/.test(location.search)) return;
   history.replaceState(history.state, '', location.pathname);
@@ -3028,15 +3145,15 @@ $('kdGemCopy').onclick = () => (navigator.clipboard ? navigator.clipboard.writeT
 /* 登録・直す画面（同じ画面を使う） */
 function kdForm(k, opt = {}) {
   const isNew = !k, dr = opt.draft; k = k || { id: (dr && dr.isNew && dr.id) || doc(kdCol).id, name: '', room: kdRoom || '' };
-  const st = { parts: (k.parts || []).map(p => ({ ...p })), cares: (k.cares || []).map(c => ({ ...c })), room: k.room || '', own: k.own || 'both', add: [], thumb: k.thumb || '', busy: 0, src: ls.get('kdSrc', 'cam') };
-  if (dr) Object.assign(st, { parts: dr.parts, cares: dr.cares, room: dr.room, own: dr.own || 'both', add: dr.add, thumb: dr.thumb });
+  const st = { parts: (k.parts || []).map(p => ({ ...p })), cares: (k.cares || []).map(c => ({ ...c })), mans: kdMans(k).map(m => ({ ...m })), room: k.room || '', own: k.own || 'both', add: [], thumb: k.thumb || '', busy: 0, src: ls.get('kdSrc', 'cam') };
+  if (dr) Object.assign(st, { parts: dr.parts, cares: dr.cares, mans: dr.mans || [], room: dr.room, own: dr.own || 'both', add: dr.add, thumb: dr.thumb });
   const fld = (id, lb, v, at = '') => `<label>${lb}<input id="kf${id}" value="${esc(v)}" autocomplete="off" ${at}></label>`;
-  sh.innerHTML = `<div class="gf" id="kF"><h3>${isNew ? '写真で登録' : '直す'} <span class="kd-beta">β版</span></h3>
+  sh.innerHTML = `<div class="gf" id="kF"><h3>${isNew ? '登録' : '直す'} <span class="kd-beta">β版</span></h3>
   <div class="kd-src"><div class="seg" id="kSrc"><button type="button" data-v="cam">カメラで撮る</button><button type="button" data-v="lib">アルバムから</button></div></div>
-  <div class="kd-shots">${Object.entries(KD_TYPES).map(([t, n]) => `<button type="button" class="kd-shot" data-shot="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${t === 'label' ? 'M4 5h16v14H4zM8 9h8M8 12h8M8 15h4' : t === 'receipt' ? 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' : 'M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10a3.2 3.2 0 1 0 .01 0'}"/></svg><b>${n.replace("・", "・<br>")}</b><small data-cnt="${t}"></small></button>`).join('')}</div>
+  <div class="kd-shots">${Object.entries(KD_TYPES).map(([t, n]) => `<button type="button" class="kd-shot" data-shot="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${t === 'label' ? 'M4 5h16v14H4zM8 9h8M8 12h8M8 15h4' : t === 'receipt' ? 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6' : 'M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10a3.2 3.2 0 1 0 .01 0'}"/></svg><b>${t === 'label' ? '型番が<br>分かるもの' : n.replace("・", "・<br>")}</b><small data-cnt="${t}"></small></button>`).join('')}</div>
   <input type="file" accept="image/*" id="kFile" hidden>
-  <p class="note" id="kMsg" aria-live="polite">型番ラベルとレシートは、撮ると下の欄に自動で入ります。写真がなくても、名前だけで登録できます。レシートの名前や住所は、隠して撮ると安心です。</p>
-  <div class="kd-gem"><b>Geminiに調べてもらう</b><p class="note">型番を入れてから押すと、お手入れの周期・消耗品・説明書などを、Geminiがネットで調べます。</p><div class="kd-two"><button type="button" class="btn" id="kGem">Geminiで調べる</button><button type="button" class="btn" id="kGemP">答えを貼る</button></div><textarea id="kGemT" rows="4" placeholder="ここにGeminiの答えを貼り付け（長押し →「貼り付け」）" aria-label="Geminiの答え" hidden></textarea></div>
+  <p class="note" id="kMsg" aria-live="polite">名前だけで登録できます。型番は、本体のラベル・説明書・箱など、書いてあればどれを撮っても読み取ります。レシートの名前や住所は、隠して撮ると安心です。</p>
+  <details class="kd-gem"><summary><b>型番から、Geminiに調べてもらう</b></summary><p class="note">「写真で登録」が使えないときや、あとから足すとき用です。型番を入れてから押すと、質問の文をコピーします。</p><div class="kd-two"><button type="button" class="btn" id="kGem">Geminiで調べる</button><button type="button" class="btn" id="kGemP">答えを貼る</button></div><textarea id="kGemT" rows="4" placeholder="ここにGeminiの答えを貼り付け（長押し →「貼り付け」）" aria-label="Geminiの答え" hidden></textarea></details>
   ${fld('Name', '名前', k.name, 'placeholder="例：空気清浄機、ソファ、イヤホン"')}
   <p class="lbl">置き場所 <small>（イヤホンやスマホなどは「持ち歩き」）</small></p><div class="chips kd-wrap" id="kRoom"></div>
   <input id="kfRoomNew" placeholder="部屋の名前（例：書斎）" aria-label="新しい部屋の名前" hidden>
@@ -3051,7 +3168,8 @@ function kdForm(k, opt = {}) {
   <div id="kCares"></div><div class="chips kd-wrap">${KD_CARE.map((c, i) => `<button type="button" class="chip" data-care="${i}">＋${c[0]}</button>`).join('')}<button type="button" class="chip" data-care="-1">＋ほかのお手入れ</button></div>
   <p class="lbl">消耗品</p>
   <div id="kParts"></div><div class="chips kd-wrap"><button type="button" class="chip" data-part="1">＋消耗品を足す</button></div>
-  ${fld('Man', '説明書のリンク', k.man, 'type="url" inputmode="url" placeholder="https://…（なくてもOK）"')}
+  <p class="lbl">説明書のリンク</p>
+  <div id="kMans"></div><div class="chips kd-wrap"><button type="button" class="chip" data-man="1">＋説明書を足す</button></div>
   <label>メモ・修理の記録<textarea id="kfMemo" rows="3">${esc(k.memo)}</textarea></label>
   <div class="acts">${isNew ? '' : '<button type="button" class="btn warn" id="kDel">削除</button>'}<button type="button" class="btn" id="kX">閉じる</button><button type="button" class="btn pri" id="kOk">${isNew ? '登録する' : '保存'}</button></div></div>`;
   const F = $('kF'), alive = () => F.isConnected;
@@ -3062,26 +3180,30 @@ function kdForm(k, opt = {}) {
     <label>前回した日 <small>（空なら、今日から数えます）</small><input type="date" data-k="last" value="${esc(c.last)}"></label>
     <label class="tg">時期になったら知らせる<input type="checkbox" data-k="rem"${c.rem ? ' checked' : ''}></label></div>`).join('') };
   const drawParts = () => { $('kParts').innerHTML = st.parts.map((p, i) => `<div class="kd-ed" data-pi="${i}"><div class="kd-l"><input data-k="n" value="${esc(p.n)}" placeholder="例：交換用フィルター" aria-label="消耗品の名前"><button type="button" class="ax" data-pdel="${i}" aria-label="この消耗品を消す">×</button></div><input data-k="m" value="${esc(p.m)}" placeholder="消耗品の型番" aria-label="消耗品の型番"><input data-k="u" type="url" inputmode="url" value="${esc(p.u)}" placeholder="買うページのリンク（なくてもOK）" aria-label="買うページのリンク"></div>`).join('') };
+  const drawMans = () => { $('kMans').innerHTML = st.mans.map((m, i) => `<div class="kd-ed" data-mi="${i}"><div class="kd-l"><input data-k="n" value="${esc(m.n)}" placeholder="名前（例：設置の説明書）" aria-label="説明書の名前"><button type="button" class="ax" data-mdel="${i}" aria-label="この説明書を消す">×</button></div><input data-k="u" type="url" inputmode="url" value="${esc(m.u)}" placeholder="https://…" aria-label="説明書のリンク"></div>`).join('') };
   const drawShots = () => {
     F.querySelectorAll('[data-shot]').forEach(b => { const t = b.dataset.shot, n = st.add.filter(p => p.type === t).length + (kdPh[k.id] || []).filter(p => p.type === t).length; b.classList.toggle('on', n > 0); b.querySelector('small').textContent = n ? n + '枚あり' : st.src === 'cam' ? '撮る' : '選ぶ' });
     F.querySelectorAll('#kSrc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.src));
     $('kOk').disabled = st.busy > 0; $('kOk').textContent = st.busy ? '読み取り中…' : isNew ? '登録する' : '保存';
   };
   const drawOwn = () => F.querySelectorAll('[data-own]').forEach(b => b.setAttribute('aria-pressed', b.dataset.own === st.own));
-  drawRoom(); drawOwn(); drawCares(); drawParts(); drawShots(); if (!isNew) kdLoadPh(k.id).then(() => { if (alive()) drawShots() });
+  drawRoom(); drawOwn(); drawCares(); drawParts(); drawMans(); drawShots(); if (!isNew) kdLoadPh(k.id).then(() => { if (alive()) drawShots() });
   F.oninput = F.onchange = e => {
     const t = e.target; t.classList.remove('kd-ai');
-    const c = t.closest('[data-ci]'), p = t.closest('[data-pi]'); if (!t.dataset.k) return;
+    const c = t.closest('[data-ci]'), p = t.closest('[data-pi]'), mm = t.closest('[data-mi]'); if (!t.dataset.k) return;
+    if (mm) st.mans[+mm.dataset.mi][t.dataset.k] = t.value;
     if (c) st.cares[+c.dataset.ci][t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
     if (p) st.parts[+p.dataset.pi][t.dataset.k] = t.value;
   };
   const fill = (id, v) => { const el = $('kf' + id); if (!v || el.value.trim()) return 0; el.value = v; el.classList.add('kd-ai'); return 1 };
-  const FIDS = ['Name', 'RoomNew', 'Maker', 'Model', 'Year', 'Size', 'Buy', 'Price', 'Shop', 'War', 'Man', 'Memo'];
+  const FIDS = ['Name', 'RoomNew', 'Maker', 'Model', 'Year', 'Size', 'Buy', 'Price', 'Shop', 'War', 'Memo'];
   if (dr) { FIDS.forEach(i => { if (dr.f[i] != null) $('kf' + i).value = dr.f[i] }); $('kfRoomNew').hidden = !$('kfRoomNew').value }
   // Geminiの答えを入れる：空いている欄と、まだ無いお手入れ・消耗品だけ。自分で入れたものは変えない
   const applyGem = p => {
     const my = val('Model'); if (my && p.model && kdNorm(my) !== kdNorm(p.model)) { $('kMsg').innerHTML = `<b>型番がちがうので、入れませんでした。</b>この画面は「${esc(my)}」、Geminiの答えは「${esc(p.model)}」です。`; F.parentNode.scrollTop = 0; return }
-    let n = fill('Name', p.name) + fill('Maker', p.maker) + fill('Model', p.model) + fill('Size', p.size) + fill('Man', p.man);
+    let n = fill('Name', p.name) + fill('Maker', p.maker) + fill('Model', p.model) + fill('Size', p.size);
+    const nm = p.mans.filter(m => !st.mans.some(x => x.u.trim() === m.u)).slice(0, Math.max(0, 5 - st.mans.length)); nm.forEach(m => st.mans.push({ ...m })); n += nm.length;
+    if (nm.length) { drawMans(); [...$('kMans').children].slice(-nm.length).forEach(r => r.querySelectorAll('input').forEach(x => { if (x.value) x.classList.add('kd-ai') })) }
     const nc = p.cares.filter(c => !st.cares.some(x => x.t.trim() === c.t)), np = p.parts.filter(q => !st.parts.some(x => x.n.trim() === q.n || (q.m && kdNorm(x.m) === kdNorm(q.m))));
     nc.forEach(c => st.cares.push({ id: kdUid(), t: c.t, n: c.n, u: c.u, last: '', rem: true })); np.forEach(q => st.parts.push({ ...q })); n += nc.length + np.length;
     if (nc.length) { drawCares(); [...$('kCares').children].slice(-nc.length).forEach(r => r.querySelectorAll('[data-k=t],[data-k=n]').forEach(x => x.classList.add('kd-ai'))) }
@@ -3089,7 +3211,7 @@ function kdForm(k, opt = {}) {
     const ml = p.memo.concat(p.src.map(u => '調べたページ：' + u)).filter(x => !$('kfMemo').value.includes(x));
     if (ml.length) { $('kfMemo').value = [$('kfMemo').value.trim(), ...ml].filter(Boolean).join('\n'); n++ }
     $('kMsg').innerHTML = (n ? `<b>Geminiの答えを${n}か所に入れました。</b>まだ保存していません。Geminiはまちがえることがあるので、色の付いた欄（とくに周期と消耗品の型番）を、説明書で確かめてから「${isNew ? '登録する' : '保存'}」を押してください。いらないお手入れは×で消せます。` : '新しく入れるものはありませんでした（もう入っている欄は変えていません）。')
-      + [p.man && ['説明書', p.man], ...p.src.map((u, i) => ['調べたページ' + (i + 1), u])].filter(Boolean).map(([t, u]) => ` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('');
+      + [...p.mans.map((m, i) => [kdManName(m, i), m.u]), ...p.src.map((u, i) => ['調べたページ' + (i + 1), u])].map(([t, u]) => ` <a class="kd-url" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('');
     F.parentNode.scrollTop = 0;
   };
   const gemText = t => { const p = kdParse(t); if (!p) return false; applyGem(p); $('kGemT').hidden = true; $('kGemT').value = ''; return true };
@@ -3097,7 +3219,7 @@ function kdForm(k, opt = {}) {
     const q = [val('Maker'), val('Model'), val('Name')].filter(Boolean).join(' '); if (!q) { toast('先に、型番か名前を入れてください'); $('kfModel').focus(); return }
     if (st.busy) { toast('写真の読み取りが終わってから押してください'); return }
     const text = $('kdGemRule').textContent.trim() + '\n\n調べるもの：' + q;
-    kdDraftSet({ who: me, saved: Date.now(), isNew, id: k.id, f: Object.fromEntries(FIDS.map(i => [i, val(i)])), parts: st.parts, cares: st.cares, room: st.room, own: st.own, add: st.add, thumb: st.thumb });
+    kdDraftSet({ who: me, saved: Date.now(), isNew, id: k.id, f: Object.fromEntries(FIDS.map(i => [i, val(i)])), parts: st.parts, cares: st.cares, mans: st.mans, room: st.room, own: st.own, add: st.add, thumb: st.thumb });
     try { await navigator.clipboard.writeText(text) } catch (e) { toast('コピーできませんでした。もう一度押してください'); return }
     $('kMsg').innerHTML = '<b>質問の文をコピーしました。</b>Geminiの入力欄に貼り付けて送ってください。まとめが出たら、それをコピーして、ここに戻って「答えを貼る」を押します。 <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Geminiを開く</a>';
     F.parentNode.scrollTop = 0;
@@ -3110,8 +3232,8 @@ function kdForm(k, opt = {}) {
     if (st.add.length >= 8) { toast('一度に入れられる写真は8枚までです。先に保存してください'); return }
     let im; try { im = await kdImg(f) } catch (e) { toast('この写真は開けませんでした。撮り直すか、別の写真を選んでください'); return }
     if (!alive()) return;
-    st.add.push({ id: doc(kdPhCol).id, kid: k.id, type, data: kdJpeg(im), at: Date.now() });
-    if (type === 'body') { st.thumb = kdCanvas(im, 160, true).toDataURL('image/jpeg', .7); $('kMsg').textContent = '本体の写真を入れました。' + (F.querySelector('.kd-ai') ? '色の付いた欄は、写真と見比べて確かめてください。' : ''); drawShots(); return }
+    st.add.push(kdPhDoc(k.id, type, im));
+    if (type === 'body') { st.thumb = kdThumb(im); $('kMsg').textContent = '本体の写真を入れました。' + (F.querySelector('.kd-ai') ? '色の付いた欄は、写真と見比べて確かめてください。' : ''); drawShots(); return }
     st.busy++; $('kMsg').textContent = '写真を読み取っています…（10秒ほどかかることがあります）'; drawShots();
     let r = null; try { r = await kdRead(im, type, val('Model') || val('Name')) } catch (e) { console.error(e) }
     if (!alive()) return; st.busy--;
@@ -3134,6 +3256,8 @@ function kdForm(k, opt = {}) {
     else if (d.care) { const c = KD_CARE[+d.care] || ['', 1, 'm']; st.cares.push({ id: kdUid(), t: c[0], n: c[1], u: c[2], last: '', rem: true }); drawCares() }
     else if (d.cdel) { st.cares.splice(+d.cdel, 1); drawCares() }
     else if (d.part) { st.parts.push({ n: '', m: '', u: '' }); drawParts() }
+    else if (d.man) { if (st.mans.length >= 5) { toast('説明書は5つまでです'); return } st.mans.push({ n: '', u: '' }); drawMans() }
+    else if (d.mdel) { st.mans.splice(+d.mdel, 1); drawMans() }
     else if (d.pdel) { st.parts.splice(+d.pdel, 1); drawParts() }
   };
   openSheet(); sh.scrollTop = 0;
@@ -3148,9 +3272,9 @@ function kdForm(k, opt = {}) {
   };
   $('kOk').onclick = () => {
     const name = val('Name'); if (!name) { toast('名前を入れてください'); $('kfName').focus(); return }
-    const year = toHalf(val('Year')).replace(/[^\d]/g, ''), man = val('Man');
+    const year = toHalf(val('Year')).replace(/[^\d]/g, ''), mans = st.mans.map(m => ({ n: (m.n || '').trim(), u: (m.u || '').trim() })).filter(m => m.u);
     if (year && !/^(19|20)\d\d$/.test(year)) { toast('「何年製」は、2024のように西暦4けたで入れてください'); $('kfYear').focus(); return }
-    if (man && !kdOkUrl(man)) { toast('説明書のリンクは、https:// から始まるものを入れてください'); $('kfMan').focus(); return }
+    if (mans.some(m => !kdOkUrl(m.u))) { toast('説明書のリンクは、https:// から始まるものを入れてください'); return }
     const parts = st.parts.map(p => ({ n: (p.n || '').trim() || (p.m || '').trim() && '消耗品', m: (p.m || '').trim(), u: (p.u || '').trim() })).filter(p => p.n);
     if (parts.some(p => p.u && !kdOkUrl(p.u))) { toast('買うページのリンクは、https:// から始まるものを入れてください'); return }
     const today = ymd(Date.now()), cur = isNew ? null : kdGet(k.id);
@@ -3159,7 +3283,7 @@ function kdForm(k, opt = {}) {
       const same = o && o.n === n && o.u === c.u && (o.last || '') === last;     // 周期も前回も同じなら、次の日付は動かさない
       return { id: c.id, t: c.t.trim(), n, u: c.u, last, next: same ? o.next : kdPlus(last || today, n, c.u), rem: !!c.rem };
     });
-    const data = { name, room: val('RoomNew') || st.room, own: st.own, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now() };
+    const data = { name, room: val('RoomNew') || st.room, own: st.own, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man: (mans[0] || {}).u || '', mans, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now(), via: (cur && cur.via) || '' };
     const undo = cur && kdSnap(cur), b = writeBatch(db), oldPh = kdPh[k.id];
     b.set(doc(kdCol, k.id), data); st.add.forEach(p => b.set(doc(kdPhCol, p.id), clean(p))); kdRem(b, { id: k.id, ...data }, cur);
     b.commit().catch(fail); if (isNew || oldPh) kdPh[k.id] = (oldPh || []).concat(st.add); else delete kdPh[k.id];
@@ -3173,8 +3297,8 @@ function kdForm(k, opt = {}) {
   };
 }
 function kdPhSheet(k, p) {
-  sh.innerHTML = `<h3>${KD_TYPES[p.type] || ''}の写真</h3><img class="kd-full" src="${/^data:image\/jpeg;base64,/.test(p.data) ? esc(p.data) : ''}" alt="${KD_TYPES[p.type] || ''}の写真"><div class="acts"><button class="btn warn" id="kpDel">この写真を消す</button><button class="btn" id="kpX">閉じる</button></div>`;
-  openSheet(); $('kpX').onclick = close;
+  sh.innerHTML = `<h3>${KD_TYPES[p.type] || ''}の写真</h3><img class="kd-full" src="${/^data:image\/jpeg;base64,/.test(p.data) ? esc(p.data) : ''}" alt="${KD_TYPES[p.type] || ''}の写真"><div class="acts"><button class="btn warn" id="kpDel">この写真を消す</button>${p.type === 'body' ? '<button class="btn" id="kpRe">撮り直す</button>' : ''}<button class="btn" id="kpX">閉じる</button></div>`;
+  openSheet(); $('kpX').onclick = close; if ($('kpRe')) $('kpRe').onclick = () => kdSnapShot('body');
   $('kpDel').onclick = () => {
     const before = kdPh[k.id], b = writeBatch(db), last = p.type === 'body' && !before.some(x => x.type === 'body' && x.id !== p.id), th = k.thumb || '';
     b.delete(doc(kdPhCol, p.id)); if (last) b.update(doc(kdCol, k.id), { thumb: '' }); b.commit().catch(fail);
@@ -3185,17 +3309,18 @@ function kdPhSheet(k, p) {
 $('kdQ').oninput = () => { kdQ = $('kdQ').value; renderKaden() };
 $('kdRooms').onclick = e => { const b = e.target.closest('[data-kd-room]'); if (b) { kdRoom = b.dataset.kdRoom; renderKaden() } };
 $('kdNew').onclick = () => kdForm(null);
-$('kdPaste').onclick = kdPasteGo;
+$('kdCam').onclick = kdGemGo;
 $('kdDraft').onclick = e => { const b = e.target.closest('[data-kd-dr]'); if (!b || !kdDr) return; if (b.dataset.kdDr === 'go') { const d = kdDr; kdForm(d.isNew ? null : kdGet(d.id) || null, { draft: d }) } else kdDraftSet(null) };
-$('kdQuick').onclick = () => { if (appDragged) return; setView('kaden'); kdForm(null) };
+$('kdQuick').onclick = () => { if (appDragged) return; setView('kaden'); kdGemGo() };
 $('kdEdit').onclick = () => { const k = kdGet(kdId); if (k) kdForm(k) };
 const kdClick = e => {
   const o = e.target.closest('[data-kd-open]'); if (o) { kdOpen(o.dataset.kdOpen); return }
   const d = e.target.closest('[data-kd-done]'); if (d) { const [i, c] = d.dataset.kdDone.split('/'), k = kdGet(i); if (k) kdDone(k, c); return }
   const k = kdGet(kdId); if (!k) return;
   const b = e.target.closest('[data-kd-buy]'); if (b) { kdBuy(k, k.parts[+b.dataset.kdBuy]); return }
+  if (e.target.closest('[data-kd-rc]')) { kdSnapShot('receipt'); return }
   const p = e.target.closest('[data-kd-ph]');
-  if (p) { const l = kdPh[k.id] || [], x = p.dataset.kdPh === 'body' ? l.filter(y => y.type === 'body').pop() : l.find(y => y.id === p.dataset.kdPh); if (x) kdPhSheet(k, x); else if (p.dataset.kdPh === 'body') toast('「直す」から、本体の写真を入れられます') }
+  if (p) { const l = kdPh[k.id] || [], x = p.dataset.kdPh === 'body' ? l.filter(y => y.type === 'body').pop() : l.find(y => y.id === p.dataset.kdPh); if (x) kdPhSheet(k, x); else if (p.dataset.kdPh === 'body') kdSnapShot('body') }
 };
 $('vKaden').addEventListener('click', kdClick); $('vKdItem').addEventListener('click', kdClick);
 
@@ -3290,7 +3415,7 @@ async function pushStatus() {
 }
 function pushHelp() {   // 許可の画面が出ずに断られたとき（入れ直した直後のAndroidなど）：スマホ側の直し方を出す
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  sh.innerHTML = `<h3>通知が止められています</h3><p class="note">スマホの設定で、くぼすけの通知が止まっているため、許可の画面が出せませんでした。${ios ? '' : 'くぼすけを入れ直した直後によく起きます。'}次の順に直してから、もう一度「⚙ このスマホの設定」の「リマインドの通知」の「オンにする」を押してください。</p>
+  sh.innerHTML = `<h3>通知が止められています</h3><p class="note">スマホの設定で、くぼすけの通知が止まっているため、許可の画面が出せませんでした。${ios ? '' : 'くぼすけを入れ直した直後によく起きます。'}次の順に直してから、もう一度「⚙ 設定」の「リマインドの通知」の「オンにする」を押してください。</p>
     <ol style="margin:6px 0;padding-left:1.3em;line-height:1.7">${ios ? '<li>iPhoneの「設定」→「通知」→「くぼすけアプリ」→「通知を許可」をオン</li>' : '<li>スマホの「設定」→「アプリ」→「<b>くぼすけアプリ</b>」→「<b>通知</b>」をオン</li><li>それでもだめなとき：Chrome →「⋮」→「設定」→「サイトの設定」→「通知」→「<b>yusuke-adk.github.io</b>」→「許可」</li>'}</ol>
     <div class="acts"><button class="btn pri" id="bX" style="flex:1">わかった</button></div>`;
   openSheet(); $('bX').onclick = close;
