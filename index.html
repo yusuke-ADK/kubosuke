@@ -745,7 +745,7 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
     <h4>お手入れのお知らせ</h4>
     <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
     <h4>消耗品・説明書</h4>
-    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li></ul>
+    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li><li>メモの中のURL（調べたページなど）は、<b>青い文字</b>を押すと開きます</li></ul>
     <h4>直す・消す</h4>
     <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li><li>上の見出しの名前が長くて切れているときは、押すと横に流れます</li></ul>
   </div></details>
@@ -2854,7 +2854,7 @@ const KD_TYPES = { label: '型番', receipt: 'レシート・保証書', body: '
 const kdMans = k => k.mans && k.mans.length ? k.mans : k.man ? [{ n: '', u: k.man }] : [];
 const kdManName = (m, i) => m.n || '説明書' + (i ? i + 1 : '');
 // メモの中のリンクを、1回押せば開ける青い文字にする
-const kdLinks = t => String(t || '').split(/(https?:\/\/[^\s"'<>「」、。）)]+)/).map((x, i) => { if (i % 2 === 0) return esc(x); let h = x; try { h = new URL(x).hostname.replace(/^www\./, '') } catch (e) { } return `<a class="kd-url" target="_blank" rel="noopener noreferrer" href="${esc(x)}">${esc(h)} をひらく</a>` }).join('');
+const kdLinks = t => String(t || '').split(/(https?:\/\/[^\s"'<>「」、。）)]+)/).map((x, i) => i % 2 === 0 || !kdOkUrl(x) ? esc(x) : `<a class="kd-url" target="_blank" rel="noopener noreferrer" href="${esc(x)}">${esc(x)}</a>`).join('');
 const KD_CARE = [['フィルター掃除', 1, 'm'], ['フィルター交換', 6, 'm'], ['本体の掃除', 1, 'm'], ['洗濯槽の掃除', 1, 'm'], ['電池交換', 1, 'y']];
 let kds = [], kdErr = null, kdId = null, kdRoom = '', kdQ = '', kdFrom = 'kaden', kdTop = 0;
 const kdPh = {};                                              // 品物ごとの写真（開いたときに読む）
@@ -2941,7 +2941,7 @@ function renderKdItem() {
   <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
   <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
     return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? 'メモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
-  ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${esc(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
+  ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${kdLinks(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
 }
 // 上の見出しに品物の名前を出す。必ず1行：長いときは少し小さくし、それでも入らなければ、押すと横に流れる
 function kdTitle(name) {
