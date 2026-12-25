@@ -443,6 +443,7 @@ button.kd-cgo{border:0;background:none;padding:4px 0;min-height:44px;align-conte
 .kd-chead{display:flex;align-items:center;gap:8px}.kd-chead h3{flex:1}
 .kd-cq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kd-cq>button{padding-left:4px;padding-right:4px}
 .kd-cn{display:flex;align-items:center;gap:8px}.kd-cn input{flex:1;min-width:0;width:0;text-align:center}.kd-cn select{flex:1.3;min-width:0;width:0}.kd-cn>button{flex:none}
+.kd-corg{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px}.kd-corg>span{flex:1}
 .kd-csec{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.kd-csec h4{margin:0;font-size:15px}.kd-csec>p{margin:0}
 button.kd-done{background:#3b7d45;border-color:#3b7d45;color:#fff}
 .kd-find{display:block;width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:46px}
@@ -764,7 +765,7 @@ label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0
     <h4>お手入れのお知らせ</h4>
     <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
     <h4>お手入れを先にのばす・オフにする</h4>
-    <ul><li>家電・家具メモを開いた画面の下の「<b>もうすぐのお手入れ</b>」には、2週間以内のものが出ます。<b>名前を押す</b>と、くわしい画面が開きます（品物の画面のお手入れの名前を押しても同じです）</li><li><b>今回だけ先にする</b>：「明日」「1週間後」「1か月後」などを押すか、数字と「日・週間・か月・年」を選んで「<b>先にのばす</b>」。今日から数えます</li><li><b>これからずっと変える</b>：「1日ごと」を「1か月ごと」にしたいときなどは、「<b>周期を変える</b>」で選んで「<b>ごとにする</b>」</li><li><b>いらないものを出さない</b>：「<b>このお手入れを使う</b>」をオフにします。登録は残るので、いつでもオンに戻せます。お知らせだけ止めたいときは「<b>時期になったら知らせる</b>」をオフにします</li><li><b>まとめてオンオフ</b>：「もうすぐのお手入れ」の右の「<b>一覧・オンオフ</b>」を押すと、登録してあるお手入れが全部並び、右のスイッチで切り替えられます。オンオフは<b>2人共通</b>です</li></ul>
+    <ul><li>家電・家具メモを開いた画面の下の「<b>もうすぐのお手入れ</b>」には、2週間以内のものが出ます。<b>名前を押す</b>と、くわしい画面が開きます（品物の画面のお手入れの名前を押しても同じです）</li><li><b>今回だけ先にする</b>：「明日」「1週間後」「1か月後」などを押すか、数字と「日・週間・か月・年」を選んで「<b>先にのばす</b>」。今日から数えます</li><li><b>これからずっと変える</b>：「1日ごと」を「1か月ごと」にしたいときなどは、「<b>周期を変える</b>」で選んで「<b>ごとにする</b>」。すぐ下に「<b>元の周期</b>」（変える前の数字）がいつも出ていて、「<b>元に戻す</b>」で戻せます。変えたものは、一覧などにも「（元は1日ごと）」と出ます</li><li><b>いらないものを出さない</b>：「<b>このお手入れを使う</b>」をオフにします。登録は残るので、いつでもオンに戻せます。お知らせだけ止めたいときは「<b>時期になったら知らせる</b>」をオフにします</li><li><b>まとめてオンオフ</b>：「もうすぐのお手入れ」の右の「<b>一覧・オンオフ</b>」を押すと、登録してあるお手入れが全部並び、右のスイッチで切り替えられます。オンオフは<b>2人共通</b>です</li><li><b>毎日のものは、はじめからオフ</b>：Geminiから登録したとき、毎日〜6日ごとのもの（コンタクトの毎日の洗浄など）は、オフで入ります。前からあるものは、一覧の「<b>まとめてオフ</b>」で一度にオフにできます</li><li><b>もういらないものを消す</b>：お手入れの名前を押して、下の「<b>消す</b>」。間違えたら、すぐ下に出る「元に戻す」を押します。消したものは、同じ品物をもう一度Geminiで登録しても入りません</li></ul>
     <h4>消耗品・説明書</h4>
     <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li><li>メモの中のURL（調べたページなど）は、<b>青い文字</b>を押すと開きます</li></ul>
     <h4>直す・消す</h4>
@@ -2926,7 +2927,7 @@ $('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[da
 
 /* ===== 家電・家具メモ（β版） =====
    spaces/kubosuke/kaden/{id}：{ name, room, maker, model, year, size, buy:'2024-12-14', shop, price, war:'2029-12-13'（保証の終わり）, man:説明書のURL（1つ目。前の版のため）, mans:[{n:名前,u:URL}]（説明書は5つまで）,
-     own:'both'|'y'|'u'（だれのもの）, parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか,off:表示もお知らせもしない（オフ）}], memo, thumb:小さい写真, by, at }
+     own:'both'|'y'|'u'（だれのもの）, parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか,off:表示もお知らせもしない（オフ）,n0,u0:元の周期}], gone:[消したお手入れの名前（Geminiがまた足さないように）], memo, thumb:小さい写真, by, at }
    spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, sz:data の長さ（ストレージ使用量を足すため）, put:{レシートと一緒に入った項目と値}, at }
    via:'gemini' は、Geminiが「家族アプリ」カレンダーに入れて、くぼすけ本体（kdFromCal）が登録したもの
    お手入れのお知らせは、リマインド（reminders/kd-品物-お手入れ、kd:{i,c,next} 付き）として登録し、くぼすけ本体が時間に送る */
@@ -2977,6 +2978,10 @@ const KD_ICON = [
   [/机|テーブル|デスク/, 'M3 8h18M5 8v11M19 8v11'],
   [/棚|ラック|タンス|チェスト|収納|本棚/, 'M5 3h14v18H5zM5 9h14M5 15h14']
 ];
+const kdShort = c => c.u === 'd' && c.n < 7;                   // 毎日〜6日ごとのもの。言われなくてもやるので、Geminiから入ったときは、はじめはオフ
+const kdOrg = c => c.n0 ? { n: c.n0, u: c.u0 } : { n: c.n, u: c.u };   // 元の周期（変える前の数字）
+const kdMoved = c => !!c.n0 && (c.n0 !== c.n || c.u0 !== c.u);
+const kdOrgTx = c => kdMoved(c) ? `（元は${c.n0}${KD_U[c.u0]}ごと）` : '';
 const kdIcon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${(KD_ICON.find(x => x[0].test(n)) || [0, 'M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3'])[1]}"/></svg>`;
 const kdPic = k => k.thumb && /^data:image\/jpeg;base64,/.test(k.thumb) ? `<img src="${esc(k.thumb)}" alt="">` : kdIcon(k.name || '');
 const kdCares = () => kds.flatMap(k => (k.cares || []).filter(c => c.next && !c.off).map(c => ({ k, c }))).sort((a, b) => a.c.next < b.c.next ? -1 : 1);
@@ -2993,7 +2998,7 @@ function renderKaden() {
   if (kdErr && !kds.length) { $('kdSoon').innerHTML = $('kdRooms').innerHTML = ''; $('kdList').innerHTML = `<div class="empty">家電・家具メモを読み込めませんでした。<br>${kdErr.code === 'permission-denied' ? '保存場所を使う許可がまだありません。佑介に伝えてください' : 'しばらくしてから、もう一度開いてください'}</div>`; return }
   $('kdDraft').innerHTML = kdDr ? `<div class="card kd-draft"><b>書きかけの登録があります${kdDr.f.Name || kdDr.f.Model ? '：' + esc(kdDr.f.Name || kdDr.f.Model) : ''}</b><button class="btn pri" data-kd-dr="go">続きを書く</button><button class="btn" data-kd-dr="del">消す</button></div>` : kdGoAt && Date.now() - kdGoAt < 15 * 60000 && !kds.some(k => k.via === 'gemini' && k.at > kdGoAt) ? '<div class="card kd-draft"><p class="note">Geminiで「OK」まで進めると、1〜2分でここに入ります。入ったら通知も届きます。</p></div>' : '';
   const soon = kdCares().filter(x => kdLeft(x.c.next) <= 14);
-  $('kdSoon').innerHTML = kds.some(k => (k.cares || []).length) ? `<div class="card kd-sec"><div class="kd-chead"><h3>もうすぐのお手入れ</h3><button class="kd-mini" data-kd-clist="1">一覧・オンオフ</button></div>${soon.length ? '<p class="note">名前を押すと、先にのばす・周期を変える・オフにする、ができます</p>' + soon.map(({ k, c }) => kdCareRow(k, c, true)).join('') : '<p class="note">2週間以内のお手入れはありません</p>'}</div>` : '';
+  $('kdSoon').innerHTML = kds.some(k => (k.cares || []).length) ? `<div class="card kd-sec"><div class="kd-chead"><h3>もうすぐのお手入れ</h3><button class="kd-mini" data-kd-clist="1">一覧・オンオフ</button></div>${soon.length ? '<p class="note">名前を押すと、先にのばす・周期を変える・オフにする・消す、ができます</p>' + soon.map(({ k, c }) => kdCareRow(k, c, true)).join('') : '<p class="note">2週間以内のお手入れはありません</p>'}</div>` : '';
   const rooms = kdRooms(); if (kdRoom && !rooms.includes(kdRoom)) kdRoom = '';
   $('kdTool').hidden = !kds.length;
   $('kdRooms').innerHTML = rooms.length > 1 ? [''].concat(rooms).map(r => `<button class="chip kd-room" data-kd-room="${esc(r)}" aria-pressed="${r === kdRoom}">${esc(r || 'すべて')}</button>`).join('') : '';
@@ -3005,12 +3010,12 @@ function renderKaden() {
 }
 function kdCareRow(k, c, withName) {
   const late = c.next && kdLeft(c.next) < 0;
-  return `<div class="kd-care"><button class="kd-tx kd-cgo" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.next ? `・<span class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</span>` : ''}${c.rem ? '' : '・お知らせなし'}</small></button><button class="kd-mini kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+  return `<div class="kd-care"><button class="kd-tx kd-cgo" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}${c.next ? `・<span class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</span>` : ''}${c.rem ? '' : '・お知らせなし'}</small></button><button class="kd-mini kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
 }
 // 品物の画面のお手入れ（大きい形）
 function kdItemCare(k, c) {
   const late = c.next && kdLeft(c.next) < 0;
-  return `<div class="kd-care"><button class="kd-tx kd-cgo${c.off ? ' kd-coff' : ''}" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc(c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.off ? '・オフ' : c.rem ? '' : '・お知らせなし'}</small>${c.next && !c.off ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</button><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+  return `<div class="kd-care"><button class="kd-tx kd-cgo${c.off ? ' kd-coff' : ''}" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc(c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.off ? '・オフ' : c.rem ? '' : '・お知らせなし'}</small>${c.next && !c.off ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</button><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
 }
 const kdPartName = p => p.n + (p.m ? '（' + p.m + '）' : '');
 function renderKdItem() {
@@ -3074,10 +3079,20 @@ function kdDone(k, cid) {
 /* お手入れの1つを変える（先にのばす・周期・お知らせ・オンオフ）。元に戻す関数を返す */
 function kdCareSet(kid, cid, put) {
   const k = kdGet(kid); if (!k || !(k.cares || []).some(c => c.id === cid)) { toast('このお手入れは見つかりません（消されたかもしれません）'); return null }
-  const undo = kdSnap(k), cares = k.cares.map(c => { if (c.id !== cid) return c; const x = { ...c, ...put }; if (!x.off) delete x.off; return x }), b = writeBatch(db);
+  const undo = kdSnap(k), cares = k.cares.map(c => { if (c.id !== cid) return c; const x = { ...c, ...put }, o = kdOrg(c); x.n0 = o.n; x.u0 = o.u; if (!x.off) delete x.off; return x }), b = writeBatch(db);
   b.update(doc(kdCol, kid), { cares }); kdRem(b, { ...k, cares }, k); b.commit().catch(fail);
   kds = kds.map(x => x.id === kid ? { ...x, cares } : x); renderKaden();
   return () => undo();
+}
+// お手入れを消す（確かめてから）。Geminiがまた足さないよう、名前を覚えておく。消したら true
+async function kdCareDel(kid, cid) {
+  let k = kdGet(kid), c = k && (k.cares || []).find(x => x.id === cid); if (!c) return false;
+  if (!await kdAsk('「' + c.t + '」を消しますか？', k.name + 'のお手入れから消えます。あとでまた使うかもしれないときは、消さずにオフにしておけます。', '消す')) return false;
+  k = kdGet(kid); if (!k) return false;
+  const undo = kdSnap(k), cares = (k.cares || []).filter(x => x.id !== cid), gone = [...new Set((k.gone || []).concat(c.t))].slice(-40), b = writeBatch(db);
+  b.update(doc(kdCol, kid), { cares, gone }); kdRem(b, { ...k, cares }, k); b.commit().catch(fail);
+  kds = kds.map(x => x.id === kid ? { ...x, cares, gone } : x); renderKaden();
+  toast('「' + c.t + '」を消しました', () => undo()); return true;
 }
 // オンに戻すとき、予定日がもう過ぎていたら今日からにする（「90日すぎています」と出さない）
 const kdOffPut = (c, on) => on ? { off: false, ...(c.next && kdLeft(c.next) < 0 ? { next: ymd(Date.now()) } : {}) } : { off: true };
@@ -3091,10 +3106,11 @@ function kdCareSheet(kid, cid, fromList) {
       <div class="kd-cq">${Q.map((q, i) => `<button class="btn" data-kcq="${i}">${q[0]}</button>`).join('')}</div>
       <div class="kd-cn"><input id="kcN" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="どれだけ先か"><select id="kcU" aria-label="単位">${units('m')}</select><button class="btn" id="kcGo">先にのばす</button></div></div>
     <div class="kd-csec"><h4>周期を変える</h4><p class="note">これからずっと、この間隔になります。</p>
-      <div class="kd-cn"><input id="kcEn" type="number" inputmode="numeric" min="1" max="99" value="${c.n}" aria-label="周期の数"><select id="kcEu" aria-label="周期の単位">${units(c.u)}</select><button class="btn" id="kcEv">ごとにする</button></div></div>
+      <div class="kd-cn"><input id="kcEn" type="number" inputmode="numeric" min="1" max="99" value="${c.n}" aria-label="周期の数"><select id="kcEu" aria-label="周期の単位">${units(c.u)}</select><button class="btn" id="kcEv">ごとにする</button></div>
+      <p class="kd-corg"><span>元の周期：<b>${kdOrg(c).n}${KD_U[kdOrg(c).u]}ごと</b></span>${kdMoved(c) ? '<button class="kd-mini" id="kcEo">元に戻す</button>' : ''}</p></div>
     <div class="set-grp"><label class="set-row kd-crow"><span class="set-tx">このお手入れを使う<small>オフにすると「もうすぐのお手入れ」に出なくなり、お知らせも止まります</small></span><input type="checkbox" class="set-sw kd-csw" id="kcOn"${c.off ? '' : ' checked'}></label>
       <label class="set-row kd-crow"><span class="set-tx">時期になったら知らせる<small>朝9時に、LINEとアプリの通知</small></span><input type="checkbox" class="set-sw kd-csw" id="kcRem"${c.rem ? ' checked' : ''}></label></div>
-    <div class="acts">${view === 'kdItem' ? '' : '<button class="btn" id="kcOpen">この品物を開く</button>'}<button class="btn pri" id="bX" style="flex:1">${fromList ? '一覧に戻る' : '閉じる'}</button></div>`;
+    <div class="acts"><button class="btn warn" id="kcDel">消す</button>${view === 'kdItem' ? '' : '<button class="btn" id="kcOpen">品物を開く</button>'}<button class="btn pri" id="bX" style="flex:1">${fromList ? '一覧に戻る' : '閉じる'}</button></div>`;
   const get = () => ((kdGet(kid) || {}).cares || []).find(x => x.id === cid) || c;
   const now = () => { const x = get(); $('kcNow').textContent = `${x.n}${KD_U[x.u]}ごと${x.last ? '・前回 ' + kdMd(x.last) : ''}・${x.off ? 'オフ' : '次は ' + kdMd(x.next) + '（' + kdLeftTx(x.next) + '）'}`; $('kcRem').disabled = !!x.off; $('kcRem').closest('label').style.opacity = x.off ? .5 : '' };
   const end = () => fromList ? kdCareList() : close();
@@ -3107,21 +3123,28 @@ function kdCareSheet(kid, cid, fromList) {
   $('kcDone').onclick = () => { const x = kdGet(kid); if (x) { end(); kdDone(x, cid) } };
   sh.querySelectorAll('[data-kcq]').forEach(b => b.onclick = () => later(Q[+b.dataset.kcq][1], Q[+b.dataset.kcq][2]));
   $('kcGo').onclick = () => { const n = num('kcN'); if (n) later(n, $('kcU').value) };
-  $('kcEv').onclick = () => {
-    const n = num('kcEn'), u = $('kcEu').value; if (!n) return;
+  $('kcDel').onclick = async () => { if (await kdCareDel(kid, cid)) end() };
+  $('kcEv').onclick = () => { const n = num('kcEn'); if (n) every(n, $('kcEu').value) };
+  if ($('kcEo')) $('kcEo').onclick = () => { const o = kdOrg(get()); every(o.n, o.u) };
+  function every(n, u) {
     const t = ymd(Date.now()); let next = kdPlus(get().last || t, n, u); if (next < t) next = kdPlus(t, n, u);   // 前回から数えてもう過ぎているなら、今日から数える
     put({ n, u, next }, n + KD_U[u] + 'ごとにしました。次は ' + kdMd(next) + ' です');
-  };
+  }
   $('kcOn').onchange = e => { kdCareSet(kid, cid, kdOffPut(get(), e.target.checked)); now() };
   $('kcRem').onchange = e => { kdCareSet(kid, cid, { rem: e.target.checked }); now() };
 }
 // 登録してあるお手入れの一覧（スイッチで、表示とお知らせのオンオフ）
 const kdAllCares = () => kds.filter(k => (k.cares || []).length).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ja'));
-const kdCareTx = c => `${c.n}${KD_U[c.u]}ごと・${c.off ? 'オフ' : (c.next ? '次は ' + kdMd(c.next) + '（' + kdLeftTx(c.next) + '）' : '') + (c.rem ? '' : '・お知らせなし')}`;
+const kdCareTx = c => `${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}・${c.off ? 'オフ' : (c.next ? '次は ' + kdMd(c.next) + '（' + kdLeftTx(c.next) + '）' : '') + (c.rem ? '' : '・お知らせなし')}`;
 function kdCareList() {
-  sh.innerHTML = `<h3>お手入れの一覧</h3><p class="note" style="margin:0">スイッチをオフにすると「もうすぐのお手入れ」に出なくなり、お知らせも止まります（2人とも）。名前を押すと、先にのばす・周期を変える、ができます。</p>
-    <div id="kdCl"></div><div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+  sh.innerHTML = `<h3>お手入れの一覧</h3><p class="note" style="margin:0">スイッチをオフにすると「もうすぐのお手入れ」に出なくなり、お知らせも止まります（2人とも）。名前を押すと、先にのばす・周期を変える・消す、ができます。</p>
+    <button class="btn" id="kdClOff" hidden></button><div id="kdCl"></div><div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
   kdCareListDraw(); openSheet(); sh.scrollTop = 0; $('bX').onclick = close;
+  $('kdClOff').onclick = () => {
+    const ks = kds.filter(k => (k.cares || []).some(c => kdShort(c) && !c.off)), undos = ks.map(kdSnap), b = writeBatch(db); let n = 0;
+    kds = kds.map(k => { if (!ks.includes(k)) return k; const x = { ...k, cares: k.cares.map(c => kdShort(c) && !c.off ? (n++, { ...c, n0: kdOrg(c).n, u0: kdOrg(c).u, off: true }) : c) }; b.update(doc(kdCol, k.id), { cares: x.cares }); kdRem(b, x, k); return x });
+    b.commit().catch(fail); renderKaden(); toast(n + '個をオフにしました', () => undos.forEach(u => u()));
+  };
   $('kdCl').onclick = e => { const b = e.target.closest('[data-kd-care]'); if (b) { const [i, c] = b.dataset.kdCare.split('/'); kdCareSheet(i, c, true) } };
   $('kdCl').onchange = e => { const [i, cid] = e.target.dataset.kdCsw.split('/'), c = ((kdGet(i) || {}).cares || []).find(x => x.id === cid); if (c) kdCareSet(i, cid, kdOffPut(c, e.target.checked)) };
 }
@@ -3131,6 +3154,7 @@ function kdCareListDraw() {   // 並びが同じなら、文字とスイッチ�
     box._sig = sig;
     box.innerHTML = ks.map(k => `<p class="set-h" style="margin:12px 4px 4px">${kdOwnTag(k)}${esc(k.name)}</p><div class="set-grp">${k.cares.map(c => { const id = esc(k.id) + '/' + esc(c.id); return `<div class="set-row" data-kd-cr="${id}"><button class="kd-tx kd-cgo" data-kd-care="${id}"><b>${esc(c.t)}</b><small></small></button><input type="checkbox" class="set-sw kd-csw" data-kd-csw="${id}" aria-label="${esc(k.name + 'の' + c.t)}を使う"></div>` }).join('')}</div>`).join('') || '<p class="note">まだお手入れが登録されていません</p>';
   }
+  const sn = ks.flatMap(k => k.cares).filter(c => kdShort(c) && !c.off).length; $('kdClOff').hidden = !sn; $('kdClOff').textContent = `毎日〜6日ごとのもの（${sn}個）をまとめてオフ`;
   const all = new Map(ks.flatMap(k => k.cares.map(c => [k.id + '/' + c.id, c])));
   box.querySelectorAll('[data-kd-cr]').forEach(r => { const c = all.get(r.dataset.kdCr); if (!c) return; r.querySelector('small').textContent = kdCareTx(c); r.querySelector('.kd-cgo').classList.toggle('kd-coff', !!c.off); r.querySelector('input').checked = !c.off });
 }
@@ -3340,7 +3364,7 @@ function kdForm(k, opt = {}) {
   const drawCares = () => { $('kCares').innerHTML = st.cares.map((c, i) => `<div class="kd-ed" data-ci="${i}"><div class="kd-l"><input data-k="t" value="${esc(c.t)}" placeholder="例：フィルター交換" aria-label="お手入れの名前"><button type="button" class="ax" data-cdel="${i}" aria-label="このお手入れを消す">×</button></div>
     <div class="kd-l"><input type="number" inputmode="numeric" min="1" max="99" data-k="n" value="${c.n}" aria-label="数"><select data-k="u" aria-label="単位">${Object.entries(KD_U).map(([u, l]) => `<option value="${u}"${c.u === u ? ' selected' : ''}>${l}ごと</option>`).join('')}</select></div>
     <label>前回した日 <small>（空なら、今日から数えます）</small>${clr}<input type="date" data-k="last" value="${esc(c.last)}"></label>
-    <label class="tg">時期になったら知らせる<input type="checkbox" data-k="rem"${c.rem ? ' checked' : ''}></label></div>`).join(''); syncClr() };
+    <label class="tg">時期になったら知らせる<input type="checkbox" data-k="rem"${c.rem ? ' checked' : ''}></label>${c.n0 ? `<p class="note">元の周期：${c.n0}${KD_U[c.u0]}ごと</p>` : ''}${c.off ? '<p class="note">いまはオフです（出てきません・お知らせもなし）。オンにするのは「一覧・オンオフ」から</p>' : ''}</div>`).join(''); syncClr() };
   const drawParts = () => { $('kParts').innerHTML = st.parts.map((p, i) => `<div class="kd-ed" data-pi="${i}"><div class="kd-l"><input data-k="n" value="${esc(p.n)}" placeholder="例：交換用フィルター" aria-label="消耗品の名前"><button type="button" class="ax" data-pdel="${i}" aria-label="この消耗品を消す">×</button></div><input data-k="m" value="${esc(p.m)}" placeholder="消耗品の型番" aria-label="消耗品の型番"><input data-k="u" type="url" inputmode="url" value="${esc(p.u)}" placeholder="買うページのリンク（なくてもOK）" aria-label="買うページのリンク"></div>`).join('') };
   const drawMans = () => { $('kMans').innerHTML = st.mans.map((m, i) => `<div class="kd-ed" data-mi="${i}"><div class="kd-l"><input data-k="n" value="${esc(m.n)}" placeholder="名前（例：設置の説明書）" aria-label="説明書の名前"><button type="button" class="ax" data-mdel="${i}" aria-label="この説明書を消す">×</button></div><input data-k="u" type="url" inputmode="url" value="${esc(m.u)}" placeholder="https://…" aria-label="説明書のリンク"></div>`).join('') };
   const drawShots = () => {
@@ -3367,8 +3391,8 @@ function kdForm(k, opt = {}) {
     let n = fill('Name', p.name) + fill('Maker', p.maker) + fill('Model', p.model) + fill('Size', p.size);
     const nm = p.mans.filter(m => !st.mans.some(x => x.u.trim() === m.u)).slice(0, Math.max(0, 5 - st.mans.length)); nm.forEach(m => st.mans.push({ ...m })); n += nm.length;
     if (nm.length) { drawMans(); [...$('kMans').children].slice(-nm.length).forEach(r => r.querySelectorAll('input').forEach(x => { if (x.value) x.classList.add('kd-ai') })) }
-    const nc = p.cares.filter(c => !st.cares.some(x => x.t.trim() === c.t)), np = p.parts.filter(q => !st.parts.some(x => x.n.trim() === q.n || (q.m && kdNorm(x.m) === kdNorm(q.m))));
-    nc.forEach(c => st.cares.push({ id: kdUid(), t: c.t, n: c.n, u: c.u, last: '', rem: true })); np.forEach(q => st.parts.push({ ...q })); n += nc.length + np.length;
+    const nc = p.cares.filter(c => !(k.gone || []).includes(c.t) && !st.cares.some(x => x.t.trim() === c.t)), np = p.parts.filter(q => !st.parts.some(x => x.n.trim() === q.n || (q.m && kdNorm(x.m) === kdNorm(q.m))));
+    nc.forEach(c => st.cares.push({ id: kdUid(), t: c.t, n: c.n, u: c.u, n0: c.n, u0: c.u, last: '', rem: true, ...(kdShort(c) ? { off: true } : {}) })); np.forEach(q => st.parts.push({ ...q })); n += nc.length + np.length;
     if (nc.length) { drawCares(); [...$('kCares').children].slice(-nc.length).forEach(r => r.querySelectorAll('[data-k=t],[data-k=n]').forEach(x => x.classList.add('kd-ai'))) }
     if (np.length) { drawParts(); [...$('kParts').children].slice(-np.length).forEach(r => r.querySelectorAll('input').forEach(x => { if (x.value) x.classList.add('kd-ai') })) }
     const ml = p.memo.concat(p.src.map(u => '調べたページ：' + u)).filter(x => !$('kfMemo').value.includes(x));
@@ -3456,9 +3480,9 @@ function kdForm(k, opt = {}) {
     const cares = st.cares.filter(c => (c.t || '').trim()).map(c => {
       const n = Math.min(99, Math.max(1, Math.round(+c.n) || 1)), last = c.last || '', o = cur && (cur.cares || []).find(x => x.id === c.id);
       const same = o && o.n === n && o.u === c.u && (o.last || '') === last;     // 周期も前回も同じなら、次の日付は動かさない
-      return { id: c.id, t: c.t.trim(), n, u: c.u, last, next: same ? o.next : kdPlus(last || today, n, c.u), rem: !!c.rem, ...(o && o.off ? { off: true } : {}) };   // オフにしてあるものは、オフのまま
+      return { id: c.id, t: c.t.trim(), n, u: c.u, last, next: same ? o.next : kdPlus(last || today, n, c.u), rem: !!c.rem, n0: c.n0 || (o ? o.n0 || o.n : n), u0: c.n0 ? c.u0 : o ? (o.n0 ? o.u0 : o.u) : c.u, ...((o || c).off ? { off: true } : {}) };   // オフにしてあるものは、オフのまま
     });
-    const data = { name, room: val('RoomNew') || st.room, own: st.own, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man: (mans[0] || {}).u || '', mans, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now(), via: (cur && cur.via) || '' };
+    const data = { ...(cur && cur.gone ? { gone: cur.gone } : {}), name, room: val('RoomNew') || st.room, own: st.own, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man: (mans[0] || {}).u || '', mans, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now(), via: (cur && cur.via) || '' };
     const undo = cur && kdSnap(cur), b = writeBatch(db), oldPh = kdPh[k.id];
     st.add.forEach(p => { if (p.type === 'receipt') p.put = kdRcPut(cur, data) });
     b.set(doc(kdCol, k.id), data); st.add.forEach(p => b.set(doc(kdPhCol, p.id), clean(p))); kdRem(b, { id: k.id, ...data }, cur);
