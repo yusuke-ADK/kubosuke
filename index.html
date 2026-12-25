@@ -212,6 +212,17 @@ body[data-art] .artWin{display:block;height:42vh}
 .kinds{display:flex;flex-wrap:wrap;gap:8px}
 .kinds button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:42px;font-size:14.5px;font-weight:700;color:var(--ink)}
 .kinds button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+/* からだのグラフをまとめて見る画面（項目ごとの折れ線をたてに並べる） */
+.body-gopen{width:100%;margin-top:10px}
+.body-ghead{position:sticky;top:0;z-index:5;background:var(--sf);padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.body-gtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}.body-gtop h3{flex:1;margin:0}
+.body-gseg{display:flex}.body-gseg button{flex:1}
+.body-gcard{padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.body-gname{display:flex;align-items:baseline;gap:6px}.body-gname strong{flex:1;font-size:14.5px;min-width:0}.body-gname b{font-size:17px;font-weight:900;color:var(--ac)}.body-gname em{font-style:normal;font-size:12px;font-weight:700;color:var(--sub);min-width:4.2em;text-align:right;white-space:nowrap}
+.body-gbig{align-self:center;flex:none;width:36px;height:36px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0}.body-gbig[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.body-gplot{display:flex;margin-top:6px}.body-gaxis{position:relative;flex:none;width:38px}.body-gaxis span{position:absolute;right:5px;transform:translateY(-50%);font-size:10.5px;font-weight:700;color:var(--sub)}
+.body-gscr{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-user-select:none;user-select:none}.body-gscr::-webkit-scrollbar{display:none}.body-gscr svg{display:block}
+.body-gscr text{font-size:10.5px;font-weight:700;fill:var(--sub)}.body-gscr .body-gtipt{font-size:12px;font-weight:800;fill:var(--onac)}
 .wIn{display:flex;align-items:center;gap:8px}.wIn input{flex:1;text-align:center;font-size:24px!important;font-weight:900}.wIn button{flex:none;width:52px;min-height:48px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;font-size:15px;font-weight:700;color:var(--ink)}
 .bdL{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .bdL div{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg);border-radius:14px;padding:10px 4px;font-size:12px;font-weight:700;line-height:1.3}
@@ -427,6 +438,12 @@ small>.kd-beta{margin:0 5px 0 0;font-size:10.5px;padding:0 6px}
 .kd-care{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 .kd-tx{flex:1;min-width:0;display:grid;gap:1px;text-align:left}.kd-tx b{font-size:16px;line-height:1.35;overflow-wrap:anywhere}.kd-tx small{font-size:13px;color:var(--sub)}
 .kd-nx{font-weight:700;color:var(--ac2)}.kd-nx.late{color:#c0392b}
+button.kd-cgo{border:0;background:none;padding:4px 0;min-height:44px;align-content:center;color:var(--ink);font:inherit}#kdBody .kd-care>.kd-cgo{flex:1}.kd-cgo b::after{content:" ›";color:var(--sub);font-weight:700}.kd-coff{opacity:.55}
+.sh input.kd-csw{width:48px;height:28px;min-height:0;padding:0;border:0;border-radius:99px;background:var(--line)}.sh input.kd-csw:checked{background:var(--ac)}.sh label.kd-crow{display:flex;gap:12px;color:var(--ink)}
+.kd-chead{display:flex;align-items:center;gap:8px}.kd-chead h3{flex:1}
+.kd-cq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kd-cq>button{padding-left:4px;padding-right:4px}
+.kd-cn{display:flex;align-items:center;gap:8px}.kd-cn input{flex:1;min-width:0;width:0;text-align:center}.kd-cn select{flex:1.3;min-width:0;width:0}.kd-cn>button{flex:none}
+.kd-csec{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.kd-csec h4{margin:0;font-size:15px}.kd-csec>p{margin:0}
 button.kd-done{background:#3b7d45;border-color:#3b7d45;color:#fff}
 .kd-find{display:block;width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:46px}
 .kd-wrap{flex-wrap:wrap;overflow:visible;padding-bottom:2px}#kdRooms{padding:10px 0}
@@ -730,7 +747,7 @@ label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0
     <h4>👏・✉️を送る</h4>
     <ul><li>「最近の記録」の相手の記録の右に、小さい「<b>👏</b>」と「<b>✉️</b>」があります。👏は押すだけ、✉️は「すごい！」などを押すか自由に書いて「送る」。相手のスマホに通知が届きます</li><li>もらった👏は自分の記録の右に、手紙はその記録の下に小さく出ます</li></ul>
     <h4>からだの記録（体重・体脂肪など）</h4>
-    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が、確認なしでそのまま入ります（下に「✅ 体重計の記録を入れました」と出ます。まちがえたときは、そこの「元に戻す」か、一覧から消す）</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）。うららの画面は、うららのFitDaysと同じ名前・並び（重さ・体脂肪・骨格筋・体の水分・BMR・水の重量・理想体重など）で出ます</li><li>数字の表の項目を<b>長押し</b>すると、その数字が何なのかと、<b>目安</b>（やせ・標準・高めなどの横のグラフと、いまの自分の位置。黒いわくが「いい感じ」の範囲）が出ます。自分に合わせるため、はじめに画面のいちばん下の「⚙ 設定」→「<b>目安のための登録</b>」で性別・生まれた年・身長を入れておきます（一般的な目安で、病院の診断ではありません）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>グラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
+    <ul><li><b>Android</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけアプリ</b>」を選ぶだけ。体重・体脂肪率・内臓脂肪・筋肉量・体水分率・体内年齢など<b>全部の項目</b>が、確認なしでそのまま入ります（下に「✅ 体重計の記録を入れました」と出ます。まちがえたときは、そこの「元に戻す」か、一覧から消す）</li><li><b>iPhone</b>：FitDaysではかったら、結果の画面の「<b>共有</b>」→「<b>くぼすけに記録</b>」（ショートカット）を選ぶだけ。Androidと同じく全部の項目が入ります（はじめに「体重計とつなぐ」の設定が1回いります）。うららの画面は、うららのFitDaysと同じ名前・並び（重さ・体脂肪・骨格筋・体の水分・BMR・水の重量・理想体重など）で出ます</li><li>数字の表の項目を<b>長押し</b>すると、その数字が何なのかと、<b>目安</b>（やせ・標準・高めなどの横のグラフと、いまの自分の位置。黒いわくが「いい感じ」の範囲）が出ます。自分に合わせるため、はじめに画面のいちばん下の「⚙ 設定」→「<b>目安のための登録</b>」で性別・生まれた年・身長を入れておきます（一般的な目安で、病院の診断ではありません）</li><li>数字の表の項目を押すと、下の<b>グラフ</b>がその項目に切り替わります。数字の右の小さい「+0.3」などは<b>1週間前とくらべた差</b>です。体脂肪量は、くぼすけが計算して出しています</li><li>このグラフは「1か月」「3か月」「ぜんぶ」で切り替え。<b>グラフを指で押すかなぞる</b>と、その日の数字が出ます。同じ日に2回目を送ると「どちらを残しますか？」と聞かれます（「両方残す」もOK。そのときグラフはその日のあとの方の数字。あとからでも、一覧の上の「⚠ ◯回はかっています」で1回にできます）</li><li><b>全部の項目をまとめて</b>見たいときは、グラフの下の「<b>📈 全部の項目をグラフで見る</b>」。項目ごとのグラフがたてに並び、上の「<b>最近・週・月・年</b>」で切り替わります（週・月・年は<b>平均</b>、▲▼は<b>1つ前とくらべた差</b>）。点を押すとその数字、横にずらすと前の分、右の<b>矢印のボタン</b>でそのグラフが大きくなります</li><li>いつはかったかは、下の「<b>体重計の記録の一覧</b>」で見られます（日時と体重・体脂肪・内臓脂肪・筋肉量）。1回分を押すと<b>全部の数字</b>が出ます。ほかの人が乗ってしまったときなどは、そこの「この記録を消す」で消せます（グラフのその日の体重も一緒に直ります）</li><li>体重計を使わない日は「<b>体重を記録</b>」から手で入れられます（数字を入れるか「±0.1」「±1」で合わせて「保存」。前の日の分は日付を変えて）</li><li><b>からだの記録は自分のスマホにだけ出ます</b>（相手の画面には出ません）</li></ul>
     <h4>お知らせ（スマホの通知）</h4>
     <ul><li>相手が「やった！」したときと、👏や手紙が届いたときに通知が来ます。土・日の夜7時に、今週の目標まで「<b>あと1回</b>」なら、それも知らせます</li><li>いらないときは、画面のいちばん下の「⚙ 設定」の「<b>自分あてのお知らせ</b>」で、右のスイッチを押してオフにします（色が消えたらオフ）</li><li>届くのは「⚙ 設定」で「リマインドの通知」をオンにしたスマホだけです</li></ul>
     <ul><li>目標は、名前の横の「<b>目標 週◯回</b>」か、「⚙ 設定」の「<b>自分の目標</b>」で変えられます（前の週も新しい目標で数え直します）</li></ul>
@@ -745,7 +762,9 @@ label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0
     <h4>レシート・保証書</h4>
     <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から「<b>レシート・保証書</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>まちがえて撮ったら、品物の画面の「<b>レシート・保証書の写真</b>」→「<b>この写真を消す</b>」を押します。「本当に消していいですか？」に「<b>消す</b>」と答えると、そのとき入った買った日・店・値段・保証も一緒に消えます（あとから手で直したものは残ります）</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
     <h4>お手入れのお知らせ</h4>
-    <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。いらないものは「時期になったら知らせる」を外します</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
+    <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
+    <h4>お手入れを先にのばす・オフにする</h4>
+    <ul><li>家電・家具メモを開いた画面の下の「<b>もうすぐのお手入れ</b>」には、2週間以内のものが出ます。<b>名前を押す</b>と、くわしい画面が開きます（品物の画面のお手入れの名前を押しても同じです）</li><li><b>今回だけ先にする</b>：「明日」「1週間後」「1か月後」などを押すか、数字と「日・週間・か月・年」を選んで「<b>先にのばす</b>」。今日から数えます</li><li><b>これからずっと変える</b>：「1日ごと」を「1か月ごと」にしたいときなどは、「<b>周期を変える</b>」で選んで「<b>ごとにする</b>」</li><li><b>いらないものを出さない</b>：「<b>このお手入れを使う</b>」をオフにします。登録は残るので、いつでもオンに戻せます。お知らせだけ止めたいときは「<b>時期になったら知らせる</b>」をオフにします</li><li><b>まとめてオンオフ</b>：「もうすぐのお手入れ」の右の「<b>一覧・オンオフ</b>」を押すと、登録してあるお手入れが全部並び、右のスイッチで切り替えられます。オンオフは<b>2人共通</b>です</li></ul>
     <h4>消耗品・説明書</h4>
     <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li><li>メモの中のURL（調べたページなど）は、<b>青い文字</b>を押すと開きます</li></ul>
     <h4>直す・消す</h4>
@@ -2253,7 +2272,8 @@ function renderFit() {
     <p class="note bSrc">⚖️ FitDaysではかったら「共有」→「${/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'くぼすけに記録' : 'くぼすけアプリ'}」で全部の項目が入ります${bl ? `（最後に入った：${eD(bl.at)}）` : /iPhone|iPad|iPod/.test(navigator.userAgent) ? '（はじめに使い方ガイドの「体重計とつなぐ」の設定を1回）' : ''}</p>
     ${wl ? `<div class="bTs">${tiles}</div><p class="note" style="margin:2px 0 0">押すと下にその項目のグラフ、<b>長押し</b>でその数字の目安が出ます。右のはしの数字は1週間前とくらべた差です</p>
     <div class="seg" id="wR" style="margin-top:8px">${[[30, '1か月'], [90, '3か月'], [0, 'ぜんぶ']].map(([d, t]) => `<button data-wr="${d}" aria-pressed="${d === fitWR}">${t}</button>`).join('')}</div>
-    <div class="fitChart" id="wC"></div>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
+    <div class="fitChart" id="wC"></div>
+    <button class="btn body-gopen" id="bodyGo" type="button">📈 全部の項目をグラフで見る</button>` : '<p class="note">体重計から届くか、「体重を記録」で入れると、ここにグラフが出ます。毎日でなくても大丈夫です。</p>'}
     ${dupH}${ents.length ? `<details class="bList"${bodyAll || bodyOpen ? ' open' : ''}><summary>体重計の記録の一覧（${ents.length}回）</summary><div>${listH}</div>${ents.length > 10 && !bodyAll ? '<button class="btn" id="bMore" style="width:100%;margin-top:6px">ぜんぶ見る</button>' : ''}</details>` : ''}</div>` +
     `<div class="fitBox fitSet"><h3>⚙ 設定</h3>
     <p class="set-h">記録</p><div class="set-grp">
@@ -2300,6 +2320,60 @@ function drawW() {   // 体重のグラフ（線と点。いちばん上と下�
   const hide = () => { clearTimeout(box._ht); box._ht = setTimeout(() => { const g = svg.querySelector('.wsel'), t = box.querySelector('.tip'); if (g) g.remove(); if (t) t.remove() }, 1800) };
   box.onpointerdown = ev => { show(ev); box.onpointermove = show };
   box.onpointerup = box.onpointercancel = box.onpointerleave = () => { box.onpointermove = null; hide() };
+}
+/* ===== からだのグラフをまとめて見る：全部の項目の折れ線をたてに並べる（最近・週・月・年） ===== */
+let bodyGr = 'day'; const bodyGbig = new Set();
+const BODY_GR = [['day', '最近', 'はかった日ごとの数字です（新しい60日分）。右の小さい数字は、前にはかった日との差です'], ['week', '週', '1週間（月曜〜日曜）の平均です。右の小さい数字は、1つ前の週との差です'], ['month', '月', '1か月の平均です。右の小さい数字は、1つ前の月との差です'], ['year', '年', '1年の平均です。右の小さい数字は、1つ前の年との差です']];
+function bodyGroup(id, r) {   // [[横の文字, 値]]。週・月・年は平均。記録のない期間は飛ばす
+  const q = bodySeries(id); if (r === 'day') return q.slice(-60).map(([k, v]) => [wmd(k), v]);
+  const g = new Map();
+  q.forEach(([k, v]) => { const b = r === 'week' ? dkey(monOf(kday(k))) : k.slice(0, r === 'month' ? 7 : 4); if (!g.has(b)) g.set(b, []); g.get(b).push(v) });
+  return [...g].map(([b, vs]) => [r === 'week' ? wmd(b) + '〜' : r === 'month' ? b.slice(0, 4) + '/' + +b.slice(5) : b + '年', vs.reduce((a, v) => a + v, 0) / vs.length]);
+}
+function bodyGraphSheet() {
+  sh.innerHTML = `<div class="body-ghead"><div class="body-gtop"><h3>からだのグラフ</h3><button class="btn" id="bX">閉じる</button></div>
+    <div class="seg body-gseg">${BODY_GR.map(([r, t]) => `<button type="button" data-bgr="${r}">${t}</button>`).join('')}</div></div>
+    <p class="note" id="bodyGn"></p><div id="bodyGl"></div>`;
+  openSheet(); sh.scrollTop = 0; $('bX').onclick = close;
+  sh.querySelectorAll('[data-bgr]').forEach(b => b.onclick = () => { bodyGr = b.dataset.bgr; bodyGraphDraw() });
+  bodyGraphDraw();
+}
+function bodyGraphDraw() {
+  sh.querySelectorAll('[data-bgr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bgr === bodyGr));
+  $('bodyGn').textContent = BODY_GR.find(x => x[0] === bodyGr)[2] + '。点を押すとその数字、横にずらすと前の分が見られます。';
+  const ms = bodyM().filter(m => bodySeries(m[0]).length);
+  $('bodyGl').innerHTML = ms.map(([id, nm, u, dg]) => {
+    const q = bodyGroup(id, bodyGr), v = q[q.length - 1][1], d = q.length > 1 ? +(+v.toFixed(dg) - +q[q.length - 2][1].toFixed(dg)).toFixed(dg) : null;
+    return `<div class="body-gcard" data-bg="${id}"><div class="body-gname"><strong>${nm}${u ? `（${u}）` : ''}</strong><b>${v.toFixed(dg)}${u}</b><em>${d == null ? '' : d > 0 ? '▲ ' + d.toFixed(dg) : d < 0 ? '▼ ' + (-d).toFixed(dg) : '± 0'}</em>
+      <button type="button" class="body-gbig" aria-pressed="${bodyGbig.has(id)}" aria-label="${nm}のグラフを大きくする"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
+      <div class="body-gplot"><div class="body-gaxis"></div><div class="body-gscr"></div></div></div>` }).join('');
+  $('bodyGl').querySelectorAll('[data-bg]').forEach(c => {
+    const M = ms.find(m => m[0] === c.dataset.bg), big = c.querySelector('.body-gbig');
+    big.onclick = () => { bodyGbig.has(M[0]) ? bodyGbig.delete(M[0]) : bodyGbig.add(M[0]); big.setAttribute('aria-pressed', bodyGbig.has(M[0])); bodyGraphPlot(c, M) };
+    bodyGraphPlot(c, M);
+  });
+}
+function bodyGraphPlot(c, [id, , u, dg]) {
+  const ax = c.querySelector('.body-gaxis'), sc = c.querySelector('.body-gscr'), q = bodyGroup(id, bodyGr), n = q.length;
+  const vw = sc.clientWidth || 280, H = bodyGbig.has(id) ? 290 : 150, top = 30, bot = H - 22, step = vw / Math.min(5, Math.max(n, 1)), W = Math.max(vw, step * n);
+  // たての目もり：動きが小さいときに大げさに見えないよう、項目ごとに最低のはばを決めておく
+  const mn = { w: 2, fm: 2, l: 2, mm: 2, bone: .4, bmr: 40, bmi: 1, pr: 1, pw: 1, age: 4 }[id] || 2, vs = q.map(x => x[1]);
+  let lo = Math.min(...vs), hi = Math.max(...vs); const pad = Math.max((hi - lo) * .2, (mn - hi + lo) / 2); lo -= pad; hi += pad;
+  const X = i => step * (i + .5), Y = v => top + (hi - v) / (hi - lo) * (bot - top), P = q.map((x, i) => [X(i), Y(x[1])]);
+  // なめらかな線（点より上や下に、はみ出さない曲げ方）
+  const sl = P.slice(1).map((p, i) => (p[1] - P[i][1]) / step), tg = P.map((_, i) => !i ? sl[0] || 0 : i === n - 1 ? sl[n - 2] : sl[i - 1] * sl[i] <= 0 ? 0 : 2 * sl[i - 1] * sl[i] / (sl[i - 1] + sl[i]));
+  const line = P.map((p, i) => i ? `C${P[i - 1][0] + step / 3} ${P[i - 1][1] + tg[i - 1] * step / 3} ${p[0] - step / 3} ${p[1] - tg[i] * step / 3} ${p[0]} ${p[1]}` : `M${p[0]} ${p[1]}`).join('');
+  const tk = [hi, (hi + lo) / 2, lo], td = id === 'bone' ? 2 : dg;
+  ax.style.height = H + 'px'; ax.innerHTML = tk.map(v => `<span style="top:${Y(v)}px">${v.toFixed(td)}</span>`).join('');
+  sc.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="bodyGg-${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.03"/></linearGradient></defs>
+    ${tk.map((v, i) => `<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"${i < 2 ? ' stroke-dasharray="3 4"' : ''}/>`).join('')}
+    ${n > 1 ? `<path d="${line}L${P[n - 1][0]} ${bot}L${P[0][0]} ${bot}Z" fill="url(#bodyGg-${id})"/><path d="${line}" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+    ${P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="var(--sf)" stroke="var(--ac)" stroke-width="2"/><text x="${p[0]}" y="${H - 6}" text-anchor="middle">${q[i][0]}</text>`).join('')}<g></g></svg>`;
+  sc.scrollLeft = W;   // はじめは、いちばん新しい所
+  sc.onclick = ev => {
+    const i = Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - sc.getBoundingClientRect().left + sc.scrollLeft) / step))), [x, y] = P[i], t = q[i][1].toFixed(dg) + u, w = t.length * 7.6 + 16, tx = Math.min(W - w / 2 - 1, Math.max(w / 2 + 1, x));
+    sc.querySelector('g').innerHTML = `<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="var(--ac)" stroke-dasharray="2 3"/><circle cx="${x}" cy="${y}" r="5.5" fill="var(--ac)" stroke="var(--sf)" stroke-width="2"/><path d="M${x - 5} ${y - 13}h10l-5 5z" fill="var(--ac)"/><rect x="${tx - w / 2}" y="${y - 34}" width="${w}" height="22" rx="6" fill="var(--ac)"/><text class="body-gtipt" x="${tx}" y="${y - 18.5}" text-anchor="middle">${t}</text>`;
+  };
 }
 const wmd = k => +k.slice(5, 7) + '/' + +k.slice(8, 10);
 // からだの記録の項目：[id, 名前, 単位, 小数のけた]
@@ -2554,7 +2628,7 @@ async function bodyShare() {
     $('bX').onclick = close;
   }
 }
-addEventListener('resize', () => { if (view === 'fit') drawW() });
+addEventListener('resize', () => { if (view === 'fit') { drawW(); if ($('bodyGl')) bodyGraphDraw() } });
 // メニューの名前は1行におさめる（はみ出すときだけ、4つとも同じ大きさにそろえて小さくする。小さくしすぎるときは2行にする）
 let fitRaf = 0;
 function fitTitles() {
@@ -2838,6 +2912,7 @@ $('fitBody').addEventListener('click', ev => {
     setDoc(fitRef, data, { merge: true }).catch(fail); fitBoom(ptOf(c).x, ptOf(c).y); toast(NAMES[o] + 'に👏を送りました'); return;
   }
   if (t.id === 'wAdd') { fitWeightSheet(); return }
+  if (t.closest('#bodyGo')) { bodyGraphSheet(); return }
   const bm = t.closest('[data-bm]'); if (bm) { if (bmLong) { bmLong = false; return } fitM = bm.dataset.bm; renderFit(); return }
   if (t.closest('#bProf')) { bodyProfSheet(); return }
   const bdt = t.closest('[data-bdet]'); if (bdt) { bodyDetSheet(bdt.dataset.bdet); return }
@@ -2851,7 +2926,7 @@ $('fitBody').addEventListener('change', ev => { const c = ev.target.closest('[da
 
 /* ===== 家電・家具メモ（β版） =====
    spaces/kubosuke/kaden/{id}：{ name, room, maker, model, year, size, buy:'2024-12-14', shop, price, war:'2029-12-13'（保証の終わり）, man:説明書のURL（1つ目。前の版のため）, mans:[{n:名前,u:URL}]（説明書は5つまで）,
-     own:'both'|'y'|'u'（だれのもの）, parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか}], memo, thumb:小さい写真, by, at }
+     own:'both'|'y'|'u'（だれのもの）, parts:[{n:名前,m:型番,u:買うページ}], cares:[{id,t:お手入れの名前,n,u:'d'|'w'|'m'|'y',last,next,rem:お知らせするか,off:表示もお知らせもしない（オフ）}], memo, thumb:小さい写真, by, at }
    spaces/kubosuke/kadenPhotos/{id}：{ kid:どの品物か, type:'body'|'label'|'receipt', data:縮めた写真, sz:data の長さ（ストレージ使用量を足すため）, put:{レシートと一緒に入った項目と値}, at }
    via:'gemini' は、Geminiが「家族アプリ」カレンダーに入れて、くぼすけ本体（kdFromCal）が登録したもの
    お手入れのお知らせは、リマインド（reminders/kd-品物-お手入れ、kd:{i,c,next} 付き）として登録し、くぼすけ本体が時間に送る */
@@ -2904,7 +2979,7 @@ const KD_ICON = [
 ];
 const kdIcon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${(KD_ICON.find(x => x[0].test(n)) || [0, 'M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3'])[1]}"/></svg>`;
 const kdPic = k => k.thumb && /^data:image\/jpeg;base64,/.test(k.thumb) ? `<img src="${esc(k.thumb)}" alt="">` : kdIcon(k.name || '');
-const kdCares = () => kds.flatMap(k => (k.cares || []).filter(c => c.next).map(c => ({ k, c }))).sort((a, b) => a.c.next < b.c.next ? -1 : 1);
+const kdCares = () => kds.flatMap(k => (k.cares || []).filter(c => c.next && !c.off).map(c => ({ k, c }))).sort((a, b) => a.c.next < b.c.next ? -1 : 1);
 const kdRooms = () => { const u = [...new Set(kds.map(k => k.room).filter(Boolean))]; return KD_ROOMS.filter(r => u.includes(r)).concat(u.filter(r => !KD_ROOMS.includes(r))) };
 // 先のお手入れは、リマインドの一覧がいっぱいにならないよう、7日前から出す
 const remShow = r => !(r.kd && !r.fired && r.at > Date.now() + 7 * DAY);
@@ -2912,12 +2987,13 @@ const remShow = r => !(r.kd && !r.fired && r.at > Date.now() + 7 * DAY);
 function renderKaden() {
   const near = kdCares()[0];
   $('mKd').textContent = near ? near.k.name + 'の' + near.c.t + '：' + kdLeftTx(near.c.next) : kds.length ? kds.length + '品を登録中' : '説明書・消耗品・お手入れ';
+  if ($('kdCl')) kdCareListDraw();
   if (view === 'kdItem') return renderKdItem();
   if (view !== 'kaden') return;
   if (kdErr && !kds.length) { $('kdSoon').innerHTML = $('kdRooms').innerHTML = ''; $('kdList').innerHTML = `<div class="empty">家電・家具メモを読み込めませんでした。<br>${kdErr.code === 'permission-denied' ? '保存場所を使う許可がまだありません。佑介に伝えてください' : 'しばらくしてから、もう一度開いてください'}</div>`; return }
   $('kdDraft').innerHTML = kdDr ? `<div class="card kd-draft"><b>書きかけの登録があります${kdDr.f.Name || kdDr.f.Model ? '：' + esc(kdDr.f.Name || kdDr.f.Model) : ''}</b><button class="btn pri" data-kd-dr="go">続きを書く</button><button class="btn" data-kd-dr="del">消す</button></div>` : kdGoAt && Date.now() - kdGoAt < 15 * 60000 && !kds.some(k => k.via === 'gemini' && k.at > kdGoAt) ? '<div class="card kd-draft"><p class="note">Geminiで「OK」まで進めると、1〜2分でここに入ります。入ったら通知も届きます。</p></div>' : '';
   const soon = kdCares().filter(x => kdLeft(x.c.next) <= 14);
-  $('kdSoon').innerHTML = soon.length ? `<div class="card kd-sec"><h3>もうすぐのお手入れ</h3>${soon.map(({ k, c }) => kdCareRow(k, c, true)).join('')}</div>` : '';
+  $('kdSoon').innerHTML = kds.some(k => (k.cares || []).length) ? `<div class="card kd-sec"><div class="kd-chead"><h3>もうすぐのお手入れ</h3><button class="kd-mini" data-kd-clist="1">一覧・オンオフ</button></div>${soon.length ? '<p class="note">名前を押すと、先にのばす・周期を変える・オフにする、ができます</p>' + soon.map(({ k, c }) => kdCareRow(k, c, true)).join('') : '<p class="note">2週間以内のお手入れはありません</p>'}</div>` : '';
   const rooms = kdRooms(); if (kdRoom && !rooms.includes(kdRoom)) kdRoom = '';
   $('kdTool').hidden = !kds.length;
   $('kdRooms').innerHTML = rooms.length > 1 ? [''].concat(rooms).map(r => `<button class="chip kd-room" data-kd-room="${esc(r)}" aria-pressed="${r === kdRoom}">${esc(r || 'すべて')}</button>`).join('') : '';
@@ -2929,12 +3005,12 @@ function renderKaden() {
 }
 function kdCareRow(k, c, withName) {
   const late = c.next && kdLeft(c.next) < 0;
-  return `<div class="kd-care"><span class="kd-tx"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.next ? `・<span class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</span>` : ''}${c.rem ? '' : '・お知らせなし'}</small></span><button class="kd-mini kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+  return `<div class="kd-care"><button class="kd-tx kd-cgo" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.next ? `・<span class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</span>` : ''}${c.rem ? '' : '・お知らせなし'}</small></button><button class="kd-mini kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
 }
 // 品物の画面のお手入れ（大きい形）
 function kdItemCare(k, c) {
   const late = c.next && kdLeft(c.next) < 0;
-  return `<div class="kd-care"><span class="kd-tx"><b>${esc(c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.rem ? '' : '・お知らせなし'}</small>${c.next ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</span><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+  return `<div class="kd-care"><button class="kd-tx kd-cgo${c.off ? ' kd-coff' : ''}" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc(c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.off ? '・オフ' : c.rem ? '' : '・お知らせなし'}</small>${c.next && !c.off ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</button><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
 }
 const kdPartName = p => p.n + (p.m ? '（' + p.m + '）' : '');
 function renderKdItem() {
@@ -2976,7 +3052,7 @@ function kdRem(b, k, old) {
   const ids = new Set(((old && old.cares) || []).concat(k.cares || []).map(c => c.id));
   ids.forEach(cid => {
     const c = (k.cares || []).find(x => x.id === cid), rid = 'kd-' + k.id + '-' + cid, ref = doc(remCol, rid), ex = rems.find(r => r.id === rid);
-    if (!c || !c.rem || !c.next) { b.delete(ref); return }
+    if (!c || !c.rem || !c.next || c.off) { b.delete(ref); return }
     const title = k.name + 'の' + c.t, to = k.own === 'y' || k.own === 'u' ? k.own : 'both';
     if (ex && ex.kd && ex.kd.next === c.next) { if (ex.title !== title || ex.to !== to) b.update(ref, { title, to }); return }
     let at = kdDay(c.next); if (at <= Date.now()) { at = kdDay(ymd(Date.now())); if (at <= Date.now()) at = kdDay(kdPlus(ymd(Date.now()), 1, 'd')) }   // もう過ぎているものは、次の朝9時に
@@ -2994,6 +3070,69 @@ function kdDone(k, cid) {
   const cares = k.cares.map(c => c.id === cid ? { ...c, last: t, next } : c), b = writeBatch(db);
   b.update(doc(kdCol, k.id), { cares }); kdRem(b, { ...k, cares }, k); b.commit().catch(fail);
   toast(k.name + 'の' + c0.t + 'を記録しました。次は ' + kdMd(next) + ' です', () => undo());
+}
+/* お手入れの1つを変える（先にのばす・周期・お知らせ・オンオフ）。元に戻す関数を返す */
+function kdCareSet(kid, cid, put) {
+  const k = kdGet(kid); if (!k || !(k.cares || []).some(c => c.id === cid)) { toast('このお手入れは見つかりません（消されたかもしれません）'); return null }
+  const undo = kdSnap(k), cares = k.cares.map(c => { if (c.id !== cid) return c; const x = { ...c, ...put }; if (!x.off) delete x.off; return x }), b = writeBatch(db);
+  b.update(doc(kdCol, kid), { cares }); kdRem(b, { ...k, cares }, k); b.commit().catch(fail);
+  kds = kds.map(x => x.id === kid ? { ...x, cares } : x); renderKaden();
+  return () => undo();
+}
+// オンに戻すとき、予定日がもう過ぎていたら今日からにする（「90日すぎています」と出さない）
+const kdOffPut = (c, on) => on ? { off: false, ...(c.next && kdLeft(c.next) < 0 ? { next: ymd(Date.now()) } : {}) } : { off: true };
+function kdCareSheet(kid, cid, fromList) {
+  const k = kdGet(kid), c = k && (k.cares || []).find(x => x.id === cid); if (!c) return;
+  const units = u => Object.entries(KD_U).map(([v, l]) => `<option value="${v}"${v === u ? ' selected' : ''}>${l}`).join('</option>') + '</option>';
+  const Q = [['明日', 1, 'd'], ['3日後', 3, 'd'], ['1週間後', 1, 'w'], ['2週間後', 2, 'w'], ['1か月後', 1, 'm'], ['3か月後', 3, 'm']];
+  sh.innerHTML = `<h3>${esc(k.name)}の${esc(c.t)}</h3><p class="note" id="kcNow" style="margin:0"></p>
+    <button class="btn kd-done" id="kcDone">やった！</button>
+    <div class="kd-csec"><h4>次の日を先にのばす</h4><p class="note">今回だけ、今日から数えてのばします。周期はそのままです。</p>
+      <div class="kd-cq">${Q.map((q, i) => `<button class="btn" data-kcq="${i}">${q[0]}</button>`).join('')}</div>
+      <div class="kd-cn"><input id="kcN" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="どれだけ先か"><select id="kcU" aria-label="単位">${units('m')}</select><button class="btn" id="kcGo">先にのばす</button></div></div>
+    <div class="kd-csec"><h4>周期を変える</h4><p class="note">これからずっと、この間隔になります。</p>
+      <div class="kd-cn"><input id="kcEn" type="number" inputmode="numeric" min="1" max="99" value="${c.n}" aria-label="周期の数"><select id="kcEu" aria-label="周期の単位">${units(c.u)}</select><button class="btn" id="kcEv">ごとにする</button></div></div>
+    <div class="set-grp"><label class="set-row kd-crow"><span class="set-tx">このお手入れを使う<small>オフにすると「もうすぐのお手入れ」に出なくなり、お知らせも止まります</small></span><input type="checkbox" class="set-sw kd-csw" id="kcOn"${c.off ? '' : ' checked'}></label>
+      <label class="set-row kd-crow"><span class="set-tx">時期になったら知らせる<small>朝9時に、LINEとアプリの通知</small></span><input type="checkbox" class="set-sw kd-csw" id="kcRem"${c.rem ? ' checked' : ''}></label></div>
+    <div class="acts">${view === 'kdItem' ? '' : '<button class="btn" id="kcOpen">この品物を開く</button>'}<button class="btn pri" id="bX" style="flex:1">${fromList ? '一覧に戻る' : '閉じる'}</button></div>`;
+  const get = () => ((kdGet(kid) || {}).cares || []).find(x => x.id === cid) || c;
+  const now = () => { const x = get(); $('kcNow').textContent = `${x.n}${KD_U[x.u]}ごと${x.last ? '・前回 ' + kdMd(x.last) : ''}・${x.off ? 'オフ' : '次は ' + kdMd(x.next) + '（' + kdLeftTx(x.next) + '）'}`; $('kcRem').disabled = !!x.off; $('kcRem').closest('label').style.opacity = x.off ? .5 : '' };
+  const end = () => fromList ? kdCareList() : close();
+  const num = id => { const n = Math.round(+toHalf($(id).value)); if (n >= 1 && n <= 99) return n; toast('1〜99の数字を入れてください'); return 0 };
+  // のばす・周期を変えたら、オフのものはオンに戻す（次の日を決めたのに出てこない、を防ぐ）
+  const put = (p, msg) => { const undo = kdCareSet(kid, cid, { ...p, off: false }); if (!undo) return; end(); toast(msg, undo) };
+  const later = (n, u) => { const next = kdPlus(ymd(Date.now()), n, u); put({ next }, '次を ' + kdMd(next) + ' にのばしました') };
+  now(); openSheet(); sh.scrollTop = 0;
+  $('bX').onclick = end; if ($('kcOpen')) $('kcOpen').onclick = () => { close(); setTimeout(() => kdOpen(kid), 60) };
+  $('kcDone').onclick = () => { const x = kdGet(kid); if (x) { end(); kdDone(x, cid) } };
+  sh.querySelectorAll('[data-kcq]').forEach(b => b.onclick = () => later(Q[+b.dataset.kcq][1], Q[+b.dataset.kcq][2]));
+  $('kcGo').onclick = () => { const n = num('kcN'); if (n) later(n, $('kcU').value) };
+  $('kcEv').onclick = () => {
+    const n = num('kcEn'), u = $('kcEu').value; if (!n) return;
+    const t = ymd(Date.now()); let next = kdPlus(get().last || t, n, u); if (next < t) next = kdPlus(t, n, u);   // 前回から数えてもう過ぎているなら、今日から数える
+    put({ n, u, next }, n + KD_U[u] + 'ごとにしました。次は ' + kdMd(next) + ' です');
+  };
+  $('kcOn').onchange = e => { kdCareSet(kid, cid, kdOffPut(get(), e.target.checked)); now() };
+  $('kcRem').onchange = e => { kdCareSet(kid, cid, { rem: e.target.checked }); now() };
+}
+// 登録してあるお手入れの一覧（スイッチで、表示とお知らせのオンオフ）
+const kdAllCares = () => kds.filter(k => (k.cares || []).length).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ja'));
+const kdCareTx = c => `${c.n}${KD_U[c.u]}ごと・${c.off ? 'オフ' : (c.next ? '次は ' + kdMd(c.next) + '（' + kdLeftTx(c.next) + '）' : '') + (c.rem ? '' : '・お知らせなし')}`;
+function kdCareList() {
+  sh.innerHTML = `<h3>お手入れの一覧</h3><p class="note" style="margin:0">スイッチをオフにすると「もうすぐのお手入れ」に出なくなり、お知らせも止まります（2人とも）。名前を押すと、先にのばす・周期を変える、ができます。</p>
+    <div id="kdCl"></div><div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+  kdCareListDraw(); openSheet(); sh.scrollTop = 0; $('bX').onclick = close;
+  $('kdCl').onclick = e => { const b = e.target.closest('[data-kd-care]'); if (b) { const [i, c] = b.dataset.kdCare.split('/'); kdCareSheet(i, c, true) } };
+  $('kdCl').onchange = e => { const [i, cid] = e.target.dataset.kdCsw.split('/'), c = ((kdGet(i) || {}).cares || []).find(x => x.id === cid); if (c) kdCareSet(i, cid, kdOffPut(c, e.target.checked)) };
+}
+function kdCareListDraw() {   // 並びが同じなら、文字とスイッチだけ直す（スイッチの動きとスクロールの位置を保つ）
+  const box = $('kdCl'), ks = kdAllCares(), sig = JSON.stringify(ks.map(k => [k.id, k.name, k.own, k.cares.map(c => [c.id, c.t])]));
+  if (box._sig !== sig) {
+    box._sig = sig;
+    box.innerHTML = ks.map(k => `<p class="set-h" style="margin:12px 4px 4px">${kdOwnTag(k)}${esc(k.name)}</p><div class="set-grp">${k.cares.map(c => { const id = esc(k.id) + '/' + esc(c.id); return `<div class="set-row" data-kd-cr="${id}"><button class="kd-tx kd-cgo" data-kd-care="${id}"><b>${esc(c.t)}</b><small></small></button><input type="checkbox" class="set-sw kd-csw" data-kd-csw="${id}" aria-label="${esc(k.name + 'の' + c.t)}を使う"></div>` }).join('')}</div>`).join('') || '<p class="note">まだお手入れが登録されていません</p>';
+  }
+  const all = new Map(ks.flatMap(k => k.cares.map(c => [k.id + '/' + c.id, c])));
+  box.querySelectorAll('[data-kd-cr]').forEach(r => { const c = all.get(r.dataset.kdCr); if (!c) return; r.querySelector('small').textContent = kdCareTx(c); r.querySelector('.kd-cgo').classList.toggle('kd-coff', !!c.off); r.querySelector('input').checked = !c.off });
 }
 function kdBuy(k, p) {
   const name = kdPartName(p); if (items.some(x => !x.done && x.name === name)) { toast('もう買い出しメモに入っています'); return }
@@ -3317,7 +3456,7 @@ function kdForm(k, opt = {}) {
     const cares = st.cares.filter(c => (c.t || '').trim()).map(c => {
       const n = Math.min(99, Math.max(1, Math.round(+c.n) || 1)), last = c.last || '', o = cur && (cur.cares || []).find(x => x.id === c.id);
       const same = o && o.n === n && o.u === c.u && (o.last || '') === last;     // 周期も前回も同じなら、次の日付は動かさない
-      return { id: c.id, t: c.t.trim(), n, u: c.u, last, next: same ? o.next : kdPlus(last || today, n, c.u), rem: !!c.rem };
+      return { id: c.id, t: c.t.trim(), n, u: c.u, last, next: same ? o.next : kdPlus(last || today, n, c.u), rem: !!c.rem, ...(o && o.off ? { off: true } : {}) };   // オフにしてあるものは、オフのまま
     });
     const data = { name, room: val('RoomNew') || st.room, own: st.own, maker: val('Maker'), model: val('Model'), year, size: val('Size'), buy: val('Buy'), shop: val('Shop'), price: +toHalf(val('Price')).replace(/[^\d]/g, '') || 0, war: val('War'), man: (mans[0] || {}).u || '', mans, parts, cares, memo: val('Memo'), thumb: st.thumb, by: (cur && cur.by) || me, at: (cur && cur.at) || Date.now(), via: (cur && cur.via) || '' };
     const undo = cur && kdSnap(cur), b = writeBatch(db), oldPh = kdPh[k.id];
@@ -3366,6 +3505,8 @@ $('kdQuick').onclick = () => { if (appDragged) return; setView('kaden'); kdGemGo
 $('kdEdit').onclick = () => { const k = kdGet(kdId); if (k) kdForm(k) };
 const kdClick = e => {
   const o = e.target.closest('[data-kd-open]'); if (o) { kdOpen(o.dataset.kdOpen); return }
+  if (e.target.closest('[data-kd-clist]')) { kdCareList(); return }
+  const cg = e.target.closest('[data-kd-care]'); if (cg) { const [i, c] = cg.dataset.kdCare.split('/'); kdCareSheet(i, c); return }
   const d = e.target.closest('[data-kd-done]'); if (d) { const [i, c] = d.dataset.kdDone.split('/'), k = kdGet(i); if (k) kdDone(k, c); return }
   const k = kdGet(kdId); if (!k) return;
   const b = e.target.closest('[data-kd-buy]'); if (b) { kdBuy(k, k.parts[+b.dataset.kdBuy]); return }
