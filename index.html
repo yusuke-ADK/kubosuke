@@ -764,6 +764,8 @@ label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0
     <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から「<b>レシート・保証書</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>まちがえて撮ったら、品物の画面の「<b>レシート・保証書の写真</b>」→「<b>この写真を消す</b>」を押します。「本当に消していいですか？」に「<b>消す</b>」と答えると、そのとき入った買った日・店・値段・保証も一緒に消えます（あとから手で直したものは残ります）</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
     <h4>お手入れのお知らせ</h4>
     <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
+    <h4>お手入れを自分で足す</h4>
+    <ul><li>「<b>＋ お手入れを足す</b>」を押します。家電・家具メモを開いた画面の「もうすぐのお手入れ」、「一覧・オンオフ」、品物の画面のお手入れ、の3か所にあります</li><li>どの品物か、お手入れの名前、どのくらいごとかを入れて「<b>足す</b>」。「前回した日」を入れると、その日から数えます（空なら今日から）</li><li>登録していない品物や場所（お風呂の換気扇など）は、「どの品物の」で「<b>＋ 一覧にない品物・場所</b>」を選んで名前を入れると、品物も一緒に登録されます</li></ul>
     <h4>お手入れを先にのばす・オフにする</h4>
     <ul><li>家電・家具メモを開いた画面の下の「<b>もうすぐのお手入れ</b>」には、2週間以内のものが出ます。<b>名前を押す</b>と、くわしい画面が開きます（品物の画面のお手入れの名前を押しても同じです）</li><li><b>今回だけ先にする</b>：「明日」「1週間後」「1か月後」などを押すか、数字と「日・週間・か月・年」を選んで「<b>先にのばす</b>」。今日から数えます</li><li><b>これからずっと変える</b>：「1日ごと」を「1か月ごと」にしたいときなどは、「<b>周期を変える</b>」で選んで「<b>ごとにする</b>」。すぐ下に「<b>元の周期</b>」（変える前の数字）がいつも出ていて、「<b>元に戻す</b>」で戻せます。変えたものは、一覧などにも「（元は1日ごと）」と出ます</li><li><b>いらないものを出さない</b>：「<b>このお手入れを使う</b>」をオフにします。登録は残るので、いつでもオンに戻せます。お知らせだけ止めたいときは「<b>時期になったら知らせる</b>」をオフにします</li><li><b>まとめてオンオフ</b>：「もうすぐのお手入れ」の右の「<b>一覧・オンオフ</b>」を押すと、登録してあるお手入れが全部並び、右のスイッチで切り替えられます。オンオフは<b>2人共通</b>です</li><li><b>毎日のものは、はじめからオフ</b>：Geminiから登録したとき、毎日〜6日ごとのもの（コンタクトの毎日の洗浄など）は、オフで入ります。前からあるものは、一覧の「<b>まとめてオフ</b>」で一度にオフにできます</li><li><b>もういらないものを消す</b>：お手入れの名前を押して、下の「<b>消す</b>」。間違えたら、すぐ下に出る「元に戻す」を押します。消したものは、同じ品物をもう一度Geminiで登録しても入りません</li></ul>
     <h4>消耗品・説明書</h4>
@@ -3007,7 +3009,7 @@ function renderKaden() {
   if (kdErr && !kds.length) { $('kdSoon').innerHTML = $('kdRooms').innerHTML = ''; $('kdList').innerHTML = `<div class="empty">家電・家具メモを読み込めませんでした。<br>${kdErr.code === 'permission-denied' ? '保存場所を使う許可がまだありません。佑介に伝えてください' : 'しばらくしてから、もう一度開いてください'}</div>`; return }
   $('kdDraft').innerHTML = kdDr ? `<div class="card kd-draft"><b>書きかけの登録があります${kdDr.f.Name || kdDr.f.Model ? '：' + esc(kdDr.f.Name || kdDr.f.Model) : ''}</b><button class="btn pri" data-kd-dr="go">続きを書く</button><button class="btn" data-kd-dr="del">消す</button></div>` : kdGoAt && Date.now() - kdGoAt < 15 * 60000 && !kds.some(k => k.via === 'gemini' && k.at > kdGoAt) ? '<div class="card kd-draft"><p class="note">Geminiで「OK」まで進めると、1〜2分でここに入ります。入ったら通知も届きます。</p></div>' : '';
   const soon = kdCares().filter(x => kdLeft(x.c.next) <= 14);
-  $('kdSoon').innerHTML = kds.some(k => (k.cares || []).length) ? `<div class="card kd-sec"><div class="kd-chead"><h3>もうすぐのお手入れ</h3><button class="kd-mini" data-kd-clist="1">一覧・オンオフ</button></div>${soon.length ? '<p class="note">名前を押すと、先にのばす・周期を変える・オフにする・消す、ができます</p>' + soon.map(({ k, c }) => kdCareRow(k, c, true)).join('') : '<p class="note">2週間以内のお手入れはありません</p>'}</div>` : '';
+  $('kdSoon').innerHTML = kds.length ? `<div class="card kd-sec"><div class="kd-chead"><h3>もうすぐのお手入れ</h3><button class="kd-mini" data-kd-clist="1">一覧・オンオフ</button></div>${soon.length ? '<p class="note">名前を押すと、先にのばす・周期を変える・オフにする・消す、ができます</p>' + soon.map(({ k, c }) => kdCareRow(k, c, true)).join('') : '<p class="note">2週間以内のお手入れはありません</p>'}<button class="btn" data-kd-cadd="">＋ お手入れを足す</button></div>` : '';
   const rooms = kdRooms(); if (kdRoom && !rooms.includes(kdRoom)) kdRoom = '';
   $('kdTool').hidden = !kds.length;
   $('kdRooms').innerHTML = rooms.length > 1 ? [''].concat(rooms).map(r => `<button class="chip kd-room" data-kd-room="${esc(r)}" aria-pressed="${r === kdRoom}">${esc(r || 'すべて')}</button>`).join('') : '';
@@ -3040,7 +3042,7 @@ function renderKdItem() {
   <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
   <div class="card kd-sec"><h3>説明書・書類</h3>${(mans.length ? mans.map((m, i) => [m.u, (mans.length > 1 ? kdManName(m, i) : '説明書') + 'をひらく']) : [['https://www.google.com/search?q=' + q, '説明書をネットで探す']]).map(l => `<a class="kd-link" target="_blank" rel="noopener noreferrer" href="${esc(l[0])}"><b>${esc(l[1])}</b><i class="ntc-go" aria-hidden="true">›</i></a>`).join('')}
   ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}</div>
-  <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">「直す」から、フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}</div>
+  <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}<button class="btn" data-kd-cadd="${esc(k.id)}">＋ お手入れを足す</button></div>
   <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
     return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? 'メモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
   ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${kdLinks(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
@@ -3147,8 +3149,9 @@ const kdAllCares = () => kds.filter(k => (k.cares || []).length).sort((a, b) => 
 const kdCareTx = c => `${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}・${c.off ? 'オフ' : (c.next ? '次は ' + kdMd(c.next) + '（' + kdLeftTx(c.next) + '）' : '') + (c.rem ? '' : '・お知らせなし')}`;
 function kdCareList() {
   sh.innerHTML = `<h3>お手入れの一覧</h3><p class="note" style="margin:0">スイッチをオフにすると「もうすぐのお手入れ」に出なくなり、お知らせも止まります（2人とも）。名前を押すと、先にのばす・周期を変える・消す、ができます。</p>
-    <button class="btn" id="kdClOff" hidden></button><div id="kdCl"></div><div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
+    <button class="btn" id="kdClAdd">＋ お手入れを足す</button><button class="btn" id="kdClOff" hidden></button><div id="kdCl"></div><div class="acts"><button class="btn pri" id="bX" style="flex:1">閉じる</button></div>`;
   kdCareListDraw(); openSheet(); sh.scrollTop = 0; $('bX').onclick = close;
+  $('kdClAdd').onclick = () => kdCareAdd('', true);
   $('kdClOff').onclick = () => {
     const ks = kds.filter(k => (k.cares || []).some(c => kdShort(c) && !c.off)), undos = ks.map(kdSnap), b = writeBatch(db); let n = 0;
     kds = kds.map(k => { if (!ks.includes(k)) return k; const x = { ...k, cares: k.cares.map(c => kdShort(c) && !c.off ? (n++, { ...c, n0: kdOrg(c).n, u0: kdOrg(c).u, off: true }) : c) }; b.update(doc(kdCol, k.id), { cares: x.cares }); kdRem(b, x, k); return x });
@@ -3156,6 +3159,49 @@ function kdCareList() {
   };
   $('kdCl').onclick = e => { const b = e.target.closest('[data-kd-care]'); if (b) { const [i, c] = b.dataset.kdCare.split('/'); kdCareSheet(i, c, true) } };
   $('kdCl').onchange = e => { const [i, cid] = e.target.dataset.kdCsw.split('/'), c = ((kdGet(i) || {}).cares || []).find(x => x.id === cid); if (c) kdCareSet(i, cid, kdOffPut(c, e.target.checked)) };
+}
+// お手入れを自分で足す。kid が空なら、どの品物かも選ぶ（一覧にない品物は、名前だけで新しく登録する）
+function kdCareAdd(kid, fromList) {
+  const ks = [...kds].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ja')), k0 = kid && kdGet(kid), t0 = ymd(Date.now());
+  sh.innerHTML = `<h3>${k0 ? esc(k0.name) + 'の' : ''}お手入れを足す</h3>
+    ${k0 ? '' : `<label>どの品物の<select id="kaK"><option value="">選んでください</option>${ks.map(k => `<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}<option value="+">＋ 一覧にない品物・場所</option></select></label>
+    <label id="kaNw" hidden>品物・場所の名前<input id="kaNn" maxlength="40" placeholder="例：お風呂の換気扇"></label>`}
+    <label>お手入れの名前<input id="kaT" maxlength="40" placeholder="例：フィルター交換"></label>
+    <div class="chips">${KD_CARE.map((c, i) => `<button type="button" class="chip" data-kac="${i}">${c[0]}</button>`).join('')}</div>
+    <div class="kd-csec"><h4>どのくらいごと</h4><div class="kd-cn"><input id="kaN" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="周期の数"><select id="kaU" aria-label="周期の単位">${Object.entries(KD_U).map(([v, l]) => `<option value="${v}"${v === 'm' ? ' selected' : ''}>${l}ごと</option>`).join('')}</select></div></div>
+    <label>前回した日 <small>（空なら、今日から数えます）</small><input id="kaL" type="date" max="${t0}"></label>
+    <div class="set-grp"><label class="set-row kd-crow"><span class="set-tx">時期になったら知らせる<small>朝9時に、LINEとアプリの通知</small></span><input type="checkbox" class="set-sw kd-csw" id="kaR" checked></label></div>
+    <p class="note" id="kaP" style="margin:0"></p>
+    <div class="acts"><button class="btn" id="bX">やめる</button><button class="btn pri" id="kaOk" style="flex:1">足す</button></div>`;
+  const end = () => fromList ? kdCareList() : close();
+  const num = () => { const n = Math.round(+toHalf($('kaN').value)); return n >= 1 && n <= 99 ? n : 0 };
+  const next = () => kdPlus($('kaL').value || t0, num(), $('kaU').value);
+  const show = () => { $('kaP').textContent = num() ? '次は ' + kdMd(next()) + '（' + kdLeftTx(next()) + '）になります' : '' };
+  openSheet(); sh.scrollTop = 0; show(); $('bX').onclick = end;
+  if (!k0) $('kaK').onchange = e => { $('kaNw').hidden = e.target.value !== '+'; if (e.target.value === '+') $('kaNn').focus() };
+  ['kaN', 'kaU', 'kaL'].forEach(i => { $(i).oninput = $(i).onchange = show });
+  sh.querySelectorAll('[data-kac]').forEach(b => b.onclick = () => { const c = KD_CARE[+b.dataset.kac]; $('kaT').value = c[0]; $('kaN').value = c[1]; $('kaU').value = c[2]; show() });
+  $('kaOk').onclick = () => {
+    const sel = k0 ? kid : $('kaK').value, t = $('kaT').value.trim(), n = num(), u = $('kaU').value, nn = sel === '+' ? $('kaNn').value.trim() : '';
+    if (!sel) { toast('どの品物のお手入れか、選んでください'); return }
+    if (sel === '+' && !nn) { toast('品物・場所の名前を入れてください'); return }
+    if (!t) { toast('お手入れの名前を入れてください'); return }
+    if (!n) { toast('周期は、1〜99の数字を入れてください'); return }
+    if (sel === '+' && kds.some(k => k.name === nn)) { toast('「' + nn + '」はもう登録されています。上の一覧から選んでください'); return }
+    const c = { id: kdUid(), t, n, u, n0: n, u0: u, last: $('kaL').value, next: next(), rem: $('kaR').checked }, b = writeBatch(db); let undo;
+    if (sel === '+') {
+      const ref = doc(kdCol), d = { name: nn, room: '', own: 'both', maker: '', model: '', year: '', size: '', buy: '', shop: '', price: 0, war: '', man: '', mans: [], parts: [], cares: [c], memo: '', thumb: '', by: me, at: Date.now() };
+      b.set(ref, d); kdRem(b, { id: ref.id, ...d }, null);
+      undo = () => { const x = writeBatch(db); x.delete(ref); x.delete(doc(remCol, 'kd-' + ref.id + '-' + c.id)); x.commit().catch(fail) };
+    } else {
+      const k = kdGet(sel); if (!k) { toast('この品物は見つかりません（削除されたかもしれません）'); return }
+      if ((k.cares || []).some(x => (x.t || '').trim() === t)) { toast('「' + t + '」は、もう登録されています'); return }
+      const back = kdSnap(k), cares = (k.cares || []).concat(c), put = { cares, ...(k.gone ? { gone: k.gone.filter(x => x !== t) } : {}) };
+      b.update(doc(kdCol, k.id), put); kdRem(b, { ...k, cares }, k); undo = () => back(null, ['kd-' + k.id + '-' + c.id]);
+      kds = kds.map(x => x.id === k.id ? { ...x, ...put } : x);
+    }
+    b.commit().catch(fail); renderKaden(); end(); toast('「' + t + '」を足しました。次は ' + kdMd(c.next) + ' です', () => undo());
+  };
 }
 function kdCareListDraw() {   // 並びが同じなら、文字とスイッチだけ直す（スイッチの動きとスクロールの位置を保つ）
   const box = $('kdCl'), ks = kdAllCares(), sig = JSON.stringify(ks.map(k => [k.id, k.name, k.own, k.cares.map(c => [c.id, c.t])]));
@@ -3539,6 +3585,7 @@ $('kdEdit').onclick = () => { const k = kdGet(kdId); if (k) kdForm(k) };
 const kdClick = e => {
   const o = e.target.closest('[data-kd-open]'); if (o) { kdOpen(o.dataset.kdOpen); return }
   if (e.target.closest('[data-kd-clist]')) { kdCareList(); return }
+  const ca = e.target.closest('[data-kd-cadd]'); if (ca) { kdCareAdd(ca.dataset.kdCadd); return }
   const cg = e.target.closest('[data-kd-care]'); if (cg) { const [i, c] = cg.dataset.kdCare.split('/'); kdCareSheet(i, c); return }
   const d = e.target.closest('[data-kd-done]'); if (d) { const [i, c] = d.dataset.kdDone.split('/'), k = kdGet(i); if (k) kdDone(k, c); return }
   const k = kdGet(kdId); if (!k) return;
