@@ -662,7 +662,7 @@ button.kd-pcp{display:block;padding:4px 12px 4px 0;font-size:13px;color:var(--su
   </div></details>
   <details><summary>Gemini</summary><div class="bd">
     <p style="margin:0">Androidは電源ボタン長押し、iPhoneはロック画面のGeminiのマイクから呼び出して話します。<b>文のどこかに「家族アプリ」</b>を入れれば、言う順番は自由です（最初・途中・最後のどこでもOK）。ふだんの言葉で大丈夫です。</p>
-    <span class="say">家族アプリで、明日の夜9時に歯医者の予約を登録して<small>「毎週火曜の朝7時に」「うららに」「前日にも」も使えます</small></span>
+    <span class="say">家族アプリで、明日の夜9時に歯医者の予約を登録して<small>「毎週火曜と金曜の朝7時に」「平日の朝7時に」「うららに」「前日にも」も使えます</small></span>
     <span class="say">家族アプリで、バナナを追加して</span>
     <h4>立替メモ（いろんな言い方でOK）</h4>
     <span class="say">家族アプリで、立替メモ、佑介3000円ドンキで買い出し折半<small>日付を言わなければ今日、「全額」と言わなければ折半になります。払った人と金額がないと聞き返されます</small></span>
@@ -722,7 +722,7 @@ button.kd-pcp{display:block;padding:4px 12px 4px 0;font-size:13px;color:var(--su
     <h4>お知らせが届いたら</h4>
     <ul><li>LINEのボタンで「<b>完了</b>」か、「10分後」「1時間後」「明日の同じ時間」「日時を選ぶ」でもう一度知らせてもらえます</li><li>LINEで「<b>3日後</b>」「<b>15時半</b>」のように返信しても、その時間にもう一度お知らせします</li><li>くり返しのものは、完了しても次の回が残ります</li></ul>
     <h4>あとから直す・消す</h4>
-    <ul><li>一覧のリマインドを<b>タップ</b>すると、登録のときと同じ画面で何でも直せます。「削除」もここです</li><li>「<b>家電・家具メモ</b>」の印が付いたものは、お手入れのお知らせです（7日前から一覧に出ます）。タップするとその品物が開き、✓を押すと「やった！」と同じで次の予定日に進みます</li><li>右の✓で完了。完了したものは、一番下の「完了済み」から元に戻したり、まとめて削除したりできます</li></ul>
+    <ul><li>一覧のリマインドを<b>タップ</b>すると、登録のときと同じ画面で何でも直せます。「削除」もここです</li><li>「<b>家電・家具メモ</b>」の印が付いたものは、お手入れのお知らせです（7日前から一覧に出ます）。タップするとその品物が開き、✓を押すと「済」と同じで次の予定日に進みます</li><li>右の✓で完了。完了したものは、一番下の「完了済み」から元に戻したり、まとめて削除したりできます</li></ul>
     <h4>スマホの通知をオンにする（スマホごとに1回）</h4>
     <ol style="margin:4px 0;padding-left:1.2em"><li>メニューのいちばん下の「<b>⚙ 設定</b>」を押して開きます</li><li>「お知らせ」の「リマインドの通知」の右の「<b>オンにする</b>」を押します</li><li>「通知を許可しますか？」と出たら「<b>許可</b>」を押します。「オン」と出ればOKです</li></ol>
     <p class="note">iPhoneは、ホーム画面に置いたアイコンから開いたときだけ、通知が使えます。アプリを消して入れ直したときは、もう一度オンにしてください。</p>
@@ -1448,30 +1448,68 @@ const md = t => { const d = D(t); return `${d.getMonth() + 1}/${d.getDate()}(${W
 const full = t => md(t) + ' ' + hm(t);
 const dayStart = t => { const d = D(t); d.setHours(0, 0, 0, 0); return d.getTime() };
 function z2h(s) { return s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/／/g, '/').replace(/：/g, ':') }
+/* くり返しの曜日の読み取り：「毎週火曜と金曜」「毎週月水金」「毎週土日」「平日の朝7時」。
+   うしろの言葉の頭（「毎週火曜 水やり」「毎週土曜 金魚」など）は、曜日と読まない */
+const DAY_CH = '(?:日(?!記|本|程)|月(?!謝|末|額)|火(?!災)|水(?!やり|道|槽|着|筒|泳|分|換)|木(?!工|材)|金(?!魚|庫|運|額)|土(?!産))';
+const DAY_SEP = '[\\s、,・とや]*';
+const DAY_GRP = `${DAY_CH}(?:${DAY_SEP}${DAY_CH})*曜日?`;                     // 「火曜」「火・金曜日」
+const TIME_NEXT = '[のは]?[\\s、,]*(?:今夜|今晩|深夜|真?夜中|お?昼|朝|午前|午後|夕方|夜|\\d{1,2}(?::\\d{2}|時))';
+const WEEK_RES = [
+  `毎週[の\\s]*(${DAY_GRP}(?:${DAY_SEP}${DAY_GRP})*)(?!大工)`,                // 毎週火曜と金曜
+  `毎週[の\\s]*(${DAY_CH}(?:${DAY_SEP}${DAY_CH})+)(?=に|[\\s、,]|$|${TIME_NEXT})`, // 毎週月・水・金に
+  `毎週(${DAY_CH}{2,7})`,                                                  // 毎週火木ジム
+  `毎週(${DAY_CH})(?=${TIME_NEXT})`                                        // 毎週火の朝7時
+].map(s => new RegExp(s));
+const WEEKDAY_RE = new RegExp(`毎週の?平日|毎日平日|平日[のは]?毎日|平日(?=${TIME_NEXT})`);
+function weekDays(t) {
+  let m;
+  for (const re of WEEK_RES) if (m = t.match(re)) return { hit: m[0], days: [...new Set(m[1].replace(/曜日?/g, '').match(/[日月火水木金土]/g).map(c => W.indexOf(c)))].sort() };
+  if ((m = t.match(WEEKDAY_RE)) && (/毎/.test(m[0]) || !/明日|あした|今日|きょう|明後日|あさって|来週|曜|\d日/.test(t))) return { hit: m[0], days: [1, 2, 3, 4, 5] };
+  return null;
+}
+/* 時刻の前の言葉に合わせて直す。昼の1時→13時、夜8時→20時。
+   夜12時・夜中の1時は、日付が変わったあと（late：その日の「次の日」の0時・1時） */
+function hourOf(w, h) {
+  if (/午後|夕方/.test(w)) return { h: h < 12 ? h + 12 : h };
+  if (/昼/.test(w)) return { h: h < 9 ? h + 12 : h };
+  if (/夜|今晩/.test(w)) {
+    if (h === 12 || h < 5) return { h: h % 12, late: true };
+    if (h < 12 && (h > 8 || !/深夜|夜中/.test(w))) return { h: h + 12 };
+  }
+  return { h };
+}
 function parseRem(raw, opt) {
   opt = opt || {};
   const now = Date.now(); let t = stripHead(z2h(raw).trim()).t;
   let to = 'both'; if (/うららに/.test(t)) { to = 'u'; t = t.replace(/うららに/, '') } else if (/(ゆうすけ|佑介)に/.test(t)) { to = 'y'; t = t.replace(/(ゆうすけ|佑介)に/, '') }
   let pre = false; if (/前日にも(教えて|通知して|知らせて)?/.test(t)) { pre = true; t = t.replace(/[、,]?前日にも(教えて|通知して|知らせて)?/, '') }
   t = stripRemEnd(t);
-  let d = D(now), dateSet = false, timeSet = false, repeat = null, m;
+  let d = D(now), dateSet = false, timeSet = false, today = false, repeat = null, wk, m;
   if (m = t.match(/(\d+)分後/)) { d = D(now + +m[1] * 60000); dateSet = timeSet = true; t = t.replace(m[0], '') }
   else if (m = t.match(/(\d+)時間後/)) { d = D(now + +m[1] * 3600000); dateSet = timeSet = true; t = t.replace(m[0], '') }
   else if (m = t.match(/(\d+)日後/)) { d = D(now); d.setDate(d.getDate() + +m[1]); dateSet = true; t = t.replace(m[0], '') }
-  if (m = t.match(/毎週([日月火水木金土])曜日?/)) { repeat = 'w' + W.indexOf(m[1]); d.setDate(d.getDate() + (W.indexOf(m[1]) - d.getDay() + 7) % 7); dateSet = true; t = t.replace(m[0], '') }
-  else if (m = t.match(/毎月(\d{1,2})日/)) { repeat = 'm' + m[1]; d.setDate(+m[1]); if (dayStart(d) < dayStart(now)) d.setMonth(d.getMonth() + 1); dateSet = true; t = t.replace(m[0], '') }
+  if (wk = weekDays(t)) { repeat = 'w' + wk.days.join(''); dateSet = true; t = t.replace(wk.hit, '') }
+  else if (m = t.match(/毎月(\d{1,2})日/)) { repeat = 'm' + m[1]; dateSet = true; t = t.replace(m[0], '') }
   else if (m = t.match(/毎日/)) { repeat = 'd'; t = t.replace(m[0], '') }
   if (!dateSet) {
     if (m = t.match(/(?:(\d{4})年)?(\d{1,2})[\/月](\d{1,2})日?/)) { d = new Date(m[1] ? +m[1] : D(now).getFullYear(), +m[2] - 1, +m[3]); if (!m[1] && d.getTime() < dayStart(now)) d.setFullYear(d.getFullYear() + 1); dateSet = true; t = t.replace(m[0], '') }
     else if (m = t.match(/明後日|あさって/)) { d.setDate(d.getDate() + 2); dateSet = true; t = t.replace(m[0], '') }
     else if (m = t.match(/明日|あした/)) { d.setDate(d.getDate() + 1); dateSet = true; t = t.replace(m[0], '') }
-    else if (m = t.match(/今日|きょう/)) { dateSet = true; t = t.replace(m[0], '') }
+    else if (m = t.match(/今日|きょう/)) { dateSet = today = true; t = t.replace(m[0], '') }
     else if (m = t.match(/(来週の?)?([日月火水木金土])曜日?/)) { let k = (W.indexOf(m[2]) - d.getDay() + 7) % 7; if (m[1]) k += 7; else if (k === 0) k = 7; d.setDate(d.getDate() + k); dateSet = true; t = t.replace(m[0], '') }
   }
-  if (!timeSet && (m = t.match(/(朝|午前|昼|午後|夕方|夜)?の?(\d{1,2})(?::(\d{2})|時(半|(\d{1,2})分)?)/))) { let h = +m[2], mi = m[3] ? +m[3] : m[4] === '半' ? 30 : m[5] ? +m[5] : 0; if (/午後|夕方|夜/.test(m[1] || '') && h < 12) h += 12; d.setHours(h, mi, 0, 0); timeSet = true; t = t.replace(m[0], '') }
-  if (!timeSet && (m = t.match(/朝|昼|夕方|夜/))) { d.setHours({ 朝: 8, 昼: 12, 夕方: 17, 夜: 20 }[m[0]], 0, 0, 0); timeSet = true; t = t.replace(m[0], '') }
+  if (!timeSet && (m = t.match(/(今夜|今晩|深夜|真?夜中|お?昼|朝|午前|午後|夕方|夜)?の?(\d{1,2})(?::(\d{2})|時(半|(\d{1,2})分)?)/))) {
+    const mi = m[3] ? +m[3] : m[4] === '半' ? 30 : m[5] ? +m[5] : 0, x = hourOf(m[1] || '', +m[2]);
+    d.setHours(x.h, mi, 0, 0); timeSet = true; t = t.replace(m[0], '')
+    if (x.late && wk) repeat = 'w' + wk.days.map(i => (i + 1) % 7).sort().join('');   // 毎週金曜の夜12時＝土曜の0時
+    else if (x.late && repeat && repeat[0] === 'm') repeat = 'm' + (+repeat.slice(1) >= 31 ? 1 : +repeat.slice(1) + 1);
+    else if (x.late && dateSet && !today) d.setDate(d.getDate() + 1);
+  }
+  if (!timeSet && (m = t.match(/今夜|今晩|お?昼|朝|夕方|夜/))) { d.setHours(/昼/.test(m[0]) ? 12 : { 朝: 8, 夕方: 17 }[m[0]] || 20, 0, 0, 0); timeSet = true; t = t.replace(m[0], '') }
   if (!timeSet) { if (opt.base) { const b = D(opt.base); d.setHours(b.getHours(), b.getMinutes(), 0, 0) } else d.setHours(9, 0, 0, 0) }
-  if (d.getTime() <= now) d.setDate(d.getDate() + (repeat && repeat[0] === 'w' ? 7 : 1));
+  const rp = repParse(repeat);   // くり返しは、いまより後で最初に当たる日から始める
+  if (d.getTime() <= now) d.setDate(d.getDate() + 1);
+  for (let i = 0; rp && i < 62 && !repHit(rp, d, d); i++) d.setDate(d.getDate() + 1);
   t = stripRemEnd(t.replace(/(って|と)?[、,\s]*(LINE|ライン|スマホ|携帯|通知|プッシュ)((で|に|へ)[、,\s]*|$)/gi, ' ').replace(/\s+/g, ' ').trim());
   const title = t.replace(/^[\s、,のにでをは]+|[\s、,のにでをって]+$/g, '').trim();
   if (!title) return null;
@@ -2588,7 +2626,7 @@ function bodyDetSheet(k) {   // 一覧の1回分を押したとき：全部の�
 function bodyDelSheet(k) {
   const e = (body[me] || {})[k]; if (!e) return;
   const d = new Date(e.t);
-  sh.innerHTML = `<h3>この記録を消しますか？</h3><p class="note">${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} にはかった分です。体重のグラフに入っている、この日の体重はそのまま残ります（消すときは「体重を記録」で日付を選んで「この日を消す」）。</p>
+  sh.innerHTML = `<h3>この記録を消しますか？</h3><p class="note">${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} にはかった分です。体重のグラフも、残っている記録に合わせて直ります。「体重を記録」で手で入れた体重は、そのまま残ります（消すときは「体重を記録」で日付を選んで「この日を消す」）。</p>
     <div class="acts"><button class="btn" id="bX" style="flex:1">やめる</button><button class="btn warn" id="bOk" style="flex:1">消す</button></div>`;
   openSheet();
   $('bX').onclick = close;
