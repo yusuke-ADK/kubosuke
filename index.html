@@ -445,11 +445,14 @@ button.kd-cgo{border:0;background:none;padding:4px 0;min-height:44px;align-conte
 .kd-cn{display:flex;align-items:center;gap:8px}.kd-cn input{flex:1;min-width:0;width:0;text-align:center}.kd-cn select{flex:1.3;min-width:0;width:0}.kd-cn>button{flex:none}
 .kd-corg{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px}.kd-corg>span{flex:1}
 .kd-csec{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.kd-csec h4{margin:0;font-size:15px}.kd-csec>p{margin:0}
-button.kd-done{background:#3b7d45;border-color:#3b7d45;color:#fff}
+button.kd-done{background:#3b7d45;border-color:#3b7d45;color:#fff;min-width:56px}
 .kd-find{display:block;width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--sf);border-radius:14px;padding:10px 14px;min-height:46px}
 .kd-wrap{flex-wrap:wrap;overflow:visible;padding-bottom:2px}#kdRooms{padding:10px 0}
 button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);min-height:42px}button.kd-room[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .kd-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:9px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit}.kd-row:first-child{border-top:0}
+#kdList{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.kd-grp{margin-bottom:14px}.kd-gh{touch-action:pan-y}.kd-row{touch-action:pan-y}
+.kd-row.lift,.kd-grp.lift{position:relative;z-index:5;background:var(--sf);border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.22);outline:2px solid var(--ac);transition:none;scale:1.02}.kd-grp>.card:has(>.lift){overflow:visible}
+.kd-fold .kd-grp{margin-bottom:8px}.kd-fold .kd-grp>.card{display:none}.kd-fold .kd-gh{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sf)}
 .kd-ic,.kd-big{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--ac2);display:grid;place-items:center;overflow:hidden;border:0;padding:0}
 .kd-ic svg{width:28px;height:28px}.kd-ic img,.kd-big img{width:100%;height:100%;object-fit:cover}
 .kd-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}.kd-top h2{margin:0;font-size:24px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}.kd-big{width:104px;height:104px;border-radius:18px}.kd-big svg{width:56px;height:56px}
@@ -466,6 +469,8 @@ button.kd-room{border-color:var(--line);background:var(--sf);color:var(--ink);mi
 .kd-fact{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.kd-fact span{flex:none;width:5.6em;color:var(--sub)}.kd-fact b{flex:1;min-width:0;overflow-wrap:anywhere}
 label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0;border:0;background:none;padding:7px 8px;min-height:0;color:#c0392b;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .kd-ask{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:20px;background:rgba(20,14,10,.5)}.kd-ask>div{width:min(360px,100%);padding:20px 16px 16px;border-radius:18px;background:var(--sf);color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.3)}.kd-askv{display:grid;gap:10px}.kd-ask b{display:block;margin:0 0 16px;font-size:17px;line-height:1.5;text-wrap:balance;word-break:auto-phrase}.kd-ask p{margin:-8px 0 16px;font-size:13px;line-height:1.6;color:var(--sub);word-break:auto-phrase}
+button.kd-copy{border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}button.kd-fcp{width:100%;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+button.kd-pcp{display:block;padding:4px 12px 4px 0;font-size:13px;color:var(--sub);overflow-wrap:anywhere}.kd-cpi{width:15px;height:15px;margin-left:6px;vertical-align:-2px;color:var(--sub)}
 .kd-memo{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .kd-src{display:flex;justify-content:center}
 .kd-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -763,13 +768,15 @@ label:has(>.kd-clr){position:relative}.kd-clr{position:absolute;top:-8px;right:0
     <h4>レシート・保証書</h4>
     <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から「<b>レシート・保証書</b>」を押して撮ると、買った日・店・値段・保証を読み取ります。確かめて「<b>保存する</b>」を押します</li><li>まちがえて撮ったら、品物の画面の「<b>レシート・保証書の写真</b>」→「<b>この写真を消す</b>」を押します。「本当に消していいですか？」に「<b>消す</b>」と答えると、そのとき入った買った日・店・値段・保証も一緒に消えます（あとから手で直したものは残ります）</li><li>長いレシートは、店の名前と日付の所と、その品物の所だけを撮れば大丈夫です。分けて撮っても、同じ品物に入ります</li><li>写真は、容量を節約するため、文字が読めるくらいの<b>荒い白黒</b>で残ります。名前や住所は、隠して撮ると安心です</li></ul>
     <h4>お手入れのお知らせ</h4>
-    <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。</li><li>終わったら「<b>やった！</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
+    <ul><li>登録や「直す」の画面で「＋フィルター交換」などを押して、「6か月ごと」のように周期と、前回した日を入れます。最初に入っている周期は<b>仮のもの</b>なので、説明書に合わせて直してください</li><li>時期が来たら、<b>朝9時</b>にLINEとスマホの通知で知らせます。「2人の」ものは2人に、「佑介の」「うららの」ものは本人だけに届きます。</li><li>終わったら「<b>済</b>」を押すと、その日から数えて次の予定日になります。LINEの「<b>完了</b>」でも同じです</li></ul>
     <h4>お手入れを自分で足す</h4>
     <ul><li>「<b>＋ お手入れを足す</b>」を押します。家電・家具メモを開いた画面の「もうすぐのお手入れ」、「一覧・オンオフ」、品物の画面のお手入れ、の3か所にあります</li><li>どの品物か、お手入れの名前、どのくらいごとかを入れて「<b>足す</b>」。「前回した日」を入れると、その日から数えます（空なら今日から）</li><li>登録していない品物や場所（お風呂の換気扇など）は、「どの品物の」で「<b>＋ 一覧にない品物・場所</b>」を選んで名前を入れると、品物も一緒に登録されます</li></ul>
     <h4>お手入れを先にのばす・オフにする</h4>
     <ul><li>家電・家具メモを開いた画面の下の「<b>もうすぐのお手入れ</b>」には、2週間以内のものが出ます。<b>名前を押す</b>と、くわしい画面が開きます（品物の画面のお手入れの名前を押しても同じです）</li><li><b>今回だけ先にする</b>：「明日」「1週間後」「1か月後」などを押すか、数字と「日・週間・か月・年」を選んで「<b>先にのばす</b>」。今日から数えます</li><li><b>これからずっと変える</b>：「1日ごと」を「1か月ごと」にしたいときなどは、「<b>周期を変える</b>」で選んで「<b>ごとにする</b>」。すぐ下に「<b>元の周期</b>」（変える前の数字）がいつも出ていて、「<b>元に戻す</b>」で戻せます。変えたものは、一覧などにも「（元は1日ごと）」と出ます</li><li><b>いらないものを出さない</b>：「<b>このお手入れを使う</b>」をオフにします。登録は残るので、いつでもオンに戻せます。お知らせだけ止めたいときは「<b>時期になったら知らせる</b>」をオフにします</li><li><b>まとめてオンオフ</b>：「もうすぐのお手入れ」の右の「<b>一覧・オンオフ</b>」を押すと、登録してあるお手入れが全部並び、右のスイッチで切り替えられます。オンオフは<b>2人共通</b>です</li><li><b>毎日のものは、はじめからオフ</b>：Geminiから登録したとき、毎日〜6日ごとのもの（コンタクトの毎日の洗浄など）は、オフで入ります。前からあるものは、一覧の「<b>まとめてオフ</b>」で一度にオフにできます</li><li><b>もういらないものを消す</b>：お手入れの名前を押して、下の「<b>消す</b>」。間違えたら、すぐ下に出る「元に戻す」を押します。消したものは、同じ品物をもう一度Geminiで登録しても入りません</li></ul>
+    <h4>一覧を並べ替える</h4>
+    <ul><li>一覧は<b>置き場所ごと</b>に分かれています。品物を<b>長押し</b>して、そのまま上下に動かすと、同じ置き場所の中で並べ替えられます</li><li>「キッチン」などの<b>見出しを長押し</b>して動かすと、置き場所ごと上や下に移せます。よく見る場所を上にできます</li><li>並び順は、自分のスマホだけに保存されます。相手の画面は変わりません</li></ul>
     <h4>消耗品・説明書</h4>
-    <ul><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li><li>メモの中のURL（調べたページなど）は、<b>青い文字</b>を押すと開きます</li></ul>
+    <ul><li>品物の画面で<b>型番を押す</b>と、コピーできます。修理の申し込みや、部品をさがすときに貼り付けて使えます</li><li>消耗品は、品物の画面の「<b>買い出しメモに追加</b>」を押すと、型番つきで買い出しメモに入ります。「<b>Amazonで探す</b>」は、買うページのリンクを入れてあるときは「<b>買うページ</b>」になります。買う前に、型番が合うかを確かめてください</li><li>説明書は「<b>説明書をひらく</b>」を押すと開きます（2つ以上あるときは、名前ごとに並びます）。説明書は5つまで入れられます。足すときは「直す」の「<b>＋説明書を足す</b>」です。まだ入っていないときは「説明書をネットで探す」が出ます</li><li>メモの中のURL（調べたページなど）は、<b>青い文字</b>を押すと開きます</li></ul>
     <h4>直す・消す</h4>
     <ul><li>品物の画面の下の「<b>直す・写真を足す</b>」から、何でも直せます。日付は、右上の「<b>消す</b>」で空に戻せます。「削除」もここです。間違えたら、すぐ下に出る「元に戻す」を押します</li><li>保存を忘れて閉じようとすると、「保存しますか？」と聞きます。続きを書くときは「<b>入力に戻る</b>」を押します</li><li>上の見出しの名前が長くて切れているときは、押すと横に流れます</li></ul>
   </div></details>
@@ -2955,7 +2962,7 @@ const kdManName = (m, i) => m.n || '説明書' + (i ? i + 1 : '');
 // メモの中のリンクを、1回押せば開ける青い文字にする
 const kdLinks = t => String(t || '').split(/(https?:\/\/[^\s"'<>「」、。）)]+)/).map((x, i) => i % 2 === 0 || !kdOkUrl(x) ? esc(x) : `<a class="kd-url" target="_blank" rel="noopener noreferrer" href="${esc(x)}">${esc(x)}</a>`).join('');
 const KD_CARE = [['フィルター掃除', 1, 'm'], ['フィルター交換', 6, 'm'], ['本体の掃除', 1, 'm'], ['洗濯槽の掃除', 1, 'm'], ['電池交換', 1, 'y']];
-let kds = [], kdErr = null, kdId = null, kdRoom = '', kdQ = '', kdFrom = 'kaden', kdTop = 0;
+let kds = [], kdErr = null, kdId = null, kdRoom = '', kdQ = '', kdFrom = 'kaden', kdTop = 0, kdHold = false, appDragged = false;   // appDragged：並べ替えの直後（押したことにしない）。kdHold：並べ替えで持ち上げているあいだ（一覧を描き直さない）
 const kdPh = {};                                              // 品物ごとの写真（開いたときに読む）
 const kdGet = id => kds.find(k => k.id === id);
 const kdUid = () => Math.random().toString(36).slice(2, 9);
@@ -2996,7 +3003,10 @@ const kdOrgTx = c => kdMoved(c) ? `（元は${c.n0}${KD_U[c.u0]}ごと）` : '';
 const kdIcon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${(KD_ICON.find(x => x[0].test(n)) || [0, 'M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3'])[1]}"/></svg>`;
 const kdPic = k => k.thumb && /^data:image\/jpeg;base64,/.test(k.thumb) ? `<img src="${esc(k.thumb)}" alt="">` : kdIcon(k.name || '');
 const kdCares = () => kds.flatMap(k => (k.cares || []).filter(c => c.next && !c.off).map(c => ({ k, c }))).sort((a, b) => a.c.next < b.c.next ? -1 : 1);
-const kdRooms = () => { const u = [...new Set(kds.map(k => k.room).filter(Boolean))]; return KD_ROOMS.filter(r => u.includes(r)).concat(u.filter(r => !KD_ROOMS.includes(r))) };
+// 一覧の並び順（このスマホに保存）：kdOrder=品物のid、kdRoomOrder=置き場所。まだ動かしていないもの・新しいものは、うしろに元の順で並ぶ
+const kdOrd = key => { try { const o = JSON.parse(ls.get(key, '[]')); return Array.isArray(o) ? o : [] } catch (e) { return [] } };
+const kdSort = (a, key, f) => { const o = kdOrd(key), at = x => { const i = o.indexOf(f(x)); return i < 0 ? o.length : i }; return [...a].sort((x, y) => at(x) - at(y)) };
+const kdRooms = () => { const u = [...new Set(kds.map(k => k.room).filter(Boolean))]; return kdSort(KD_ROOMS.filter(r => u.includes(r)).concat(u.filter(r => !KD_ROOMS.includes(r))), 'kdRoomOrder', r => r) };
 // 先のお手入れは、リマインドの一覧がいっぱいにならないよう、7日前から出す
 const remShow = r => !(r.kd && !r.fired && r.at > Date.now() + 7 * DAY);
 
@@ -3013,21 +3023,24 @@ function renderKaden() {
   const rooms = kdRooms(); if (kdRoom && !rooms.includes(kdRoom)) kdRoom = '';
   $('kdTool').hidden = !kds.length;
   $('kdRooms').innerHTML = rooms.length > 1 ? [''].concat(rooms).map(r => `<button class="chip kd-room" data-kd-room="${esc(r)}" aria-pressed="${r === kdRoom}">${esc(r || 'すべて')}</button>`).join('') : '';
+  if (kdHold) return;
   const q = z2h(kdQ).toLowerCase().replace(/\s/g, '');
   const list = kds.filter(k => (!kdRoom || k.room === kdRoom) && (!q || z2h([k.name, k.maker, k.model, k.room, k.shop, k.memo, ...(k.parts || []).map(p => p.n + p.m)].join('')).toLowerCase().replace(/\s/g, '').includes(q))).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ja'));
   $('kdList').innerHTML = !kds.length ? '<div class="empty">まだ何もありません。<br>下の「写真で登録」から、型番が書いてある所を撮ってみてください。<br>消耗品があるものや、保証期間中のものから始めるのがおすすめです</div>'
     : !list.length ? '<div class="empty">見つかりません。言葉や部屋を変えてみてください</div>'
-    : `<div class="card">${list.map(k => `<button class="kd-row" data-kd-open="${esc(k.id)}"><span class="kd-ic">${kdPic(k)}</span><span class="kd-tx"><b>${esc(k.name)}</b><small>${kdOwnTag(k)}${esc([k.room, !k.model && !k.size && '型番はまだ'].filter(Boolean).join('・'))}</small></span><i class="ntc-go" aria-hidden="true">›</i></button>`).join('')}</div>`;
+    : rooms.concat('').map(r => [r, kdSort(list.filter(k => (k.room || '') === r), 'kdOrder', k => k.id)]).filter(g => g[1].length).map(([r, l]) => `<div class="kd-grp"${r ? ` data-kd-grp="${esc(r)}"` : ''}><p class="gh kd-gh">${esc(r || '置き場所はまだ')}<span>${l.length}品</span></p><div class="card">${l.map(k => { const s = kdOwnTag(k) + (!k.model && !k.size ? '型番はまだ' : ''); return `<button class="kd-row" data-kd-open="${esc(k.id)}"><span class="kd-ic">${kdPic(k)}</span><span class="kd-tx"><b>${esc(k.name)}</b>${s ? `<small>${s}</small>` : ''}</span><i class="ntc-go" aria-hidden="true">›</i></button>` }).join('')}</div></div>`).join('');
 }
 function kdCareRow(k, c, withName) {
   const late = c.next && kdLeft(c.next) < 0;
-  return `<div class="kd-care"><button class="kd-tx kd-cgo" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}${c.next ? `・<span class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</span>` : ''}${c.rem ? '' : '・お知らせなし'}</small></button><button class="kd-mini kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+  return `<div class="kd-care"><button class="kd-tx kd-cgo" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc((withName ? k.name + 'の' : '') + c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}${c.next ? `・<span class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</span>` : ''}${c.rem ? '' : '・お知らせなし'}</small></button><button class="kd-mini kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}" aria-label="${esc(c.t)}を済にする">済</button></div>`;
 }
 // 品物の画面のお手入れ（大きい形）
 function kdItemCare(k, c) {
   const late = c.next && kdLeft(c.next) < 0;
-  return `<div class="kd-care"><button class="kd-tx kd-cgo${c.off ? ' kd-coff' : ''}" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc(c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.off ? '・オフ' : c.rem ? '' : '・お知らせなし'}</small>${c.next && !c.off ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</button><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}">やった！</button></div>`;
+  return `<div class="kd-care"><button class="kd-tx kd-cgo${c.off ? ' kd-coff' : ''}" data-kd-care="${esc(k.id)}/${esc(c.id)}"><b>${esc(c.t)}</b><small>${c.n}${KD_U[c.u]}ごと${kdOrgTx(c)}${c.last ? '・前回 ' + kdMd(c.last) : ''}${c.off ? '・オフ' : c.rem ? '' : '・お知らせなし'}</small>${c.next && !c.off ? `<small class="kd-nx${late ? ' late' : ''}">次は ${kdMd(c.next)}（${kdLeftTx(c.next)}）</small>` : ''}</button><button class="btn kd-done" data-kd-done="${esc(k.id)}/${esc(c.id)}" aria-label="${esc(c.t)}を済にする">済</button></div>`;
 }
+const KD_CP = '<svg class="kd-cpi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v12H9zM5 15H4V3h11v2"/></svg>';   // 型番の右の「コピーできる」印
+const kdCopy = t => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('型番をコピーしました：' + t)).catch(() => toast('コピーできませんでした。もう一度押してください'));
 const kdPartName = p => p.n + (p.m ? '（' + p.m + '）' : '');
 function renderKdItem() {
   const k = kdGet(kdId), box = $('kdBody');
@@ -3039,12 +3052,12 @@ function renderKdItem() {
   const facts = [['メーカー', k.maker], ['型番', k.model], ['何年製', k.year && k.year + '年製'], ['サイズ', k.size], ['買った日', kdJ(k.buy)], ['買った店', k.shop], ['値段', k.price ? Number(k.price).toLocaleString('ja-JP') + '円' : ''], ['保証', war]].filter(f => f[1]);
   kdTitle(k.name);
   box.innerHTML = `<div class="kd-top"><button class="kd-big" data-kd-ph="body" aria-label="${k.thumb ? '本体の写真' : '本体の写真を撮る'}">${kdPic(k)}</button><div><h2>${esc(k.name)}</h2><p class="note">${esc([(k.own === 'y' || k.own === 'u') && KD_OWN[k.own], k.room || '置き場所はまだ'].filter(Boolean).join('・'))}</p></div></div>
-  <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
+  <div class="card kd-sec"><h3>基本のこと</h3>${facts.map(f => f[0] === '型番' ? `<button class="kd-fact kd-copy kd-fcp" data-kd-cp="${esc(f[1])}" aria-label="型番 ${esc(f[1])} をコピー"><span>${f[0]}</span><b>${esc(f[1])}${KD_CP}</b></button>` : `<div class="kd-fact"><span>${f[0]}</span><b>${esc(f[1])}</b></div>`).join('') || '<p class="note">まだ何も入っていません</p>'}</div>
   <div class="card kd-sec"><h3>説明書・書類</h3>${(mans.length ? mans.map((m, i) => [m.u, (mans.length > 1 ? kdManName(m, i) : '説明書') + 'をひらく']) : [['https://www.google.com/search?q=' + q, '説明書をネットで探す']]).map(l => `<a class="kd-link" target="_blank" rel="noopener noreferrer" href="${esc(l[0])}"><b>${esc(l[1])}</b><i class="ntc-go" aria-hidden="true">›</i></a>`).join('')}
   ${ph ? docs.map(p => `<button class="kd-link" data-kd-ph="${esc(p.id)}"><b>${KD_TYPES[p.type]}の写真</b><i class="ntc-go" aria-hidden="true">›</i></button>`).join('') : '<p class="note">写真を読み込んでいます…</p>'}</div>
   <div class="card kd-sec"><h3>お手入れ</h3>${(k.cares || []).map(c => kdItemCare(k, c)).join('') || '<p class="note">フィルター交換や掃除の周期を入れると、時期にお知らせします</p>'}<button class="btn" data-kd-cadd="${esc(k.id)}">＋ お手入れを足す</button></div>
   <div class="card kd-sec"><h3>消耗品</h3>${(k.parts || []).map((p, i) => { const on = items.some(x => !x.done && x.name === kdPartName(p)); const u = kdOkUrl(p.u);
-    return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<small>型番 ${esc(p.m)}</small>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? 'メモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
+    return `<div class="kd-part"><b>${esc(p.n)}</b>${p.m ? `<button class="kd-copy kd-pcp" data-kd-cp="${esc(p.m)}" aria-label="型番 ${esc(p.m)} をコピー">型番 ${esc(p.m)}${KD_CP}</button>` : ''}<div class="kd-btns"><button class="btn${on ? '' : ' pri'}" data-kd-buy="${i}"${on ? ' disabled' : ''}>${on ? 'メモに入っています' : '買い出しメモに追加'}</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(u || 'https://www.amazon.co.jp/s?k=' + encodeURIComponent([k.maker, p.m || k.model, p.n].filter(Boolean).join(' ')))}">${u ? '買うページ' : 'Amazonで探す'}</a></div></div>` }).join('') || '<p class="note">「直す」から、フィルターや電池の型番を入れておけます</p>'}</div>
   ${k.memo ? `<div class="card kd-sec"><h3>メモ・修理の記録</h3><p class="kd-memo">${kdLinks(k.memo)}</p></div>` : ''}<p class="note">${NAMES[k.by] ? NAMES[k.by] + 'が登録' : ''}</p>`;
 }
 // 上の見出しに品物の名前を出す。必ず1行：長いときは少し小さくし、それでも入らなければ、押すと横に流れる
@@ -3112,7 +3125,7 @@ function kdCareSheet(kid, cid, fromList) {
   const units = u => Object.entries(KD_U).map(([v, l]) => `<option value="${v}"${v === u ? ' selected' : ''}>${l}`).join('</option>') + '</option>';
   const Q = [['明日', 1, 'd'], ['3日後', 3, 'd'], ['1週間後', 1, 'w'], ['2週間後', 2, 'w'], ['1か月後', 1, 'm'], ['3か月後', 3, 'm']];
   sh.innerHTML = `<h3>${esc(k.name)}の${esc(c.t)}</h3><p class="note" id="kcNow" style="margin:0"></p>
-    <button class="btn kd-done" id="kcDone">やった！</button>
+    <button class="btn kd-done" id="kcDone">済</button>
     <div class="kd-csec"><h4>次の日を先にのばす</h4><p class="note">今回だけ、今日から数えてのばします。周期はそのままです。</p>
       <div class="kd-cq">${Q.map((q, i) => `<button class="btn" data-kcq="${i}">${q[0]}</button>`).join('')}</div>
       <div class="kd-cn"><input id="kcN" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="どれだけ先か"><select id="kcU" aria-label="単位">${units('m')}</select><button class="btn" id="kcGo">先にのばす</button></div></div>
@@ -3583,11 +3596,13 @@ $('kdDraft').onclick = e => { const b = e.target.closest('[data-kd-dr]'); if (!b
 $('kdQuick').onclick = () => { if (appDragged) return; setView('kaden'); kdGemGo() };
 $('kdEdit').onclick = () => { const k = kdGet(kdId); if (k) kdForm(k) };
 const kdClick = e => {
+  if (appDragged) return;
   const o = e.target.closest('[data-kd-open]'); if (o) { kdOpen(o.dataset.kdOpen); return }
   if (e.target.closest('[data-kd-clist]')) { kdCareList(); return }
   const ca = e.target.closest('[data-kd-cadd]'); if (ca) { kdCareAdd(ca.dataset.kdCadd); return }
   const cg = e.target.closest('[data-kd-care]'); if (cg) { const [i, c] = cg.dataset.kdCare.split('/'); kdCareSheet(i, c); return }
   const d = e.target.closest('[data-kd-done]'); if (d) { const [i, c] = d.dataset.kdDone.split('/'), k = kdGet(i); if (k) kdDone(k, c); return }
+  const cp = e.target.closest('[data-kd-cp]'); if (cp) { kdCopy(cp.dataset.kdCp); return }
   const k = kdGet(kdId); if (!k) return;
   const b = e.target.closest('[data-kd-buy]'); if (b) { kdBuy(k, k.parts[+b.dataset.kdBuy]); return }
   if (e.target.closest('[data-kd-rc]')) { kdSnapShot('receipt'); return }
@@ -3596,8 +3611,54 @@ const kdClick = e => {
 };
 $('vKaden').addEventListener('click', kdClick); $('vKdItem').addEventListener('click', kdClick);
 
+/* ===== 家電・家具メモの一覧の並べ替え（このスマホに保存）：長押しで持ち上げて指でずらす =====
+   品物は同じ置き場所の中で、置き場所は見出しを長押しして動かす（そのあいだは品物をたたんで、見出しだけにする）。さがしているあいだは動かせない */
+{
+  const box = $('kdList'); let drag = null, timer = 0, start = null, raf = 0;
+  const unit = t => { if (kdQ.trim()) return null; const h = t.closest('.kd-gh'); return h ? h.closest('[data-kd-grp]') : t.closest('.kd-row') };
+  const sibs = el => [...el.parentNode.children].filter(x => x.matches(el.matches('.kd-row') ? '.kd-row' : '[data-kd-grp]'));
+  const mid = el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2 };
+  const lift = (el, y) => {
+    if (!el.isConnected || sibs(el).length < 2) return;
+    const grp = !el.matches('.kd-row'); kdHold = appDragged = true;
+    if (grp) { box.classList.add('kd-fold'); scrollBy(0, mid(el) - y); box.style.paddingTop = Math.max(0, y - mid(el)) + 'px' }   // たたんでも、見出しが指の下にあるように
+    drag = { el, grp, dy: 0, off: grp ? 0 : y - mid(el), to: 0, line: document.createElement('i') };
+    drag.line.className = 'appLine'; drag.line.style.marginTop = 0; box.appendChild(drag.line); el.classList.add('lift'); if (navigator.vibrate) navigator.vibrate(15); place(y);
+  };
+  const place = y => {
+    if (!drag) return;
+    const { el, grp, off } = drag; drag.dy = y - off - (mid(el) - drag.dy); el.style.transform = `translateY(${drag.dy}px)`;
+    const others = sibs(el).filter(x => x !== el), to = drag.to = others.filter(x => y > mid(x)).length, gap = grp ? 4 : 0;
+    drag.line.style.top = (to < others.length ? others[to].getBoundingClientRect().top - gap : others[to - 1].getBoundingClientRect().bottom + gap) - box.getBoundingClientRect().top - 2 + 'px';
+    cancelAnimationFrame(raf);
+    const sp = y < 110 ? -8 : y > innerHeight - 130 ? 8 : 0;   // 上の見出しと下のボタンに近づいたら、画面を送る
+    if (sp) raf = requestAnimationFrame(() => { const s0 = scrollY; scrollBy(0, sp); if (scrollY !== s0) place(y) });
+  };
+  const drop = () => {
+    clearTimeout(timer); cancelAnimationFrame(raf); start = null;
+    if (!drag) return; const { el, grp, to, line } = drag, y = mid(el); drag = null;
+    line.remove(); el.classList.remove('lift'); el.style.transform = '';
+    const others = sibs(el).filter(x => x !== el); if (to < others.length) others[to].before(el); else others[to - 1].after(el);
+    const ids = sibs(el).map(x => grp ? x.dataset.kdGrp : x.dataset.kdOpen), key = grp ? 'kdRoomOrder' : 'kdOrder';
+    ls.set(key, JSON.stringify(kdOrd(key).filter(x => !ids.includes(x)).concat(ids)));
+    kdHold = false; box.classList.remove('kd-fold'); box.style.paddingTop = ''; renderKaden();
+    if (grp) { const h = [...box.querySelectorAll('[data-kd-grp]')].find(x => x.dataset.kdGrp === ids[to]); if (h) scrollBy(0, h.getBoundingClientRect().top - y) }
+    setTimeout(() => { appDragged = false }, 60);
+  };
+  box.addEventListener('touchstart', e => { clearTimeout(timer); if (drag) return; const el = e.touches.length === 1 && unit(e.target); if (!el) { start = null; return } const t = e.touches[0]; start = { x: t.clientX, y: t.clientY }; timer = setTimeout(() => { if (start) lift(el, start.y) }, 400) }, { passive: true });
+  box.addEventListener('touchmove', e => { const t = e.touches[0]; if (drag) { e.preventDefault(); place(t.clientY); return } if (start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > 8) { clearTimeout(timer); start = null } }, { passive: false });
+  box.addEventListener('touchend', e => { if (drag) e.preventDefault(); drop() }); box.addEventListener('touchcancel', drop);
+  box.addEventListener('contextmenu', e => e.preventDefault()); box.addEventListener('dragstart', e => e.preventDefault());
+  box.addEventListener('mousedown', e => {
+    const el = !e.button && unit(e.target); if (!el) return;
+    const y0 = e.clientY, tm = setTimeout(() => lift(el, y0), 400);
+    const mv = ev => { if (!drag && Math.abs(ev.clientY - y0) > 6) { clearTimeout(tm); lift(el, y0) } place(ev.clientY) };
+    const up = () => { clearTimeout(tm); removeEventListener('mousemove', mv); removeEventListener('mouseup', up); drop() };
+    addEventListener('mousemove', mv); addEventListener('mouseup', up);
+  });
+}
+
 /* ===== メニューの並べ替え（このスマホに保存）：長押しで持ち上げて指でずらす ===== */
-let appDragged = false;
 {
   const box = $('apps'), KEY = 'kubosuke.appOrder';
   const apply = () => { let o = []; try { o = JSON.parse(localStorage.getItem(KEY) || '[]') } catch (e) { } o.forEach(k => { const el = box.querySelector(`[data-app="${k}"]`); if (el) box.appendChild(el) }) };
